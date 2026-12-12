@@ -114,6 +114,7 @@ class AssetAuditTests(unittest.TestCase):
             original.save(copy, compress_level=0)
         with Path(str(copy) + ".meta").open("w") as stream:
             stream.write("TextureImporter:\n  maxTextureSize: 512\n")
+        self.refresh()
         self.scan("group")
         report = audit.read(self.root / "group/audit.json")
         note = dict(path=ART, action="resized", use="Control", zoom="1x", proof="Desktop", peak=[48, 24], native=[64, 32], before=[128, 64, 1200])
