@@ -38,6 +38,10 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 - [Read the size and optimization evidence](references/evidence.md) or [replay the Gold Panner case](references/gold-panner.md).
 - Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for technical explanations, [review affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before completion and [share verified improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change) through the package owner.
 
+## Open asset review mode
+
+Follow the [game-local review command](references/asset-audit.md#open-asset-review-mode). Run `review_project.py` with the selected Unity root and `--serve`, then open the returned URL when requested. Add `--keep` to save a requested snapshot in that game's Cache. Use this read-only mode for source sizes and image checks.
+
 ## Open the standalone asset website
 
 For a named game or the current Unity project, [open asset review mode](references/asset-audit.md#open-asset-review-mode) by default. For build inclusion or scene attribution, use [the Player website commands](references/player-build-inputs.md#open-the-standalone-asset-website). Verify a large file, a scene and an unassigned or shared input when present. Report source totals separately from package bytes. For nested objects in a specific build, [inspect its archive](#inspect-a-package).

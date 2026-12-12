@@ -27,7 +27,8 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn("trace skill IDs", run_reader().stdout)
         menu = run_reader("game-assets-list").stdout
         guide = "references/asset-audit.md#"
-        self.assertIn(guide + "open-asset-review-mode", run_reader().stdout)
+        self.assertIn("unity-game-assets-list-skill/SKILL.md#open-asset-review-mode", run_reader().stdout)
+        self.assertIn(guide + "open-asset-review-mode", read_topic("game-assets-list", "#open-asset-review-mode"))
         for anchor, token in (("open-asset-review-mode", "review_project.py"),
                               ("check-sizes-without-launching-unity", "--quick"),
                               ("open-selected-assets-in-unity", "--play-scene"),

@@ -315,6 +315,9 @@ function card(asset) {
   art.setAttribute("aria-hidden", "true");
   cardAssets.set(button, asset);
   button.append(cost, art, node("span", "geometry preview-name", name));
+  if (data.audit && asset.flags && asset.dimensions) {
+    button.append(node("span", "review-dimensions", asset.dimensions.join(" × ")));
+  }
   if (asset.preview) {
     const image = node("img");
     image.alt = "";
