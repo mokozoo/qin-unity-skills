@@ -36,7 +36,9 @@ def settings(file):
     for block in re.split(r"^  - serializedVersion:", text, flags=re.M)[1:]:
         target = re.search(r"^    buildTarget: (.+)", block, re.M)
         limit = re.search(r"^    maxTextureSize: (\d+)", block, re.M)
-        if target and limit and re.search(r"^    overridden: 1$", block, re.M):
+        if target and limit and target[1] == "DefaultTexturePlatform":
+            values["defaultLimit"] = int(limit[1])
+        elif target and limit and re.search(r"^    overridden: 1$", block, re.M):
             values.setdefault("overrides", {})[target[1]] = int(limit[1])
     return values
 

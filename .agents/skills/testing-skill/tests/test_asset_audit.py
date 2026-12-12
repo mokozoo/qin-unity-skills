@@ -113,7 +113,9 @@ class AssetAuditTests(unittest.TestCase):
         with Image.open(self.project / ART) as original:
             original.save(copy, compress_level=0)
         with Path(str(copy) + ".meta").open("w") as stream:
-            stream.write("TextureImporter:\n  maxTextureSize: 512\n")
+            stream.write("TextureImporter:\n  maxTextureSize: 256\n  platformSettings:\n")
+            stream.write("  - serializedVersion: 4\n    buildTarget: DefaultTexturePlatform\n    maxTextureSize: 512\n    overridden: 0\n")
+            stream.write("  - serializedVersion: 4\n    buildTarget: Android\n    maxTextureSize: 128\n    overridden: 1\n")
         self.refresh()
         self.scan("group")
         report = audit.read(self.root / "group/audit.json")
@@ -124,6 +126,7 @@ class AssetAuditTests(unittest.TestCase):
         editor = sources["Assets/Editor/Copy.png"]["textureReview"]
         self.assertTrue(editor["editor"])
         self.assertEqual((editor["match"], editor["defaultLimit"]), ("pixels", 512))
+        self.assertEqual(editor["overrides"], {"Android": 128})
         self.assertEqual(summary["repeatedBytes"], sources[ART]["bytes"] * 2)
         self.assertEqual(sources[ART]["textureReview"]["peak"], [48, 24])
         self.assertEqual(sources[ART]["textureReview"]["group"], editor["group"])
