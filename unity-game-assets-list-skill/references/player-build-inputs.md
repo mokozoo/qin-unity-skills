@@ -4,6 +4,8 @@ The exporter uses the saved active build target and Build Profile scene list, or
 
 ## Open the standalone asset website
 
+To open a game directly for a source review, use [asset review mode](asset-audit.md#open-asset-review-mode). It preloads the game, writes to its own Unity Cache and returns a private browser URL. Use the following alternatives for manual selection, native scene membership or a package. Put game-specific reports and capture work in separate directories under that game's allocated `Cache/temp-*` run.
+
 [Generate one local HTML file](../scripts/player_gallery.py) and open it directly in a browser. The page works offline without YoFaAssets or a server. Keep it private because a populated report includes game paths and embedded artwork. Use the installed Skill directory as `<skill>` and a private destination outside Unity inputs as `<report>`. Use `--language zh` for Chinese.
 
 For a reusable page without game data, run the following with Python 3.11 or newer.

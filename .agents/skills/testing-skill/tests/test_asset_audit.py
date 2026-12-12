@@ -2,7 +2,9 @@
 
 import csv
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -102,6 +104,42 @@ class AssetAuditTests(unittest.TestCase):
     def scan(self, name, *args):
         self.run_cli("scan", *self.options, "--out", name, *args)
         return audit.unique(audit.read(self.root / name / "audit.json")["rows"])
+
+    def test_review_binds_all_three_outputs_to_the_game_cache(self):
+        (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
+        command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project),
+                   "--language", "zh", "--title", "Game </script>", "--edge", "64"]
+        # Exercise the standalone install even on a host with a personal Workflow installation.
+        options = dict(cwd=self.root, env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)), timeout=30, text=True, capture_output=True, **hidden_process_options())
+        denied = subprocess.run(command, **options)
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        self.assertFalse((self.project / "Cache").exists())
+        (self.project / ".gitignore").write_text("/Cache/\n")
+        before = player_assets.source_fingerprint(self.project, direct=True)
+        first = json.loads(subprocess.run(command, check=True, **options).stdout)
+        page = Path(first["index"])
+        self.assertEqual(page.parents[2], self.project / "Cache")
+        self.assertTrue(page.parents[1].name.startswith("temp-"))
+        self.assertEqual({p.name for p in page.parent.iterdir()}, {"index.html", "assets.csv", "audit.json"})
+        raw = page.read_text(encoding="utf-8")
+        view = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', raw)[1])
+        self.assertEqual((view["title"], view["locale"], view["scenes"]), ("Game </script>", "zh", []))
+        self.assertNotIn(str(self.project), raw)
+        rows = audit.unique(view["assets"])
+        self.assertEqual(rows[ART]["dimensions"], [64, 32])
+        self.assertIn("long-edge", rows[ART]["flags"])
+        self.assertTrue(rows[ART]["preview"].startswith("data:image/webp;base64,"))
+        self.assertIn(LEAF, rows)
+        self.assertFalse(any(name.endswith(".meta") for name in rows))
+        with (page.parent / "assets.csv").open(encoding="utf-8-sig", newline="") as stream:
+            self.assertEqual({r["path"] for r in csv.DictReader(stream)}, set(rows))
+        self.assertEqual(audit.read(page.parent / "audit.json")["bytes"], sum(r["bytes"] for r in rows.values()))
+        self.assertEqual(player_assets.source_fingerprint(self.project, direct=True), before)
+        (self.project / "Assets/Added.txt").write_text("new")
+        fresh = json.loads(subprocess.run(command, check=True, **options).stdout)
+        self.assertNotEqual(first["index"], fresh["index"])
+        self.assertEqual(fresh["count"], first["count"] + 1)
+        self.assertEqual(page.read_text(encoding="utf-8"), raw)
 
     def test_asset_sizes_reasons_and_quick_scene_scope(self):
         self.run_cli("scan", "--inventory", "inventory.json", "--scene-id", self.guid[SCENE], "--quick", "--out", "fast")

@@ -3,6 +3,7 @@
 import argparse
 import base64
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from io import BytesIO
 import json
 from pathlib import Path
@@ -54,7 +55,7 @@ def thumbnail(path, length):
             image.convert("RGBA").save(output, format="WEBP", quality=82)
         return {"dimensions": dimensions,
                 "preview": "data:image/webp;base64," + base64.b64encode(output.getvalue()).decode("ascii")}
-    except (OSError, ValueError, Image.DecompressionBombError):
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
         return None
 
 
@@ -194,6 +195,25 @@ def write_site(report, output, *, project=None, title=None, language="en", testf
 
     render_page(output, view)
     return len(view["assets"]), sum(asset["bytes"] for asset in view["assets"])
+
+
+def write_review(report, output, *, title, language, max_bytes, edge):
+    """Use the folder view for a source audit. No Player or scene membership is inferred."""
+    project = Path(report["project"])
+    assets = []
+    for row in report["rows"]:
+        asset = {key: row[key] for key in ("path", "bytes", "flags")}
+        if asset["bytes"] is None:
+            raise ValueError(f"Missing source during review: {asset['path']}")
+        info = row["image"]
+        if "width" in info:
+            asset["dimensions"] = [info["width"], info["height"]]
+            asset.update(thumbnail(project / row["path"], row["bytes"]) or {})
+        assets.append(asset)
+    if source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
+        raise ValueError("The saved inputs changed while preparing previews. Run the review again.")
+    render_page(output, dict(standalone=True, title=title or project.name, locale=language, capturedAt=datetime.now(timezone.utc).isoformat(), scenes=[], issues=[], audit=dict(maxBytes=max_bytes, edge=edge), assets=assets))
+    return sum("preview" in asset for asset in assets)
 
 
 def render_page(output, view):

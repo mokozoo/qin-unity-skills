@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Audit Unity asset sizes, pixel dimensions, disk use and unused content. Trace dynamic IDs, inspect assets in Play Mode, exclude test content, retire obsolete files, or inspect a scene, Addressables, a package website, APK, AAB or IPA.
+description: Open asset review mode for a Unity game in a local website. Audit source sizes, pixel dimensions and disk use. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
 ---
 
 # Game Assets List
@@ -25,6 +25,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Choose an operation
 
+- [Open asset review mode for a game](references/asset-audit.md#open-asset-review-mode) for a preloaded website with source previews, review filters and search. Keep the review in that Unity project's Cache.
 - [Audit each asset and explain its disk size](references/asset-audit.md#check-sizes-without-launching-unity) for an entire project, a scene or selected files. Start read-only.
 - [Open selected assets in Unity](references/asset-audit.md#open-selected-assets-in-unity) to inspect imported previews, UI, Sprite and material bindings and a camera frame without a Player build.
 - [Resolve dynamic game IDs](references/asset-audit.md#resolve-game-ids) before [removing obsolete assets or excluding test content](references/asset-audit.md#remove-or-disconnect-one-asset). Preserve possible runtime and authoring use, including skills and shared shaders.
@@ -39,7 +40,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Open the standalone asset website
 
-Use [the offline website commands](references/player-build-inputs.md#open-the-standalone-asset-website) to create a private HTML file. For a named game, prefer an isolated Unity scan with previews. Open the page and verify a large file, a scene and an unassigned or shared input when present. Report source totals separately from package bytes. For nested objects in a specific build, [inspect its archive](#inspect-a-package).
+For a named game or the current Unity project, [open asset review mode](references/asset-audit.md#open-asset-review-mode) by default. For build inclusion or scene attribution, use [the Player website commands](references/player-build-inputs.md#open-the-standalone-asset-website). Verify a large file, a scene and an unassigned or shared input when present. Report source totals separately from package bytes. For nested objects in a specific build, [inspect its archive](#inspect-a-package).
 
 ## Inventory the current Unity build inputs
 

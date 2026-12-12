@@ -291,8 +291,7 @@ def save(args, report):
                         textureBytes=unity.get("textureBytes"), effectivePPU=unity.get("effectivePPU"))
             writer.writerow({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
                              for k, v in flat.items() if k in fields})
-    print(json.dumps(dict(output=str(out), count=report["count"], bytes=report["bytes"], packedBytes=report["packedBytes"],
-                          flags=sum(bool(r["flags"]) for r in report["rows"]), gaps=report["coverageGaps"][:5])))
+    return dict(output=str(out), count=report["count"], bytes=report["bytes"], packedBytes=report["packedBytes"], flags=sum(bool(r["flags"]) for r in report["rows"]), gaps=report["coverageGaps"][:5])
 
 
 
@@ -446,7 +445,7 @@ def main():
         elif args.operation == "scan":
             if args.quick and (args.routes or args.probe):
                 raise ValueError("Use a full scan for route or probe evidence.")
-            save(args, audit(args))
+            print(json.dumps(save(args, audit(args))))
         else:
             change(args, audit(args))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:

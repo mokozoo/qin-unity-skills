@@ -164,7 +164,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Standalone project website, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
+      "summary": "Game-local source review website, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill"
@@ -177,10 +177,24 @@
       ],
       "code_targets": [
         {
+          "id": "review-project",
+          "file": "unity-game-assets-list-skill/scripts/review_project.py",
+          "symbol": "main",
+          "anchor": "def main():",
+          "summary": "Scan one game, save the source review in its Cache and optionally serve only the generated page on loopback."
+        },
+        {
+          "id": "render-source-review",
+          "file": "unity-game-assets-list-skill/scripts/player_gallery.py",
+          "symbol": "write_review",
+          "anchor": "def write_review(report, output, *, title, language, max_bytes, edge):",
+          "summary": "Bind previews and source flags to the same saved inputs before rendering the private report."
+        },
+        {
           "id": "open-project-website",
           "file": "unity-game-assets-list-skill/scripts/player_gallery.py",
           "symbol": "write_site",
-          "anchor": "def write_site(report, output, *, project=None, title=None, language=\"en\", testflight=None, project_id=None):",
+          "anchor": "def write_site(report, output, *, project=None, title=None, language=\"en\", testflight=None, project_id=None,",
           "summary": "Generate an offline website from a Unity inventory, matching source previews and an optional upload receipt."
         },
         {

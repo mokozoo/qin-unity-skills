@@ -1,4 +1,13 @@
 /* The standalone toolbar follows the YoFaAssets host. Cards, sections and dialogs use the shared viewer. */
+function folderType(path, mime = "") {
+  const ext = path.split(".").pop().toLowerCase();
+  if (mime.startsWith("audio/") || /^(mp3|wav|ogg|aiff?|flac|m4a)$/.test(ext)) return "AudioClip";
+  if (/^(bmp|gif|jpe?g|png|webp|psd|tga|tiff?|exr|dds)$/.test(ext)) return "Texture2D";
+  return {__proto__:null, unity:"SceneAsset", prefab:"GameObject", fbx:"Mesh", obj:"Mesh", mat:"Material",
+    anim:"AnimationClip", controller:"AnimatorController", vfx:"VisualEffectAsset", shader:"Shader", shadergraph:"Shader",
+    ttf:"Font", otf:"Font"}[ext] || ext.toUpperCase();
+}
+
 function createProjectBrowser() {
   const total = el("package-info");
   const actions = document.querySelector(".summary-actions");
@@ -7,19 +16,64 @@ function createProjectBrowser() {
   const copy = node("button");
   const status = el("coverage");
   let local, term = "", feedback;
+  const review = data.audit;
+  const search = node("input");
+  const flags = new Map();
   document.documentElement.dataset.workspaceAppearance = "dark";
   document.title = data.title + tr(" · Unity assets", " · Unity 素材");
   el("title").title = data.title;
   document.body.prepend(node("div", "aurora"));
   scenes.id = "asset-categories";
   scenes.setAttribute("aria-label", tr("Filter by scene", "按场景查看素材"));
+  if (review) {
+    document.body.classList.add("source-review");
+    for (const asset of assets) {
+      asset.folder = true;
+      asset.type = folderType(asset.path);
+    }
+    assets.sort((a, b) => b.bytes - a.bytes || a.path.localeCompare(b.path));
+    const addScope = (name, items) => {
+      if (items.length) choices.push({name, items, bytes:items.reduce((sum, row) => sum + row.bytes, 0)});
+    };
+    flags.set("large-file", tr("File ≥ ", "文件 ≥ ") + number.format(review.maxBytes / 1e6) + " MB");
+    flags.set("long-edge", tr("Edge ≥ ", "长边 ≥ ") + number.format(review.edge) + " px");
+    flags.set("decode-error", tr("Unreadable image", "图片读取异常"));
+    addScope(tr("Flagged", "需检查"), assets.filter(asset => asset.flags.length));
+    for (const [flag, label] of flags) addScope(label, assets.filter(asset => asset.flags.includes(flag)));
+    for (const [kind, label] of kindRules) addScope(label, assets.filter(asset => kindOf(asset) === kind));
+    scenes.setAttribute("aria-label", tr("Filter assets", "筛选资源"));
+    el("build").textContent = tr("Asset review", "资源审查");
+    el("package-label").textContent = number.format(assets.length) + tr(" source files", " 个源文件");
+    total.title = tr("Source size by type", "按类型查看源文件大小");
+    total.onclick = () => {
+      el("package-heading").textContent = data.title + " · " + tr("Source files", "源文件");
+      const fields = node("dl");
+      addField(fields, el("package-label").textContent, exactSize({bytes:projectBytes}));
+      addField(fields, tr("Scope", "统计范围"), tr(
+        "Files in Assets, excluding .meta files. Build inclusion and runtime use are unknown.",
+        "统计 Assets 下除 .meta 以外的文件。是否打入安装包、运行时是否使用，需另外验证。"));
+      summary(fields);
+      el("package-body").replaceChildren(fields);
+      el("package-dialog").showModal();
+    };
+    search.type = "search";
+    search.id = "review-search";
+    search.placeholder = tr("Search files or paths", "搜索文件或路径");
+    search.setAttribute("aria-label", search.placeholder);
+    search.oninput = () => {
+      term = search.value.trim().toLowerCase();
+      showAssets();
+    };
+    actions.append(search);
+  }
   for (const [index, scene] of choices.entries()) {
-    const option = new Option(scene.name + " · " + size(scene.bytes), index);
+    const count = review ? " (" + number.format(scene.items.length) + ")" : "";
+    const option = new Option(scene.name + count + " · " + size(scene.bytes), index);
     if (scene.guid) option.dataset.sceneGuid = scene.guid;
     scenes.add(option);
   }
   scenes.onchange = () => showScene(scenes.selectedIndex);
-  picker.replaceChildren(node("span", "scene-caption", tr("Scene", "场景")), scenes);
+  picker.replaceChildren(node("span", "scene-caption", review ? tr("Filter", "筛选") : tr("Scene", "场景")), scenes);
   copy.id = "scene-id";
   actions.append(copy);
 
@@ -27,7 +81,7 @@ function createProjectBrowser() {
     clearTimeout(feedback);
     scenes.selectedIndex = index;
     const {guid} = choices[index];
-    term = "";
+    term = search.value = "";
     copy.hidden = !guid;
     if (!guid) return;
     const identity = data.projectId ? data.projectId + ":" + guid : guid;
@@ -86,6 +140,7 @@ function createProjectBrowser() {
       form.append(input, go);
       form.onsubmit = event => {
         event.preventDefault();
+        search.value = input.value;
         term = input.value.trim().toLowerCase();
         details.close();
         showAssets();
@@ -102,7 +157,7 @@ function createProjectBrowser() {
   choose.append(node("span", "", tr("Open", "打开")));
   const back = button("←", () => {
     if (term) {
-      term = "";
+      term = search.value = "";
       showAssets();
     } else if (local) location.reload();
     else localOptions();
@@ -133,11 +188,8 @@ function createProjectBrowser() {
       const path = file.webkitRelativePath.slice(prefix.length);
       if (!path.startsWith("Assets/") || path.endsWith(".meta") || path.split("/").some(part => part.startsWith("."))) continue;
       const ext = path.split(".").pop().toLowerCase();
-      const type = {__proto__:null, unity:"SceneAsset", prefab:"GameObject", fbx:"Mesh", obj:"Mesh", mat:"Material",
-        anim:"AnimationClip", controller:"AnimatorController", vfx:"VisualEffectAsset", shader:"Shader", shadergraph:"Shader",
-        ttf:"Font", otf:"Font", psd:"Texture2D", tga:"Texture2D", tif:"Texture2D", exr:"Texture2D"}[ext];
       const row = {folder:true, path, bytes:file.size, sceneIndices:[], includedBy:[],
-        type: type || (file.type.startsWith("audio/") ? "AudioClip" : ext.toUpperCase())};
+        type: folderType(path, file.type)};
       if (/^(bmp|gif|jpe?g|png|webp)$/.test(ext)) row.preview = URL.createObjectURL(file);
       rows.push(row);
     }
@@ -156,7 +208,7 @@ function createProjectBrowser() {
     for (const row of local?.items ?? []) if (row.preview?.startsWith("blob:")) URL.revokeObjectURL(row.preview);
     local = {items: rows.sort((a,b) => b.bytes - a.bytes || a.path.localeCompare(b.path)),
       bytes: ledger?.bytes ?? rows.reduce((n,row) => n + row.bytes, 0), ledger};
-    term = "";
+    term = search.value = "";
     el("title").textContent = el("title").title = root;
     document.title = root + tr(" · Unity assets", " · Unity 素材");
     el("build").textContent = ledger ? tr("Archive", "安装包") : tr("Folder view", "目录视图");
@@ -200,7 +252,7 @@ function createProjectBrowser() {
     if (!term) return scope.items;
     const rows = scope.items.filter(row => row.path.toLowerCase().includes(term) || row.type.toLowerCase().includes(term));
     status.append(button("×  " + term + " · " + number.format(rows.length) + " · " +
-      size(rows.reduce((sum,row) => sum + cardBytes(row), 0)), () => { term = ""; showAssets(); }));
+      size(rows.reduce((sum,row) => sum + cardBytes(row), 0)), () => { term = search.value = ""; showAssets(); }));
     return rows;
   }
   // Keep thumbnails in the scrolling grid, so a long visit does not pin hundreds of decoded originals.
@@ -229,6 +281,7 @@ function createProjectBrowser() {
       fields.before(image);
     }
     if (asset.dimensions) addField(fields, tr("Source dimensions", "源图尺寸"), asset.dimensions.join(" × ") + " px");
+    if (asset.flags?.length) addField(fields, tr("Review", "检查项"), asset.flags.map(flag => flags.get(flag)).join(" · "));
     if (asset.textureBytes) {
       addField(fields, tr("Texture before archive compression", "归属此文件的压缩前纹理数据"),
         exactSize({bytes:asset.textureBytes}));

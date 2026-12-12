@@ -4,6 +4,21 @@ Use this when a file looks too large, the source dimensions look wrong, a packag
 
 Follow the receiving game's workflow. Resolve `<skill>` to this Skill, `<game>` to the saved Unity project and `<run>` to a [tagged task workspace](../../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations). Use Python 3.10+ with Pillow from [the reader dependencies](../scripts/requirements.txt). Use fresh output directories. Read the sections on [game reachability](#resolve-game-ids) and [cleanup](#remove-or-disconnect-one-asset) together before any change.
 
+## Open asset review mode
+
+When asked to review a game's resources or open its asset website, resolve the named game through its project registration or use the current Unity root. Ask for the game only if the choice is ambiguous. Apply the receiving project's rules first. Use the directory containing `Assets`, `Packages` and `ProjectSettings/ProjectVersion.txt`. The [review command](../scripts/review_project.py) needs Python 3.11+ and Pillow. It reads saved files without starting Unity, building, changing import settings or uploading data.
+
+~~~text
+python3 -B "<skill>/scripts/review_project.py" --project "<game>" --language zh --serve
+~~~
+
+Use `--language en` for English and optional `--title` for the game's display name. Pass the task identifier with `--task-id` when the host does not supply `CODEX_THREAD_ID`. Add **`--keep`** when the user wants the data saved. Omitting `--serve` creates only a saved offline snapshot.
+
+1. Run in the background. Read the JSON result and open its exact `url` in the visible built-in browser when requested. Keep the process available during review. It serves only this page on loopback for one hour. Never expose the project directory. Verify the correct title, total, one preview and a path search. Give the user the link and the saved `index` path when applicable.
+2. Each run belongs to `<game>/Cache/temp-*/review/`. The website (`index.html`), detailed report (`audit.json`) and size ranking (`assets.csv`) share the same snapshot. Keep them private. With Workflow the run is registered automatically. Git must ignore Cache and track none of its contents. If validation fails, fix the selected root or exclusion before retrying. Never redirect to the Skill, a shared service or another game.
+3. Click the source total for the breakdown. Filter by type, file size, long image edge or image read failure. The default checks flag files of at least 1 MB and edges of at least 4092 px. Adjust with `--max-bytes` and `--edge`. Counts can overlap. File sizes cover all saved non-metadata files in Assets, including Editor and unused content. Use the [native inventory](player-build-inputs.md#choose-the-export-command) for scene or build membership. A flag alone never justifies deletion.
+4. Reopen a saved HTML file offline for the same snapshot. Rerun the command for current data or another game. A changed input during capture stops the review and leaves earlier snapshots intact. Stop a temporary server with Ctrl+C to release its run. For a saved review, keep only the three requested files until the user retires it. Release that exact run through Workflow's retention owner after the server and readers finish.
+
 ## Check sizes without launching Unity
 
 ~~~text

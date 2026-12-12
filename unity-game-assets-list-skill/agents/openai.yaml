@@ -1,4 +1,4 @@
 interface:
   display_name: "Game Assets List"
-  short_description: "Check Unity asset sizes, usage and safe cleanup"
-  default_prompt: "Use $unity-game-assets-list-skill to audit all assets, check oversized textures in use and trace dynamic IDs before recommending cleanup."
+  short_description: "Open a game's asset review website and check sizes or usage"
+  default_prompt: "Use $unity-game-assets-list-skill to open this Unity game's local asset review website, show large files and image dimensions, and keep the report in the game's Cache."
