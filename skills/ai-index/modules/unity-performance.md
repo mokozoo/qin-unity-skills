@@ -1,5 +1,7 @@
 # Unity performance
 
+[Image replacement](../../../unity-performance-skill/references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources) checks maximum zoom and sampling, duplicate ownership and imported pixel parity before a change.
+
 [Unity Performance](../../../unity-performance-skill/SKILL.md) owns the [completion review](../../../unity-performance-skill/SKILL.md#review-every-unity-task) linked by every Unity domain and the pack task menu. Every runtime-impacting request uses this review to select and run cases, including costs the user omitted.
 
 - [Mobile frame pacing](../../../unity-performance-skill/references/mobile-frame-pacing.md) owns local Unity mobile game creation, stock package synchronization, registered receiver recovery, iOS high-refresh export, platform pressure signals, native display maximum, the optional stepwise policy, four FPS tiers, game mode selection and the single Unity target writer.

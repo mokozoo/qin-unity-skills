@@ -19,6 +19,30 @@ Use `--language en` for English and optional `--title` for the game's display na
 3. Click the source total for the breakdown. Filter by type, file size, long image edge or image read failure. The default checks flag files of at least 1 MB and edges of at least 4092 px. Adjust with `--max-bytes` and `--edge`. Counts can overlap. File sizes cover all saved non-metadata files in Assets, including Editor and unused content. Use the [native inventory](player-build-inputs.md#choose-the-export-command) for scene or build membership. A flag alone never justifies deletion.
 4. Reopen a saved HTML file offline for the same snapshot. Rerun the command for current data or another game. A changed input during capture stops the review and leaves earlier snapshots intact. Stop a temporary server with Ctrl+C to release its run. For a saved review, keep only the three requested files until the user retires it. Release that exact run through Workflow's retention owner after the server and readers finish.
 
+## Review duplicate and oversized images
+
+Run the [project review](#open-asset-review-mode) first. Open the matching groups and near-4K views. The 3584 px shortlist includes slightly cropped originals independently of the configurable long-edge flag. [Texture review](../scripts/texture_review.py) groups byte-identical images by SHA-256 and compares decoded RGBA for equal canvases in single-frame 8-bit PNGs up to 32 million pixels. Inspect visually similar crops, resamples and alternate art separately. Repeated bytes count only identical files after the first copy. A group can contain more than two files.
+
+1. Open each member. Distinguish Editor references, development groups and production assets. Follow GUID edges and check literal hints against actual USS paths, Addressables entries, runtime keys, saves and external tools. Review [usage at peak scale](../../unity-performance-skill/references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources). Keep unresolved cases open.
+2. For an inspection, report the evidence. When the user requests changes, apply confirmed fixes in the selected game, verify each import and consumer, and run a fresh scan. Keep the before revision for rollback. Never change a source through the HTML viewer.
+3. Attach the receiving game's observed results with `--usage <run>/usage.json`. Use a fresh ignored task run. Copy `sourceInputsFingerprint` from the final scan of that same Unity root. Recapture whenever an input changes. The viewer accepts a reviewer's conclusions and cannot observe Play Mode itself. For example, after verifying a shared texture, supply a document of this form.
+
+~~~json
+{
+  "schema": "unity-texture-use/1",
+  "sourceInputsFingerprint": "<final scan fingerprint>",
+  "rows": [{
+    "path": "Assets/UI/Confirm.png",
+    "action": "shared",
+    "use": "Confirm and retry buttons use this texture through one stylesheet.",
+    "zoom": "Press shrinks to 0.96 and returns to 1.",
+    "proof": "Dialog.uss lines 14 and 33, native dependency check on Standalone"
+  }]
+}
+~~~
+
+Use one exact path per reviewed file. Actions are `resized`, `shared`, `preserve`, `development` and `inspect`. For a smaller replacement include `before` as [width, height, file bytes], `peak` as the largest physical [width, height] or a conservative upper bound, and `native` as the verified imported [width, height]. Identify the target, states, peak assumptions and measurement method in `proof`. Never attach an old result to a new fingerprint without replaying it. Open the new URL and check one changed asset, one preserved case and its evidence. The source reduction includes only smaller replacement files.
+
 ## Check sizes without launching Unity
 
 ~~~text

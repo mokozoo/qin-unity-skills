@@ -105,6 +105,33 @@ class AssetAuditTests(unittest.TestCase):
         self.run_cli("scan", *self.options, "--out", name, *args)
         return audit.unique(audit.read(self.root / name / "audit.json")["rows"])
 
+    def test_matching_groups_and_verified_use(self):
+        import texture_review
+
+        (self.project / "Assets/Editor").mkdir()
+        copy = self.project / "Assets/Editor/Copy.png"
+        with Image.open(self.project / ART) as original:
+            original.save(copy, compress_level=0)
+        with Path(str(copy) + ".meta").open("w") as stream:
+            stream.write("TextureImporter:\n  maxTextureSize: 512\n")
+        self.scan("group")
+        report = audit.read(self.root / "group/audit.json")
+        note = dict(path=ART, action="resized", use="Control", zoom="1x", proof="Desktop", peak=[48, 24], native=[64, 32], before=[128, 64, 1200])
+        evidence = dict(schema="unity-texture-use/1", sourceInputsFingerprint=report["sourceInputsFingerprint"], rows=[note])
+        summary = texture_review.analyze(report, evidence)
+        sources = audit.unique(report["rows"])
+        editor = sources["Assets/Editor/Copy.png"]["textureReview"]
+        self.assertTrue(editor["editor"])
+        self.assertEqual((editor["match"], editor["defaultLimit"]), ("pixels", 512))
+        self.assertEqual(summary["repeatedBytes"], sources[ART]["bytes"] * 2)
+        self.assertEqual(sources[ART]["textureReview"]["peak"], [48, 24])
+        self.assertEqual(sources[ART]["textureReview"]["group"], editor["group"])
+        with self.assertRaisesRegex(ValueError, "stale"):
+            texture_review.analyze(report, dict(evidence, sourceInputsFingerprint="old"))
+        del note["peak"]
+        with self.assertRaisesRegex(ValueError, "peak"):
+            texture_review.analyze(report, evidence)
+
     def test_review_binds_all_three_outputs_to_the_game_cache(self):
         (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
         command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project),

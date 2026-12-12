@@ -208,11 +208,14 @@ def write_review(report, output, *, title, language, max_bytes, edge):
         info = row["image"]
         if "width" in info:
             asset["dimensions"] = [info["width"], info["height"]]
+            if "textureReview" in row:
+                asset.update(review=row["textureReview"], guid=row["guid"], incoming=row["incoming"], hints=row["literalHints"], sha256=row["sha256"])
             asset.update(thumbnail(project / row["path"], row["bytes"]) or {})
         assets.append(asset)
     if source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
         raise ValueError("The saved inputs changed while preparing previews. Run the review again.")
-    render_page(output, dict(standalone=True, title=title or project.name, locale=language, capturedAt=datetime.now(timezone.utc).isoformat(), scenes=[], issues=[], audit=dict(maxBytes=max_bytes, edge=edge), assets=assets))
+    audit = dict(maxBytes=max_bytes, edge=edge, **report.get("textureSummary", {}))
+    render_page(output, dict(standalone=True, title=title or project.name, locale=language, capturedAt=datetime.now(timezone.utc).isoformat(), scenes=[], issues=[], audit=audit, assets=assets))
     return sum("preview" in asset for asset in assets)
 
 

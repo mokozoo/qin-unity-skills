@@ -15,6 +15,8 @@ Read the selected headings by link or [section reader](../unity-code-skill/scrip
 
 Bind the receiving project's declared asset owner, existing paths and consumers. For linked layout use `explain unity-project`. For linked image work use `explain texture-compression`. For proposed feature trees use the [existing-game architecture workflow](../unity-code-skill/references/unity-cli.md#existing-game-architecture).
 
+For duplicate files, oversized textures or an explicit request to replace art, [trace the real consumers and peak zoom](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) before changing a game asset.
+
 For every image read, received, generated, edited or reused for Unity, audit its exact scope under the [project's import rules](references/texture-intake.md#select-the-workflow-and-scope). Apply verified improvements within the task's write scope. For a read-only request report the result and eligible changes.
 
 For a missing reference, compare the asset GUID and subasset file ID with the serialized consumer before reimporting. A retained GUID can still point to a different sprite after slicing.

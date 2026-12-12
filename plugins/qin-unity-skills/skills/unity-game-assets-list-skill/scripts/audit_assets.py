@@ -282,6 +282,8 @@ def save(args, report):
     fields = ("path", "guid", "bytes", "allocatedBytes", "width", "height", "imageDataBytes", "transparentPercent",
               "hiddenColorPixels", "importedWidth", "importedHeight", "textureBytes", "effectivePPU", "observedMaxPixels",
               "sourceToDisplay", "flags", "packedBy", "sceneIndices", "routes", "incoming", "literalHints", "decision", "reason")
+    if "textureSummary" in report:
+        fields += ("sha256", "textureReview")
     with (out / "assets.csv").open("x", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()

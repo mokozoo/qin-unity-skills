@@ -13,7 +13,8 @@ import sys
 import time
 from uuid import uuid4
 
-from audit_assets import audit, git, save
+from audit_assets import audit, git, read, save
+from texture_review import analyze
 from hidden_process import hidden_process_options
 from player_gallery import write_review
 
@@ -105,6 +106,7 @@ def serve(page, summary):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True, help="Root containing Assets, Packages and ProjectSettings")
+    parser.add_argument("--usage", type=Path, help="Snapshot-bound game review of peak display and zoom")
     parser.add_argument("--title", help="Display name of this game")
     parser.add_argument("--language", choices=("en", "zh"), default="en")
     parser.add_argument("--max-bytes", type=int, default=1000000)
@@ -124,12 +126,13 @@ def main():
         with review_directory(project, args.task_id, keep) as output:
             os.environ.update(TMP=str(output.parent), TEMP=str(output.parent), TMPDIR=str(output.parent))
             report = audit(args)
+            findings = analyze(report, read(args.usage))
             args.out = output
             summary = save(args, report)
             index = output / FILES[0]
             previews = write_review(report, index, title=args.title, language=args.language, max_bytes=args.max_bytes, edge=args.edge)
             page = index.read_bytes()
-            summary.update(index=str(index), previews=previews, kept=keep)
+            summary.update(textures=findings, index=str(index), previews=previews, kept=keep)
             if not keep:
                 serve(page, summary)
         if not args.serve:

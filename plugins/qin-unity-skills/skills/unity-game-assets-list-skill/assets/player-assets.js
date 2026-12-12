@@ -317,6 +317,7 @@ function card(asset) {
   button.append(cost, art, node("span", "geometry preview-name", name));
   if (data.audit && asset.flags && asset.dimensions) {
     button.append(node("span", "review-dimensions", asset.dimensions.join(" × ")));
+    projectView.badge(asset, button);
   }
   if (asset.preview) {
     const image = node("img");
@@ -480,7 +481,7 @@ if (choices.length) {
   const initialScene = sceneFilters.find(scene => scene.items.some(asset => asset.preview))
     ?? sceneFilters.find(scene => scene.items.length > 0)
     ?? choices[0];
-  showScene(choices.indexOf(initialScene));
+  showScene(data.audit?.start ?? choices.indexOf(initialScene));
 } else {
   category.closest(".category-picker").hidden = true;
   showAssets();

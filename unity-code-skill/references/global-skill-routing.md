@@ -19,6 +19,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Repeated whole-file writes or uploads after small gameplay edits | [Dirty LocalFile checkpoints, backup notifications and measured I/O](so-data-controller.md#batch-whole-file-saves) |
 | Back up an offline-first save to an optional cloud provider | [Choose the data owner](so-data-controller.md#choose-the-owner-for-server-data), then follow [local-first cloud saves](local-first-cloud-saves.md#implement-a-local-first-save) for that save's backup. |
 | Open asset review mode for a named Unity game, browse its files or inspect large images in a local website | [Game asset review](../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) |
+| Find matching images, check 4K textures and zoom, or apply verified replacements | [Texture review and optimization](../../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) |
 | Audit each asset's pixels or disk size, check in-game use, trace skill IDs, exclude test VFX or safely remove unused art | [Game Assets List audit](../../unity-game-assets-list-skill/SKILL.md#choose-an-operation) |
 | Review a fresh APK, Android App Bundle or IPA, inspect an existing package, or list upcoming Player inputs and Addressables | [Game Assets List](../../unity-game-assets-list-skill/SKILL.md) |
 | Place or move assets, or inspect, import or compress an image, including 2D Sprites, 3D textures and UI art | [Assets](../../unity-assets-skill/SKILL.md) |

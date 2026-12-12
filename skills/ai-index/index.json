@@ -184,6 +184,13 @@
           "summary": "Scan one game, save the source review in its Cache and optionally serve only the generated page on loopback."
         },
         {
+          "id": "texture-review",
+          "file": "unity-game-assets-list-skill/scripts/texture_review.py",
+          "symbol": "analyze",
+          "anchor": "def analyze(report, evidence=None):",
+          "summary": "Group matching image sources, expose reference hints and bind game-reviewed zoom and replacement evidence to a current scan."
+        },
+        {
           "id": "render-source-review",
           "file": "unity-game-assets-list-skill/scripts/player_gallery.py",
           "symbol": "write_review",

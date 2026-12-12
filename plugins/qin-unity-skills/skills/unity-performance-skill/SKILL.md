@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Optimize Unity runtime costs, allocations, asset lifetimes, physics and rendering. Set up adaptive mobile frame pacing.
+description: Optimize Unity texture size, repeated assets, zoom budgets, allocations, asset lifetimes, physics and rendering. Set up adaptive mobile frame pacing.
 ---
 
 # Unity Performance
@@ -18,6 +18,8 @@ Choose a reproducible scene and a cost that would change if the diagnosis were c
 Use the [mobile project installer](references/mobile-frame-pacing.md#integrate-into-the-selected-game) with `--create` as the default Qin entry for a new iOS or Android game. For an existing mobile game runtime integration, run it against the selected project. It adds the embedded detector, policy and four FPS tiers when the game lacks a pacing owner. Bind the detector, game policy and single setter to the game's real mode changes. Choose the initial tier and whether persistent pressure steps down one tier at a time.
 
 ## Review every Unity task
+
+For large or repeated images, [check peak zoom and apply verified replacements](references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources) and [open the review website](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures).
 
 For each asset addition or replacement, [establish its production or authoring use](../unity-assets-skill/SKILL.md#establish-who-uses-each-asset). For a full mobile game audit, use the [mobile content review](references/mobile-content-review.md). It covers packed contents, highest-use pixel sizing, independent scene and page loading, Addressables lifetimes, repeatable art, atlases and low-memory playback.
 

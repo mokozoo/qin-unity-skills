@@ -35,6 +35,45 @@ function createProjectBrowser() {
     const addScope = (name, items) => {
       if (items.length) choices.push({name, items, bytes:items.reduce((sum, row) => sum + row.bytes, 0)});
     };
+    const panel = node("section", "review-summary");
+    const tabs = node("div", "review-filters");
+    const grouped = assets.filter(a => a.review?.group).sort((a,b) => a.review.group - b.review.group);
+    const changes = assets.filter(a => ["resized", "shared"].includes(a.review?.action));
+    const delta = changes.reduce((sum, a) => sum + (a.review.before ? a.review.before[2] - a.bytes : 0), 0);
+    const heading = node("h2", "", tr("Texture review", "图片优化审查"));
+    if (delta) heading.append(node("span", "reduction", tr("Source savings  ", "源文件减少  ") + size(delta)));
+    panel.append(heading, tabs);
+    const option = (label, items, hint) => {
+      if (!items.length) return;
+      const index = items === assets ? 0 : choices.length;
+      if (index) addScope(label, items);
+      const control = button(label + "  " + (hint ?? number.format(items.length)), () => showScene(index));
+      control.dataset.scope = index;
+      tabs.append(control);
+    };
+    option(tr("All", "全部"), assets);
+    option(tr("Updated", "已优化"), changes);
+    option(tr("Matching groups", "重复组"), grouped, review.groups);
+    option(tr("Near 4K · ≥3584 px", "近 4K · ≥3584 px"), assets.filter(a => a.review?.near4k));
+    option(tr("Editor images", "编辑器原图"), assets.filter(a => a.review?.editor));
+    option(tr("Development", "开发诊断"), assets.filter(a => a.review?.action === "development"));
+    option(tr("Reviewed", "已核实用途"), assets.filter(a => a.review?.action && a.review.action !== "inspect"));
+    option(tr("Check usage", "待核实用途"), assets.filter(a => a.review && !a.review.editor &&
+      (a.review.near4k || a.review.group || a.flags.length || a.review.action === "inspect") &&
+      (!a.review.action || a.review.action === "inspect")));
+    const note = node("p", "hint");
+    panel.append(note);
+    status.before(panel);
+    review.select = index => {
+      for (const item of tabs.children) item.setAttribute("aria-pressed", String(Number(item.dataset.scope) === index));
+      const values = choices[index].items;
+      note.textContent = values === changes
+        ? tr("Open an image for original size, peak display and verification.", "点击图片查看优化前后尺寸、最大显示范围和验证依据。")
+        : tr("Repeated source bytes ", "源文件中相同字节重复占用 ") + size(review.repeatedBytes ?? 0) +
+          tr(" · Not a package or memory measurement. Select a card for references and zoom.", " · 此数值不代表包体或内存节省。点击图片查看引用和放大逻辑。");
+    };
+    review.hide = () => { panel.hidden = true; };
+    if (changes.length) review.start = choices.findIndex(scope => scope.items === changes);
     flags.set("large-file", tr("File ≥ ", "文件 ≥ ") + number.format(review.maxBytes / 1e6) + " MB");
     flags.set("long-edge", tr("Edge ≥ ", "长边 ≥ ") + number.format(review.edge) + " px");
     flags.set("decode-error", tr("Unreadable image", "图片读取异常"));
@@ -80,6 +119,7 @@ function createProjectBrowser() {
   function select(index) {
     clearTimeout(feedback);
     scenes.selectedIndex = index;
+    review?.select(index);
     const {guid} = choices[index];
     term = search.value = "";
     copy.hidden = !guid;
@@ -233,6 +273,7 @@ function createProjectBrowser() {
       el("package-dialog").showModal();
     };
     picker.hidden = copy.hidden = true;
+    review?.hide();
     activeScene = local;
     showAssets();
   }
@@ -272,6 +313,62 @@ function createProjectBrowser() {
     asset.preview = image.src = canvas.toDataURL("image/webp", .82);
     URL.revokeObjectURL(original);
   }
+  function assessment(asset) {
+    const r = asset.review;
+    const labels = {
+      resized:tr("Resized", "已缩图"), shared:tr("Reused", "已改为共用"), preserve:tr("Keep", "保留"),
+      development:tr("Diagnostic", "开发诊断"), inspect:tr("Check use", "待核实")
+    };
+    if (r.action) return labels[r.action];
+    if (r.editor) return tr("Editor", "编辑器原图");
+    return r.near4k || r.group || asset.flags.length ? labels.inspect : "";
+  }
+  function badge(asset, card) {
+    const r = asset.review;
+    if (!r) return;
+    const tags = [r.group && "#" + r.group, assessment(asset)].filter(Boolean);
+    if (tags.length) {
+      const chip = node("span", "review-badge", tags.join(" · "));
+      chip.dataset.action = r.action ?? "";
+      card.append(chip);
+      card.setAttribute("aria-label", card.getAttribute("aria-label") + " · " + chip.textContent);
+    }
+  }
+  function usage(asset, fields) {
+    const r = asset.review;
+    const px = dims => dims.slice(0, 2).join(" × ") + " px";
+    const status = assessment(asset);
+    if (status) addField(fields, tr("Decision", "处理结果"), status);
+    if (r.before) addField(fields, tr("Before → after", "优化前 → 优化后"),
+      px(r.before) + " · " + size(r.before[2]) + " → " + px(asset.dimensions) + " · " + size(asset.bytes));
+    if (r.use) addField(fields, tr("Use", "游戏中的位置"), r.use);
+    if (r.zoom) addField(fields, tr("Magnification", "放大逻辑"), r.zoom);
+    if (r.peak) addField(fields, tr("Peak display bound", "显示尺寸上界"), px(r.peak));
+    if (r.native) addField(fields, tr("Imported", "实际导入尺寸"), px(r.native));
+    if (r.proof) addField(fields, tr("Evidence", "核查依据"), r.proof);
+    if (r.defaultLimit) addField(fields, tr("Configured limits", "导入上限设置"),
+      [tr("Default ", "默认 ") + r.defaultLimit, ...Object.entries(r.overrides ?? {}).map(([t,v]) => t + " " + v)].join(" · ") + " px");
+    if (r.group) {
+      addField(fields, tr("Match", "重复组"), "#" + r.group + " · " +
+        (r.match === "bytes" ? tr("Identical bytes", "文件逐字节相同") : tr("Same decoded RGBA", "解码 RGBA 相同")));
+      const peers = node("dd", "review-links");
+      for (const other of assets.filter(a => a !== asset && a.review?.group === r.group)) {
+        const link = button(other.path, () => {
+          details.close();
+          openDetails(other);
+          details.scrollTop = 0;
+        });
+        peers.append(link);
+      }
+      fields.append(node("dt", "", tr("Compare", "对照查看")), peers);
+    }
+    if (asset.guid) addField(fields, "GUID", asset.guid);
+    addField(fields, tr("GUID references", "GUID 引用"), asset.incoming.join("\n") ||
+      tr("None in scanned text. Dynamic use is possible.", "文本中未发现，仍可能动态加载。"));
+    if (asset.hints.length) addField(fields, tr("Name hints only", "同名线索，需核实"), asset.hints.join("\n"));
+    if (r.decodeFailed) addField(fields, tr("Pixels", "像素"), tr("Comparison unavailable", "未完成像素比对"));
+    addField(fields, "SHA-256", asset.sha256);
+  }
   function detail(asset, fields) {
     if (asset.preview) {
       const image = node("img", "detail-image");
@@ -280,7 +377,8 @@ function createProjectBrowser() {
       image.onerror = () => image.remove();
       fields.before(image);
     }
-    if (asset.dimensions) addField(fields, tr("Source dimensions", "源图尺寸"), asset.dimensions.join(" × ") + " px");
+    if (asset.review) usage(asset, fields);
+    if (asset.dimensions && !asset.review?.before) addField(fields, tr("Source dimensions", "源图尺寸"), asset.dimensions.join(" × ") + " px");
     if (asset.flags?.length) addField(fields, tr("Review", "检查项"), asset.flags.map(flag => flags.get(flag)).join(" · "));
     if (asset.textureBytes) {
       addField(fields, tr("Texture before archive compression", "归属此文件的压缩前纹理数据"),
@@ -321,5 +419,5 @@ function createProjectBrowser() {
         size(bytes) + " · " + (projectBytes ? 100 * bytes / projectBytes : 0).toFixed(1) + "%");
     }
   }
-  return {select, visible, shrinkPreview, detail, summary};
+  return {select, visible, shrinkPreview, detail, summary, badge};
 }

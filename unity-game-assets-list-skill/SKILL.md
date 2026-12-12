@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Open asset review mode for a Unity game in a local website. Audit source sizes, pixel dimensions and disk use. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
+description: Open asset review mode for a Unity game in a local website. Find duplicate images and near-4K textures. Audit source sizes, peak zoom and verified replacements. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
 ---
 
 # Game Assets List
@@ -37,6 +37,10 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 - [Refresh an existing gallery](#refresh-a-gallery) with its saved inventory.
 - [Read the size and optimization evidence](references/evidence.md) or [replay the Gold Panner case](references/gold-panner.md).
 - Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for technical explanations, [review affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before completion and [share verified improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change) through the package owner.
+
+## Review and optimize textures
+
+Use [the image review](references/asset-audit.md#review-duplicate-and-oversized-images) for matching art, high resolution, zoom or replacement. Start read-only. When the user requests fixes, trace the largest actual use, replace verified derivatives and redirect confirmed duplicates through their game owner. Reopen the updated report with fresh evidence.
 
 ## Open asset review mode
 
