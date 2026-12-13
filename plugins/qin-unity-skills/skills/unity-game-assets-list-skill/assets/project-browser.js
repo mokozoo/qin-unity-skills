@@ -8,152 +8,24 @@ function folderType(path, mime = "") {
     ttf:"Font", otf:"Font"}[ext] || ext.toUpperCase();
 }
 
-function createProjectBrowser() {
+function createProjectBrowser({actions, picker, scenes, copy, select}) {
   const total = el("package-info");
-  const actions = document.querySelector(".summary-actions");
-  const picker = category.parentElement;
-  const scenes = node("select");
-  const copy = node("button");
   const status = el("coverage");
-  let local, term = "", feedback;
-  const review = data.audit;
-  const native = Boolean(review?.extraSources);
-  const sources = native ? assets.filter(a => a.flags).concat(review.extraSources) : assets;
-  const playerTotal = total.onclick;
-  const playerTitle = total.title;
-  const playerHeading = el("package-heading").textContent;
-  const reviewTools = node("section", "review-tools");
-  let allSources, lastScene;
-  const reviewLabel = tr("Review", "审查");
-  const flags = new Map();
-  document.documentElement.dataset.workspaceAppearance = "dark";
-  document.title = data.title + tr(" · Unity assets", " · Unity 素材");
-  el("title").title = data.title;
-  const sky = node("div", "aurora");
-  sky.setAttribute("aria-hidden", "true");
-  for (const tone of ["blue", "rose", "mint"]) sky.append(node("div", tone));
-  document.body.prepend(sky);
-  scenes.id = "asset-categories";
-  scenes.setAttribute("aria-label", tr("Filter by scene", "按场景查看素材"));
-  if (review) {
-    document.body.classList.add("source-review");
-    // Only native rows contribute to the Player total. A changed source at the
-    // same path keeps its own byte count and receives no scene attribution.
-    for (const asset of review.extraSources ?? assets) {
-      asset.folder = true;
-      asset.type = folderType(asset.path);
-      asset.sceneIndices = [];
-      asset.includedBy = [];
-    }
-    sources.sort((a, b) => b.bytes - a.bytes || a.path.localeCompare(b.path));
-    const addScope = (name, items, shortcut = false) => {
-      if (!items.length) return;
-      const index = choices.length;
-      const scope = {name, items, source:true, bytes:items.reduce((sum, row) => sum + row.bytes, 0)};
-      choices.push(scope);
-      if (shortcut) {
-        const control = button(name + " · " + number.format(items.length), () => {
-          details.close();
-          showScene(index);
-        });
-        control.dataset.scope = index;
-        reviewTools.append(control);
-      }
-      return scope;
-    };
-    const grouped = sources.filter(a => a.review?.group).sort((a,b) => a.review.group - b.review.group);
-    const changes = sources.filter(a => ["resized", "shared"].includes(a.review?.action));
-    const delta = changes.reduce((sum, a) => sum + (a.review.before ? a.review.before[2] - a.bytes : 0), 0);
-    allSources = addScope(tr("Project sources", "全部工程源文件"), sources, true);
-    addScope(tr("Updated", "已优化"), changes, true);
-    addScope(tr("Duplicates", "重复图片"), grouped, true);
-    addScope(tr("Near 4K · ≥3584 px", "近 4K · ≥3584 px"), sources.filter(a => a.review?.near4k), true);
-    addScope(tr("Editor images", "编辑器原图"), sources.filter(a => a.review?.editor), true);
-    addScope(tr("Development", "开发诊断"), sources.filter(a => a.review?.action === "development"), true);
-    addScope(tr("Reviewed", "已核实用途"), sources.filter(a => a.review?.action && a.review.action !== "inspect"), true);
-    addScope(tr("Check usage", "待核实用途"), sources.filter(a => a.review && !a.review.editor &&
-      (a.review.near4k || a.review.group || a.flags.length || a.review.action === "inspect") &&
-      (!a.review.action || a.review.action === "inspect")), true);
-    flags.set("large-file", tr("File ≥ ", "文件 ≥ ") + number.format(review.maxBytes / 1e6) + " MB");
-    flags.set("long-edge", tr("Edge ≥ ", "长边 ≥ ") + number.format(review.edge) + " px");
-    flags.set("decode-error", tr("Unreadable image", "图片读取异常"));
-    addScope(tr("Flagged", "需检查"), sources.filter(asset => asset.flags.length));
-    for (const [flag, label] of flags) addScope(label, sources.filter(asset => asset.flags.includes(flag)));
-    for (const [kind, label] of kindRules) addScope(label, sources.filter(asset => kindOf(asset) === kind));
-    if (!native) scenes.setAttribute("aria-label", tr("Filter assets", "筛选资源"));
-    const note = node("p", "hint", number.format(review.groups ?? 0) + tr(" duplicate groups · ", " 个重复组 · ") +
-      size(review.repeatedBytes ?? 0) + tr(" in repeated source bytes. Package and memory savings require separate checks.",
-        " 源文件重复占用。包体和内存收益需单独验证。"));
-    if (delta) note.append(node("span", "reduction", tr(" Source savings ", " 源文件减少 ") + size(delta)));
-    reviewTools.append(note);
-    if (!native) reviewTools.append(node("p", "hint", tr(
-      "No matching Unity inventory. Only project source files are shown.",
-      "没有匹配的 Unity 构建清单，当前仅展示工程源文件。")));
-  }
-  const sourceMenu = node("optgroup");
-  sourceMenu.label = tr("Project review", "工程审查");
-  for (const [index, scene] of choices.entries()) {
-    const count = scene.source ? " (" + number.format(scene.items.length) + ")" : "";
-    const label = scene.name + count + (scene === allSources ? "" : " · " + size(scene.bytes));
-    const option = new Option(label, index);
-    if (scene.guid) option.dataset.sceneGuid = scene.guid;
-    if (scene.source && native) sourceMenu.append(option);
-    else scenes.add(option);
-  }
-  if (sourceMenu.children.length) scenes.append(sourceMenu);
-  scenes.onchange = () => showScene(scenes.selectedIndex);
-  picker.replaceChildren(node("span", "scene-caption", review && !native ? tr("Filter", "筛选") : tr("Scene", "场景")), scenes);
-  copy.id = "scene-id";
-  actions.append(copy);
+  let local, term = "";
 
-  function sourceSummary() {
-    el("package-heading").textContent = data.title + " · " + allSources.name;
-    const fields = node("dl");
-    addField(fields, el("package-label").textContent, exactSize(allSources));
-    addField(fields, tr("Scope", "统计范围"), tr(
-      "All Assets files except .meta, including Editor references and unused files.",
-      "统计 Assets 下除 .meta 以外的文件，包含编辑器参考图和未使用的素材。"));
-    summary(fields, sources, allSources.bytes, review.capturedAt);
-    el("package-body").replaceChildren(fields);
-    el("package-dialog").showModal();
+  // Project-wide views belong to the manual file browser, outside the scene picker.
+  const all = {name: tr("All files", "全部文件"), items: assets, bytes: projectBytes};
+  const views = [all];
+  if (data.content) {
+    const items = assets.filter(asset => asset.textureBytes > 0).sort((a, b) => b.textureBytes - a.textureBytes);
+    views.push({name: tr("Textures before compression", "压缩前纹理"), textures: true, items,
+      bytes: items.reduce((sum, asset) => sum + asset.textureBytes, 0)});
   }
-
-  function select(index) {
-    clearTimeout(feedback);
-    scenes.selectedIndex = index;
-    const {guid, source} = choices[index];
-    if (review) {
-      if (!source) lastScene = index;
-      el("build").textContent = source ? tr("Asset review", "资源审查") : [data.target, data.profile].filter(Boolean).join(" · ");
-      el("package-label").textContent = source ? number.format(sources.length) + tr(" source files", " 个源文件")
-        : tr("Build input files", "构建素材源文件");
-      el("package-size").textContent = size(source ? allSources.bytes : projectBytes);
-      total.title = source ? tr("Source size by type", "按类型查看源文件大小") : playerTitle;
-      total.onclick = source ? sourceSummary : playerTotal;
-      if (!source) el("package-heading").textContent = playerHeading;
-      for (const item of reviewTools.querySelectorAll("button")) item.setAttribute("aria-pressed", String(Number(item.dataset.scope) === index));
-    }
-    copy.hidden = !guid;
-    if (!guid) return;
-    const identity = data.projectId ? data.projectId + ":" + guid : guid;
-    copy.title = identity;
-    copy.dataset.sceneId = identity;
-    copy.setAttribute("aria-label", tr("Copy scene ID ", "复制场景 ID ") + identity);
-    const label = node("span", "", "ID");
-    copy.replaceChildren(label, node("span", "guid", guid.slice(0, 8)));
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(identity);
-        label.textContent = "✓";
-        clearTimeout(feedback);
-        feedback = setTimeout(() => { label.textContent = "ID"; }, 1400);
-      } catch {
-        el("detail-name").textContent = tr("Scene ID", "场景 ID");
-        el("detail-body").textContent = identity;
-        details.showModal();
-      }
-    };
-  }
+  if (shared.count) views.push({name: tr("Shared", "跨场景共享"), bytes: shared.bytes,
+    items: assets.filter(asset => sceneIndices(asset).length > 1)});
+  if (hasSceneUsage && unassigned.count) views.push({name: tr("No scene linked", "未确认场景"), bytes: unassigned.bytes,
+    items: assets.filter(asset => !sceneIndices(asset).length)});
+  if (!choices.length && !data.empty) activeScene = all;
 
   function button(label, handler) {
     const control = node("button", "", label);
@@ -171,7 +43,7 @@ function createProjectBrowser() {
   archive.accept = ".apk,.aab,.ipa";
   archive.hidden = true;
   function localOptions(message) {
-    el("detail-name").textContent = review && !local ? tr("Asset review", "资源审查") : tr("Open a project or package", "打开工程或安装包");
+    el("detail-name").textContent = tr("Open a project or package", "打开工程或安装包");
     const body = el("detail-body");
     body.replaceChildren(node("p", "hint", tr(
       "Select a Unity project or its Assets folder. Files stay in this browser. Folder view includes unused files and excludes metadata and hidden files. Use a Unity scan to see build inputs and scenes.",
@@ -180,10 +52,17 @@ function createProjectBrowser() {
       node("p", "hint", tr("Open an APK, AAB or IPA to measure the archive and inspect compressed files. Unity bundles may contain many assets.",
         "选择 APK、AAB 或 IPA，查看包体大小和每个压缩文件。一个 Unity 资源包可能包含多个素材。")),
       button(tr("Choose package", "选择安装包"), () => archive.click()));
-    if (review && !local) {
-      const open = node("details", "source-info");
-      open.append(node("summary", "", tr("Open another project or package", "打开其他工程或安装包")), ...body.childNodes);
-      body.replaceChildren(reviewTools, open);
+    if (!local && !data.empty) {
+      for (const view of views) {
+        body.append(button(view.name + " · " + size(view.bytes), () => {
+          details.close();
+          activeScene = view;
+          scenes.selectedIndex = -1;
+          copy.hidden = true;
+          term = "";
+          showAssets();
+        }));
+      }
     }
     if (!data.empty || local) {
       const form = node("form", "find-file");
@@ -207,21 +86,18 @@ function createProjectBrowser() {
   }
   const choose = button("", () => localOptions());
   choose.id = "open-project";
-  choose.title = review ? tr("Review · Search and filter sources", "审查 · 搜索和筛选素材")
-    : tr("Open project or package · Find file", "打开工程或安装包 · 查找文件");
+  choose.title = tr("Open project or package · Find file", "打开工程或安装包 · 查找文件");
   choose.setAttribute("aria-label", choose.title);
-  choose.append(node("span", "", review ? reviewLabel : tr("Open", "打开")));
+  choose.append(node("span", "", tr("Open", "打开")));
   const back = button("←", () => {
     if (term) {
       term = "";
       showAssets();
     } else if (local) location.reload();
-    else if (activeScene?.source && lastScene !== undefined) showScene(lastScene);
-    else if (activeScene?.source && activeScene !== allSources) showScene(choices.indexOf(allSources));
     else localOptions();
   });
   back.id = "back";
-  back.title = review ? tr("Back", "返回上一级") : tr("Back to project selection", "返回工程选择");
+  back.title = tr("Back to project selection", "返回工程选择");
   back.setAttribute("aria-label", back.title);
   actions.append(choose, back, folder, archive);
   archive.onchange = async () => {
@@ -305,8 +181,11 @@ function createProjectBrowser() {
     localOptions();
   }
   function visible(scope) {
-    status.hidden = !term && !scope.textures;
+    if (!scope) return [];
+    const projectView = scope.name && !scope.scenePath;
+    status.hidden = !term && !projectView;
     status.replaceChildren();
+    if (projectView) status.append(scope.name + " · " + size(scope.bytes) + " ");
     if (scope.textures) status.append(tr(
       "Texture bytes before archive compression · Only textures traced to one source file are shown.",
       "压缩前纹理数据 · 仅显示可明确归属到单个源文件的纹理，不代表安装包大小。"));
@@ -333,80 +212,13 @@ function createProjectBrowser() {
     asset.preview = image.src = canvas.toDataURL("image/webp", .82);
     URL.revokeObjectURL(original);
   }
-  function assessment(asset) {
-    const r = asset.review;
-    const labels = {
-      resized:tr("Resized", "已缩图"), shared:tr("Reused", "已改为共用"), preserve:tr("Keep", "保留"),
-      development:tr("Diagnostic", "开发诊断"), inspect:tr("Check use", "待核实")
-    };
-    if (r.action) return labels[r.action];
-    if (r.editor) return tr("Editor", "编辑器原图");
-    return r.near4k || r.group || asset.flags.length ? labels.inspect : "";
-  }
-  function describe(asset) {
-    const r = asset.review;
-    if (!r) return "";
-    return [asset.dimensions.join(" × "), r.group && "#" + r.group, assessment(asset)].filter(Boolean).join(" · ");
-  }
-  function usage(asset, fields) {
-    const r = asset.review;
-    const px = dims => dims.slice(0, 2).join(" × ") + " px";
-    const status = assessment(asset);
-    if (status) addField(fields, tr("Decision", "处理结果"), status);
-    if (r.before) addField(fields, tr("Before → after", "优化前 → 优化后"),
-      px(r.before) + " · " + size(r.before[2]) + " → " + px(asset.dimensions) + " · " + size(asset.bytes));
-    if (r.use) addField(fields, tr("Use", "游戏中的位置"), r.use);
-    if (r.zoom) addField(fields, tr("Magnification", "放大逻辑"), r.zoom);
-    if (r.peak) addField(fields, tr("Peak display bound", "显示尺寸上界"), px(r.peak));
-    if (r.native) addField(fields, tr("Imported", "实际导入尺寸"), px(r.native));
-    if (r.proof) addField(fields, tr("Evidence", "核查依据"), r.proof);
-    if (r.defaultLimit) addField(fields, tr("Configured limits", "导入上限设置"),
-      [tr("Default ", "默认 ") + r.defaultLimit, ...Object.entries(r.overrides ?? {}).map(([t,v]) => t + " " + v)].join(" · ") + " px");
-    if (r.group) {
-      addField(fields, tr("Match", "重复组"), "#" + r.group + " · " +
-        (r.match === "bytes" ? tr("Identical bytes", "文件逐字节相同") : tr("Same decoded RGBA", "解码 RGBA 相同")));
-      const peers = node("dd", "review-links");
-      for (const other of sources.filter(a => a !== asset && a.review?.group === r.group)) {
-        const link = button(other.path, () => {
-          details.close();
-          openDetails(other);
-          details.scrollTop = 0;
-        });
-        peers.append(link);
-      }
-      fields.append(node("dt", "", tr("Compare", "对照查看")), peers);
-    }
-    if (asset.guid) addField(fields, "GUID", asset.guid);
-    addField(fields, tr("GUID references", "GUID 引用"), asset.incoming.join("\n") ||
-      tr("None in scanned text. Dynamic use is possible.", "文本中未发现，仍可能动态加载。"));
-    if (asset.hints.length) addField(fields, tr("Name hints only", "同名线索，需核实"), asset.hints.join("\n"));
-    if (r.decodeFailed) addField(fields, tr("Pixels", "像素"), tr("Comparison unavailable", "未完成像素比对"));
-    addField(fields, "SHA-256", asset.sha256);
-  }
   function detail(asset, fields) {
-    if (review && !local && !activeScene.source) {
-      if (!asset.flags) return;
-      const more = node("details", "source-info");
-      const extra = node("dl");
-      more.append(node("summary", "", tr("Source review", "源文件审查")), extra);
-      fields.after(more);
-      fields = extra;
-    }
-    if (asset.preview) {
-      const image = node("img", "detail-image");
-      image.src = asset.preview;
-      image.alt = fileName(asset);
-      image.onerror = () => image.remove();
-      fields.before(image);
-    }
-    if (asset.review) usage(asset, fields);
-    if (asset.dimensions && !asset.review?.before) addField(fields, tr("Source dimensions", "源图尺寸"), asset.dimensions.join(" × ") + " px");
-    if (asset.flags?.length) addField(fields, tr("Review", "检查项"), asset.flags.map(flag => flags.get(flag)).join(" · "));
+    showPreview(asset, fields);
     if (asset.textureBytes) {
       addField(fields, tr("Texture before archive compression", "归属此文件的压缩前纹理数据"),
         exactSize({bytes:asset.textureBytes}));
     }
-    const bytes = local?.bytes ?? (activeScene?.source ? allSources.bytes : projectBytes);
+    const bytes = local?.bytes ?? projectBytes;
     addField(fields, asset.group ? tr("Share of package", "占包体") : tr("Share of source total", "占源文件总量"),
       (bytes ? 100 * asset.bytes / bytes : 0).toFixed(2) + "%");
   }
@@ -427,8 +239,8 @@ function createProjectBrowser() {
       if (content.unassignedBytes) addField(fields, tr("Without one source", "其中无法唯一归属"),
         exactSize({bytes:content.unassignedBytes}));
       addField(fields, tr("How to read this", "查看方式"), tr(
-        "These measurements cover the local Addressables content directory only. Select Textures before compression in the scene menu to inspect individual files. Source sizes follow.",
-        "以上数据仅统计本地 Addressables 内容目录。可在场景菜单选「压缩前纹理」逐项查看。下方按源文件统计。"));
+        "These measurements cover the local Addressables content directory only. Select Textures before compression under Open to inspect individual files. Source sizes follow.",
+        "以上数据仅统计本地 Addressables 内容目录。可在「打开」中选「压缩前纹理」逐项查看。下方按源文件统计。"));
     }
     addField(fields, tr("Scan date", "扫描日期"), new Date(stamp).toLocaleString(locale));
     const buckets = new Map();
@@ -441,5 +253,5 @@ function createProjectBrowser() {
         size(bytes) + " · " + (bytesTotal ? 100 * bytes / bytesTotal : 0).toFixed(1) + "%");
     }
   }
-  return {select, visible, shrinkPreview, detail, summary, describe};
+  return {select, visible, shrinkPreview, detail, summary};
 }

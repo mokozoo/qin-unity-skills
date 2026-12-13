@@ -216,8 +216,7 @@ def main():
             args.out = output
             summary = save(args, report)
             index = output / FILES[0]
-            previews = write_review(report, index, title=args.title, language=args.language, max_bytes=args.max_bytes,
-                                    edge=args.edge, player=player)
+            previews = write_review(report, index, title=args.title, language=args.language, player=player)
             page = index.read_bytes()
             summary.update(textures=findings, index=str(index), previews=previews, kept=keep, playerStatus=state,
                            playerBytes=report.get("player", {}).get("bytes"))

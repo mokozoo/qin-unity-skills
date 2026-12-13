@@ -46,7 +46,7 @@ Use [the image review](references/asset-audit.md#review-duplicate-and-oversized-
 
 Follow the [game-local review command](references/asset-audit.md#open-asset-review-mode). Run `review_project.py` with the selected Unity root and `--serve`, then open the returned URL when requested. Add `--keep` to save a requested snapshot in that game's Cache. For a linked game, pass its registered `--yofa-root` and confirm `playerStatus` before reporting scene sizes.
 
-Use the same single toolbar, scene ordering, compact grid, shared-file borders and detail dialog as the YoFaAssets Unity Assets page. Keep source filters and search under **Review**. A current Player inventory opens the first scene with previews. A source-only scan uses the same layout and makes no claim about scene membership.
+Use the same single toolbar, scene ordering, compact grid, shared-file borders and detail dialog as the YoFaAssets Unity Assets page. List only verified Unity scenes and open the first one with previews. Keep project-wide checks and optimization records in the JSON and CSV. If scene evidence is unavailable, obtain a current inventory before showing scene contents.
 
 ## Open the standalone asset website
 

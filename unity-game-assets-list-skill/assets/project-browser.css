@@ -99,15 +99,6 @@ html[data-workspace-appearance] {
 }
 #back { width: 36px; padding: 0; font-size: 20px; font-weight: 400; }
 #coverage button { max-width: 100%; overflow-wrap: anywhere; }
-.source-info { margin-top: 12px; }
-.source-info summary { color: var(--accent); cursor: pointer; }
-.source-info[open] summary { margin-bottom: 10px; }
-.source-info dl { margin-top: 10px; }
-.review-tools { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-.review-tools button { max-width: 100%; white-space: normal; }
-.review-tools button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-.review-tools .hint { flex-basis: 100%; margin: 4px 0; }
-.reduction { color: #94efc3; font-variant-numeric: tabular-nums; }
 .find-file { display: flex; gap: 8px; margin-bottom: 16px; }
 .find-file input { flex: 1; min-width: 0; cursor: text; }
 #detail-body > button + p { margin-top: 18px; }
@@ -138,28 +129,18 @@ html[data-workspace-appearance] {
   #scene-id { width: 48px; }
   #open-project { width: 36px; padding: 0; margin-right: 2px; }
   #open-project span, .guid { display: none; }
-  .source-review #open-project { position: relative; }
-  .source-review #open-project::before {
-    border: 2px solid currentColor;
-    background: transparent;
-    box-shadow: none;
-    transform: translate(-2px, -2px);
-  }
-  .source-review #open-project::after {
-    content: "";
-    position: absolute;
-    width: 8px;
-    height: 2px;
-    background: currentColor;
-    transform: translate(6px, 6px) rotate(45deg);
-  }
   :lang(en) .category-picker { flex-basis: 58px; }
   dl { grid-template-columns: 36% minmax(0, 1fr); gap: 7px 10px; overflow-wrap: anywhere; }
 }
 @media (max-width: 359px) {
-  .identity { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body:not(.scene-only) .identity { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-.review-links { display: grid; gap: 6px; min-width: 0; }
-.review-links button { text-align: left; white-space: normal; overflow-wrap: anywhere; height: auto; padding: 6px; color: var(--accent); }
-.source-review #detail-body dl:has(.review-links) { grid-template-columns: minmax(74px, 26%) minmax(0, 1fr); }
-.source-review #detail-body .detail-image { max-height: 166px; }
+.scene-only .summary-actions { flex: 0 1 326px; min-width: 0; justify-content: flex-end; }
+.scene-only .identity { flex: 0 0 auto; max-width: 48vw; }
+.scene-only .category-picker { flex: 1 1 auto; min-width: 0; }
+.scene-only #scene-id { flex: none; }
+@media (max-width: 620px) {
+  .scene-only .identity { max-width: 28vw; }
+  .scene-only #asset-categories { position: static; opacity: 1; padding-inline: 6px; }
+  .scene-only .scene-caption { display: none; }
+}

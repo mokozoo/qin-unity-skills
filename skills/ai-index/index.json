@@ -164,7 +164,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Game-local source review website, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
+      "summary": "Game-local scene gallery, source audits, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill"
@@ -201,8 +201,8 @@
           "id": "render-source-review",
           "file": "unity-game-assets-list-skill/scripts/player_gallery.py",
           "symbol": "write_review",
-          "anchor": "def write_review(report, output, *, title, language, max_bytes, edge, player=None):",
-          "summary": "Join source previews and flags to matching Player rows without combining source and build input totals."
+          "anchor": "def write_review(report, output, *, title, language, player=None):",
+          "summary": "Bind matching previews to the scene gallery and keep full source findings in the separate audit files."
         },
         {
           "id": "open-project-website",

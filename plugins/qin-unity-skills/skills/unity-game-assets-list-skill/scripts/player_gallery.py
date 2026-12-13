@@ -3,7 +3,6 @@
 import argparse
 import base64
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from io import BytesIO
 import json
 from pathlib import Path
@@ -197,39 +196,31 @@ def write_site(report, output, *, project=None, title=None, language="en", testf
     return len(view["assets"]), sum(asset["bytes"] for asset in view["assets"])
 
 
-def write_review(report, output, *, title, language, max_bytes, edge, player=None):
-    """Keep the native Player grid and the full source audit on separate byte ledgers."""
+def write_review(report, output, *, title, language, player=None):
+    """Publish the verified scene gallery. Audit findings stay in the JSON and CSV."""
     project = Path(report["project"])
-    inputs = {item["path"]: item for item in player["assets"]} if player else {}
-    extra, previews = [], 0
+    view = player or dict(standalone=True, title=title or project.name, locale=language,
+                          scenes=[], issues=[], assets=[])
+    # Preserve the complete legacy input for the renderer's single-scene check.
+    # Modern inventories can exclude unassigned files before any preview work.
+    if "addressableScenes" in view:
+        view = dict(view, assets=[item for item in view["assets"] if item["sceneIndices"]])
+    sources = {}
     for row in report["rows"]:
-        asset = {key: row[key] for key in ("path", "bytes", "flags")}
-        if asset["bytes"] is None:
-            raise ValueError(f"Missing source during review: {asset['path']}")
-        info = row["image"]
-        if "width" in info:
-            asset["dimensions"] = [info["width"], info["height"]]
-            if "textureReview" in row:
-                asset.update(review=row["textureReview"], guid=row["guid"], incoming=row["incoming"], hints=row["literalHints"], sha256=row["sha256"])
-            asset.update(thumbnail(project / row["path"], row["bytes"], compact=True) or {})
-            previews += int("preview" in asset)
-        entry = inputs.get(row["path"])
-        if entry and entry["bytes"] == row["bytes"]:
-            entry.update(asset)
-        else:
-            extra.append(asset)
+        if row["bytes"] is None:
+            raise ValueError(f"Missing source during review: {row['path']}")
+        sources[row["path"]] = row
+    previews = 0
+    for item in view["assets"]:
+        row = sources.get(item["path"])
+        if not row or row["bytes"] != item["bytes"] or "width" not in row["image"]:
+            continue
+        item["dimensions"] = [row["image"]["width"], row["image"]["height"]]
+        item.update(thumbnail(project / row["path"], row["bytes"], compact=True) or {})
+        previews += int("preview" in item)
     if source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
         raise ValueError("The saved inputs changed while preparing previews. Run the review again.")
-    stamp = datetime.now(timezone.utc).isoformat()
-    audit = dict(maxBytes=max_bytes, edge=edge, capturedAt=stamp, playerStatus=report.get("playerStatus"),
-                 **report.get("textureSummary", {}))
-    if player:
-        audit["extraSources"] = extra
-        view = player
-    else:
-        view = dict(standalone=True, title=title or project.name, locale=language, capturedAt=stamp,
-                    scenes=[], issues=[], assets=extra)
-    render_page(output, dict(view, audit=audit))
+    render_page(output, dict(view, sceneOnly=True))
     return previews
 
 
@@ -237,10 +228,12 @@ def render_page(output, view):
     def read(name):
         return (ART / name).read_text(encoding="utf-8")
 
+    scripts = ["player-assets.js", "scene-toolbar.js"]
+    if not view.get("sceneOnly"):
+        scripts.extend(["package-members.js", "project-browser.js"])
     slots = {
         "/*__GALLERY_CSS__*/": read("gallery.css") + "\n" + read("project-browser.css"),
-        "/*__PLAYER_ASSET_JS__*/": "\n".join(read(name) for name in (
-            "player-assets.js", "package-members.js", "project-browser.js")),
+        "/*__PLAYER_ASSET_JS__*/": "\n".join(read(name) for name in scripts),
         "__PLAYER_ASSET_JSON__": json_script(view),
         "<head>": """<head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">""",

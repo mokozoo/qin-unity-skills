@@ -1,4 +1,4 @@
 interface:
   display_name: "Game Assets List"
   short_description: "Open a game's asset review website and check sizes or usage"
-  default_prompt: "Use $unity-game-assets-list-skill to open this game's asset review in the YoFaAssets Unity Assets layout, check source sizes and keep the report in the game's Cache."
+  default_prompt: "Use $unity-game-assets-list-skill to open this game's asset review in the YoFaAssets Unity Assets layout. Show only real scenes and their contents. Keep the source audit in the game's Cache."
