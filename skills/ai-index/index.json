@@ -181,7 +181,14 @@
           "file": "unity-game-assets-list-skill/scripts/review_project.py",
           "symbol": "main",
           "anchor": "def main():",
-          "summary": "Scan one game, save the source review in its Cache and optionally serve only the generated page on loopback."
+          "summary": "Scan one game, open the shared YoFaAssets view in its Cache and optionally serve only the generated page on loopback."
+        },
+        {
+          "id": "review-player",
+          "file": "unity-game-assets-list-skill/scripts/review_project.py",
+          "symbol": "review_player",
+          "anchor": "def review_player(args, report):",
+          "summary": "Bind matching Player scene evidence to the local review while preserving the source inventory."
         },
         {
           "id": "texture-review",
@@ -194,8 +201,8 @@
           "id": "render-source-review",
           "file": "unity-game-assets-list-skill/scripts/player_gallery.py",
           "symbol": "write_review",
-          "anchor": "def write_review(report, output, *, title, language, max_bytes, edge):",
-          "summary": "Bind previews and source flags to the same saved inputs before rendering the private report."
+          "anchor": "def write_review(report, output, *, title, language, max_bytes, edge, player=None):",
+          "summary": "Join source previews and flags to matching Player rows without combining source and build input totals."
         },
         {
           "id": "open-project-website",

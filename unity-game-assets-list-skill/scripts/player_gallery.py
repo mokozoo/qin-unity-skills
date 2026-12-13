@@ -41,7 +41,7 @@ def last_ipa(project, path):
             "bytes": item["packageSizeBytes"], "sha256": item["packageSha256"]}
 
 
-def thumbnail(path, length):
+def thumbnail(path, length, *, compact=False):
     if path.suffix.lower() not in IMAGES:
         return None
     from PIL import Image
@@ -50,9 +50,9 @@ def thumbnail(path, length):
             return None
         with Image.open(path) as image:
             dimensions = list(image.size)
-            image.thumbnail((240, 180))
+            image.thumbnail((128, 128) if compact else (240, 180))
             output = BytesIO()
-            image.convert("RGBA").save(output, format="WEBP", quality=82)
+            image.convert("RGBA").save(output, format="WEBP", quality=83 if compact else 82)
         return {"dimensions": dimensions,
                 "preview": "data:image/webp;base64," + base64.b64encode(output.getvalue()).decode("ascii")}
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
@@ -197,10 +197,11 @@ def write_site(report, output, *, project=None, title=None, language="en", testf
     return len(view["assets"]), sum(asset["bytes"] for asset in view["assets"])
 
 
-def write_review(report, output, *, title, language, max_bytes, edge):
-    """Use the folder view for a source audit. No Player or scene membership is inferred."""
+def write_review(report, output, *, title, language, max_bytes, edge, player=None):
+    """Keep the native Player grid and the full source audit on separate byte ledgers."""
     project = Path(report["project"])
-    assets = []
+    inputs = {item["path"]: item for item in player["assets"]} if player else {}
+    extra, previews = [], 0
     for row in report["rows"]:
         asset = {key: row[key] for key in ("path", "bytes", "flags")}
         if asset["bytes"] is None:
@@ -210,13 +211,26 @@ def write_review(report, output, *, title, language, max_bytes, edge):
             asset["dimensions"] = [info["width"], info["height"]]
             if "textureReview" in row:
                 asset.update(review=row["textureReview"], guid=row["guid"], incoming=row["incoming"], hints=row["literalHints"], sha256=row["sha256"])
-            asset.update(thumbnail(project / row["path"], row["bytes"]) or {})
-        assets.append(asset)
+            asset.update(thumbnail(project / row["path"], row["bytes"], compact=True) or {})
+            previews += int("preview" in asset)
+        entry = inputs.get(row["path"])
+        if entry and entry["bytes"] == row["bytes"]:
+            entry.update(asset)
+        else:
+            extra.append(asset)
     if source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
         raise ValueError("The saved inputs changed while preparing previews. Run the review again.")
-    audit = dict(maxBytes=max_bytes, edge=edge, **report.get("textureSummary", {}))
-    render_page(output, dict(standalone=True, title=title or project.name, locale=language, capturedAt=datetime.now(timezone.utc).isoformat(), scenes=[], issues=[], audit=audit, assets=assets))
-    return sum("preview" in asset for asset in assets)
+    stamp = datetime.now(timezone.utc).isoformat()
+    audit = dict(maxBytes=max_bytes, edge=edge, capturedAt=stamp, playerStatus=report.get("playerStatus"),
+                 **report.get("textureSummary", {}))
+    if player:
+        audit["extraSources"] = extra
+        view = player
+    else:
+        view = dict(standalone=True, title=title or project.name, locale=language, capturedAt=stamp,
+                    scenes=[], issues=[], assets=extra)
+    render_page(output, dict(view, audit=audit))
+    return previews
 
 
 def render_page(output, view):

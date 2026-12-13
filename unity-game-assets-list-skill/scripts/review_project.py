@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -16,7 +17,8 @@ from uuid import uuid4
 from audit_assets import audit, git, read, save
 from texture_review import analyze
 from hidden_process import hidden_process_options
-from player_gallery import write_review
+from player_gallery import project_view, write_review
+from scene_assets import scene_guids
 
 
 FILES = ("index.html", "assets.csv", "audit.json")
@@ -103,10 +105,92 @@ def serve(page, summary):
             server.handle_request()
 
 
+def registered_game(project, owner):
+    """Resolve a local registration by the full checkout path, never by folder name."""
+    if owner:
+        roots = [owner.expanduser().resolve(strict=True)]
+    else:
+        roots = [parent / folder for parent in project.parents
+                 for folder in ("YoFaAssets", "YoFa/YoFaAssets", "YoFaGames/YoFaAssets")]
+        if os.environ.get("YOFA_ASSETS_ROOT"):
+            roots.append(Path(os.environ["YOFA_ASSETS_ROOT"]).expanduser().resolve())
+    for root in roots:
+        registry = root / "website/project-links.json"
+        if not registry.is_file():
+            continue
+        links = read(registry)
+        if not isinstance(links, dict):
+            raise ValueError(f"Invalid YoFaAssets project registry: {registry}")
+        matches = []
+        for key, link in links.items():
+            match = re.fullmatch(r"game-systems-([a-z0-9][a-z0-9_-]*)", key)
+            path = link.get("projectPath") if isinstance(link, dict) else None
+            if (match and isinstance(path, str) and path and not Path(path).is_absolute()
+                    and (root / path).resolve() == project):
+                matches.append(match[1])
+        if len(matches) > 1:
+            raise ValueError("Multiple registered games point to this checkout.")
+        if matches:
+            return root, matches[0]
+    if owner:
+        raise ValueError("The selected YoFaAssets registry does not point to this Unity project.")
+    return None, None
+
+
+def review_player(args, report):
+    """Only use a complete Player snapshot for this exact set of saved Unity inputs."""
+    project = Path(report["project"])
+    file = args.player_inventory
+    game = None
+    target = None
+    if not file:
+        root, game = registered_game(project, args.yofa_root)
+        if not root:
+            return None, "unregistered"
+        file = root / "Cache/remote-yofa-assets-site/player-assets" / game / "inventory.json"
+        catalog = root / "resources/art-collections/project-art-registry.json"
+        if not args.title and catalog.is_file():
+            args.title = next((row["displayName"] for row in read(catalog)["projects"] if row["id"] == game), None)
+        settings = root / "website/package-size/sources.json"
+        if settings.is_file():
+            target = read(settings).get("inventoryTargets", {}).get(game)
+        if not file.is_file() or file.resolve() != file:
+            return None, "missing"
+    try:
+        receipt = read(file)
+        if (not isinstance(receipt, dict) or not receipt.get("assets") or not receipt.get("target")
+                or receipt.get("sourceChangedDuringCapture") is not False or receipt.get("sizeBasis") != "source-file"
+                or receipt.get("sourceInputsFingerprint") != report["sourceInputsFingerprint"]
+                or (target and receipt["target"] != target)):
+            raise ValueError("The Player inventory is stale or belongs to another project or target.")
+        # Reuse the gallery validator. The audit supplies the previews in a single pass.
+        view = project_view(receipt, None, args.title or project.name, args.language)
+        view["projectId"] = game
+        if "sceneGuids" not in receipt:
+            view["sceneGuids"] = scene_guids(receipt, project)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        if args.player_inventory:
+            raise
+        print(f"Using project sources only: {error}", file=sys.stderr)
+        return None, "unavailable"
+    report["player"] = {k: view[k] for k in ("projectId", "target", "capturedAt", "scenes", "sceneGuids")}
+    report["player"]["addressableScenes"] = view.get("addressableScenes", [])
+    inputs = {row["path"]: row for row in view["assets"]}
+    report["player"]["bytes"] = sum(row["bytes"] for row in inputs.values())
+    for row in report["rows"]:
+        entry = inputs.get(row["path"])
+        if entry and entry["bytes"] == row["bytes"]:
+            row.update(packedBy=entry["includedBy"], sceneIndices=entry.get("sceneIndices", []))
+    return view, "current"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True, help="Root containing Assets, Packages and ProjectSettings")
     parser.add_argument("--usage", type=Path, help="Snapshot-bound game review of peak display and zoom")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--yofa-root", type=Path, help="Registered YoFaAssets checkout for this game")
+    source.add_argument("--inventory", dest="player_inventory", type=Path, help="Complete matching Player inventory")
     parser.add_argument("--title", help="Display name of this game")
     parser.add_argument("--language", choices=("en", "zh"), default="en")
     parser.add_argument("--max-bytes", type=int, default=1000000)
@@ -126,13 +210,17 @@ def main():
         with review_directory(project, args.task_id, keep) as output:
             os.environ.update(TMP=str(output.parent), TEMP=str(output.parent), TMPDIR=str(output.parent))
             report = audit(args)
+            player, state = review_player(args, report)
+            report["playerStatus"] = state
             findings = analyze(report, read(args.usage))
             args.out = output
             summary = save(args, report)
             index = output / FILES[0]
-            previews = write_review(report, index, title=args.title, language=args.language, max_bytes=args.max_bytes, edge=args.edge)
+            previews = write_review(report, index, title=args.title, language=args.language, max_bytes=args.max_bytes,
+                                    edge=args.edge, player=player)
             page = index.read_bytes()
-            summary.update(textures=findings, index=str(index), previews=previews, kept=keep)
+            summary.update(textures=findings, index=str(index), previews=previews, kept=keep, playerStatus=state,
+                           playerBytes=report.get("player", {}).get("bytes"))
             if not keep:
                 serve(page, summary)
         if not args.serve:

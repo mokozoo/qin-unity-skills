@@ -172,6 +172,67 @@ class AssetAuditTests(unittest.TestCase):
         self.assertEqual(fresh["count"], first["count"] + 1)
         self.assertEqual(page.read_text(encoding="utf-8"), raw)
 
+    def test_review_resolves_only_the_registered_current_player_gallery(self):
+        (self.project / ".gitignore").write_text("/Cache/\n")
+        (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
+        self.refresh()
+        for row, kind in zip(self.inventory["assets"], ("SceneAsset", "Texture2D")):
+            row.update(type=kind, sceneIndices=[0])
+        owner = self.root / "YoFaAssets"
+        (owner / "website/package-size").mkdir(parents=True)
+        registry = "YoFaAssets/website/project-links.json"
+        self.write(registry, {"game-systems-example": {"projectPath": "../Game"}})
+        self.write("YoFaAssets/website/package-size/sources.json", {"inventoryTargets": {"example": "Android"}})
+        receipt = owner / "Cache/remote-yofa-assets-site/player-assets/example/inventory.json"
+        receipt.parent.mkdir(parents=True)
+        self.write(receipt, self.inventory)
+        command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project)]
+
+        def review(*args):
+            return subprocess.run(command + list(args), cwd=self.root, timeout=30, text=True, capture_output=True,
+                                  env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)),
+                                  **hidden_process_options())
+
+        result = review()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        summary = json.loads(result.stdout)
+        page = Path(summary["index"])
+        text = page.read_text()
+        view = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', text)[1])
+        self.assertEqual((view["projectId"], view["target"], view["sceneGuids"]), ("example", "Android", [self.guid[SCENE]]))
+        self.assertEqual(summary["playerBytes"], sum(row["bytes"] for row in self.inventory["assets"]))
+        player = audit.unique(view["assets"])
+        extras = audit.unique(view["audit"]["extraSources"])
+        self.assertEqual(set(player), {ART, SCENE})
+        self.assertIn(LEAF, extras)
+        self.assertNotIn(ART, extras)
+        self.assertTrue(player[ART]["preview"].startswith("data:image/webp;base64,"))
+        self.assertEqual(player[ART]["review"]["group"], extras[LEAF]["review"]["group"])
+        self.assertNotIn(".source-review .player-asset-grid", text)
+        self.assertNotIn("review-summary", text)
+        report = audit.read(page.parent / "audit.json")
+        self.assertEqual(set(player) | set(extras), set(audit.unique(report["rows"])))
+        self.assertEqual(audit.unique(report["rows"])[ART]["sceneIndices"], [0])
+        self.assertEqual(report["player"]["bytes"], summary["playerBytes"])
+        changed = dict(self.inventory["assets"][1], bytes=999)
+        self.write(receipt, dict(self.inventory, assets=[self.inventory["assets"][0], changed]))
+        isolated = json.loads(review("--inventory", str(receipt)).stdout)
+        separate = audit.read(Path(isolated["output"]) / "audit.json")
+        self.assertEqual(audit.unique(separate["rows"])[ART]["packedBy"], [])
+        self.assertEqual(separate["bytes"], report["bytes"])
+        self.assertEqual(isolated["playerBytes"], self.inventory["assets"][0]["bytes"] + 999)
+        self.write(receipt, dict(self.inventory, target="iOS"))
+        self.assertEqual(json.loads(review().stdout)["playerStatus"], "unavailable")
+        self.write(receipt, self.inventory)
+        (self.project / "Assets/Changed.txt").write_text("new revision")
+        stale = json.loads(review("--yofa-root", str(owner)).stdout)
+        self.assertEqual(stale["playerStatus"], "unavailable")
+        self.assertIsNone(stale["playerBytes"])
+        self.assertNotIn("player", audit.read(Path(stale["output"]) / "audit.json"))
+        self.assertEqual(review("--inventory", str(receipt)).returncode, 2)
+        self.write(registry, {"game-systems-example": {"projectPath": "../Other"}})
+        self.assertEqual(review("--yofa-root", str(owner)).returncode, 2)
+
     def test_asset_sizes_reasons_and_quick_scene_scope(self):
         self.run_cli("scan", "--inventory", "inventory.json", "--scene-id", self.guid[SCENE], "--quick", "--out", "fast")
         self.assertEqual(audit.read(self.root / "fast/audit.json")["count"], 1)

@@ -86,8 +86,9 @@ for (const asset of assets) {
 }
 const projectBytes = unassigned.bytes + singleScene.bytes + shared.bytes;
 const choices = hasSceneUsage ? [...sceneFilters].sort((a, b) => b.bytes - a.bytes) : [];
-if (data.standalone) {
-  const scopes = [{name: tr("All files", "全部文件"), items: assets, bytes: projectBytes}];
+if (data.standalone && (!data.audit || data.audit.extraSources)) {
+  const all = data.audit ? tr("All build inputs", "全部构建素材") : tr("All files", "全部文件");
+  const scopes = [{name: all, items: assets, bytes: projectBytes}];
   if (data.content) {
     const items = assets.filter(asset => asset.textureBytes > 0).sort((a, b) => b.textureBytes - a.textureBytes);
     scopes.push({name: tr("Textures before compression", "压缩前纹理"), textures: true, items,
@@ -185,6 +186,9 @@ function showTooltip(button) {
     node("span", "asset-tooltip-path", asset.path)
   );
   const indices = sceneIndices(asset);
+  if (data.audit && asset.review) {
+    tooltip.append(node("span", "asset-tooltip-meta", projectView.describe(asset)));
+  }
   if (hasSceneUsage && indices.length) {
     const scenes = indices.slice(0, 3).map(index => sceneFilters[index].name);
     const remaining = indices.length - scenes.length;
@@ -315,9 +319,8 @@ function card(asset) {
   art.setAttribute("aria-hidden", "true");
   cardAssets.set(button, asset);
   button.append(cost, art, node("span", "geometry preview-name", name));
-  if (data.audit && asset.flags && asset.dimensions) {
-    button.append(node("span", "review-dimensions", asset.dimensions.join(" × ")));
-    projectView.badge(asset, button);
+  if (data.audit && asset.review) {
+    button.setAttribute("aria-description", projectView.describe(asset));
   }
   if (asset.preview) {
     const image = node("img");
@@ -481,7 +484,7 @@ if (choices.length) {
   const initialScene = sceneFilters.find(scene => scene.items.some(asset => asset.preview))
     ?? sceneFilters.find(scene => scene.items.length > 0)
     ?? choices[0];
-  showScene(data.audit?.start ?? choices.indexOf(initialScene));
+  showScene(choices.indexOf(initialScene));
 } else {
   category.closest(".category-picker").hidden = true;
   showAssets();

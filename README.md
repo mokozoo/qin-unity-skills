@@ -44,7 +44,7 @@ Check `~/.agents/skills/qin-unity-skills/<skill>/SKILL.md` and select `$unity-co
 
 For automatic selection across projects, use the [installed Unity routing guide](unity-code-skill/references/global-skill-routing.md#require-routing-across-projects).
 
-Ask to [open asset review mode for a game](unity-game-assets-list-skill/references/asset-audit.md#open-asset-review-mode) to browse its source files immediately. The private website, JSON and CSV live in that Unity project's Cache. The [standalone website](unity-game-assets-list-skill/references/player-build-inputs.md#open-the-standalone-asset-website) also reads native inventories and mobile archives. For a new package, the [build and review guide](unity-game-assets-list-skill/references/build-and-review.md) sets up an isolated reader and runs a fresh build before measuring the exact archive.
+Ask to [open asset review mode for a game](unity-game-assets-list-skill/references/asset-audit.md#open-asset-review-mode) to open the YoFaAssets Unity Assets layout. A matching Player inventory opens its first illustrated scene. Review also covers the entire Assets folder. The private HTML, JSON and CSV live in that Unity project's Cache. The [standalone website](unity-game-assets-list-skill/references/player-build-inputs.md#open-the-standalone-asset-website) also reads native inventories and mobile archives. For a new package, the [build and review guide](unity-game-assets-list-skill/references/build-and-review.md) sets up an isolated reader and runs a fresh build before measuring the exact archive.
 
 To extend the pack with another operation or domain, follow the [catalog maintenance guide](skills/ai-index/modules/catalog.md#extend-the-task-menu).
 

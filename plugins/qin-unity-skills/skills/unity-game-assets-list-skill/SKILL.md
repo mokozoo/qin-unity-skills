@@ -25,7 +25,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Choose an operation
 
-- [Open asset review mode for a game](references/asset-audit.md#open-asset-review-mode) for a preloaded website with source previews, review filters and search. Keep the review in that Unity project's Cache.
+- [Open asset review mode for a game](references/asset-audit.md#open-asset-review-mode) in the YoFaAssets Unity Assets layout. Keep the review in that Unity project's Cache.
 - [Audit each asset and explain its disk size](references/asset-audit.md#check-sizes-without-launching-unity) for an entire project, a scene or selected files. Start read-only.
 - [Open selected assets in Unity](references/asset-audit.md#open-selected-assets-in-unity) to inspect imported previews, UI, Sprite and material bindings and a camera frame without a Player build.
 - [Resolve dynamic game IDs](references/asset-audit.md#resolve-game-ids) before [removing obsolete assets or excluding test content](references/asset-audit.md#remove-or-disconnect-one-asset). Preserve possible runtime and authoring use, including skills and shared shaders.
@@ -44,7 +44,9 @@ Use [the image review](references/asset-audit.md#review-duplicate-and-oversized-
 
 ## Open asset review mode
 
-Follow the [game-local review command](references/asset-audit.md#open-asset-review-mode). Run `review_project.py` with the selected Unity root and `--serve`, then open the returned URL when requested. Add `--keep` to save a requested snapshot in that game's Cache. Use this read-only mode for source sizes and image checks.
+Follow the [game-local review command](references/asset-audit.md#open-asset-review-mode). Run `review_project.py` with the selected Unity root and `--serve`, then open the returned URL when requested. Add `--keep` to save a requested snapshot in that game's Cache. For a linked game, pass its registered `--yofa-root` and confirm `playerStatus` before reporting scene sizes.
+
+Use the same single toolbar, scene ordering, compact grid, shared-file borders and detail dialog as the YoFaAssets Unity Assets page. Keep source filters and search under **Review**. A current Player inventory opens the first scene with previews. A source-only scan uses the same layout and makes no claim about scene membership.
 
 ## Open the standalone asset website
 
