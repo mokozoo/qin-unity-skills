@@ -136,6 +136,22 @@ class AssetAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "peak"):
             texture_review.analyze(report, evidence)
 
+    def test_isolated_import_size_requires_same_serialized_identity(self):
+        from review_project import reconcile_serialized_sizes
+        isolated = self.root / "Isolated"
+        (isolated / "Assets").mkdir(parents=True)
+        name = "Assets/Generated.asset"
+        for root, data in ((self.project, b"source"), (isolated, b"reserialized")):
+            (root / name).write_bytes(data)
+            (root / (name + ".meta")).write_text("guid: " + "a" * 32)
+        receipt = {"assets": [dict(path=name, bytes=12)]}
+        reconcile_serialized_sizes(self.project, isolated, receipt)
+        self.assertEqual(receipt["assets"][0]["bytes"], 6)
+        self.assertEqual(receipt["isolatedImportBytes"][name], 12)
+        (isolated / (name + ".meta")).write_text("guid: " + "b" * 32)
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            reconcile_serialized_sizes(self.project, isolated, {"assets": [dict(path=name, bytes=12)]})
+
     def test_inline_styles_and_dynamic_keys_are_distinct_evidence(self):
         (self.project / "Assets/UI").mkdir()
         markup = "Assets/UI/Profile.uxml"

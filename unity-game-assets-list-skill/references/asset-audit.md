@@ -23,6 +23,8 @@ Match the YoFaAssets **Unity Assets** page at `/package-size/<game>/`. Use the [
 3. Use `<game>/Cache/temp-*/review/` for all three files. The scene page (`index.html`) opens offline. Check all saved non-metadata Assets files, including Editor and unused sources, in `audit.json` and `assets.csv`. Use `--max-bytes` and `--edge` to change the 1 MB and 4092 px flags. A flag alone never justifies deletion. A matching path with different source bytes cannot supply a preview. The [Player inventory](player-build-inputs.md#choose-the-export-command) also covers eligible Packages files.
 4. Keep these files private. With Workflow the run is registered automatically. Git must ignore Cache and track none of its contents. Fix an incorrect root or exclusion before retrying. Rerun for current data or another game. Changed inputs stop capture and leave earlier snapshots intact. Stop a temporary server with Ctrl+C. Keep requested snapshots until the user retires them, then release the exact run through Workflow after its readers finish.
 
+When the isolated import reserializes a saved `.asset`, the local report uses the project file size after verifying its GUID and imported size. The original export measurement remains under `player.isolatedImportBytes` for comparison.
+
 The [live viewer](../scripts/live_gallery.py) rechecks known project paths every four seconds. Missing files, missing metadata and replaced identities disappear from all referring scenes. A replacement with the original GUID refreshes bytes and previews. The selected scene survives reload. Re-export after adding files, editing scene references, changing package inputs or replacing a GUID. An offline snapshot records only the capture time.
 
 ## Retire obsolete UI art

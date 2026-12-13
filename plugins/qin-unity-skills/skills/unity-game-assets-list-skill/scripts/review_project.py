@@ -14,13 +14,13 @@ import sys
 import time
 from uuid import uuid4
 
-from audit_assets import audit, git, read, save
+from audit_assets import audit, exact_path, git, read, save
 from texture_review import analyze
 from hidden_process import hidden_process_options
 from player_gallery import project_view, write_review
 from live_gallery import Gallery
 from player_assets import capture, publish_complete_report
-from scene_assets import scene_guids
+from scene_assets import META_GUID, scene_guids
 
 
 FILES = ("index.html", "assets.csv", "audit.json")
@@ -162,6 +162,34 @@ def registered_game(project, owner):
     return None, None
 
 
+def reconcile_serialized_sizes(project, isolated, receipt):
+    """A Unity import can reserialize a cache asset in the isolated copy."""
+    changes = {}
+    for item in receipt["assets"]:
+        name = exact_path(item["path"])
+        if not name.startswith("Assets/") or not name.lower().endswith(".asset"):
+            continue
+        source = project / name
+        if not source.is_file() or source.stat().st_size == item["bytes"]:
+            continue
+        identities = []
+        for root in (project, isolated):
+            path = root / name
+            meta = root / (name + ".meta")
+            if path.resolve() != path or meta.resolve() != meta or not path.is_file():
+                raise ValueError(f"Unexpected serialized asset location: {name}")
+            match = META_GUID.search(meta.read_bytes())
+            if not match:
+                raise ValueError(f"Missing serialized asset identity: {name}")
+            identities.append(match[1])
+        if identities[0] != identities[1] or (isolated / name).stat().st_size != item["bytes"]:
+            raise ValueError(f"Isolated import does not match the saved asset: {name}")
+        changes[name] = item["bytes"]
+        item["bytes"] = source.stat().st_size
+    if changes:
+        receipt["isolatedImportBytes"] = changes
+
+
 def local_inventory(project, task, policy):
     """Run the local Unity exporter in a disposable copy without registry lookups."""
     import unity_task_workspace as workspace
@@ -171,6 +199,7 @@ def local_inventory(project, task, policy):
         work.mkdir()
         try:
             receipt = capture(project, work, launcher)
+            reconcile_serialized_sizes(project, work / "Project", receipt)
         except (OSError, ValueError, RuntimeError) as error:
             details = []
             for log in (work / "launcher.log", work / "unity.log"):
@@ -221,6 +250,8 @@ def review_player(args, report, local=None):
         return None, "unavailable"
     report["player"] = {k: view[k] for k in ("projectId", "target", "capturedAt", "scenes", "sceneGuids")}
     report["player"]["addressableScenes"] = view.get("addressableScenes", [])
+    if local is not None and local.get("isolatedImportBytes"):
+        report["player"]["isolatedImportBytes"] = local["isolatedImportBytes"]
     inputs = {row["path"]: row for row in view["assets"]}
     report["player"]["bytes"] = sum(row["bytes"] for row in inputs.values())
     report.update(target=view["target"], packedBytes=report["player"]["bytes"])
