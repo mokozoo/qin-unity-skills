@@ -3,7 +3,9 @@
 from collections import defaultdict, deque
 import json
 from pathlib import Path
+import posixpath
 import re
+from urllib.parse import unquote
 
 from scene_assets import META_GUID
 
@@ -15,7 +17,9 @@ SOURCE = set((".cs .lua .js .ts .json .xml .csv .txt .tsv .bytes .yaml .yml .uss
               ".prefab .unity .mat .anim .shader .shadergraph .shadersubgraph .vfx .vfxoperator "
               ".meta .cginc .hlsl .spriteatlas .spriteatlasv2 .controller .playable .compute "
               ".shadervariants .asmdef .overridecontroller .inputactions").split())
-LITERAL = re.compile(r"""['"]([^'"\r\n]{1,512})['"]""")
+LITERAL = re.compile(r"""(?:'([^'\r\n]{1,512})'|"([^"\r\n]{1,512})")""")
+STYLE_URL = re.compile(r"""url\(\s*['"]?([^'"\r\n)]{1,1024})['"]?\s*\)""", re.I)
+KEY_PREFIX = re.compile(r'"([\w./-]{2,128}[-_./])"\s*\+')
 
 
 def source_graph(project, files, selected):
@@ -36,9 +40,11 @@ def source_graph(project, files, selected):
         path = Path(name)
         for alias in (name, path.name, path.stem, path.with_suffix("").as_posix()):
             aliases[alias.casefold()].add(name)
+    dynamic = defaultdict(set)
     for name in files:
         path = project / name
-        if path.suffix.lower() not in SOURCE:
+        extension = path.suffix.lower()
+        if extension not in SOURCE:
             continue
         owner = name.removesuffix(".meta")
         with path.open("rb") as stream:
@@ -47,13 +53,34 @@ def source_graph(project, files, selected):
                     dep = names.get(token.decode().lower())
                     if dep and dep != owner:
                         parents[dep].add(owner)
+                if extension in {".uss", ".uxml"} and b"url(" in line.lower():
+                    for uri in STYLE_URL.findall(line.decode("utf-8", "replace")):
+                        ref = unquote(uri.strip().split("?", 1)[0].split("#", 1)[0])
+                        ref = ref.removeprefix("project://database/").lstrip("/")
+                        if not ref.startswith(("Assets/", "Packages/")):
+                            ref = posixpath.join(posixpath.dirname(owner), ref)
+                        dep = posixpath.normpath(ref)
+                        if dep in selected and dep != owner:
+                            parents[dep].add(owner)
                 if b"'" in line or b'"' in line:
-                    for value in LITERAL.findall(line.decode("utf-8", "replace")):
-                        key = value.casefold().replace("\\", "/")
+                    text = line.decode("utf-8", "replace")
+                    if extension == ".cs" and b"+" in line:
+                        for prefix in KEY_PREFIX.findall(text):
+                            key = prefix.casefold().lstrip("/")
+                            if key and key not in {"assets/", "packages/", "resources/", "images/"}:
+                                dynamic[key].add(owner)
+                    for single, double in LITERAL.findall(text):
+                        key = (single or double).casefold().replace("\\", "/")
                         for alias in (key, key.rsplit("/", 1)[-1]):
                             for dep in aliases.get(alias, ()):
                                 if dep != owner:
                                     hints[dep].add(owner)
+    # Concatenated Addressables keys are a reason to trace the loader, not scene evidence.
+    for dep in selected:
+        name = "/" + dep.casefold()
+        for prefix, owners in dynamic.items():
+            if "/" + prefix in name:
+                hints[dep].update(owners - {dep})
     return guids, parents, hints
 
 

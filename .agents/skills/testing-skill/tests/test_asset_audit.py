@@ -136,6 +136,50 @@ class AssetAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "peak"):
             texture_review.analyze(report, evidence)
 
+    def test_inline_styles_and_dynamic_keys_are_distinct_evidence(self):
+        (self.project / "Assets/UI").mkdir()
+        markup = "Assets/UI/Profile.uxml"
+        (self.project / markup).write_text(
+            """<ui:Image style="background-image: url('../Resources/Preview.png');" />""")
+        script = "Assets/Loader.cs"
+        (self.project / script).write_text('Load("caption-" + name); Load("Assets/" + root);')
+        caption = "Assets/UI/caption-title.png"
+        selected = {caption, ART, LEAF}
+        _, incoming, hints = asset_routes.source_graph(self.project, list(audit.sources(self.project)), selected)
+        self.assertIn(markup, incoming[ART])
+        self.assertIn(script, hints[caption])
+        self.assertFalse(incoming[caption])
+        self.assertNotIn(script, hints[LEAF])
+
+    def test_live_scene_removes_missing_identity_and_refreshes_replacements(self):
+        from live_gallery import Gallery
+        from player_gallery import render_page
+        review = self.project / "Cache/temp-gallery/review"
+        review.mkdir(parents=True)
+        file = self.project / ART
+        meta = Path(str(file) + ".meta")
+        self.write(review / "audit.json", dict(project=str(self.project), playerStatus="current",
+                                                rows=[dict(path=ART, guid=self.guid[ART])]))
+        item = dict(path=ART, bytes=file.stat().st_size, type="Texture2D", sceneIndices=[0])
+        render_page(review / "index.html", dict(sceneOnly=True, standalone=True, assets=[item],
+                                                scenes=[SCENE], issues=[]))
+        gallery = Gallery(self.project, review, "Start")
+
+        def assets():
+            gallery.refresh()
+            return json.loads(gallery.page.split(b'id="data">')[1].split(b'</script>')[0])["assets"]
+
+        self.assertEqual(assets(), [item])
+        initial = gallery.revision
+        file.unlink()
+        self.assertFalse(assets())
+        self.assertNotEqual(initial, gallery.revision)
+        file.write_bytes((self.project / LEAF).read_bytes())
+        self.assertIn("preview", assets()[0])
+        meta.write_text("guid: " + "f" * 32)
+        self.assertFalse(assets())
+        self.assertIn(b'fetch("revision"', gallery.page)
+
     def test_review_binds_all_three_outputs_to_the_game_cache(self):
         (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
         command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project),

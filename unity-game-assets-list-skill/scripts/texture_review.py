@@ -63,7 +63,7 @@ def reviewed(record):
     return finding
 
 
-def analyze(report, evidence=None):
+def analyze(report, evidence=None, *, graph_ready=False):
     """Attach source-only findings and optional project-owned, snapshot-bound conclusions."""
     project = Path(report["project"])
     images = unique(row for row in report["rows"] if "width" in row["image"])
@@ -74,12 +74,15 @@ def analyze(report, evidence=None):
         notes = unique(evidence["rows"])
         if notes.keys() - images.keys():
             raise ValueError("Usage review contains missing images")
-    guids, incoming, hints = source_graph(project, list(sources(project)), images)
+    if not graph_ready:
+        guids, incoming, hints = source_graph(project, list(sources(project)), images)
     buckets = defaultdict(list)
     groups = defaultdict(list)
     for path, row in images.items():
         file = project / path
-        row.update(guid=guids.get(path), sha256=digest(file), incoming=sorted(incoming[path]), literalHints=sorted(hints[path]))
+        row["sha256"] = digest(file)
+        if not graph_ready:
+            row.update(guid=guids.get(path), incoming=sorted(incoming[path]), literalHints=sorted(hints[path]))
         info = row["image"]
         dimensions = info["width"], info["height"]
         buckets[dimensions].append(row)

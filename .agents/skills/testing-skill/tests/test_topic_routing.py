@@ -37,7 +37,8 @@ class InstalledRoutingTests(unittest.TestCase):
             self.assertIn(guide + anchor, menu)
             self.assertIn(token, read_topic("game-assets-list", guide + anchor))
         self.assertIn(guide, run_reader("assets").stdout)
-        for name in ("review_project.py", "audit_assets.py", "asset_routes.py", "probe_asset_use.py", "UnityAssetUseProbe.cs"):
+        self.assertIn("--local", read_topic("game-assets-list", guide + "open-asset-review-mode"))
+        for name in ("review_project.py", "live_gallery.py", "audit_assets.py", "asset_routes.py", "probe_asset_use.py", "UnityAssetUseProbe.cs"):
             path = Path("unity-game-assets-list-skill/scripts") / name
             self.assertEqual((PACK / path).read_bytes(), (PROJECT / path).read_bytes())
 

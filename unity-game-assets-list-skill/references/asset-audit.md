@@ -6,28 +6,30 @@ Follow the receiving game's workflow. Resolve `<skill>` to this Skill, `<game>` 
 
 ## Open asset review mode
 
-When asked to review a game's resources or open its asset website, resolve the named game through its project registration or use the current Unity root. Ask for the game only if the choice is ambiguous. Apply the receiving project's rules first. Use the directory containing `Assets`, `Packages` and `ProjectSettings/ProjectVersion.txt`. The [review command](../scripts/review_project.py) needs Python 3.11+ and Pillow. It reads saved files without starting Unity, building, changing import settings or uploading data.
+Resolve the requested game directly to its saved Unity root with `Assets`, `Packages` and `ProjectSettings/ProjectVersion.txt`. Ask only when the game is ambiguous. Use Python 3.11+, Pillow and the compatible Unity 6 Editor. The [local command](../scripts/review_project.py) runs the Unity exporter on an isolated copy, captures scene and Addressables membership for the active target, checks the source fingerprint and traces the saved files. It needs no external project registry, web service or release build.
 
 ~~~text
-python3 -B "<skill>/scripts/review_project.py" --project "<game>" --language zh --serve
+python3 -B "<skill>/scripts/review_project.py" --local --project "<game>" --language zh --serve --keep
 ~~~
 
-Use `--language en` for English and optional `--title` for the game's display name. Pass the task identifier with `--task-id` when the host does not supply `CODEX_THREAD_ID`. Add **`--keep`** when the user wants the data saved. Omitting `--serve` creates only a saved offline snapshot.
+Pass `--unity-policy "<launcher.py>"` to use a project-specific Unity CLI launcher. Otherwise the command uses `unity run`. Select an optional `--initial-scene "<scene name>"` with `--serve`. Use `--language en` for English and `--title` to set a display name. Supply `--task-id` when the host has no `CODEX_THREAD_ID`. Keep the three saved outputs with `--keep`. Omit `--serve` for a saved offline snapshot alone.
 
-For a linked game use the verified YoFaAssets checkout from its project connection. The command reads the existing registration and Player inventory locally. It never launches the website's background scanner.
-
-~~~text
-python3 -B "<skill>/scripts/review_project.py" --project "<game>" --yofa-root "<registered-owner>" --language zh --serve --keep
-~~~
-
-Without an explicit owner the command checks nearby YoFaAssets registrations and then `YOFA_ASSETS_ROOT`. Only a game link resolving to the selected Unity root qualifies. For another workflow pass `--inventory "<inventory.json>"` instead. An explicitly supplied stale or incomplete inventory stops the command. If the automatic receipt is missing or stale, the page reports missing scene references. The JSON and CSV still cover all project sources. Follow the game's workflow to [capture a current inventory](player-build-inputs.md#choose-the-export-command) when authorized, then rerun the review. Never infer scene membership from paths, names or text references.
+For a previously exported matching inventory, replace `--local` with `--inventory "<inventory.json>"`. An explicit stale or incomplete input fails. The optional `--yofa-root` adapter and automatic nearby registry lookup are for compatibility with earlier saved inventories only. Neither runs in local mode. Never infer scene membership from names or text matches. A source-only report with no verified scenes cannot satisfy a request to see the active game.
 
 Match the YoFaAssets **Unity Assets** page at `/package-size/<game>/`. Use the [Player template](../assets/player-assets.html), [compact grid](../assets/gallery.css) and [scene renderer](../assets/player-assets.js). Keep the 48 px toolbar, 68 px minimum column, 66 px card height, 2 px gap, size above art and name below.
 
-1. Run in the background. Check `playerStatus`, target and input fingerprint. Open the exact returned `url` in the visible built-in browser when requested. The private loopback server serves only the page for one hour. Keep it available during review.
+1. Run in the background. Check `playerStatus`, target and input fingerprint. Open the exact returned `url` in the visible built-in browser when requested. The private loopback server exposes only the page and its revision token for one hour. Keep it available during review.
 2. The [scene picker](../assets/scene-toolbar.js) lists only confirmed Player and staged Addressable scenes. Open the first scene with previews. A shared file appears once in each referring scene with a green border. Leave files without confirmed scene references out of the grid. Verify the scene names, IDs, byte totals and a card against the same inventory. Keep source filters, project totals and optimization controls off this page.
 3. Use `<game>/Cache/temp-*/review/` for all three files. The scene page (`index.html`) opens offline. Check all saved non-metadata Assets files, including Editor and unused sources, in `audit.json` and `assets.csv`. Use `--max-bytes` and `--edge` to change the 1 MB and 4092 px flags. A flag alone never justifies deletion. A matching path with different source bytes cannot supply a preview. The [Player inventory](player-build-inputs.md#choose-the-export-command) also covers eligible Packages files.
 4. Keep these files private. With Workflow the run is registered automatically. Git must ignore Cache and track none of its contents. Fix an incorrect root or exclusion before retrying. Rerun for current data or another game. Changed inputs stop capture and leave earlier snapshots intact. Stop a temporary server with Ctrl+C. Keep requested snapshots until the user retires them, then release the exact run through Workflow after its readers finish.
+
+The [live viewer](../scripts/live_gallery.py) rechecks known project paths every four seconds. Missing files, missing metadata and replaced identities disappear from all referring scenes. A replacement with the original GUID refreshes bytes and previews. The selected scene survives reload. Re-export after adding files, editing scene references, changing package inputs or replacing a GUID. An offline snapshot records only the capture time.
+
+## Retire obsolete UI art
+
+1. Check every packed image and every project source. Compare direct scenes, prefabs, document overrides, templates, Addressables groups, native GUID dependencies, fallback and debug routes. Trace inline UXML and USS `url()` paths, generated element names and concatenated loader keys separately. A registered address or a stylesheet dependency alone cannot prove that an image is visible. An empty scene list cannot prove it is unused.
+2. Follow each selector to its instantiated control, active style, texture and visible state. When an old full-screen or toolbar image duplicates assembled UI, move all live entry points to the shared document first. Check selected and inactive icons, localized captions, pointer hits and safe areas in the native UI. Preserve independently used pieces, dynamic content, fixtures and authoring masters.
+3. On authorized removal, clean only proven obsolete selectors, code, receipts, tests, group entries, source files and matching metadata. Search the project for retired paths, old GUIDs and obsolete control names. Check release exclusions independently from source deletion. Re-export with `--local`, compare the new scene sets and verify both the removed image and surviving controls in the actual viewer.
 
 ## Review duplicate and oversized images
 
