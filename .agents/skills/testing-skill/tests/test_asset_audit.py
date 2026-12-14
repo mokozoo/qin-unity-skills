@@ -1,6 +1,8 @@
 """Exercise the public asset review commands against disposable Unity source trees."""
 
 import csv
+from hashlib import sha256
+import http.client
 import json
 import os
 from pathlib import Path
@@ -8,6 +10,9 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+from types import SimpleNamespace
+from urllib.parse import urlsplit
 import unittest
 from unittest.mock import patch
 
@@ -248,6 +253,116 @@ class AssetAuditTests(unittest.TestCase):
         del note["peak"]
         with self.assertRaisesRegex(ValueError, "peak"):
             texture_review.analyze(report, evidence)
+
+    def test_packed_plan_and_bottom_up_native_png_proof(self):
+        self.scan("before")
+        report = audit.read(self.root / "before/audit.json")
+        report["playerStatus"] = "current"
+        report["player"] = self.inventory
+        self.write("review.json", report)
+        args = ["--audit", "review.json"]
+        plan = self.texture_cli("plan", *args, "--packed")
+        self.assertEqual([row["path"] for row in plan["rows"]], [ART])
+        self.assertEqual(plan["withoutScene"], 1)
+        self.assertEqual(plan["sourceBytes"], (self.project / ART).stat().st_size)
+        with Image.open(self.project / ART) as image:
+            pixels = image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes()
+        row = dict(path=ART, guid=self.guid[ART], format="RGBA32", mips=1, width=64, height=32,
+                   nativeRgbaSha256=sha256(pixels).hexdigest())
+        proof = dict(self.probe, rows=[row])
+        self.write("pixels.json", proof)
+        self.write("baseline.json", dict(proof, sourceInputsFingerprint="original"))
+        command = ["verify-native", *args, "--probe", "pixels.json"]
+        self.assertEqual(self.texture_cli(*command, "--before", "baseline.json")["verified"], 1)
+        for field, bad in (("format", "ETC2_RGBA8"), ("mips", 2), ("guid", "f"*32), ("nativeRgbaSha256", "0"*64)):
+            self.write("pixels.json", dict(proof, rows=[dict(row, **{field: bad})]))
+            self.texture_cli(*command, fails=True)
+        self.write("pixels.json", proof)
+        self.write("baseline.json", dict(proof, rows=[dict(row, nativeRgbaSha256="f"*64)]))
+        self.assertIn("Baseline", self.texture_cli(*command, "--before", "baseline.json", fails=True))
+
+    def test_git_package_staging_requires_the_exact_unity_lock(self):
+        name, version = "com.example.game", "https://example.invalid/game.git#v1"
+        cached = self.project / "Library/PackageCache" / (name + "@abc")
+        cached.mkdir(parents=True)
+        self.write(cached / "package.json", dict(name=name, version="1.0"))
+        link = self.project / "Library/PackageManager/ProjectCache"
+        link.parent.mkdir()
+        record = (f"packages:\n- packageId: {name}@{version}\n  isInstalled: 1\n"
+                  f"  resolvedPath: {json.dumps(str(cached))}\n  git:\n    hash: {'a'*40}\n")
+        self.write(self.project / "Packages/packages-lock.json",
+                   dict(dependencies={name: dict(source="git", version=version, hash="a"*40)}))
+        dest = self.root / "staging"
+        dest.mkdir()
+        for mismatch in (record.replace("a"*40, "b"*40), record + record, record.replace("#v1", "#v2")):
+            link.write_text(mismatch)
+            player_assets.embed_resolved_packages(self.project, dest)
+            self.assertFalse((dest / name).exists())
+        link.write_text(record)
+        player_assets.embed_resolved_packages(self.project, dest)
+        self.assertEqual((dest / name / "package.json").read_bytes(), (cached / "package.json").read_bytes())
+
+    def test_live_reopens_current_cache_and_expires_only_when_idle(self):
+        from review_project import saved_gallery
+        (self.project / ".gitignore").write_text("/Cache/\n")
+        (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
+        for row, kind in zip(self.inventory["assets"], ("SceneAsset", "Texture2D")):
+            row.update(type=kind, sceneIndices=[0])
+        self.refresh()
+        command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project)]
+        options = dict(cwd=self.root, env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)),
+                       **hidden_process_options())
+        captured = subprocess.run(command + ["--inventory", "inventory.json", "--language", "zh"],
+                                  check=True, capture_output=True, timeout=30, **options)
+        page = Path(json.loads(captured.stdout)["index"])
+        page.write_text(page.read_text(encoding="utf-8").replace("</body>", "<script>stale()</script></body>"),
+                        encoding="utf-8")
+        self.assertIn(b"stale()", page.read_bytes())
+        args = SimpleNamespace(build_target="iOS", title=None, language="zh", initial_scene=None, idle_timeout=2)
+        self.assertIsNone(saved_gallery(self.project, args))
+        args.build_target = "Android"
+        ready = self.root / "ready.txt"
+        with ready.open("wb") as log:
+            proc = subprocess.Popen(command + ["--live", "--build-target", "Android", "--idle-timeout", "2"],
+                                    stdout=log, stderr=subprocess.STDOUT, **options)
+            try:
+                deadline = time.monotonic() + 12
+                while b"\n" not in ready.read_bytes() and proc.poll() is None and time.monotonic() < deadline:
+                    time.sleep(.05)
+                summary = json.loads(ready.read_bytes())
+                self.assertTrue(summary["reused"])
+                self.assertEqual(Path(summary["index"]), page)
+                url = urlsplit(summary["url"])
+
+                def get(path):
+                    conn = http.client.HTTPConnection(url.hostname, url.port, timeout=4)
+                    try:
+                        conn.request("GET", path)
+                        response = conn.getresponse()
+                        return response.status, response.read()
+                    finally:
+                        conn.close()
+
+                self.assertEqual(get("/")[0], 404)
+                self.assertEqual(get(url.path + "audit.json")[0], 404)
+                status, content = get(url.path)
+                self.assertEqual(status, 200)
+                self.assertNotIn(b"stale()", content)
+                self.assertIn(b"setTimeout(checkFiles, 800)", content)
+                self.assertIn(ART.encode(), content)
+                revision = get(url.path + "revision")
+                for _ in range(3):
+                    time.sleep(.8)
+                    self.assertEqual(get(url.path + "revision"), revision)
+                (self.project / ART).unlink()
+                self.assertNotEqual(get(url.path + "revision"), revision)
+                self.assertNotIn(ART.encode(), get(url.path)[1])
+                self.assertIsNone(saved_gallery(self.project, args))
+                self.assertEqual(proc.wait(timeout=8), 0)
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                    proc.wait(timeout=5)
 
     def test_isolated_import_size_requires_same_serialized_identity(self):
         from review_project import reconcile_serialized_sizes

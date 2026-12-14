@@ -38,6 +38,8 @@ def capture(args):
         raise ValueError("Select paths, 1..3600 frames and 0..256 previews.")
     if args.camera and (not scene or not all(1 <= n <= 4096 for n in args.viewport)):
         raise ValueError("Camera capture requires Play Mode and a viewport up to 4096 per side.")
+    if args.native_hash and scene:
+        raise ValueError("Keep native hashing separate from Play Mode observations.")
     before = player_assets.source_fingerprint(project, direct=True)
     work.mkdir()
     temp = work / "tmp"
@@ -67,7 +69,7 @@ def capture(args):
     request = work / "request.json"
     request.write_text(json.dumps(dict(paths=paths, scene=scene, frames=args.frames, previews=args.previews,
                                        camera=args.camera, frameWidth=args.viewport[0], frameHeight=args.viewport[1],
-                                       graph=args.full_graph, inventory=args.inventory)), encoding="utf-8")
+                                       graph=args.full_graph, inventory=args.inventory, nativeHash=args.native_hash)), encoding="utf-8")
     output = work / "native.json"
     inventory = work / "player-assets.json"
     tmp = str(temporary_path(temp))
@@ -76,7 +78,7 @@ def capture(args):
                QIN_PLAYER_ASSETS_OUTPUT=str(inventory), PYTHONDONTWRITEBYTECODE="1")
     for key in ("QIN_PLAYER_ASSETS_PROJECT", "QIN_PLAYER_ASSETS_ADDRESSABLES_RECEIPT"):
         env.pop(key, None)
-    launcher = [sys.executable, "-B", str(args.unity_policy.resolve(strict=True))]
+    launcher = [sys.executable, "-B", str(args.unity_policy.resolve(strict=True))] if args.unity_policy else ["unity"]
     command = [*launcher, "run", str(receiver), "--timeout", str(args.timeout), "--no-tail",
                "--non-interactive", "--log-file", str(work / "unity.log"), "--", "-muteaudio",
                "-executeMethod", "Qin.UnityAssets.UnityAssetUseProbe.Run"]
@@ -85,6 +87,7 @@ def capture(args):
         command = [*launcher, "test", str(receiver), "--timeout", str(args.timeout), "--non-interactive",
                    "--mode", "EditMode", "--filter", test, "--output", str(work / "tests.xml"), "--",
                    "-muteaudio", "-logFile", str(work / "unity.log")]
+    player_assets.select_target(command, args.build_target)
     with (work / "launcher.log").open("wb") as log:
         status = subprocess.run(command, cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT,
                                 **hidden_process_options())
@@ -96,6 +99,7 @@ def capture(args):
             raise ValueError("Expected one passing Play Mode capture.")
     native = json.loads(output.read_bytes())
     if (native["schema"] != "unity-asset-probe/1" or native["scene"] != scene
+            or (args.build_target and native["target"] != args.build_target)
             or sorted(row["path"] for row in native["rows"]) != paths
             or native["fullGraph"] != args.full_graph or (scene and native["sampledFrames"] < args.frames)):
         raise ValueError("Unity did not finish the requested observations.")
@@ -124,7 +128,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path)
-    parser.add_argument("--unity-policy", required=True, type=Path)
+    parser.add_argument("--unity-policy", type=Path, help="Project launcher if required, otherwise use unity")
+    parser.add_argument("--build-target", help="Select a Unity target in the disposable receiver")
+    parser.add_argument("--native-hash", action="store_true", help="Hash single-mip RGBA32 imports in isolation")
     parser.add_argument("--path", required=True, action="append")
     parser.add_argument("--previews", type=int, default=12)
     parser.add_argument("--inventory", action="store_true", help="Also collect current Player inputs")

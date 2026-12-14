@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Open asset review mode for a Unity game in a local website. Find duplicate images and near-4K textures. Measure peak zoom, size flipbook cells, optimize PNGs and verify the source savings. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
+description: Open a live, scene-only asset website directly from a Unity project. Reopen a matching game Cache or scan it in isolation. Find duplicate images and near-4K textures. Measure peak zoom, size flipbook cells, optimize PNGs and verify the source savings. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
 ---
 
 # Game Assets List
@@ -41,13 +41,13 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Review and optimize textures
 
-Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) to account for each path and compute bounds from the game's evidence. Never infer use from a dependency or retirement from an unseen frame.
+Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) with `plan --packed` to count every Player image once, including unassigned files. Compute bounds from game evidence. Use [native pixel verification](references/texture-optimization.md#verify-native-pixels) for exact RGBA32 claims. Never infer use from a dependency or retirement from an unseen frame.
 
 For authorized fixes, apply eligible reductions, resolve [duplicate and obsolete art](references/asset-audit.md#review-duplicate-and-oversized-images) with the owner, check the native import and replay the affected screens. Compare both inventories by scene and reopen the current page when requested. Explain unresolved cases individually.
 
 ## Open asset review mode
 
-Use the [local project command](references/asset-audit.md#open-asset-review-mode) for a game name or Unity directory. Run `python3 -B "<skill>/scripts/review_project.py" --local --project "<game>" --language zh --serve --keep`. It reads the saved game through a disposable Unity Editor copy, without a website registration or service. Confirm `playerStatus` is current and open the printed URL when requested. Rerun after changing bindings, paths or scene membership.
+Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. This works across Unity projects without game-specific scripts or a website registration. Check the returned target and `playerStatus`. When the user wants to see the result, open the returned URL in the built-in browser and verify one scene against the inventory. Run the same command again after changes to scene membership.
 
 Keep the bundled scene template, one toolbar, compact cards, shared-file borders and detail dialog. Show only verified scenes and their actual references. The live page drops deleted paths and replaced GUIDs and refreshes changed thumbnails. Keep optimization findings in JSON and CSV. For retired screens, [check the old and current entry points](references/asset-audit.md#retire-obsolete-ui-art) before removal.
 

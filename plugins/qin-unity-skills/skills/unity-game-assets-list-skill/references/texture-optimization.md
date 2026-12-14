@@ -11,9 +11,12 @@ Use this workflow when asked to reduce a game's artwork, explain why large cards
 Use absolute paths with the tagged project runner. In the commands below, `TOOLS` is this Skill's scripts directory, `GAME` is the Unity project, `RUN` is a fresh task run in its Cache, and `BEFORE` and `AFTER` are the two saved review directories. Use a project launcher where required.
 
 ~~~sh
+python3 -B "$TOOLS/optimize_textures.py" plan --audit "$BEFORE/audit.json" --packed
 python3 -B "$TOOLS/optimize_textures.py" plan --audit "$BEFORE/audit.json" --scene Main
 python3 -B "$TOOLS/optimize_textures.py" plan --audit "$BEFORE/audit.json" --template > "$RUN/bounds.json"
 ~~~
+
+The `--packed` plan covers Player-included project images with measured dimensions. Shared files count once. Check `withoutScene` for images excluded from the scene picker and inspect each `packedBy` route before judging runtime use. Use the unrestricted plan for authoring sources and other project images. The common tools cannot infer custom zoom limits or gameplay reachability from a dependency graph. Resolve those through the receiving game's controls and state transitions.
 
 ## Prove each consumer
 
@@ -90,3 +93,16 @@ python3 -B "$TOOLS/optimize_textures.py" compare --before "$BEFORE/audit.json" -
 Run the server in the background. An empty replacement set has no import receipt to verify. Check actual native size per cell, format, platform overrides, clipping, alpha edges and side-by-side frames at maximum zoom. Replay the same controls, animations and fallback states. Restore the exact prior inputs for a failed candidate without overwriting concurrent work. Recheck the restored consumer. Use fresh evidence for `--usage`. Never relabel the old fingerprint.
 
 Compare all paths including package dependencies and count a shared path only once per scene. Check additions and removals as well as same-path changes. Confirm removed paths are gone and the browser shows the same total. Keep the scene-only interface. Report old and new source bytes, actual replacements and retirements, retained examples with use and scale, unresolved paths and the scope of native testing. A successful import alone cannot verify the final picture or a purchase.
+
+## Verify native pixels
+
+For an exact source-to-import comparison, select current PNGs that import as single-mip RGBA32 at their saved dimensions. Repeat `--path` for every selected file. Use the same Editor and target for the audit and probe. Supply the project's Unity launcher if required.
+
+~~~sh
+python3 -B "$TOOLS/probe_asset_use.py" --project "$GAME" --work "$RUN/readback" --build-target Android --path Assets/UI/Reward.png --previews 0 --native-hash
+python3 -B "$TOOLS/optimize_textures.py" verify-native --audit "$AFTER/audit.json" --probe "$RUN/readback/probe.json"
+~~~
+
+The [Unity probe](../scripts/UnityAssetUseProbe.cs) toggles readability only in the disposable copy and restores it after readback. Run separately from Play Mode. The verifier checks the current project, target, GUID, source digest, dimensions and bottom-up RGBA bytes, including transparent RGB. Every selected path must pass. Unsupported formats and mip chains carry a skip reason in the probe and fail an exact comparison. Use `--before "$RUN/baseline/probe.json"` for a second comparison with the same paths captured before a replacement. A current match alone establishes source-to-import equality. It cannot establish unchanged historical pixels, runtime visibility or peak zoom.
+
+On a Unity 6000.7 Android replay, all 24 selected single-mip RGBA32 PNGs matched their fresh imports and the recorded pre-existing native digests. The full Player plan included 884 project images, 318 without a confirmed scene. Keep game paths, digests and reports in their game’s Cache.

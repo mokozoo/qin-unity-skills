@@ -224,7 +224,7 @@ def write_review(report, output, *, title, language, player=None):
     return previews
 
 
-def render_page(output, view):
+def page_template(view):
     def read(name):
         return (ART / name).read_text(encoding="utf-8")
 
@@ -238,7 +238,11 @@ def render_page(output, view):
         "<head>": """<head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">""",
     }
-    page = re.sub("|".join(map(re.escape, slots)), lambda match: slots[match[0]], read("player-assets.html"))
+    return re.sub("|".join(map(re.escape, slots)), lambda match: slots[match[0]], read("player-assets.html"))
+
+
+def render_page(output, view):
+    page = page_template(view)
     output.parent.mkdir(parents=True, exist_ok=True)
     write_text_atomic(output, page)
 

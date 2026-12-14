@@ -20,7 +20,7 @@ from texture_review import analyze
 from hidden_process import hidden_process_options
 from player_gallery import project_view, write_review
 from live_gallery import Gallery
-from player_assets import capture, publish_complete_report
+from player_assets import capture, publish_complete_report, source_fingerprint
 from scene_assets import META_GUID, scene_guids
 
 
@@ -93,7 +93,7 @@ def review_directory(project, task, keep):
         raise
 
 
-def serve(page, summary, gallery=None):
+def serve(page, summary, gallery=None, *, idle_timeout=3600):
     """Serve just the generated page, with no directory or source-file access."""
     route = "/" + secrets.token_urlsafe(24) + "/"
 
@@ -105,6 +105,7 @@ def serve(page, summary, gallery=None):
             if (self.path != route and not revision) or self.headers.get("Host") != host:
                 self.send_error(404)
                 return
+            self.server.last_seen = time.monotonic()
             content = page
             if gallery is not None:
                 with gallery.lock:
@@ -117,17 +118,20 @@ def serve(page, summary, gallery=None):
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Frame-Options", "DENY")
             self.end_headers()
-            self.wfile.write(content)
+            try:
+                self.wfile.write(content)
+            except (BrokenPipeError, ConnectionResetError, TimeoutError):
+                return
 
         def log_message(self, *args):
             pass
 
     with ThreadingHTTPServer(("127.0.0.1", 0), ReviewHandler) as server:
         host = f"127.0.0.1:{server.server_port}"
-        server.timeout = 1
-        deadline = time.monotonic() + 3600
-        print(json.dumps(dict(summary, url="http://" + host + route, serverSeconds=3600)), flush=True)
-        while time.monotonic() < deadline:
+        server.timeout = min(1, idle_timeout / 4)
+        server.last_seen = time.monotonic()
+        print(json.dumps(dict(summary, url="http://" + host + route, idleSeconds=idle_timeout)), flush=True)
+        while time.monotonic() - server.last_seen < idle_timeout:
             server.handle_request()
 
 
@@ -168,7 +172,7 @@ def reconcile_serialized_sizes(project, isolated, receipt):
     changes = {}
     for item in receipt["assets"]:
         name = exact_path(item["path"])
-        if not name.startswith("Assets/") or not name.lower().endswith(".asset"):
+        if not name.startswith("Assets/") or not name.lower().endswith((".asset", ".mat")):
             continue
         source = project / name
         if not source.is_file() or source.stat().st_size == item["bytes"]:
@@ -191,7 +195,7 @@ def reconcile_serialized_sizes(project, isolated, receipt):
         receipt["isolatedImportBytes"] = changes
 
 
-def local_inventory(project, task, policy):
+def local_inventory(project, task, policy, build_target=None):
     """Run the local Unity exporter in a disposable copy without registry lookups."""
     import unity_task_workspace as workspace
     launcher = [sys.executable, "-B", str(policy.resolve(strict=True))] if policy else ["unity"]
@@ -199,7 +203,9 @@ def local_inventory(project, task, policy):
         workspace.begin(project, work.parent, task + "-inputs")
         work.mkdir()
         try:
-            receipt = capture(project, work, launcher)
+            receipt = capture(project, work, launcher, build_target=build_target)
+            if build_target and receipt.get("target") != build_target:
+                raise ValueError(f"Requested {build_target}, but Unity reported {receipt.get('target')}.")
             reconcile_serialized_sizes(project, work / "Project", receipt)
         except (OSError, ValueError, RuntimeError) as error:
             details = []
@@ -249,7 +255,7 @@ def review_player(args, report, local=None):
             raise
         print(f"Using project sources only: {error}", file=sys.stderr)
         return None, "unavailable"
-    report["player"] = {k: view[k] for k in ("projectId", "target", "capturedAt", "scenes", "sceneGuids")}
+    report["player"] = {k: view[k] for k in ("projectId", "target", "editorVersion", "capturedAt", "scenes", "sceneGuids")}
     report["player"]["addressableScenes"] = view.get("addressableScenes", [])
     if local is not None and local.get("isolatedImportBytes"):
         report["player"]["isolatedImportBytes"] = local["isolatedImportBytes"]
@@ -263,6 +269,34 @@ def review_player(args, report, local=None):
     return view, "current"
 
 
+def saved_gallery(project, args):
+    """Reuse only a complete, unchanged scene review in this exact Unity project's Cache."""
+    cache = project / "Cache"
+    if cache.resolve() != cache or not cache.is_dir():
+        return None
+    fingerprint = source_fingerprint(project, direct=True)
+    candidates = []
+    for run in cache.glob("temp-*"):
+        review = run / "review"
+        try:
+            if (run.resolve() == run and review.resolve() == review
+                    and all((review / name).is_file() and (review / name).resolve() == review / name
+                            for name in FILES)):
+                candidates.append(((review / "audit.json").stat().st_mtime_ns, review))
+        except (OSError, RuntimeError):
+            continue
+    for _, review in sorted(candidates, reverse=True):
+        try:
+            gallery = Gallery(project, review, args.initial_scene, idle_timeout=args.idle_timeout,
+                              expected=(fingerprint, args.build_target, args.title, args.language))
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError):
+            continue
+        if source_fingerprint(project, direct=True) == fingerprint:
+            return review, gallery
+        break
+    return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True, help="Root containing Assets, Packages and ProjectSettings")
@@ -271,19 +305,29 @@ def main(argv=None):
     parser.add_argument("--usage", type=Path, help="Snapshot-bound game review of peak display and zoom")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--local", action="store_true", help="Capture fresh scenes and Addressables from the local Unity project")
+    source.add_argument("--live", action="store_true", help="Open a local scene review, reusing matching game inputs")
+    parser.add_argument("--build-target", help="Unity build target in the isolated copy, for example Android")
+    parser.add_argument("--idle-timeout", type=int, default=3600, help="Seconds without a page request or heartbeat")
     parser.add_argument("--unity-policy", type=Path, help="Project Unity CLI launcher for --local")
     parser.add_argument("--initial-scene", help="Scene to select on the live website")
     source.add_argument("--yofa-root", type=Path, help="Registered YoFaAssets checkout for this game")
     source.add_argument("--inventory", dest="player_inventory", type=Path, help="Complete matching Player inventory")
     parser.add_argument("--title", help="Display name of this game")
-    parser.add_argument("--language", choices=("en", "zh"), default="en")
+    parser.add_argument("--language", choices=("en", "zh"))
     parser.add_argument("--max-bytes", type=int, default=1000000)
     parser.add_argument("--edge", type=int, default=4092)
     parser.add_argument("--task-id", default=os.environ.get("CODEX_THREAD_ID") or "asset-review-" + uuid4().hex)
-    parser.add_argument("--serve", action="store_true", help="Print a private loopback URL and serve for one hour")
+    parser.add_argument("--serve", action="store_true", help="Print a private loopback URL while the review is active")
     parser.add_argument("--keep", action="store_true", help="Keep the offline snapshot after serving")
     parser.set_defaults(inventory=None, probe=None, spec=None, path=None, scene_id=None, routes=None)
     args = parser.parse_args(argv)
+    args.language = args.language or ("zh" if args.live else "en")
+    if args.live:
+        args.local = args.serve = args.keep = True
+    if args.idle_timeout <= 0:
+        parser.error("Use a positive idle timeout.")
+    if args.build_target and not args.local:
+        parser.error("--build-target requires --local or --live.")
     args.quick = not (args.local or args.probe)
     if min(args.max_bytes, args.edge) <= 0:
         parser.error("Use positive byte and pixel thresholds.")
@@ -295,7 +339,17 @@ def main(argv=None):
             parser.error("--unity-policy requires --local.")
         if args.initial_scene and not args.serve:
             parser.error("--initial-scene requires --serve.")
-        local = local_inventory(project, args.task_id, args.unity_policy) if args.local else None
+        if (args.live and not (args.probe or args.bounds or args.usage)
+                and args.max_bytes == 1000000 and args.edge == 4092):
+            existing = saved_gallery(project, args)
+            if existing:
+                output, gallery = existing
+                summary = dict(output=str(output), index=str(output / "index.html"), kept=True,
+                               playerStatus="current", playerBytes=gallery.player_bytes, reused=True,
+                               target=gallery.view["target"], previews=sum("preview" in a for a in gallery.assets.values()))
+                serve(b"", summary, gallery, idle_timeout=args.idle_timeout)
+                return 0
+        local = local_inventory(project, args.task_id, args.unity_policy, args.build_target) if args.local else None
         keep = args.keep or not args.serve
         with review_directory(project, args.task_id, keep) as output:
             os.environ.update(TMP=str(output.parent), TEMP=str(output.parent), TMPDIR=str(output.parent))
@@ -312,16 +366,17 @@ def main(argv=None):
             summary = save(args, report)
             index = output / FILES[0]
             previews = write_review(report, index, title=args.title, language=args.language, player=player)
-            gallery = Gallery(project, output, args.initial_scene) if args.serve and player else None
+            gallery = (Gallery(project, output, args.initial_scene, idle_timeout=args.idle_timeout)
+                       if args.serve and player else None)
             page = b"" if gallery else index.read_bytes()
-            summary.update(textures=findings, index=str(index), previews=previews, kept=keep, playerStatus=state,
+            summary.update(target=report.get("target"), reused=False, textures=findings, index=str(index), previews=previews, kept=keep, playerStatus=state,
                            playerBytes=report.get("player", {}).get("bytes"))
             if not keep:
-                serve(page, summary, gallery)
+                serve(page, summary, gallery, idle_timeout=args.idle_timeout)
         if not args.serve:
             print(json.dumps(summary))
         elif keep:
-            serve(page, summary, gallery)
+            serve(page, summary, gallery, idle_timeout=args.idle_timeout)
     except KeyboardInterrupt:
         return 130
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, ImportError, subprocess.SubprocessError) as error:

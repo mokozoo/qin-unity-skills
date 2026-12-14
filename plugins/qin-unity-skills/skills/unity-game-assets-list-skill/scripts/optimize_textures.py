@@ -92,10 +92,14 @@ def triage(row):
     return "trace-draw", "Resolve the winning binding and visibility on each reachable page."
 
 
-def plan(report, scene=None, template=False):
+def plan(report, scene=None, template=False, packed=False):
+    if packed and (report.get("playerStatus") != "current" or not report.get("player")):
+        raise ValueError("Use a current whole-project Player review for --packed")
     index = scene_index(report["player"], scene)[0] if scene else None
     rows = []
     for row in report["rows"]:
+        if packed and not row["packedBy"]:
+            continue
         if "width" not in row["image"] or index is not None and index not in row["sceneIndices"]:
             continue
         review = row.get("textureReview", {})
@@ -113,14 +117,16 @@ def plan(report, scene=None, template=False):
                          alphaBounds=row["image"].get("alphaBounds"), sampledPixels=row.get("observedMaxPixels"),
                          imported=[row["unity"].get(k) for k in ("width", "height")],
                          references=row.get("incoming", []), literalHints=row.get("literalHints", []),
-                         sceneIndices=row["sceneIndices"], duplicateGroup=review.get("group"),
+                         packedBy=row["packedBy"], sceneIndices=row["sceneIndices"], duplicateGroup=review.get("group"),
                          peakCell=budget.get("peakCell"), unresolved=budget.get("unresolved", [])))
     if template:
         return dict(schema="unity-texture-bounds/1", target=report["target"],
                     sourceInputsFingerprint=report["sourceInputsFingerprint"], rows=rows)
     rows.sort(key=lambda x: (-x["bytes"], x["path"]))
     return dict(sourceInputsFingerprint=report["sourceInputsFingerprint"], target=report["target"],
-                counts=Counter(r["decision"] for r in rows), rows=rows)
+                counts=Counter(r["decision"] for r in rows), rows=rows,
+                sourceBytes=sum(r["bytes"] for r in rows), shared=sum(len(r["sceneIndices"]) > 1 for r in rows),
+                withoutScene=sum(not r["sceneIndices"] for r in rows))
 
 
 def plain_art(file, row, bounds):
@@ -298,15 +304,57 @@ def verify(project, report, receipt, probe):
                 remaining="Replay the same visual states, transitions and largest zoom.")
 
 
+def verify_native(project, report, probe, before=None):
+    """Prove exact PNG-to-import equality for the entire selected set, including transparent pixels."""
+    if (probe.get("schema") != "unity-asset-probe/1" or probe["project"] != str(project)
+            or not probe["target"] or probe["target"] != report["target"]
+            or report.get("player", {}).get("editorVersion", probe["version"]) != probe["version"]
+            or probe["sourceInputsFingerprint"] != report["sourceInputsFingerprint"] or not probe["rows"]):
+        raise ValueError("Require a current native probe for this project and target")
+    native = audit.unique(probe["rows"])
+    rows = audit.unique(report["rows"])
+    if before is not None:
+        baseline = audit.unique(before["rows"])
+        if (any(before[k] != probe[k] for k in ("schema", "project", "target", "version"))
+                or not before["sourceInputsFingerprint"] or baseline.keys() != native.keys()):
+            raise ValueError("Use matching baseline and current probes for the same paths and Editor")
+    verified = []
+    for path, imported in native.items():
+        source = project / audit.exact_path(path)
+        item = rows[path]
+        size = [imported["width"], imported["height"]]
+        digest = imported.get("nativeRgbaSha256")
+        if (not path.startswith("Assets/") or source.suffix.lower() != ".png"
+                or source.resolve(strict=True) != source or not item["guid"] or item["guid"] != imported["guid"]
+                or imported["format"] != "RGBA32" or imported["mips"] != 1 or not digest
+                or size != [item["image"]["width"], item["image"]["height"]]
+                or audit.digest(source) != item["sha256"]):
+            raise ValueError(f"Require matching PNG identity, size and single-mip RGBA32 evidence for {path}")
+        if before is not None and any(baseline[path][k] != imported[k] for k in
+                                      ("guid", "format", "mips", "width", "height", "nativeRgbaSha256")):
+            raise ValueError(f"Baseline import differs for {path}")
+        with Image.open(source) as png:
+            if png.format != "PNG" or getattr(png, "n_frames", 1) != 1 or list(png.size) != size:
+                raise ValueError(f"Expected one matching PNG canvas for {path}")
+            raw = png.convert("RGBA").tobytes("raw", "RGBA", 0, -1)
+            if sha256(raw).hexdigest() != digest:
+                raise ValueError(f"Unity RGBA pixels differ for {path}")
+        verified.append(dict(path=path, guid=item["guid"], size=size, nativeRgbaSha256=digest))
+    if player_assets.source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
+        raise ValueError("Inputs changed during the native comparison.")
+    return dict(target=probe["target"], verified=len(verified), comparedBaseline=before is not None, rows=verified)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for mode in ("plan", "apply", "verify", "compare"):
+    for mode in ("plan", "apply", "verify", "verify-native", "compare"):
         cmd = sub.add_parser(mode)
         cmd.add_argument("--audit", type=Path, required=True, help="Current audit.json")
         if mode in ("plan", "apply"):
             cmd.add_argument("--bounds", type=Path, required=mode == "apply")
         if mode == "plan":
+            cmd.add_argument("--packed", action="store_true", help="All Player images, including those with no scene")
             cmd.add_argument("--template", action="store_true", help="Seed the measurements file from the inventory")
         if mode in ("plan", "compare"):
             cmd.add_argument("--scene", required=mode == "compare")
@@ -321,6 +369,9 @@ def main():
         if mode == "verify":
             cmd.add_argument("--receipt", type=Path, required=True)
             cmd.add_argument("--probe", type=Path, required=True)
+        if mode == "verify-native":
+            cmd.add_argument("--probe", type=Path, required=True)
+            cmd.add_argument("--before", type=Path, help="Optional baseline probe for native pixel equality")
         if mode == "compare":
             cmd.add_argument("--before", type=Path, required=True)
     args = parser.parse_args()
@@ -329,12 +380,14 @@ def main():
             result = compare(args.before, args.audit, args.scene)
         else:
             project, report = load_report(args.audit)
-            if args.action == "verify":
+            if args.action == "verify-native":
+                result = verify_native(project, report, audit.read(args.probe), audit.read(args.before))
+            elif args.action == "verify":
                 result = verify(project, report, audit.read(args.receipt), audit.read(args.probe))
             else:
                 records = attach(report, audit.read(args.bounds)) if args.bounds else {}
                 if args.action == "plan":
-                    result = plan(report, args.scene, args.template)
+                    result = plan(report, args.scene, args.template, args.packed)
                 else:
                     if args.project.resolve(strict=True) != project:
                         raise ValueError("The review belongs to a different Unity project")

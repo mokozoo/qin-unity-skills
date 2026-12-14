@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import stat
@@ -150,24 +151,68 @@ def seed_import_cache(project, receiver):
             shutil.rmtree(staging)
 
 
+def resolved_git_packages(project, locked):
+    """Accept only Unity's installed record for this exact package ID, checkout and lock revision."""
+    cache = project / "Library/PackageManager/ProjectCache"
+    if not cache.is_file() or cache.resolve() != cache:
+        return {}
+    try:
+        records = cache.read_text(encoding="utf-8-sig").split("\n- packageId: ")[1:]
+    except UnicodeError:
+        return {}
+    result = {}
+    for record in records:
+        key, _, body = record.partition("\n")
+        name, _, version = key.partition("@")
+        lock = locked.get(name, {})
+        if (lock.get("source") != "git" or version != lock.get("version")
+                or not re.fullmatch("[0-9a-f]{40}", lock.get("hash", ""))):
+            continue
+        path = re.search(r"^  resolvedPath: (.+)$", body, re.M)
+        commit = re.search(r"^  git:\n    hash: ([a-f0-9]{40})$", body, re.M)
+        if not path or not commit or commit[1] != lock["hash"] or "  isInstalled: 1" not in body.splitlines():
+            continue
+        try:
+            resolved = json.loads(path[1]) if path[1].startswith('"') else path[1]
+        except ValueError:
+            continue
+        result.setdefault(name, []).append(Path(resolved))
+    return {name: paths[0] for name, paths in result.items() if len(paths) == 1}
+
+
 def embed_resolved_packages(project, destination):
-    """Use matching registry package contents as offline inputs in the disposable project."""
+    """Use local registry versions and locked Git checkouts only in the disposable copy."""
     locked = project / "Packages" / "packages-lock.json"
     installed = project / "Library" / "PackageCache"
-    if not locked.is_file() or not installed.is_dir():
+    if not locked.is_file() or not installed.is_dir() or installed.resolve() != installed:
         return
     packages = json.loads(locked.read_bytes())["dependencies"]
+    git = resolved_git_packages(project, packages)
     for candidate in sorted(installed.iterdir()):
         name, sep, _ = candidate.name.partition("@")
         package = packages.get(name, {})
-        if not sep or package.get("source") != "registry" or (destination / name).exists() or not (candidate / "package.json").is_file():
+        source = package.get("source")
+        manifest = candidate / "package.json"
+        if (not sep or not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9._-]*", name)
+                or source not in ("registry", "git") or (destination / name).exists()
+                or not manifest.is_file() or manifest.resolve() != manifest):
             continue
-        metadata = json.loads((candidate / "package.json").read_bytes())
-        if metadata.get("name") == name and metadata.get("version") == package.get("version"):
-            copy_inventory_tree(candidate, destination / name)
+        metadata = json.loads(manifest.read_bytes())
+        match = (git.get(name) == candidate if source == "git"
+                 else metadata.get("version") == package.get("version"))
+        if match and metadata.get("name") == name:
+            copy_inventory_tree(candidate, destination / name, exclude_git=True)
 
 
-def capture(project, work, launcher, *, editor_sources=None):
+def select_target(command, target):
+    if target:
+        if not re.fullmatch("[A-Za-z][A-Za-z0-9_]*", target):
+            raise ValueError("Use a Unity build target name.")
+        start = command.index("--") + 1
+        command[start:start] = ["-buildTarget", target]
+
+
+def capture(project, work, launcher, *, editor_sources=None, build_target=None):
     fingerprint = source_fingerprint(project)
     input_fingerprint = source_fingerprint(project, direct=True)
     receiver = work / "Project"
@@ -176,7 +221,7 @@ def capture(project, work, launcher, *, editor_sources=None):
     stage(project, receiver, editor_sources)
     if source_fingerprint(project, direct=True) != input_fingerprint:
         raise SourceInputsChanged("Saved Unity inputs changed while preparing the inventory.")
-    report = run_export(receiver, work, launcher)
+    report = run_export(receiver, work, launcher, build_target=build_target)
     report["sourceFingerprint"] = fingerprint
     report["sourceInputsFingerprint"] = input_fingerprint
     report["sourceChangedDuringCapture"] = source_fingerprint(project, direct=True) != input_fingerprint
@@ -273,7 +318,7 @@ def capture_in_project(project, work, launcher, addressables_receipt=None):
     return report
 
 
-def run_export(project, work, launcher, extra_environment=None):
+def run_export(project, work, launcher, extra_environment=None, *, build_target=None):
     tmp = work / "tmp"
     tmp.mkdir(exist_ok=True)
     temporary = tmp
@@ -302,6 +347,7 @@ def run_export(project, work, launcher, extra_environment=None):
     command = [*launcher, "run", str(project), "--timeout", str(CAPTURE_TIMEOUT_SECONDS), "--no-tail", "--non-interactive",
                "--log-file", str(work / "unity.log"), "--", "-nographics",
                "-executeMethod", "Qin.UnityAssets.UnityPlayerAssetReport.Run"]
+    select_target(command, build_target)
     launcher_log = work / "launcher.log"
     with launcher_log.open("wb") as log:
         result = subprocess.run(command, cwd=work, env=environment, stdout=log, stderr=subprocess.STDOUT,

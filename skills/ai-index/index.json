@@ -180,8 +180,15 @@
           "id": "review-project",
           "file": "unity-game-assets-list-skill/scripts/review_project.py",
           "symbol": "main",
-          "anchor": "def main():",
-          "summary": "Scan one game, open the shared YoFaAssets view in its Cache and optionally serve only the generated page on loopback."
+          "anchor": "def main(argv=None):",
+          "summary": "Open a local Unity scene website, reuse a matching game Cache and renew the server lifetime while the page is active."
+        },
+        {
+          "id": "verify-native-pixels",
+          "file": "unity-game-assets-list-skill/scripts/optimize_textures.py",
+          "symbol": "verify_native",
+          "anchor": "def verify_native(project, report, probe, before=None):",
+          "summary": "Compare selected current PNG canvases to native RGBA32 imports and optionally to a pre-change probe."
         },
         {
           "id": "review-player",

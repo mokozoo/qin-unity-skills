@@ -21,7 +21,7 @@ namespace Qin.UnityAssets
             public string scene = "", camera = "";
             public int frameWidth = 0, frameHeight = 0;
             public int frames = 0, previews = 0;
-            public bool graph = false, inventory = false;
+            public bool graph = false, inventory = false, nativeHash = false;
         }
 
         [Serializable]
@@ -38,7 +38,7 @@ namespace Qin.UnityAssets
         [Serializable]
         private class Row
         {
-            public string path, guid, format, preview, role;
+            public string path, guid, format, preview, role, nativeRgbaSha256, nativeHashSkip;
             public int width, height, mips, sprites;
             public long textureBytes;
             public float configuredPPU, effectivePPU;
@@ -107,8 +107,52 @@ namespace Qin.UnityAssets
                         if (parent != dep && rows.TryGetValue(dep, out var row)) row.incoming.Add(parent);
                 }
             }
+            if (request.nativeHash)
+            {
+                if (!string.IsNullOrEmpty(request.scene) ||
+                    Path.GetFullPath(Application.dataPath) != Path.GetFullPath(Path.Combine(Folder, "Project", "Assets")))
+                    throw new InvalidOperationException("Native hashing requires the isolated import receiver.");
+                foreach (var row in report.rows) HashImport(row);
+            }
             if (string.IsNullOrEmpty(request.scene)) Finish();
             else EditorSceneManager.OpenScene(request.scene, OpenSceneMode.Single);
+        }
+
+        // Read back the original import format. Only the disposable copy can change readability.
+        private static void HashImport(Row row)
+        {
+            if (row.format != "RGBA32" || row.mips != 1 ||
+                AssetImporter.GetAtPath(row.path) is not TextureImporter importer)
+            {
+                row.nativeHashSkip = "Requires a single-mip RGBA32 texture.";
+                return;
+            }
+            bool wasReadable = importer.isReadable;
+            try
+            {
+                if (!wasReadable)
+                {
+                    importer.isReadable = true;
+                    importer.SaveAndReimport();
+                }
+                var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(row.path);
+                if (texture == null || !texture.isReadable || texture.format != TextureFormat.RGBA32 ||
+                    texture.width != row.width || texture.height != row.height || texture.mipmapCount != 1 ||
+                    AssetDatabase.AssetPathToGUID(row.path) != row.guid)
+                    throw new InvalidDataException("Import changed during readback of " + row.path);
+                byte[] pixels = texture.GetRawTextureData();
+                if (pixels.LongLength != 4L * row.width * row.height) throw new InvalidDataException(row.path);
+                using var sha = System.Security.Cryptography.SHA256.Create();
+                row.nativeRgbaSha256 = BitConverter.ToString(sha.ComputeHash(pixels)).Replace("-", "").ToLowerInvariant();
+            }
+            finally
+            {
+                if (!wasReadable)
+                {
+                    importer.isReadable = false;
+                    importer.SaveAndReimport();
+                }
+            }
         }
 
 #if UNITY_INCLUDE_TESTS && QIN_ASSET_PLAY_PROBE
