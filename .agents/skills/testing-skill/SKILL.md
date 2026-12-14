@@ -55,6 +55,12 @@ For checker changes, run its CLI on representative source and a tracked diff. Fo
 
 [Check PNG identity and retirement of a superseded animation](references/native-replays.md#run-the-asset-replacement-cases).
 
+## Run the texture optimizer
+
+Run `test_asset_audit.py` with Pillow 10.1 or newer. Use the [optimizer](../../../unity-game-assets-list-skill/references/texture-optimization.md) with a disposable Git-backed Unity 6 project and approved art. Include a 2048-square 8 × 8 sheet with independent cells and a non-sprite sRGB importer without mipmaps or NPOT scaling. Check the documented square burst, a second limiting axis and a covered camera slot that becomes visible on departure. Require independent import, exact GUID and metadata readback and the correct per-cell dimensions. Keep private art in the isolated run.
+
+In the Android import replay on Unity 6000.7.0f1, the two source sheets totaled 6,350,907 bytes. At the 181-pixel peak the two 1536-square RGBA32 imports retained 192 pixels per cell. Using the two-level RGB error limit yielded 2,569,075 source bytes. These measurements describe the isolated inputs. Separately, the two saved game inventories counted 627 and 625 Main paths and a reduction of 4,722,233 source bytes including two retired fallbacks. Keep these comparisons separate.
+
 ## Run the image sizing fixture
 
 [Measure sprite sizing, atlas packing and UI Toolkit rendering](references/native-replays.md#run-the-image-sizing-fixture).

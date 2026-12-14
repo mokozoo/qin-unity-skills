@@ -79,6 +79,7 @@ def image_info(file, flags, edge, quick):
                 alpha = rgba.getchannel(3)
                 transparent = alpha.histogram()[0]
                 result.update(transparentPixels=transparent, transparentPercent=round(100 * transparent / (w * h), 4),
+                              alphaBounds=alpha.getbbox(),
                               alpha16Bounds=alpha.point([0] * 16 + [255] * 240).getbbox())
                 if transparent:
                     r, g, b = (rgba.getchannel(k) for k in "RGB")
@@ -247,7 +248,7 @@ def audit(args):
                    packedBy=entry.get("includedBy", []), sceneIndices=entry.get("sceneIndices", []),
                    incoming=sorted(parents.get(path, ())), literalHints=sorted(hints.get(path, ())),
                    routes=reach.get(path, {}), checks=reviews.get(path))
-        if stat and (path in spec or path in reviews or path in native):
+        if stat and (path in spec or path in reviews or path in native or (not args.quick and "width" in info)):
             row["sha256"] = digest(file)
         dimensions(row, row["expected"])
         proof = inventory and probe and probe["fullGraph"] is True and observed and path in reviews and not gaps
@@ -258,7 +259,7 @@ def audit(args):
         raise ValueError("Inputs changed during review. Scan again.")
     rows.sort(key=lambda row: (-(row["bytes"] or 0), row["path"]))
     return dict(schema="unity-asset-audit/1", project=str(project), sourceInputsFingerprint=snapshot,
-                target=inventory["target"] if inventory else None, profile=inventory.get("profile") if inventory else None,
+                target=(inventory or probe or {}).get("target"), profile=inventory.get("profile") if inventory else None,
                 scene=scene, coverageGaps=gaps, count=len(rows), bytes=sum(r["bytes"] or 0 for r in rows),
                 packedBytes=sum(packed[p]["bytes"] for p in scope & packed.keys()) if inventory else None,
                 rows=rows)
@@ -302,14 +303,15 @@ def git(project, *arguments):
                           capture_output=True, check=True, **hidden_process_options()).stdout
 
 
-def preflight(project, row, destination):
+def preflight(project, row, destination, *, pair_only=False):
     name = row["path"]
     if not name.startswith("Assets/") or not row["sha256"]:
         raise ValueError("Require a local source and original digest.")
     if (project / "Temp/UnityLockfile").exists():
         raise ValueError("Close the active import session or use an isolated clean checkout.")
     paths = [name, name + ".meta"]
-    if git(project, "status", "--porcelain", "--untracked-files=all", "--", *player_assets.INPUT_DIRS):
+    scope = paths if pair_only else player_assets.INPUT_DIRS
+    if git(project, "status", "--porcelain", "--untracked-files=all", "--", *scope):
         raise ValueError("Unity inputs must be clean and committed before changing a file pair.")
     tracked = git(project, "ls-files", "-z", "--", *paths).decode().split("\0")[:-1]
     if sorted(tracked) != sorted(paths):

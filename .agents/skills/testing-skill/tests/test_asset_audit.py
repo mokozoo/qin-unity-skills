@@ -105,6 +105,119 @@ class AssetAuditTests(unittest.TestCase):
         self.run_cli("scan", *self.options, "--out", name, *args)
         return audit.unique(audit.read(self.root / name / "audit.json")["rows"])
 
+    def texture_cli(self, *args, fails=False):
+        command = [sys.executable, "-B", str(SCRIPTS / "optimize_textures.py"), *args]
+        r = subprocess.run(command, cwd=self.root, text=True, capture_output=True, timeout=40,
+                           **hidden_process_options())
+        self.assertEqual(r.returncode, 2 if fails else 0, r.stderr or r.stdout)
+        return r.stderr if fails else json.loads(r.stdout)
+
+    def test_bounds_include_fallback_peak_and_never_infer_dead_from_absence(self):
+        from texture_budget import budget
+        row = dict(path=ART, guid=self.guid[ART], image=dict(width=1400, height=1364))
+        hidden = dict(state="home", kind="hidden", proof="Camera takes this slot")
+        wide = dict(state="wide", kind="draw", proof="Open departure", box=[1087, 1060], fit="contain", zoom=1)
+        other = dict(state="portrait", kind="fallback", proof="Bag layout", box=[1478, 1439], fit="contain", zoom=1)
+        record = dict(guid=row["guid"], coverage="Both layouts and camera", complete=True, uses=[hidden])
+        self.assertEqual(budget(row, record)["decision"], "inspect")
+        record["uses"].extend([wide, other])
+        self.assertEqual(budget(row, record)["decision"], "preserve")
+        for kind in ["loaded", "unknown", "authoring", "special"]:
+            partial = dict(record, uses=[wide, dict(hidden, kind=kind)])
+            self.assertEqual(budget(row, partial)["decision"], "inspect")
+        self.assertEqual(budget(row, dict(record, complete=False))["decision"], "inspect")
+        with self.assertRaisesRegex(ValueError, "identity"):
+            budget(row, dict(record, guid="0"*32))
+
+    def test_frame_grid_scale_limit_and_uv_coverage(self):
+        from texture_budget import budget, projected
+        row = dict(path=ART, guid=self.guid[ART], image=dict(width=2048, height=2048))
+        burst = dict(state="burst", kind="draw", proof="Emission and panel caps", fit="effect",
+                     box=[390, 390], longCap=1280, maxScale=2, fraction=.132, zoom=1.75)
+        item = dict(guid=row["guid"], complete=True, coverage="All hosts", grid=[8, 8],
+                    align=16, independentCells=True, uses=[burst])
+        result = budget(row, item)
+        self.assertEqual((result["peakCell"], result["target"]), ([181, 181], [1536, 1536]))
+        self.assertEqual(projected(dict(burst, box=[390, 780]), [256, 256]), [148, 148])
+        self.assertEqual(budget(row, dict(item, independentCells=False))["decision"], "inspect")
+        use = dict(box=[100, 200], fit="cover", zoom=1.5, uv=[.5, 1])
+        self.assertEqual(projected(use, [400, 100]), [1200, 300])
+        self.assertEqual(projected(dict(use, fit="stretch"), [400, 100]), [300, 300])
+        self.assertEqual(projected(dict(use, fit="contain"), [400, 100]), [300, 75])
+        with self.assertRaises(ValueError):
+            budget(row, dict(item, grid=[7, 8]))
+        for bad in (0, -1, False, float("inf"), float("nan")):
+            with self.assertRaises(ValueError):
+                projected(dict(burst, zoom=bad), [256, 256])
+        row["unity"] = dict(observations=[dict(width=1600, height=100)])
+        self.assertEqual(budget(row, item)["decision"], "inspect")
+
+    def test_optimize_png_cli_and_check_native_receipt(self):
+        (self.project / ".gitignore").write_text("/Cache/\n")
+        run = self.project / "Cache/temp-check"
+        run.mkdir(parents=True)
+        picture = self.project / LEAF
+        meta = Path(str(picture) + ".meta")
+        meta.write_text(meta.read_text() + "TextureImporter:\n  textureType: 0\n  spriteMode: 0\n"
+                        "  isReadable: 0\n  nPOTScale: 0\n  sRGBTexture: 1\n")
+        sheet = Image.new("RGBA", (64, 32), (252, 10, 0, 255))
+        sheet.paste((0, 0, 255, 255), (32, 0, 64, 32))
+        sheet.save(picture, compress_level=0)
+        self.commit()
+        self.refresh()
+        self.scan("initial")
+        before = picture.read_bytes(), meta.read_bytes()
+        args = ["--audit", "initial/audit.json"]
+        template = self.texture_cli("plan", *args, "--template")
+        item = audit.unique(template["rows"])[LEAF]
+        item.update(complete=True, role="flipbook", coverage="All active poses",
+                    grid=[2, 1], independentCells=True, uses=[
+                        dict(state="play", proof="Limited cell size", kind="draw",
+                             fit="stretch", box=[16, 16], zoom=1)])
+        self.write("bounds.json", template)
+        args += ["--bounds", "bounds.json"]
+        self.assertEqual(audit.unique(self.texture_cli("plan", *args)["rows"])[LEAF]["target"], [32, 16])
+        apply = ["apply", *args, "--work", str(run), "--project", str(self.project), "--path", LEAF]
+        self.texture_cli(*apply, "--path", SKILL, fails=True)
+        self.assertEqual(before, (picture.read_bytes(), meta.read_bytes()))
+        self.write("bounds.json", dict(template, target="other"))
+        self.assertIn("fingerprint", self.texture_cli(*apply, fails=True))
+        self.write("bounds.json", template)
+        receipt = self.texture_cli(*apply, "--rgb-error", "2")
+        self.write("delivery.json", receipt)
+        self.assertEqual(before[1], meta.read_bytes())
+        self.assertLess(picture.stat().st_size, len(before[0]))
+        with Image.open(picture) as png:
+            self.assertEqual(png.size, (32, 16))
+            self.assertEqual(png.getpixel((15, 0)), (250, 10, 0, 255))
+            self.assertEqual(png.getpixel((16, 0)), (0, 0, 255, 255))
+        self.assertIn("inputs changed", self.texture_cli(*apply, fails=True))
+        native = audit.unique(self.probe["rows"])[LEAF]
+        native.update(width=32, height=16)
+        self.refresh()
+        self.scan("after")
+        verify = ["verify", "--audit", "after/audit.json", "--receipt", "delivery.json", "--probe", "probe.json"]
+        result = self.texture_cli(*verify)
+        self.assertEqual(result["sourceBytesSaved"], len(before[0])-picture.stat().st_size)
+        native["width"] = 16
+        self.refresh()
+        self.assertIn("pixel budget", self.texture_cli(*verify, fails=True))
+
+    def test_lossless_png_preserves_hidden_color_and_rejects_custom_metadata(self):
+        from optimize_textures import encode
+        from io import BytesIO
+        from PIL.PngImagePlugin import PngInfo
+        file = self.project / LEAF
+        with Image.open(file) as image:
+            new = encode(file, list(image.size), [1, 1])
+            with Image.open(BytesIO(new)) as got:
+                self.assertEqual(got.tobytes(), image.tobytes())
+            meta = PngInfo()
+            meta.add_text("author", "Source")
+            image.save(file, pnginfo=meta)
+        with self.assertRaisesRegex(ValueError, "metadata"):
+            encode(file, [32, 16], [1, 1])
+
     def test_matching_groups_and_verified_use(self):
         import texture_review
 
@@ -281,6 +394,20 @@ class AssetAuditTests(unittest.TestCase):
         self.assertEqual(rows[ART]["textureReview"]["group"], rows[LEAF]["textureReview"]["group"])
         self.assertEqual(rows[ART]["sceneIndices"], [0])
         self.assertEqual(report["player"]["bytes"], summary["playerBytes"])
+        seed = self.texture_cli("plan", "--audit", str(page.parent / "audit.json"), "--template", "--scene", "Start")
+        self.assertEqual([r["path"] for r in seed["rows"]], [ART])
+        seed["rows"][0].update(coverage="Both orientations", complete=True, uses=[
+            dict(kind="draw", state="open", proof="Control", box=[32, 16], fit="cover", zoom=1)])
+        self.write("bounds.json", seed)
+        checked = json.loads(review("--bounds", "bounds.json", "--probe", "probe.json").stdout)
+        checked_file = Path(checked["index"]).parent / "audit.json"
+        details = audit.unique(audit.read(checked_file)["rows"])[ART]["textureReview"]
+        self.assertEqual(details["budget"]["target"], [32, 16])
+        self.assertNotIn("Both orientations", checked_file.with_name("index.html").read_text())
+        comparison = self.texture_cli("compare", "--scene", "Start", "--before", str(page.parent / "audit.json"),
+                                      "--audit", str(checked_file))
+        self.assertEqual(comparison["changes"], [])
+        self.assertEqual(comparison["sourceBytesSaved"], 0)
         # Shared images belong once in each referencing scene. Unassigned images stay off the page.
         other = "Assets/Other.unity"
         multi = dict(self.inventory, addressableScenes=[other], sceneGuids=[self.guid[SCENE], "a" * 32],

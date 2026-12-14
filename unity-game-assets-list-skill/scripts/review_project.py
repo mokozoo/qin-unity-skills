@@ -15,6 +15,7 @@ import time
 from uuid import uuid4
 
 from audit_assets import audit, exact_path, git, read, save
+from texture_budget import attach
 from texture_review import analyze
 from hidden_process import hidden_process_options
 from player_gallery import project_view, write_review
@@ -265,6 +266,8 @@ def review_player(args, report, local=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True, help="Root containing Assets, Packages and ProjectSettings")
+    parser.add_argument("--probe", type=Path, help="Native texture probes from these same Unity inputs and target")
+    parser.add_argument("--bounds", type=Path, help="Compute texture budgets from current consumer measurements")
     parser.add_argument("--usage", type=Path, help="Snapshot-bound game review of peak display and zoom")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--local", action="store_true", help="Capture fresh scenes and Addressables from the local Unity project")
@@ -281,7 +284,7 @@ def main(argv=None):
     parser.add_argument("--keep", action="store_true", help="Keep the offline snapshot after serving")
     parser.set_defaults(inventory=None, probe=None, spec=None, path=None, scene_id=None, routes=None)
     args = parser.parse_args(argv)
-    args.quick = not args.local
+    args.quick = not (args.local or args.probe)
     if min(args.max_bytes, args.edge) <= 0:
         parser.error("Use positive byte and pixel thresholds.")
     try:
@@ -297,9 +300,14 @@ def main(argv=None):
         with review_directory(project, args.task_id, keep) as output:
             os.environ.update(TMP=str(output.parent), TEMP=str(output.parent), TMPDIR=str(output.parent))
             report = audit(args)
+            probe_target = report["target"]
             player, state = review_player(args, report, local)
+            if probe_target and player and probe_target != player["target"]:
+                raise ValueError("Probe and Player inventory targets differ")
             report["playerStatus"] = state
             findings = analyze(report, read(args.usage), graph_ready=not args.quick)
+            if args.bounds:
+                attach(report, read(args.bounds))
             args.out = output
             summary = save(args, report)
             index = output / FILES[0]

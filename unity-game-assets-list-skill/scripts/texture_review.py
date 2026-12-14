@@ -92,6 +92,12 @@ def analyze(report, evidence=None, *, graph_ready=False):
             review.update(reviewed(notes[path]))
             if review["action"] == "resized" and (review["editor"] or review["before"][2] <= row["bytes"]):
                 raise ValueError(f"Expected a smaller runtime source for {path}")
+            if review["action"] == "resized":
+                native = review["native"]
+                probe = row.get("unity", {})
+                if (any(n < need for n, need in zip(native, review["peak"]))
+                        or (probe.get("width") and native != [probe["width"], probe["height"]])):
+                    raise ValueError(f"Native import does not cover the stated peak for {path}")
 
     extra = 0
     for dimensions, bucket in buckets.items():
@@ -113,6 +119,8 @@ def analyze(report, evidence=None, *, graph_ready=False):
         extra += sum(row["bytes"] for row in rows) - sum(next(r["bytes"] for r in rows if r["sha256"] == value) for value in hashes)
         for row in rows:
             row["textureReview"].update(group=index, match="bytes" if len(hashes) == 1 else "pixels")
-    report["coverageGaps"] = ["Text references and literal hints do not prove runtime use or build inclusion."]
+    gap = "Text references and literal hints do not prove runtime use or build inclusion."
+    if gap not in report.setdefault("coverageGaps", []):
+        report["coverageGaps"].append(gap)
     report["textureSummary"] = dict(groups=len(duplicates), repeatedBytes=extra, reviewed=len(notes))
     return report["textureSummary"]

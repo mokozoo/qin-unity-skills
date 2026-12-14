@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Open asset review mode for a Unity game in a local website. Find duplicate images and near-4K textures. Audit source sizes, peak zoom and verified replacements. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
+description: Open asset review mode for a Unity game in a local website. Find duplicate images and near-4K textures. Measure peak zoom, size flipbook cells, optimize PNGs and verify the source savings. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
 ---
 
 # Game Assets List
@@ -26,6 +26,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 ## Choose an operation
 
 - [Open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Capture current scene inputs directly and keep the review in that game’s Cache.
+- [Measure and optimize textures](references/texture-optimization.md) across scenes, including zoom, cover crops, UVs, render targets, fallbacks, obsolete UI and flipbooks.
 - [Audit each asset and explain its disk size](references/asset-audit.md#check-sizes-without-launching-unity) for an entire project, a scene or selected files. Start read-only.
 - [Open selected assets in Unity](references/asset-audit.md#open-selected-assets-in-unity) to inspect imported previews, UI, Sprite and material bindings and a camera frame without a Player build.
 - [Resolve dynamic game IDs](references/asset-audit.md#resolve-game-ids) before [removing obsolete assets or excluding test content](references/asset-audit.md#remove-or-disconnect-one-asset). Preserve possible runtime and authoring use, including skills and shared shaders.
@@ -40,7 +41,9 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Review and optimize textures
 
-Use [the image review](references/asset-audit.md#review-duplicate-and-oversized-images) for matching art, high resolution, zoom or replacement. Start read-only. When the user requests fixes, trace the largest actual use, replace verified derivatives and redirect confirmed duplicates through their game owner. Reopen the updated report with fresh evidence.
+Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) to account for each path and compute bounds from the game's evidence. Never infer use from a dependency or retirement from an unseen frame.
+
+For authorized fixes, apply eligible reductions, resolve [duplicate and obsolete art](references/asset-audit.md#review-duplicate-and-oversized-images) with the owner, check the native import and replay the affected screens. Compare both inventories by scene and reopen the current page when requested. Explain unresolved cases individually.
 
 ## Open asset review mode
 

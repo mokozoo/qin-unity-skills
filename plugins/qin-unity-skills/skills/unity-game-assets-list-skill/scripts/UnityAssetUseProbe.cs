@@ -111,7 +111,7 @@ namespace Qin.UnityAssets
             else EditorSceneManager.OpenScene(request.scene, OpenSceneMode.Single);
         }
 
-#if UNITY_INCLUDE_TESTS
+#if UNITY_INCLUDE_TESTS && QIN_ASSET_PLAY_PROBE
         [UnityEngine.TestTools.UnityTest]
         public System.Collections.IEnumerator Capture()
         {

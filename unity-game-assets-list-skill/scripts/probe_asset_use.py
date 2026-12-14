@@ -58,7 +58,10 @@ def capture(args):
             name="Qin.UnityAssets.Probe", includePlatforms=["Editor"], optionalUnityReferences=["TestAssemblies"],
             defineConstraints=["UNITY_INCLUDE_TESTS"])), encoding="utf-8")
     probe = "UnityAssetUseProbe.cs"
-    (editor / probe).write_bytes(Path(__file__).with_name(probe).read_bytes())
+    # Some Unity versions define UNITY_INCLUDE_TESTS in ordinary Editor assemblies
+    # even when this project has no test framework package.
+    prefix = b"#define QIN_ASSET_PLAY_PROBE\n" if scene else b""
+    (editor / probe).write_bytes(prefix + Path(__file__).with_name(probe).read_bytes())
     if before != player_assets.source_fingerprint(project, direct=True):
         raise ValueError("Project inputs changed during staging.")
     request = work / "request.json"

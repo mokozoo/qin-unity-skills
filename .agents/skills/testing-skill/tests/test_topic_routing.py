@@ -36,9 +36,15 @@ class InstalledRoutingTests(unittest.TestCase):
                               ("remove-or-disconnect-one-asset", "--apply")):
             self.assertIn(guide + anchor, menu)
             self.assertIn(token, read_topic("game-assets-list", guide + anchor))
+        workflow = "references/texture-optimization.md"
+        self.assertIn(workflow, menu)
+        optimization = read_topic("game-assets-list", "#review-and-optimize-textures")
+        self.assertIn(workflow, optimization)
+        self.assertIn("optimize_textures.py", read_topic("game-assets-list", workflow + "#replace-verified-art"))
         self.assertIn(guide, run_reader("assets").stdout)
         self.assertIn("--local", read_topic("game-assets-list", guide + "open-asset-review-mode"))
-        for name in ("review_project.py", "live_gallery.py", "audit_assets.py", "asset_routes.py", "probe_asset_use.py", "UnityAssetUseProbe.cs"):
+        for name in ("review_project.py", "live_gallery.py", "audit_assets.py", "optimize_textures.py",
+                     "texture_review.py", "texture_budget.py", "asset_routes.py", "probe_asset_use.py", "UnityAssetUseProbe.cs"):
             path = Path("unity-game-assets-list-skill/scripts") / name
             self.assertEqual((PACK / path).read_bytes(), (PROJECT / path).read_bytes())
 
