@@ -1,6 +1,6 @@
 # qin-unity-skills
 
-For Unity UI Toolkit screen adaptation, use the [web guide](https://qinbatista.github.io/qin-unity-skills/), [blank per-screen record](unity-ui-skill/references/screen-adaptation-record.md) and [Gold Panner casebook](unity-ui-skill/references/gold-panner.md). The casebook follows a portrait game through both Duo cover rotations, an unfolded window, a separating hinge and a return to the original page.
+For Unity UI Toolkit screen adaptation, use the [web guide](https://qinbatista.github.io/qin-unity-skills/), [blank per-screen record](unity-ui-skill/references/screen-adaptation-record.md) and [Gold Panner casebook](unity-ui-skill/references/gold-panner.md). Start with the [running host](unity-ui-skill/references/adaptation-guide.md#identify-the-running-host). The casebook compares clear desktop and tablet windows, mobile browser insets, both Duo cover rotations and the unfolded display.
 
 One [Unity task menu](unity-code-skill/references/global-skill-routing.md#choose-by-task) routes to the Skills in this pack. Start there or invoke `$unity-code-skill` for mixed or unfamiliar Unity work. A known domain can start at its own Skill. Each operation links to its rules and verification. The [section reader](unity-code-skill/references/global-skill-routing.md#read-one-section) can return just those headings. Add the [Codex Skill pack](https://github.com/qinbatista/qin-codex-skills) for general task execution and verification.
 

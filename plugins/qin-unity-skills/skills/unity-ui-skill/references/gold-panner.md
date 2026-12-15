@@ -1,8 +1,16 @@
-# Gold Panner on iPhone Duo
+# Gold Panner window layouts
 
 Gold Panner (GoldRush) was designed for upright play. Its Camp and River use the same account header but have different content, bottom controls and input. Turning the outer display exposed two independent problems. The app had to receive an allowed landscape window, and the mounted UI had to compose itself inside the space that window actually provided.
 
 Gold Panner first runs its full-window Unity replay locally. The Mac then runs the iOS checks on the paired iPhone Duo. Android UI checks use a task-owned virtual device. The game retains the test evidence and deletes the guest and its writable data after verification.
+
+## Clear window and mobile window
+
+Camp and River use the same viewport source. In ordinary Editor Play and on a PC, console or desktop browser, the header starts at the game window’s top edge. The merchant preview uses its whole panel. A mobile build target in the Editor does not enable a phone preview.
+
+In a clear 1920 × 1080 window, fit stamina, coins and cash between the avatar and Settings or Return. Keep the middle coin centered. For a tablet, try compact corner targets before moving the counters down. In a narrow clear portrait the counters can still need a second line for legibility. The upper corners retain their normal margins. A fullscreen iPad with no upper obstruction uses the same clear top.
+
+For the mobile web regression, keep that window size and supply an 80-pixel upper edge and a 40-pixel lower edge. Check the first visible controls and the footer separately. Return to a clear desktop at the same size. All five header targets must recover their original positions and actions. This replay checks the layout. Verify browser classification and canvas projection in a running web host separately.
 
 ## Portrait game in a landscape window
 
@@ -13,7 +21,7 @@ For a future portrait game that **requires** landscape on the cover display, dec
 | Observed window | What to lay out | What to replay |
 | --- | --- | --- |
 | Ordinary phone or unidentified display | Keep the game's declared orientation policy. Use current window geometry and ordinary safe bounds. | Compare a clear phone window with a Duo-sized ordinary window. Dimensions alone cannot establish cover identity. |
-| Outer upright, when allowed | The upper-right lens and its active reservation bound the corner controls. Fit the three resource bars on the corner centerline, as close to the pane midpoint as the clear interval allows. | Compare a clear window, the side lens with Settings to its left and a genuinely overlapping expanded reservation at the same size. Resize below the compact minimum and restore. |
+| Outer upright, when allowed | The upper-right lens and its active reservation bound the corner controls. Keep the resource group centered in its own usable row below the Duo corner actions. | Compare a clear window, the side lens with Settings to its left and a genuinely overlapping expanded reservation at the same size. Resize below the compact minimum and restore. |
 | Outer, turned counterclockwise from upright | The aperture lands at the upper left. Reserve the space at that end of the header. | Tap the leading control, inspect the middle frame and compare with the clear turn. |
 | Outer, turned clockwise from upright | The aperture lands at the lower right. Restore clear top anchors and clear the affected footer artwork and hits. | Tap the last bottom control and return to the first turn. Measure top and bottom clearance independently. |
 | Inner, upright or landscape | Discard the cover aperture when the active display changes. Read the inner window's origin, safe bounds and current reservations. | Cold-launch already unfolded and finish the entire inner batch. Compare the mounted page and native hit across the single fold into the outer batch. |
@@ -25,7 +33,7 @@ Allow a portrait-first screen to use a landscape composition as soon as its **us
 
 ### Header and glass
 
-- **The coin bar looked off-center after rotation.** Centering the containing row in an asymmetric safe rectangle moved the painted middle coin frame. Gold Panner prefers the pane midpoint. Both Duo panes and unidentified windows with an asymmetric safe edge use the nearest clear center on the top line when the compact row cannot fit at the pane midpoint. Place stamina, the centered star coin and paid cash on the corner controls’ first line. An upper-right aperture can leave room for all three beside the shifted Settings or Return action. Try readable compact spacing before dropping the group. Only a measured collision or lack of space at the registered minimum admits a second line. Measure the painted middle frame in Camp and River and pick all three resource actions and both corner controls. [Matched header regressions](adaptation-guide.md#fit-the-top-resource-row). The 1398 × 2034 right-inset replay keeps all five targets operable inside the reported drawable area. Revisions `dea8449a`, `a5ebb90a`, `344919b0`.
+- **The coin bar looked off-center after rotation.** For the current shared HUD, measure the painted middle frame against the active resource pane in Camp and River. Confirmed Duo and book layouts retain their own lower row. A clear ordinary window uses the [first-line fit](adaptation-guide.md#fit-the-top-resource-row) when the centered controls meet their minimum sizes. Pick all three resource actions and both corners after each change.
 - **An avatar fit the rectangular inset but touched the rounded split corner.** The icon, press artwork and hit target have different envelopes. Intersect the current pane with the exposed glass limits, count existing safe clearance once, and reserve the divider-facing margin separately. Replay left and right split origins at the same size and pick the neighboring resource. Revision `1e1c5e24`. [Rounded corners](screen-adaptation.md#clear-rounded-window-corners)
 - **The inner header inherited an outer camera gap.** The inactive panel's cutout survived transfer. Bind the reservation to the display and window that produced it, then reread on transfer even at equal dimensions. Compare an automated warm outer-to-inner replay with a clean inner baseline and an ordinary window of the same size. Cover the physical inner cold launch in the inner batch. Revisions `3aa4fb56`, `03951dce`.
 
@@ -61,6 +69,7 @@ This is the [screen record](screen-adaptation-record.md) filled for the embedded
 
 ### Window policy
 
+- **Host** — Ordinary desktop windows use the whole rendering area. Native and web phones and tablets use current, window-local reservations. Only the mobile test injects a Duo pose.
 - **Orientation** — Upright phone by default. Confirmed Duo panels permit upright and both landscape turns at the reviewed revision.
 - **Reference and scale** — The game declares 2160 × 3840 portrait and 3840 × 2160 landscape. Preserve source-art proportions under the panel's uniform fit.
 - **Current geometry** — Use the app window for scenery, the selected Camp pane for controls and the settled painted HUD and dock for content limits. Record the active aperture or separating hinge in panel units.

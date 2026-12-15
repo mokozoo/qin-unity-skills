@@ -2,6 +2,16 @@
 
 Start with the [shared configuration](../assets/screen-layouts.json) and its [Unity reader](../assets/ScreenLayoutPolicy.cs). Give each screen one geometry owner and bind its mounted Toolkit groups to the selected composition. Keep these inputs as a pair under the receiving project's UI owner. Import the JSON as a TextAsset, bind it once and call `ScreenLayoutPolicy.Read`. Declare each group's bounds, overflow and checks in its [screen record](screen-adaptation-record.md).
 
+## Resolve the host and current window
+
+Keep a single host decision upstream of the five compositions. [Host table](adaptation-guide.md#identify-the-running-host) · [Unity viewport reader](../assets/ScreenViewport.cs)
+
+1. Use the receiving game's geometry owner. For the portable version, copy `ScreenViewport.cs` alongside the reader. For WebGL include [ScreenViewport.jslib](../assets/ScreenViewport.jslib) under `Assets/Plugins` with WebGL import enabled. For iOS include [ScreenViewport.mm](../assets/ScreenViewport.mm) under `Assets/Plugins/iOS` and link UIKit and CoreGraphics. Keep the matching native exports with each target.
+2. Read `ScreenViewport.SafeArea` and `ScreenViewport.Cutouts` in Player pixels. On a non-mobile host use the entire viewport, an empty cutout set, `DuoDisplay.Other` and no hardware regions. Skip native display probes. Ignore the selected Editor build target, device preview settings, DPI, screen ratio and touch support as platform selectors. An offscreen render target starts with its own full bounds. Only a dedicated test may replace that input with explicit geometry.
+3. On a native mobile host, read the current system limits. The iOS bridge can reclaim a top inset on a confirmed fullscreen iPad with the status bar hidden, no cutout and no reported upper occlusion. Preserve left, right and bottom independently. Keep real constraints on windowed tablets. An empty cutout array alone cannot clear an unknown phone inset.
+4. On the web, use the browser adapter with a borderless, unpadded canvas. For edge-to-edge presentation include `viewport-fit=cover` in the existing viewport meta tag. The bridge reads [CSS safe area insets](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env) and the displayed canvas rectangle. A canvas already inside the safe area receives zero extra padding. Convert the remaining fractions with the actual render width and height. The page owns letterboxing, browser chrome and any outer iframe padding. If the browser exposes no mobile signals or no insets, add no speculative notch. Record the missing evidence.
+5. Re-read on rotation, canvas resize, focus recovery, display transfer and inset-only changes. Invalidate the geometry cache when its host or source changes. Reset the root padding, local offsets, camera decoration and hit regions together. Keep the same mounted controls, selection and scroll position. Verify the first settled frame after returning from the mobile test.
+
 ## Choose a composition
 
 Select from the current app window or usable pane. The supplied breakpoints are editable design defaults. Device density, brand, model, marketing size and the orientation sensor are unnecessary for selection. Read the first inclusive aspect limit in the configuration, with the final entry covering the rest. A square window uses the wide-portrait composition.
@@ -38,7 +48,7 @@ Use this one upright aperture for both landscape turns. In top-left coordinates,
 
 Enable `duoInnerHeader` with `single-row-in-safe-area` and resolve it through `UsesDuoInnerSingleRow`. Start both inner orientations from the current pane's safe top. Fit the full row with its designated resource artwork on the declared anchor. Clear the previous display's camera marker, camera lane and camera-derived offsets as soon as the inner display becomes active, even if the window size stays the same. Use the inner camera's reserved region only when the platform reports it active. In production, the outer hardware supplies its own visible lens. Keep the black circle in the confirmed outer-display preview fixture. [Apple reserved regions](https://developer.apple.com/documentation/uikit/uiview/reservedregion)
 
-Get Unity pixel rectangles from the active rendering surface. Convert `Screen.safeArea` and `Screen.cutouts` from bottom-left to top-left exactly once. Keep platform regions already in top-left coordinates in that convention. Read window-local native reservations for dynamic overlays or folds when Unity supplies only a rectangle. Android exposes cutout bounds and separating fold state independently. [Unity safe area](https://docs.unity3d.com/ScriptReference/Screen-safeArea.html) · [Android cutouts](https://developer.android.com/develop/ui/views/layout/display-cutout) · [Android folding features](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware)
+Use the [host-filtered rectangles](#resolve-the-host-and-current-window) from the active rendering surface. Convert the safe rectangle and cutouts from bottom-left to top-left exactly once. Keep platform regions already in top-left coordinates in that convention. Read window-local native reservations for dynamic overlays or folds when Unity supplies only a rectangle. Android exposes cutout bounds and separating fold state independently. [Unity safe area](https://docs.unity3d.com/ScriptReference/Screen-safeArea.html) · [Android cutouts](https://developer.android.com/develop/ui/views/layout/display-cutout) · [Android folding features](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware)
 
 ## Bind the result
 
@@ -80,6 +90,8 @@ Supply an empty aperture on all other hardware and windows. Compute bounds in on
 Replay the five compositions and relevant overlays through the real screen. Capture a full-resolution reference and a smaller same-aspect case. Measure background coverage and each group's visible and hit bounds. Exercise enabled actions, their destinations and returns. Compare adjacent controls, footer actions and world-space content within the active pane. Check the [language matrix](layout-and-input.md#verify-each-locale). Label the evidence with its active window, display identity, orientation and geometry source.
 
 ### Screen adaptation regression
+
+Start in ordinary Editor Play before injecting any profile. Confirm zero mobile insets and no camera marker. At the same resolution replay desktop → mobile web with a reported top edge → desktop. Check that all anchors, painted edges and picks return. Include a touch PC, a desktop-style iPad browser, a clear tablet in both orientations, a bottom-only inset and a canvas whose page already clears the top. Test phone notches, side apertures and Duo poses only for the applicable mobile targets.
 
 Run the receiving game's existing layout replay from its actual entry. Include a clear window, both sides of the affected aspect breakpoint and the relevant centered or corner regions. Compare a before → changed → restored sequence in the same live state. Check the original artwork proportions, readable text, painted and interactive bounds, and button destinations after each transition.
 
@@ -124,7 +136,7 @@ Capture full scenes in addition to header crops. Include the tablet and inner-fo
 
 ### Present portrait and landscape together
 
-For a whole-game adaptation review, use the results of both orientation passes to deliver one image. Put portrait and landscape side by side. Give clear phones, phones with obstructions, clear tablets, and each supported foldable display or pose their own comparable rows. Include both landscape obstruction edges when applicable. Add compact windows and separating folds when they affect the game.
+For a mobile whole-game adaptation review, use the results of both orientation passes to deliver one image. Keep desktop and console reviews free of simulated phone overlays. Put portrait and landscape side by side. Give clear phones, phones with obstructions, clear tablets, and each supported foldable display or pose their own comparable rows. Include both landscape obstruction edges when applicable. Add compact windows and separating folds when they affect the game.
 
 In each case show the game at the tested window size and state what happens to the header, primary content and footer. Label any detail crop or geometry diagram. Show full frames for the main compositions and keep viewport dimensions, overlay markings and the runtime scope on the sheet.
 

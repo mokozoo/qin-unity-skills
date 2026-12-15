@@ -236,13 +236,36 @@
     },
     {
       "id": "unity-ui",
-      "summary": "Unity UI Toolkit per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
+      "summary": "Unity UI Toolkit desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
       "document": "skills/ai-index/modules/unity-ui.md",
       "sources": [
         "unity-ui-skill",
         "unity-iphone-duo-skill"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "code_targets": [
+        {
+          "id": "window-geometry",
+          "file": "unity-ui-skill/assets/ScreenViewport.cs",
+          "symbol": "ScreenViewport.SafeArea",
+          "anchor": "public static Rect SafeArea",
+          "summary": "Return the clear desktop window or the active mobile safe rectangle in bottom-left Player pixels."
+        },
+        {
+          "id": "browser-host",
+          "file": "unity-ui-skill/assets/ScreenViewport.jslib",
+          "symbol": "QinMobileBrowser",
+          "anchor": "QinMobileBrowser: function () {",
+          "summary": "Classify browser devices separately from size and project only the remaining CSS safe insets onto the canvas."
+        },
+        {
+          "id": "clear-ipad-top",
+          "file": "unity-ui-skill/assets/ScreenViewport.mm",
+          "symbol": "QinClearPadTop",
+          "anchor": "extern \"C\" int QinClearPadTop()",
+          "summary": "Confirm fullscreen tablet geometry and a hidden status bar before releasing top padding."
+        }
+      ]
     },
     {
       "id": "unity-animation",

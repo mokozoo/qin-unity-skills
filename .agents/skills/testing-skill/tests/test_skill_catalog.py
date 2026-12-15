@@ -223,7 +223,9 @@ class PublicSkillCatalogTests(unittest.TestCase):
     def test_screen_profiles_and_reader_ship_together(self):
         source = PROJECT / "unity-ui-skill"
         published = PROJECT / "plugins/qin-unity-skills/skills/unity-ui-skill"
-        for path in ("SKILL.md", "assets/screen-layouts.json", "assets/ScreenLayoutPolicy.cs", "assets/camera-aperture.svg", "references/screen-profiles.md"):
+        for path in ("SKILL.md", "assets/screen-layouts.json", "assets/ScreenLayoutPolicy.cs",
+                     "assets/ScreenViewport.cs", "assets/ScreenViewport.jslib", "assets/ScreenViewport.mm",
+                     "assets/camera-aperture.svg", "references/screen-profiles.md"):
             with self.subTest(path=path):
                 self.assertEqual((source / path).read_bytes(), (published / path).read_bytes())
         policy = json.loads((source / "assets/screen-layouts.json").read_text(encoding="utf-8"))

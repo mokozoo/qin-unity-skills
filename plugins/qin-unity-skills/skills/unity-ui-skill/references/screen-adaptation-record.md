@@ -11,6 +11,7 @@ Copy this record into the receiving game's UI documentation for one mounted surf
 
 ## Window policy
 
+- **Host** — [mobile or non-mobile, observed runtime and browser signals, normal view or explicit geometry replay, source of active reservations and clear top baseline]
 - **Orientation** — [ordinary launch policy, supported rotations, display-specific override and exit condition]
 - **Reference and scale** — [portrait and landscape reference sizes, logical-to-pixel mapping, effective PanelSettings scale owner]
 - **Current geometry** — [window, display ID, orientation, pane, safe rectangle, cutouts, separating hinge, source and coordinate units]
@@ -34,7 +35,7 @@ Use “None observed” when the base layout meets the declared limits in every 
 
 ## Acceptance
 
-- **Cases** — [profile × state × installed locale IDs, smallest pane, breakpoint neighbors, expanded data and overflow]
-- **Live sequence** — [entry → rotate/fold/resize with the page open → interact → restore → return]
+- **Cases** — [host × profile × state × installed locale IDs, smallest pane, breakpoint neighbors, expanded data and overflow]
+- **Live sequence** — [clear entry → same-size obstruction and restoration when applicable → rotate/fold/resize with the page open → interact → restore → return]
 - **Pass conditions** — [measurable painted gaps, readable glyph bounds, hit size, picked element, action result, retained state]
 - **Evidence** — [build/source revision, runtime and input source, window and raster sizes, geometry units, frame/measurement/receipt IDs, result and missing cases]

@@ -8,6 +8,21 @@ Open the page through its production route. Identify its UIDocument or PanelRend
 
 Put the region structure and reading order in UXML. Use USS classes for the approved arrangements and visual states. Let one C# owner read current window geometry and apply classes or local offsets to the mounted elements. Keep focus, scroll position, selected item and action bindings with that instance. The game-wide profile and geometry reader feed every screen record. [Screen profiles and binding](screen-profiles.md#bind-the-result)
 
+## Identify the running host
+
+Decide which platform owns the window before measuring layout. The same 9:16 rectangle can be a desktop Game view, a resizable browser or a phone. Window shape chooses the composition. Only the running host can report a physical obstruction.
+
+| Host | Top edge and other boundaries | Check |
+| --- | --- | --- |
+| Non-mobile — Unity Editor, UI Builder, PC, console, desktop WebGL | Use the whole game viewport. Clear mobile padding, masks, cutouts, hinge and camera overrides on every edge. Keep ordinary artwork margins. | Select a mobile build target and resize the Game view to phone proportions. The header stays at its clear anchor with no mobile preview. |
+| Mobile — iOS, iPadOS, Android, phones and tablets running WebGL | Start with the current app window or canvas. Protect the controls affected by actual system edges, a cutout or a separating fold. Keep scenery full bleed. | Compare clear and obstructed windows at identical dimensions, then remove the obstruction without closing the page. |
+| Clear iPad or phone | Start at the top of the drawable viewport. Preserve a genuine system bar, bottom gesture edge or local reservation independently. | Compare both tablet orientations with a clear desktop of the same size. A bottom inset alone must leave the header unchanged. |
+| Confirmed iPhone Duo | Read the current panel and window. Discard the previous panel’s camera region on transfer. | Replay the outer aperture in each turn, the inner panel and a return at unchanged dimensions. |
+
+For WebGL, identify the browser host at runtime. Check mobile platform hints, Android and iOS identifiers and the desktop-style iPad browser. A touch laptop and a narrow desktop window remain desktop cases. Subtract any space the web page already provides around the canvas before converting the remaining CSS insets to Player pixels. [Viewport adapters](screen-profiles.md#resolve-the-host-and-current-window)
+
+Use a separate, explicitly selected replay for mobile geometry. Clear its inputs on exit. Reopen the ordinary Game view and compare it with a clean launch. A full viewport means the game uses its available content area. Leave OS fullscreen and browser window controls to their owners.
+
 ## Keep the declared menu shell mounted
 
 When the receiving game declares a shared header and navigation bar across its menu, list the routes that inherit them. Include child pages, payment, recovery, confirmation and error views. Record any gameplay scene with its own HUD and input owner. Let the shell own the actual header and navigation instances, their order, anchors, painted backing and actions. Change the content host when a page opens. A resize preserves the same page, control instances and authored composition. Use the remaining body space for a list, scroll view or dialog.
@@ -31,7 +46,7 @@ For an ordinary window, use the current app viewport. A separating hinge divides
 
 ## Apply the scale and reservations once
 
-1. Choose the authored composition for the usable shape. In linked projects the portrait reference is 2160 × 3840 and the landscape reference is 3840 × 2160. Record any logical projection used by that screen. At 1080 × 1920 the portrait pixel multiplier is 0.5.
+1. [Identify the running host](#identify-the-running-host), then choose the authored composition for the usable shape. In linked projects the portrait reference is 2160 × 3840 and the landscape reference is 3840 × 2160. Record any logical projection used by that screen. At 1080 × 1920 the portrait pixel multiplier is 0.5.
 2. Use the uniform fit `min(viewportWidth / referenceWidth, viewportHeight / referenceHeight)` for reference-pixel dimensions, margins and offsets. If PanelSettings already supplies that projection, set the corresponding logical values once. Measure the usable pane to decide how the groups reflow. Icons, circular subjects and hit regions keep their proportions. [Scale and geometry ownership](screen-adaptation.md#scale-and-geometry-ownership)
 3. Read the foreground app window, its origin, scale, safe rectangle, local cutouts and reported fold. Convert into the mounted panel's coordinates once. For a bottom-left Player-pixel rectangle, the top-left edges are `(xMin, H - yMax)` and `(xMax, H - yMin)`. Map both through `RuntimePanelUtils.ScreenToPanel` for a screen-space panel. A child inside an already-inset parent consumes the parent's local rectangle. [Unity safe area](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html) · [Unity screen-to-panel conversion](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/UIElements.RuntimePanelUtils.ScreenToPanel.html)
 4. Observe the mounted host's settled geometry and the platform's display, orientation and reservation changes. A window can move, acquire a hinge or change exposed corners while its dimensions stay constant. Recompute from the authored anchors, clear obsolete inline overrides and unregister subscriptions when the tree detaches. Applying identical geometry twice must produce the same positions. [Unity geometry event](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/UIElements.GeometryChangedEvent.html)
@@ -56,7 +71,7 @@ Use the first readable trial that fits. If the compact group cannot fit anywhere
 | --- | --- |
 | Clear window at a size that accommodates the row | Corners and resources share the first line. Record its Y and the middle artwork's center X. |
 | Same size, top-right aperture, Settings shifted left of it | A clear authored or compact row stays on the first line. Verify all resource artwork, touch bounds and the gap to Settings. |
-| Same size, asymmetric safe inset with no device identity | Keep the inset reserved. If all controls fit between the corner actions, keep their first-line height and move the resource group only as far as necessary. |
+| Same size, mobile host reporting an asymmetric safe inset with no device identity | Keep the inset reserved. If all controls fit between the corner actions, keep their first-line height and move the resource group only as far as necessary. |
 | Same size, expanded or centered reservation leaves no interval for the compact row | The resources descend together. Clear corners retain their first-line positions and the middle artwork retains its center X. |
 | Resize through the compact minimum, then widen and remove the reservation | At the first failing width the full group clears the corners below. Restoring the initial geometry restores the original positions, focus and open page. |
 
