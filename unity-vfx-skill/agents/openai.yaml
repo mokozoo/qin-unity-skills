@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity VFX"
+  short_description: "Build VFX Graph systems, trails and impact events"
+  default_prompt: "Use $unity-vfx-skill to make droplets spawn a short spray at contact and drain on stop."

@@ -14,7 +14,9 @@ For side-view rain over a riverbed, [replay the five-metre cloudburst](unity-eff
 
 For phase-animated material studies, the [2D water, sky and spell catalog](unity-effects-skill/references/flow-sky-2d.md) pairs 24 editable surfaces with an XY prefab, an optional URP Shader Graph and a per-subject graphics replay. Watch the [chaptered film](unity-effects-skill/assets/flow-sky-2d.mp4) or use the [numbered frame index](examples/flow-sky-2d/Subjects.jpg) and [native results](examples/flow-sky-2d/Replay.json).
 
-For particle effects, [design one VFX Graph](unity-effects-skill/references/graph-and-shader.md#design-one-vfx-graph) from its particle budget, forces, contacts and output. [Import five editable examples or watch their three independent creations](examples/particle-graphs/README.md). The rain graph includes falling drops and contact-triggered spray in one component.
+Start a material with [Unity Shader](unity-shader-skill/SKILL.md) and a particle system with [Unity VFX](unity-vfx-skill/SKILL.md). [Unity Effects](unity-effects-skill/SKILL.md) combines them on one gameplay timeline. In a linked project [check the available cases](unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job), use compatible source parts and author the rest from the brief. Both specialists work independently of a catalog in standalone projects.
+
+For particle effects, [design one VFX Graph](unity-vfx-skill/references/particles.md#design-one-vfx-graph) from its particle budget, forces, contacts and output. [Import five editable examples or watch their three independent creations](examples/particle-graphs/README.md). The rain graph includes falling drops and contact-triggered spray in one component.
 
 ## Install the global Skill pack
 
@@ -78,7 +80,9 @@ The [SODataController template](unity-code-skill/references/so-data-controller.m
 | [Unity UI](unity-ui-skill/SKILL.md) | [Resizable buttons and panels](unity-ui-skill/references/artwork-intake.md#resize-buttons-and-panels) · [Screen layout configuration](unity-ui-skill/assets/screen-layouts.json) · [Five responsive layouts](examples/charge-pulse/README.md#responsive-ui-cases) · [Toolkit and Canvas input and localization](examples/charge-pulse/CASEBOOK.md#unity-ui) |
 | [Unity iPhone Duo](unity-iphone-duo-skill/SKILL.md) | [Device sequence](unity-iphone-duo-skill/SKILL.md#run-the-device-sequence) · [Regression cases and lesson recording](unity-iphone-duo-skill/references/regression-and-lessons.md) |
 | [Unity Animation](unity-animation-skill/SKILL.md) | [Clips, transitions, Blend Trees and rigs](examples/charge-pulse/CASEBOOK.md#unity-animation) |
-| [Unity Effects](unity-effects-skill/SKILL.md) | [Particles, shaders, Graph bindings and replay](examples/charge-pulse/CASEBOOK.md#unity-effects) |
+| [Unity Shader](unity-shader-skill/SKILL.md) | [Sprite Lit Tint](examples/sprite-lit-tint/) · [Keep an emissive line](unity-shader-skill/references/materials.md#fade-the-body-and-keep-the-line) · [Contact reveal](unity-shader-skill/references/materials.md#reveal-a-surface-from-a-contact) |
+| [Unity VFX](unity-vfx-skill/SKILL.md) | [Five particle graphs](examples/particle-graphs/README.md) · [Contact events](unity-vfx-skill/references/particles.md#emit-once-at-contact) · [Depth bands](unity-vfx-skill/references/particles.md#derive-depth-bands-for-rain) |
+| [Unity Effects](unity-effects-skill/SKILL.md) | [Complete effect and replay](examples/charge-pulse/CASEBOOK.md#unity-effects) · [Case ownership](unity-effects-skill/references/effect-cases.md#extend-the-right-casebook) |
 | [Unity Performance](unity-performance-skill/SKILL.md) | [C# hot paths, pooling and asset lifetimes](unity-performance-skill/references/runtime-code.md) · [Simulation, physics and visual effects in 2D](unity-performance-skill/references/simulation-and-effects.md) · [Before-and-after measurement](unity-performance-skill/references/measure-and-verify.md) |
 | [Unity Testing](unity-testing-skill/SKILL.md) | [Native tests and evidence checks](examples/charge-pulse/CASEBOOK.md#unity-testing-and-repository-skills) · [Run the cases](examples/charge-pulse/CASEBOOK.md#run-the-cases) |
 | [Unity Tech Explain](unity-tech-explain-skill/SKILL.md) | [ScriptableObject storage from reward to restart](unity-tech-explain-skill/references/scriptableobject-storage.md) |

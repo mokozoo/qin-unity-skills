@@ -415,6 +415,44 @@ class InstalledRoutingTests(unittest.TestCase):
         lines = ["# Guide", "## C# checks", "````text", "## Example", "```", "## Still fenced", "````", "### C# checks", "~~~", "## Other example", "~~~"]
         self.assertEqual([heading.anchor for heading in markdown_headings(lines)], ["guide", "c-checks", "c-checks-1"])
 
+    def test_specialist_menus_reach_one_case_decision_and_their_own_native_work(self):
+        hub = read_topic("code", "references/global-skill-routing.md#choose-by-task")
+        selection = read_topic("effects", "references/effect-cases.md#select-a-case-for-each-job")
+        self.assertIn("game-effect --cases --query", selection)
+        self.assertIn("acceptedEffectId", selection)
+        self.assertIn("With no match", selection)
+        self.assertIn("coverage unknown", selection)
+        for domain, procedure, expected, example, native in (
+            ("shader", "materials.md#build-from-the-renderer", "UV ramp",
+             "sprite-lit-graphs.md#generate-the-same-shader-three-times", "create_sprite_lit_tint.py"),
+            ("vfx", "particles.md#build-from-a-gameplay-event", "tApex",
+             "particle-graph-replay.md#create-one-particle-graph", "QinParticleGraphAuthor.Create"),
+        ):
+            with self.subTest(domain=domain):
+                path = f"unity-{domain}-skill/SKILL.md"
+                self.assertIn(f"../../{path})", hub)
+                menu = read_topic(domain, "#choose-an-operation")
+                for suffix, needle in (("effect-cases.md#select-a-case-for-each-job", selection),
+                                       (procedure, expected), (example, native)):
+                    links = [link for link in re.findall(r"\]\(([^)]+)\)", menu) if link.endswith(suffix)]
+                    self.assertTrue(links, suffix)
+                    self.assertIn(needle, read_topic(domain, links[0]))
+                self.assertIn("standalone project", menu)
+                self.assertIn("effect-cases.md#extend-the-right-casebook", menu)
+
+    def test_legacy_effect_headings_lead_to_the_specialist_procedures(self):
+        for page, heading, domain, needle in (
+            ("graph-and-shader", "design-one-vfx-graph", "vfx", "rate × lifetime"),
+            ("graph-and-shader", "translate-the-executing-source", "vfx", "subemission"),
+            ("graph-and-shader", "author-a-3d-mesh-material", "shader", "tangent-space"),
+            ("rendering-and-verification", "share-rendering-calculations", "shader", "Custom Function"),
+        ):
+            with self.subTest(heading=heading):
+                section = read_topic("effects", f"references/{page}.md#{heading}")
+                link, = re.findall(r"\]\(([^)]+)\)", section)
+                self.assertIn(f"/unity-{domain}-skill/references/", link)
+                self.assertIn(needle, read_topic("effects", "references/" + link))
+
     def test_effect_motion_menu_reaches_design_graph_and_native_control(self):
         menu = read_topic("effects", "#choose-an-operation")
         row = next(line for line in menu.splitlines() if "appears frozen" in line)

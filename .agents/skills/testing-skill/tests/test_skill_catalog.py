@@ -321,7 +321,13 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             resolved == entry_path or (entry_path.parent / "references") in resolved.parents
                             for entry_path in entries
                         )
-                        shared_entry = routed_entry or shared_reader or explanation
+                        graphics = {PROJECT / f"unity-{kind}-skill" for kind in ("effects", "shader", "vfx")}
+                        graphics_route = (
+                            package in graphics and resolved.suffix == ".md" and target.partition("#")[2]
+                            and any(resolved == owner / "SKILL.md" or owner / "references" in resolved.parents
+                                    for owner in graphics)
+                        )
+                        shared_entry = routed_entry or shared_reader or explanation or graphics_route
                         explanation_style = document == TECH_EXPLAIN and resolved == PROJECT / "unity-code-skill/references/unity-csharp-rules.md"
                         server_data_ownership = (
                             package == TECH_EXPLAIN.parent and resolved == PROJECT / "unity-code-skill/references/so-data-controller.md"

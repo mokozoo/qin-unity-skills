@@ -16,7 +16,7 @@ Use these phases on one native timeline for the complete linked profile or when 
 | Retracting | Unwind, reverse-draw, shrink, absorb or disperse. | Stop new work at the correct event and retract from the current values. |
 | Recycled | Return to the authored rest state with no effect coverage or stale tail. | Reset and release or return the exact acquisition. |
 
-Resource readiness can precede the cycle. Verify first visible preparation as well as warm playback. On interruption, record which stages were reached. If gameplay must destroy the host immediately, transfer the visible tail with its current state to an effect owner that can finish it. Exercise normal completion, early and late cancellation, rebind and pooled reuse.
+For a complete linked effect, preserve all seven stages through natural completion. A local revision keeps the existing owner's timeline. A static material has no stage requirement. Resource readiness can precede the cycle. Verify first visible preparation as well as warm playback. On interruption, record which stages were reached. If gameplay must destroy the host immediately, transfer the visible tail with its current state to an effect owner that can finish it. Exercise normal completion, early and late cancellation, rebind and pooled reuse.
 
 ### Continuous visible envelopes
 
@@ -47,6 +47,8 @@ Give repeated pieces stable individual variation in phase, orientation or respon
 
 ## Progressive formation and layers
 
+For each changing channel, sample the actual output at the endpoints and several interior times. Compare successive changes per second to the intended acceleration, deceleration or periodic response. Unwrap cyclic phases across the seam. Easing opacity alone cannot shape a moving front, UV displacement or particle trajectory. Keep static values, fixed spatial distributions and the authoritative gameplay clock intact. Check formation, active motion and retraction at gameplay scale with the beneficiary visible. Distinguish variants by silhouette, direction and cadence as well as color.
+
 - For lines, use an advancing path, extension from an origin or ordered assembly. Leave the unreached path absent and shape width, emission and accents separately.
 - For rings, use an advancing arc, expanding or contracting radius, or a closing assembly. Define direction, closure and the initial extent. Inspect the first visible frame for a prematurely complete contour.
 - For surfaces or volumes, move the reveal or dissolve front, deform, grow or assemble coverage in the source's actual shape. Coordinate the surface with line and particle progression. Verify a specified surface with its real material and gameplay-scale coverage.
@@ -71,7 +73,7 @@ Export a standalone GIF from the first cause through the last visible response. 
 ## Use an existing effect or reference
 
 1. Identify the exact action in the design or selected editable original. Bind caster, recipient, form and gameplay outcome. Apply the [full motion study](#review-the-full-motion-study) before researching implementation techniques.
-2. Search the game's declared library for each needed mechanism. A trail from a different effect can supply an advancing path or front and back passes. Open the editable Prefab, graph or code, follow its material and dependencies, and try the useful part with the receiving artwork, renderer and scale. Check permissions and compatibility. Where the original lacks a mechanism, read the relevant primary source or article. When editable sources cannot supply it, use the reviewed GIF and retain the reason.
+2. [Select a case for each job](effect-cases.md#select-a-case-for-each-job). A trail from a different effect can supply an advancing path or front and back passes. Build any remaining behavior from the reviewed study.
 3. Count and number the independently visible jobs. For each, name the anchor, cause, motion, end and reference principle. Adapt and preview each in isolation, then omit it from the composition at its strongest beat to see what it contributes. Use the number of jobs that the gesture actually needs.
 4. Align the study and two independent native runs at the same gameplay cause, camera scale and clock. In each run compare the interval to response, the path or spread of the same feature and its decay. Preserve recorded time when checking a lag or reversal. For a revised sustained effect, inspect front and back crossings before, during and after the trigger and check the former attachment region for a surviving silhouette. At each handoff, inspect adjacent frames. Check secondary silhouettes at normal zoom, mirrored origins for directional effects and cleared tails on interruption and reuse.
 5. At the first mismatched frame, inspect each contributing draw. If one is already wrong by itself, fix its path, anchor, material response or lifetime. If the isolated layers read correctly, return to step 3 and revise their roles, timing or depth. Recapture and compare the same complete gesture until it meets the brief.

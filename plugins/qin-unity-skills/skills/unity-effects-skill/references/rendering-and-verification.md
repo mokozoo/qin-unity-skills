@@ -8,11 +8,11 @@ Inspect the actual SpriteRenderer, UI, mesh, fullscreen pass or particle host an
 - For two renders of the same art, preserve the original base draw where required. Match each extra renderer to current Sprite frame, flips, skin/deformation, bones or other anchors, sorting and visibility. Verify actual pass or material-slot behavior in the selected renderer, including transparent ordering and blend accumulation.
 - For an effect surface, [bind the production Shader Graph](graph-and-shader.md#author-the-live-graphs) using the receiving pipeline's supported target. Define vertex, UV and texture inputs, units, ranges and color space. Set alpha, blend, depth, culling, queue and required passes. Budget samples, interpolators, variants, precision, texture residency and overdraw at the intended load.
 - Reuse shared materials where values agree. Bind per-instance values in the existing owner and release any owned material instance at retirement. Keep camera copies and readbacks to the required passes.
-- Give a transparent body and independent emissive line separate coverage where needed. Under straight alpha, normalize premultiplied contributions by safe final coverage in the actual blend contract. Use the line texture's alpha even when transparent pixels carry RGB. Verify visible emission with zero body coverage and the zero-body/zero-emission state with the textures still bound.
+- For a hollow body or glowing outline, [test independent line and body coverage](../../unity-shader-skill/references/materials.md#fade-the-body-and-keep-the-line).
 
 ## Share rendering calculations
 
-When Shader Graph callers share a calculation, reuse a Sub Graph or one guarded HLSL include through Custom Function nodes. Pass inputs explicitly and define the returned opacity, tint and emission contract. Each renderer keeps its own blend, depth and lighting. Verify the installed Graph's function import and compare each caller's RGB and alpha at matching fixed and animated inputs.
+Follow [Unity Shader's shared HLSL and Sub Graph procedure](../../unity-shader-skill/references/materials.md#share-a-calculation-across-passes) and verify each caller on its actual pass.
 
 ## Compare the native effect with the original
 

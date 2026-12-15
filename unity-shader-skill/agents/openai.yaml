@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Shader"
+  short_description: "Build and verify Shader Graph and HLSL materials"
+  default_prompt: "Use $unity-shader-skill to keep a lit sprite outline visible as the body fades."
