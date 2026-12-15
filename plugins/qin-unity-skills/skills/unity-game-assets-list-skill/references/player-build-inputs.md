@@ -25,7 +25,7 @@ python -B "<skill>/scripts/player_gallery.py" --project "<game>" --inventory "<i
 
 For a registered capture, add `--unity-policy "<registered-unity-cli-launcher>"`. Pass `--build-target Android` or `--build-target iOS` only when the registered launcher accepts that option and the project selects that target. Otherwise the scan uses saved settings. For a saved inventory, omit `--project` to read the original snapshot with type icons when the matching project is unavailable. A project fingerprint mismatch stops thumbnail generation. Failed or incomplete scans leave a previous page intact.
 
-The standalone page follows the YoFaAssets toolbar, scene selection and compact asset sections. Keep the project and target, source total, native scene selector and ID in one row. Pass `--project-id <registered-game-id>` to prefix copied GUIDs. **Open** also searches the current selection by path. Only real scenes appear in the scene menu. Use **Open** in this standalone file browser for **All files**, **Shared** and **No scene linked** when applicable. Click a card for its path, measured bytes and inclusion reasons. A green border indicates shared use. Click the source total for the type breakdown and [scene reconciliation](#reconcile-project-and-scene-sizes).
+Qin Unity supplies the toolbar, scene selection and compact asset sections. Keep the project and target, source total, native scene selector and ID in one row. Pass `--project-id <registered-game-id>` to prefix copied GUIDs. **Open** also searches the current selection by path. Only real scenes appear in the scene menu. Use **Open** in this standalone file browser for **All files**, **Shared** and **No scene linked** when applicable. Click a card for its path, measured bytes and inclusion reasons. A green border indicates shared use. Click the source total for the type breakdown and [scene reconciliation](#reconcile-project-and-scene-sizes).
 
 For a fresh scan with one matching Unity v3 Content Directory layout, **Open** → **Textures before compression** ranks local Addressables texture data by source. To recover this view from a saved inventory, supply `--content-work <original-work-directory>` while the isolated capture still exists. The exporter matches the native report, platform, manifest and staged output. It counts each texture once, keeping ambiguous ownership separate. The package dialog lists the physical `content*.archive` total separately. Neither measurement includes the whole app. Keep source sizes in all other views and use the final mobile archive to measure delivery bytes.
 
@@ -81,22 +81,17 @@ Use this receipt as the website and code interface for the current saved project
 
 Run the exporter with the registered Unity CLI and check a real enabled scene, a local Addressable and an excluded case for each supported builder. Verify that the website opens the current-game inventory both with and without an indexed archive. A failed or unsupported Addressables capture records `addressables-incomplete`. Preserve the last complete report when this diagnostic occurs. Use completed build evidence for custom Player callbacks, store delivery splits and archived byte measurements.
 
-YoFaAssets opens the current inventory from its Unity Assets card or game page, including for games with existing releases. It refreshes the inventory when the saved inputs or exporter change. The header shows the full project source size. Cards without a usable thumbnail show an asset type icon. Font cards show their format. Hover or focus a card to read its filename, type, exact bytes and path.
+Use the [project review](asset-audit.md#open-asset-review-mode) to refresh the scene page from saved inputs. A live view checks local files. An offline page describes its saved capture. Type icons identify assets without previews. Hover or focus a card for the filename, type, bytes and path.
 
 The scene menu ranks confirmed scenes by the sum of original bytes in their distinct referenced files, from largest to smallest. Each referencing scene includes a shared file in its own total once. The initial selection follows Unity's recorded scene order and opens the first scene with previewable images, or the first populated scene when previews are unavailable. The viewer displays one section per asset type present in the selected scene. Images come first. Files within a section appear by descending source size, with previewable images ahead of the remaining image files. A green border marks files referenced by multiple scenes. Files with unknown scene membership remain in the receipt and project total with their native inclusion evidence. A runtime lookup by string or another indirect mechanism may require separate evidence to identify its consumers. A legacy receipt supports a scene filter when it names exactly one enabled Player scene and contains no other confirmed staged scene. Entries with scene inclusion evidence belong to that scene.
 
 ## Scene ID lookup
 
-The Unity exporter records `sceneGuids` in the order of `scenes` followed by `addressableScenes`, using the same scene indices as each asset. A YoFaAssets copy includes the registered game ID and the full Unity GUID. A rename changes the path recorded by subsequent inventories while the GUID continues to identify the scene. Legacy inventories can resolve scene GUIDs from the matching saved Unity project paths.
-
-Copy the ID beside the scene size in YoFaAssets. Only the registered YoFaAssets checkout supplies the following command. Run it there to read the saved inventory.
+Copy the ID next to the scene selector. [scene_assets.py](../scripts/scene_assets.py) resolves the GUID against `scenes` followed by `addressableScenes`. A prefix is a display label only. Select the correct game folder explicitly.
 
 ~~~text
-python -B bin/yofa_assets.py scene-id "<game>:<scene GUID>"
+python3 -B "<skill>/scripts/scene_assets.py" "<scene GUID>" --review "<game>/Cache/<temp-run>/review" --project "<game>"
+python3 -B "<skill>/scripts/scene_assets.py" "<scene GUID>" --inventory "<inventory.json>"
 ~~~
 
-For a standalone inventory, run [scene_assets.py](../scripts/scene_assets.py) with `--inventory "<inventory.json>"` and the copied ID or bare Unity GUID. Supply `--project "<Unity project>"` for a legacy inventory whose scene GUIDs must be read from saved `.meta` files. Read the returned `scenePath` in Unity and use `assets` for the exact source paths and byte counts in that saved scene inventory. For example, resolve a bare GUID with the installed Skill directory as `<skill>`.
-
-~~~text
-python -B "<skill>/scripts/scene_assets.py" "<scene GUID>" --inventory "<inventory.json>"
-~~~
+Use the exact review folder printed by the command. The reader compares scene identities and asset rows with the companion audit without running saved scripts. With `--project` it also checks current saved inputs. Omit that option for a historical snapshot. For older raw inventories without GUIDs, provide the project so the reader can check scene metadata. Compare `scenePath`, `count`, `bytes` and the ordered asset paths with the chosen scene. Capture again if inputs changed.

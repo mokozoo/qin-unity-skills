@@ -4,6 +4,8 @@ Use this workflow when asked to reduce a game's artwork, explain why large cards
 
 ## Account for the full request
 
+Qin Unity performs this entire workflow inside the selected game. Use its source files, native probes, scene inventory and game code. A portal link, thumbnail size or source byte count supplies no evidence of actual display size. Distinguish source savings from archive size and runtime texture memory. If dimensions are already justified, test smaller lossless encodings and keep only verified improvements. Do not crop anchors, sliced borders, masks or animation cells without preserving their coordinate contract.
+
 1. Resolve the game, requested scenes and target. Honor existing permission to replace verified assets. Keep reusable rules in the public Skill. Keep specific routes, peak contracts and builders in the game. Use its ignored, allocated Cache run for task input, staging and test outputs. Keep the original revision accessible through the game's source owner.
 2. [Capture the local project](asset-audit.md#open-asset-review-mode) with `--local`. Save the current `audit.json` alongside its `index.html`. Verify the target and scene GUID. A live tab can update while a saved audit stays frozen.
 3. Run the [planner](../scripts/optimize_textures.py) on every requested scene and once without a scene for unassigned sources. Include every image, including already reduced files, smaller cards, cropped near-4K images and sheets below the original threshold. Rank by bytes. Finish the whole set and re-sort after changes. Count unique paths per scene. Attribute the remainder to fonts, animation and other inputs. Keep package, disk, native texture and live memory claims separate.

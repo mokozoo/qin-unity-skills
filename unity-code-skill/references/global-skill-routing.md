@@ -1,6 +1,6 @@
 # Unity Skill routing
 
-Apply project rules first. For a linked game read the registered YoFaAssets task entry, matching workflow and mandatory sources.
+Apply project rules first. Route scene review and texture optimization straight to [Game Assets List](../../unity-game-assets-list-skill/SKILL.md). These operations run independently in the selected Unity project. For other linked workflows read the registered YoFaAssets task entry, matching workflow and mandatory sources.
 
 The Skill library offers adaptable defaults. Use the approach that best solves the task and verify it against the receiving project's requirements. When the shared guidance falls short, [improve it and submit the change](contributing.md#submit-a-skill-change).
 

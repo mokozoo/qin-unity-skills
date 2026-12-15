@@ -315,6 +315,13 @@ class AssetAuditTests(unittest.TestCase):
         captured = subprocess.run(command + ["--inventory", "inventory.json", "--language", "zh"],
                                   check=True, capture_output=True, timeout=30, **options)
         page = Path(json.loads(captured.stdout)["index"])
+        lookup = [sys.executable, "-B", str(SCRIPTS / "scene_assets.py"), self.guid[SCENE],
+                  "--review", str(page.parent), "--project", str(self.project)]
+        scene = json.loads(subprocess.run(lookup, capture_output=True, timeout=20, check=True, **options).stdout)
+        self.assertEqual(scene["scenePath"], SCENE)
+        self.assertEqual(scene["count"], 2)
+        self.assertEqual(scene["bytes"], sum(row["bytes"] for row in self.inventory["assets"]))
+        self.assertIn(b'<meta name="qin-unity-scene-review" content="1">', page.read_bytes())
         page.write_text(page.read_text(encoding="utf-8").replace("</body>", "<script>stale()</script></body>"),
                         encoding="utf-8")
         self.assertIn(b"stale()", page.read_bytes())
@@ -427,7 +434,7 @@ class AssetAuditTests(unittest.TestCase):
     def test_review_binds_all_three_outputs_to_the_game_cache(self):
         (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
         command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project),
-                   "--language", "zh", "--title", "Game </script>", "--edge", "64"]
+                   "--sources-only", "--language", "zh", "--title", "Game </script>", "--edge", "64"]
         # Exercise the standalone install even on a host with a personal Workflow installation.
         options = dict(cwd=self.root, env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)), timeout=30, text=True, capture_output=True, **hidden_process_options())
         denied = subprocess.run(command, **options)
@@ -446,6 +453,7 @@ class AssetAuditTests(unittest.TestCase):
         self.assertNotIn(str(self.project), raw)
         self.assertTrue(view["sceneOnly"])
         self.assertEqual(view["assets"], [])
+        self.assertNotIn('name="qin-unity-scene-review"', raw)
         self.assertEqual(first["previews"], 0)
         self.assertNotIn("audit", view)
         report = audit.read(page.parent / "audit.json")
@@ -464,34 +472,35 @@ class AssetAuditTests(unittest.TestCase):
         self.assertEqual(fresh["count"], first["count"] + 1)
         self.assertEqual(page.read_text(encoding="utf-8"), raw)
 
-    def test_review_resolves_only_the_registered_current_player_gallery(self):
+    def test_review_ignores_neighboring_registries_and_accepts_only_explicit_inventory(self):
         (self.project / ".gitignore").write_text("/Cache/\n")
         (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
         self.refresh()
         for row, kind in zip(self.inventory["assets"], ("SceneAsset", "Texture2D")):
             row.update(type=kind, sceneIndices=[0])
+        # A broken neighboring registry must have no influence, even when its environment is set.
         owner = self.root / "YoFaAssets"
-        (owner / "website/package-size").mkdir(parents=True)
-        registry = "YoFaAssets/website/project-links.json"
-        self.write(registry, {"game-systems-example": {"projectPath": "../Game"}})
-        self.write("YoFaAssets/website/package-size/sources.json", {"inventoryTargets": {"example": "Android"}})
-        receipt = owner / "Cache/remote-yofa-assets-site/player-assets/example/inventory.json"
-        receipt.parent.mkdir(parents=True)
+        (owner / "website").mkdir(parents=True)
+        (owner / "website/project-links.json").write_text("malformed")
+        receipt = self.root / "inventory.json"
         self.write(receipt, self.inventory)
         command = [sys.executable, "-B", str(SCRIPTS / "review_project.py"), "--project", str(self.project)]
 
         def review(*args):
             return subprocess.run(command + list(args), cwd=self.root, timeout=30, text=True, capture_output=True,
-                                  env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)),
-                                  **hidden_process_options())
+                                  env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root),
+                                           YOFA_ASSETS_ROOT=str(owner)), **hidden_process_options())
 
-        result = review()
+        result = review("--inventory", str(receipt))
         self.assertEqual(result.returncode, 0, result.stderr)
         summary = json.loads(result.stdout)
         page = Path(summary["index"])
         text = page.read_text()
         view = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', text)[1])
-        self.assertEqual((view["projectId"], view["target"], view["sceneGuids"]), ("example", "Android", [self.guid[SCENE]]))
+        self.assertEqual((view["projectId"], view["target"], view["sceneGuids"]), (None, "Android", [self.guid[SCENE]]))
+        self.assertIn('<meta name="qin-unity-scene-review" content="1">', text)
+        self.assertEqual(page.parents[2], self.project / "Cache")
+        self.assertFalse((owner / "Cache").exists())
         self.assertEqual(summary["playerBytes"], sum(row["bytes"] for row in self.inventory["assets"]))
         player = audit.unique(view["assets"])
         self.assertTrue(view["sceneOnly"])
@@ -514,7 +523,7 @@ class AssetAuditTests(unittest.TestCase):
         seed["rows"][0].update(coverage="Both orientations", complete=True, uses=[
             dict(kind="draw", state="open", proof="Control", box=[32, 16], fit="cover", zoom=1)])
         self.write("bounds.json", seed)
-        checked = json.loads(review("--bounds", "bounds.json", "--probe", "probe.json").stdout)
+        checked = json.loads(review("--inventory", str(receipt), "--bounds", "bounds.json", "--probe", "probe.json").stdout)
         checked_file = Path(checked["index"]).parent / "audit.json"
         details = audit.unique(audit.read(checked_file)["rows"])[ART]["textureReview"]
         self.assertEqual(details["budget"]["target"], [32, 16])
@@ -532,7 +541,7 @@ class AssetAuditTests(unittest.TestCase):
         evidence = {"schema": "unity-texture-use/1", "sourceInputsFingerprint": report["sourceInputsFingerprint"],
                     "rows": [dict(path=ART, action="preserve", use="Modal", zoom="Full display", proof="Scene inspection")]}
         self.write("usage.json", evidence)
-        shared = json.loads(review("--usage", "usage.json", "--language", "zh").stdout)
+        shared = json.loads(review("--inventory", str(receipt), "--usage", "usage.json", "--language", "zh").stdout)
         html = Path(shared["index"]).read_text(encoding="utf-8")
         gallery = json.loads(re.search(r'id="data">(.*?)</script>', html)[1])
         self.assertEqual(gallery["scenes"] + gallery["addressableScenes"], [SCENE, other])
@@ -549,18 +558,14 @@ class AssetAuditTests(unittest.TestCase):
         self.assertEqual(audit.unique(separate["rows"])[ART]["packedBy"], [])
         self.assertEqual(separate["bytes"], report["bytes"])
         self.assertEqual(isolated["playerBytes"], self.inventory["assets"][0]["bytes"] + 999)
-        self.write(receipt, dict(self.inventory, target="iOS"))
-        self.assertEqual(json.loads(review().stdout)["playerStatus"], "unavailable")
         self.write(receipt, self.inventory)
         (self.project / "Assets/Changed.txt").write_text("new revision")
-        stale = json.loads(review("--yofa-root", str(owner)).stdout)
-        self.assertEqual(stale["playerStatus"], "unavailable")
-        self.assertIsNone(stale["playerBytes"])
-        self.assertEqual(stale["previews"], 0)
-        self.assertNotIn("player", audit.read(Path(stale["output"]) / "audit.json"))
         self.assertEqual(review("--inventory", str(receipt)).returncode, 2)
-        self.write(registry, {"game-systems-example": {"projectPath": "../Other"}})
         self.assertEqual(review("--yofa-root", str(owner)).returncode, 2)
+        source = json.loads(review("--sources-only").stdout)
+        self.assertEqual(source["playerStatus"], "sources-only")
+        self.assertIsNone(source["playerBytes"])
+        self.assertFalse((owner / "Cache").exists())
 
     def test_asset_sizes_reasons_and_quick_scene_scope(self):
         self.run_cli("scan", "--inventory", "inventory.json", "--scene-id", self.guid[SCENE], "--quick", "--out", "fast")

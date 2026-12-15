@@ -40,7 +40,7 @@ Compare the artifact size and SHA-256 with the Publisher result. Inspect a dedic
 
 ## Refresh a gallery
 
-The YoFaAssets embed uses the host workspace palette through `data-workspace-appearance` and its `--glass-*` tokens. Keep the hosted background transparent, align the summary controls with the host toolbar, and verify the embedded report and its narrow layout. Standalone reports retain their own palette and remain usable offline.
+An embedded archive viewer can use the host workspace palette through `data-workspace-appearance` and its `--glass-*` tokens. Keep the hosted background transparent, align the summary controls with the host toolbar, and verify the embedded report and its narrow layout. Standalone reports retain their own palette and remain usable offline.
 
 Run the [standalone renderer](../scripts/gallery.py) against an existing `inventory.json` to update its adjacent webpage and `game-assets.json`. Supply `--display-title` for a localized game name. Standard Python suffices. For an older inventory, rescan the release with its matching project revision and publisher receipt to recover stream offsets, serialized file lengths, source sizes, compiled stylesheet bindings, layer manifests and controller links. Missing measurement evidence stays unitemized.
 
@@ -52,4 +52,4 @@ Check the menu counts against `game-assets.json`. Open a PSD and a frame group, 
 
 ## Embed the verified viewer
 
-YoFaAssets opens the selected game's Unity input receipt with verified `player-assets.html` and `player-assets.js`. It takes the title, source total, target and filters from the viewer and presents them in one toolbar. Mount cards in batches and limit preview reads to the viewport. Direct archive audit URLs identify an exact package digest and use `package_attribution(inventory)` from the verified release. When changing `asset_groups.py` or `payload_sizes.py`, update the corresponding SHA-256 in `VIEW_DEPENDENCIES` and run the archive viewer case.
+Keep the standalone scene review separate from archive inspection. Direct archive URLs identify an exact package digest and use `package_attribution(inventory)` from the verified release. When changing `asset_groups.py` or `payload_sizes.py`, update the corresponding SHA-256 in `VIEW_DEPENDENCIES` and run the archive viewer case.

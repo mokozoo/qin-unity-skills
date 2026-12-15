@@ -1,4 +1,4 @@
-/* The standalone toolbar follows the YoFaAssets host. Cards, sections and dialogs use the shared viewer. */
+/* The standalone toolbar belongs to the Unity Skill. Cards, sections and dialogs use the shared viewer. */
 function folderType(path, mime = "") {
   const ext = path.split(".").pop().toLowerCase();
   if (mime.startsWith("audio/") || /^(mp3|wav|ogg|aiff?|flac|m4a)$/.test(ext)) return "AudioClip";

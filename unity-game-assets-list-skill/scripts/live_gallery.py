@@ -45,33 +45,45 @@ setTimeout(checkFiles, __POLL__);
 """
 
 
+DATA_MARKER = '<script type="application/json" id="data">'
+
+
+def read_review(review, root=None, *, expected=None, verify_snapshot=False):
+    """Read the embedded data as JSON, without running cached web content."""
+    report = json.loads((review / "audit.json").read_bytes())
+    if report["playerStatus"] != "current" or (root is not None and Path(report["project"]) != root):
+        raise ValueError("Capture and review this project's current Player inventory first.")
+    page = (review / "index.html").read_text(encoding="utf-8")
+    marker = DATA_MARKER
+    if page.count(marker) != 1:
+        raise ValueError("Expected one embedded scene inventory.")
+    view = json.loads(page.split(marker, 1)[1].split("</script>", 1)[0])
+    if not view.get("sceneOnly") or not view.get("standalone") or not view["assets"]:
+        raise ValueError("Expected the scene-only gallery.")
+    if expected or verify_snapshot:
+        fingerprint, target, title, locale = expected or (None, None, None, view["locale"])
+        player = report["player"]
+        if (report["schema"] != "unity-asset-audit/1" or report.get("scene")
+                or (fingerprint and report["sourceInputsFingerprint"] != fingerprint) or player.get("projectId")
+                or report["target"] != view["target"] or (target and target != report["target"])
+                or (title and view["title"] != title) or view["locale"] != locale
+                or any(player.get(k) != view.get(k) for k in
+                       ("target", "capturedAt", "scenes", "addressableScenes", "sceneGuids"))):
+            raise ValueError("The saved page and current local inputs do not match.")
+        project_view(dict(view, schema="unity-player-assets/1"), None, view["title"], locale)
+        sources = {r["path"]: (r["bytes"], r["sceneIndices"]) for r in report["rows"] if r["sceneIndices"]}
+        cards = {a["path"]: (a["bytes"], a["sceneIndices"]) for a in view["assets"]
+                 if a["path"].startswith("Assets/")}
+        if cards != sources or any(not a["sceneIndices"] for a in view["assets"]):
+            raise ValueError("The saved scene cards do not match their audit.")
+    return report, view
+
+
 class Gallery:
     def __init__(self, root, review, scene=None, *, expected=None, idle_timeout=3600):
         self.poll_ms = min(4000, idle_timeout * 400)
-        report = json.loads((review / "audit.json").read_bytes())
-        if report["playerStatus"] != "current" or Path(report["project"]) != root:
-            raise ValueError("Capture and review this project's current Player inventory first.")
-        page = (review / "index.html").read_text(encoding="utf-8")
-        marker = '<script type="application/json" id="data">'
-        self.view = json.loads(page.split(marker, 1)[1].split("</script>", 1)[0])
-        if not self.view.get("sceneOnly") or not self.view.get("standalone") or not self.view["assets"]:
-            raise ValueError("Expected the scene-only gallery.")
-        if expected:
-            fingerprint, target, title, locale = expected
-            player = report["player"]
-            if (report["schema"] != "unity-asset-audit/1" or report.get("scene")
-                    or report["sourceInputsFingerprint"] != fingerprint or player.get("projectId")
-                    or report["target"] != self.view["target"] or (target and target != report["target"])
-                    or (title and self.view["title"] != title) or self.view["locale"] != locale
-                    or any(player.get(k) != self.view.get(k) for k in
-                           ("target", "capturedAt", "scenes", "addressableScenes", "sceneGuids"))):
-                raise ValueError("The saved page and current local inputs do not match.")
-            project_view(dict(self.view, schema="unity-player-assets/1"), None, self.view["title"], locale)
-            sources = {r["path"]: (r["bytes"], r["sceneIndices"]) for r in report["rows"] if r["sceneIndices"]}
-            cards = {a["path"]: (a["bytes"], a["sceneIndices"]) for a in self.view["assets"]
-                     if a["path"].startswith("Assets/")}
-            if cards != sources or any(not a["sceneIndices"] for a in self.view["assets"]):
-                raise ValueError("The saved scene cards do not match their audit.")
+        report, self.view = read_review(review, root, expected=expected)
+        marker = DATA_MARKER
         self.player_bytes = report.get("player", {}).get("bytes")
         # Only data crosses the cache boundary. Serve the installed template and scripts.
         self.top, body = page_template(self.view).split(marker, 1)

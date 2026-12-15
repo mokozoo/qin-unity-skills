@@ -6,7 +6,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
-import re
 import secrets
 import shutil
 import subprocess
@@ -135,38 +134,6 @@ def serve(page, summary, gallery=None, *, idle_timeout=3600):
             server.handle_request()
 
 
-def registered_game(project, owner):
-    """Resolve a local registration by the full checkout path, never by folder name."""
-    if owner:
-        roots = [owner.expanduser().resolve(strict=True)]
-    else:
-        roots = [parent / folder for parent in project.parents
-                 for folder in ("YoFaAssets", "YoFa/YoFaAssets", "YoFaGames/YoFaAssets")]
-        if os.environ.get("YOFA_ASSETS_ROOT"):
-            roots.append(Path(os.environ["YOFA_ASSETS_ROOT"]).expanduser().resolve())
-    for root in roots:
-        registry = root / "website/project-links.json"
-        if not registry.is_file():
-            continue
-        links = read(registry)
-        if not isinstance(links, dict):
-            raise ValueError(f"Invalid YoFaAssets project registry: {registry}")
-        matches = []
-        for key, link in links.items():
-            match = re.fullmatch(r"game-systems-([a-z0-9][a-z0-9_-]*)", key)
-            path = link.get("projectPath") if isinstance(link, dict) else None
-            if (match and isinstance(path, str) and path and not Path(path).is_absolute()
-                    and (root / path).resolve() == project):
-                matches.append(match[1])
-        if len(matches) > 1:
-            raise ValueError("Multiple registered games point to this checkout.")
-        if matches:
-            return root, matches[0]
-    if owner:
-        raise ValueError("The selected YoFaAssets registry does not point to this Unity project.")
-    return None, None
-
-
 def reconcile_serialized_sizes(project, isolated, receipt):
     """A Unity import can reserialize a cache asset in the isolated copy."""
     changes = {}
@@ -222,39 +189,17 @@ def local_inventory(project, task, policy, build_target=None):
 def review_player(args, report, local=None):
     """Only use a complete Player snapshot for this exact set of saved Unity inputs."""
     project = Path(report["project"])
-    file = args.player_inventory
-    game = None
-    target = None
-    if local is None and not file:
-        root, game = registered_game(project, args.yofa_root)
-        if not root:
-            return None, "unregistered"
-        file = root / "Cache/remote-yofa-assets-site/player-assets" / game / "inventory.json"
-        catalog = root / "resources/art-collections/project-art-registry.json"
-        if not args.title and catalog.is_file():
-            args.title = next((row["displayName"] for row in read(catalog)["projects"] if row["id"] == game), None)
-        settings = root / "website/package-size/sources.json"
-        if settings.is_file():
-            target = read(settings).get("inventoryTargets", {}).get(game)
-        if not file.is_file() or file.resolve() != file:
-            return None, "missing"
-    try:
-        receipt = read(file) if local is None else local
-        if (not isinstance(receipt, dict) or not receipt.get("assets") or not receipt.get("target")
-                or receipt.get("sourceChangedDuringCapture") is not False or receipt.get("sizeBasis") != "source-file"
-                or receipt.get("sourceInputsFingerprint") != report["sourceInputsFingerprint"]
-                or (target and receipt["target"] != target)):
-            raise ValueError("The Player inventory is stale or belongs to another project or target.")
-        # Reuse the gallery validator. The audit supplies the previews in a single pass.
-        view = project_view(receipt, None, args.title or project.name, args.language)
-        view["projectId"] = game
-        if "sceneGuids" not in receipt:
-            view["sceneGuids"] = scene_guids(receipt, project)
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        if local is not None or args.player_inventory:
-            raise
-        print(f"Using project sources only: {error}", file=sys.stderr)
-        return None, "unavailable"
+    if local is None and args.player_inventory is None:
+        return None, "sources-only"
+    receipt = read(args.player_inventory) if local is None else local
+    if (not isinstance(receipt, dict) or not receipt.get("assets") or not receipt.get("target")
+            or receipt.get("sourceChangedDuringCapture") is not False or receipt.get("sizeBasis") != "source-file"
+            or receipt.get("sourceInputsFingerprint") != report["sourceInputsFingerprint"]):
+        raise ValueError("The Player inventory is stale or belongs to another project.")
+    view = project_view(receipt, None, args.title or project.name, args.language)
+    view["projectId"] = None
+    if "sceneGuids" not in receipt:
+        view["sceneGuids"] = scene_guids(receipt, project)
     report["player"] = {k: view[k] for k in ("projectId", "target", "editorVersion", "capturedAt", "scenes", "sceneGuids")}
     report["player"]["addressableScenes"] = view.get("addressableScenes", [])
     if local is not None and local.get("isolatedImportBytes"):
@@ -304,13 +249,13 @@ def main(argv=None):
     parser.add_argument("--bounds", type=Path, help="Compute texture budgets from current consumer measurements")
     parser.add_argument("--usage", type=Path, help="Snapshot-bound game review of peak display and zoom")
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--local", action="store_true", help="Capture fresh scenes and Addressables from the local Unity project")
+    source.add_argument("--local", action="store_true", help="Capture fresh scenes and Addressables from this project (default)")
     source.add_argument("--live", action="store_true", help="Open a local scene review, reusing matching game inputs")
     parser.add_argument("--build-target", help="Unity build target in the isolated copy, for example Android")
     parser.add_argument("--idle-timeout", type=int, default=3600, help="Seconds without a page request or heartbeat")
     parser.add_argument("--unity-policy", type=Path, help="Project Unity CLI launcher for --local")
     parser.add_argument("--initial-scene", help="Scene to select on the live website")
-    source.add_argument("--yofa-root", type=Path, help="Registered YoFaAssets checkout for this game")
+    source.add_argument("--sources-only", action="store_true", help="Inspect source files without Unity or scene attribution")
     source.add_argument("--inventory", dest="player_inventory", type=Path, help="Complete matching Player inventory")
     parser.add_argument("--title", help="Display name of this game")
     parser.add_argument("--language", choices=("en", "zh"))
@@ -322,13 +267,17 @@ def main(argv=None):
     parser.set_defaults(inventory=None, probe=None, spec=None, path=None, scene_id=None, routes=None)
     args = parser.parse_args(argv)
     args.language = args.language or ("zh" if args.live else "en")
+    # The selected Unity project owns every capture. Never infer an inventory from siblings.
+    args.local = not (args.sources_only or args.player_inventory)
     if args.live:
-        args.local = args.serve = args.keep = True
+        args.serve = args.keep = True
+    if args.sources_only and args.serve:
+        parser.error("A source-only audit has no verified scene page. Use --live to open the game.")
     if args.idle_timeout <= 0:
         parser.error("Use a positive idle timeout.")
     if args.build_target and not args.local:
-        parser.error("--build-target requires --local or --live.")
-    args.quick = not (args.local or args.probe)
+        parser.error("--build-target requires a fresh or live Unity project capture.")
+    args.quick = args.sources_only and not args.probe
     if min(args.max_bytes, args.edge) <= 0:
         parser.error("Use positive byte and pixel thresholds.")
     try:

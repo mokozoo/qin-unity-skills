@@ -109,11 +109,25 @@ def lookup_scene(receipt, identifier, project=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scene_id")
-    parser.add_argument("--inventory", type=Path, required=True)
-    parser.add_argument("--project", type=Path, help="Read scene metadata for an inventory without captured GUIDs.")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--inventory", type=Path, help="Complete exported Player inventory.")
+    source.add_argument("--review", type=Path, help="Saved game Cache/temp-*/review directory.")
+    parser.add_argument("--project", type=Path, help="Check current project inputs or read legacy scene metadata.")
     args = parser.parse_args()
     try:
-        receipt = json.loads(args.inventory.read_bytes())
+        if args.review:
+            from live_gallery import read_review
+            root = args.project.resolve(strict=True) if args.project else None
+            report, view = read_review(args.review, root, verify_snapshot=True)
+            if root:
+                from player_assets import source_fingerprint
+                if report["sourceInputsFingerprint"] != source_fingerprint(root, direct=True):
+                    raise ValueError("Saved sources changed. Refresh the game's review first.")
+            receipt = dict(view, schema="unity-player-assets/1")
+            receipt["assets"] = [{k: row[k] for k in ("path", "type", "bytes", "includedBy", "sceneIndices")}
+                                 for row in view["assets"]]
+        else:
+            receipt = json.loads(args.inventory.read_bytes())
         result = lookup_scene(receipt, args.scene_id, args.project)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))

@@ -1,11 +1,13 @@
 ---
 name: unity-game-assets-list-skill
-description: Open a live, scene-only asset website directly from a Unity project. Reopen a matching game Cache or scan it in isolation. Find duplicate images and near-4K textures. Measure peak zoom, size flipbook cells, optimize PNGs and verify the source savings. Trace dynamic IDs, inspect assets in Play Mode, review unused or test content, scenes, Addressables, APK, AAB or IPA.
+description: Use Qin Unity alone to open a live, scene-only asset website for any Unity project. Review real use, maximum zoom, duplicate or obsolete art, near-4K textures and flipbooks. Optimize verified images, measure source savings and check Unity imports. Trace dynamic IDs and inspect Addressables, APK, AAB or IPA contents.
 ---
 
 # Game Assets List
 
 **Project rules come first.** Follow the game's registered build workflow. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
+
+**Qin Unity owns the review.** This Skill reads the selected game, renders the scene website, checks asset use and peak display sizes, and applies authorized optimizations. No YoFaAssets checkout, registration, network service or website command is required. A separate portal may link to the saved page or copy a request for Codex when it is missing. It never produces a review.
 
 Use the directory containing this `SKILL.md` as `<skill>`. Keep generated inventories and galleries with their authorized owner. Run Unity and test commands from a [tagged workspace](../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations).
 
@@ -41,13 +43,13 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Review and optimize textures
 
-Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) with `plan --packed` to count every Player image once, including unassigned files. Compute bounds from game evidence. Use [native pixel verification](references/texture-optimization.md#verify-native-pixels) for exact RGBA32 claims. Never infer use from a dependency or retirement from an unseen frame.
+Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) with `plan --packed` to count every Player image once, including unassigned files. For each use, compute demand in screen pixels at the largest supported layout, zoom and animation scale. Include crop, fit, nine-slicing, padding and atlas cells. Keep the largest verified requirements across all consumers. Large file size alone cannot authorize resizing or deletion. Use [native pixel verification](references/texture-optimization.md#verify-native-pixels) for exact RGBA32 claims. Never infer use from a dependency or retirement from an unseen frame.
 
 For authorized fixes, apply eligible reductions, resolve [duplicate and obsolete art](references/asset-audit.md#review-duplicate-and-oversized-images) with the owner, check the native import and replay the affected screens. Compare both inventories by scene and reopen the current page when requested. Explain unresolved cases individually.
 
 ## Open asset review mode
 
-Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. This works across Unity projects without game-specific scripts or a website registration. Check the returned target and `playerStatus`. When the user wants to see the result, open the returned URL in the built-in browser and verify one scene against the inventory. Run the same command again after changes to scene membership.
+Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. This works across Unity projects without game-specific scripts or a website registration. Keep the scene page `index.html`, `audit.json` and `assets.csv` together in the selected game's ignored `Cache/temp-*/review/`. Check the returned target and `playerStatus`. When the user wants to see the result, open the returned URL in the built-in browser and verify one scene against the inventory. Run the same command again after changes to scene membership.
 
 Keep the bundled scene template, one toolbar, compact cards, shared-file borders and detail dialog. Show only verified scenes and their actual references. The live page drops deleted paths and replaced GUIDs and refreshes changed thumbnails. Keep optimization findings in JSON and CSV. For retired screens, [check the old and current entry points](references/asset-audit.md#retire-obsolete-ui-art) before removal.
 
@@ -61,7 +63,7 @@ For a named game or the current Unity project, [open asset review mode](referenc
 
 ## Find a scene and its assets by ID
 
-[Resolve the supplied GUID](references/player-build-inputs.md#scene-id-lookup) against the saved inventory. Use the registered YoFaAssets lookup for a project-qualified ID or the packaged [standalone reader](scripts/scene_assets.py) for a local report. Verify the returned scene path, asset rows and source bytes.
+[Resolve the supplied GUID](references/player-build-inputs.md#scene-id-lookup) with [scene_assets.py](scripts/scene_assets.py) using the game's saved `--review` folder or an explicit `--inventory`. Verify the scene path, asset rows and source bytes.
 
 ## Build and review a fresh package
 

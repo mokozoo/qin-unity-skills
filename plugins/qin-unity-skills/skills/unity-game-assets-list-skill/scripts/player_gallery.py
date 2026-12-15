@@ -231,11 +231,14 @@ def page_template(view):
     scripts = ["player-assets.js", "scene-toolbar.js"]
     if not view.get("sceneOnly"):
         scripts.extend(["package-members.js", "project-browser.js"])
+    # Only complete scene reviews are eligible for a read-only link from a game folder.
+    ready = view.get("sceneOnly") and view.get("assets") and (view.get("scenes") or view.get("addressableScenes"))
+    marker = '<meta name="qin-unity-scene-review" content="1">' if ready else ""
     slots = {
         "/*__GALLERY_CSS__*/": read("gallery.css") + "\n" + read("project-browser.css"),
         "/*__PLAYER_ASSET_JS__*/": "\n".join(read(name) for name in scripts),
         "__PLAYER_ASSET_JSON__": json_script(view),
-        "<head>": """<head>
+        "<head>": "<head>" + marker + """
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">""",
     }
     return re.sub("|".join(map(re.escape, slots)), lambda match: slots[match[0]], read("player-assets.html"))
