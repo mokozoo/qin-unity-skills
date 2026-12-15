@@ -11,7 +11,7 @@ Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations.
 
 Start with the [subject](../unity-effects-skill/SKILL.md#scope-one-subject), real event, anchor, camera and last visible response. Use [Unity Effects](../unity-effects-skill/SKILL.md#create-or-revise-an-effect) for the full gesture, study and shared lifecycle. Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for the surface sampled at Output.
 
-For linked work read `explain vfx` and [check cases by visible mechanism](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job). Reuse verified parts that fit. With no usable case or in a standalone project, [build the simulation from the event](references/particles.md#build-from-a-gameplay-event). For changes [exercise stop, cancellation and reuse](references/particles.md#verify-stop-and-reuse).
+For linked work use the game's registered library interface to [check cases by visible mechanism](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job). Reuse verified parts that fit. With no usable case or in a standalone project, [build the simulation from the event](references/particles.md#build-from-a-gameplay-event). For changes [exercise stop, cancellation and reuse](references/particles.md#verify-stop-and-reuse).
 
 ## Choose an operation
 

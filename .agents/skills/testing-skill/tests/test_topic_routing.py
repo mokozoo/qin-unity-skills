@@ -420,6 +420,10 @@ class InstalledRoutingTests(unittest.TestCase):
         selection = read_topic("effects", "references/effect-cases.md#select-a-case-for-each-job")
         self.assertIn("game-effect --cases --query", selection)
         self.assertIn("acceptedEffectId", selection)
+        self.assertIn("yofa-remote-assets", selection)
+        self.assertIn("UUID", selection)
+        for domain in ("shader", "vfx"):
+            self.assertIn(f"--assets {domain} --search", selection)
         self.assertIn("With no match", selection)
         self.assertIn("coverage unknown", selection)
         for domain, procedure, expected, example, native in (

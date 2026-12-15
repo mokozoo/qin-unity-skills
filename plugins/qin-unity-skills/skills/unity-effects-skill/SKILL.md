@@ -13,7 +13,7 @@ Treat the Skill's methods as adaptable defaults. Use the approach that best fits
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
-Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for materials and [Unity VFX](../unity-vfx-skill/SKILL.md#choose-an-operation) for particle simulation. This entry owns their composition. For linked work select `explain game-effect` for case data and library handoff. Bind the effect or material, trigger, camera, scale, renderer and target. For a change [verify the native result](#verify-the-native-result).
+Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for materials and [Unity VFX](../unity-vfx-skill/SKILL.md#choose-an-operation) for particle simulation. This entry owns their composition. For linked work [check cases through the registered interface](references/effect-cases.md#select-a-case-for-each-job). Bind the effect or material, trigger, camera, scale, renderer and target. For a change [verify the native result](#verify-the-native-result).
 
 When a preview works but gameplay differs, compare the same effect instance at the same elapsed time under the gameplay camera. Check the emitter, material overrides and render layer before retuning the effect.
 
