@@ -471,6 +471,26 @@ class InstalledRoutingTests(unittest.TestCase):
                 self.assertIn("standalone project", menu)
                 self.assertIn("effect-cases.md#extend-the-right-casebook", menu)
 
+    def test_spell_generation_and_recovery_are_available_after_install(self):
+        self.assertIn("Generate playable spells",
+                      read_topic("code", "references/global-skill-routing.md#choose-by-task"))
+        for domain in ("effects", "vfx"):
+            menu = read_topic(domain, "#choose-an-operation")
+            for slug, evidence in (("generate-three-playable-spells", "replay_spells.py"),
+                                   ("verify-independent-creation-and-recovery", "29 held-out")):
+                link, = [s for s in re.findall(r"\]\(([^)]+)\)", menu)
+                         if s.endswith("spell-lab.md#" + slug)]
+                self.assertIn(evidence, read_topic(domain, link))
+        folder = PACK / "unity-effects-skill"
+        for filename in ("SpellCapture.cs", "SpellExport.cs", "replay_spells.py", "spell_graph.py",
+                         "fit_tide.py", "spell_study.py", "verify_spells.py"):
+            self.assertTrue((folder / "scripts" / filename).is_file())
+        self.assertIn("IEnumerator EntryPoint()", (folder / "scripts/SpellCapture.cs").read_text())
+        self.assertIn('unity(work,"entry")', (folder / "scripts/replay_spells.py").read_text())
+        for filename in ("Tide.cs", "Ward.cs", "Gate.cs", "SpellGallery.cs", "SpellLab.tss",
+                         "SpellCast.cs", "SpellMesh.cs", "SpellStage.cs", "SpellSurface.hlsl"):
+            self.assertTrue((folder / "assets" / "SpellLab" / filename).is_file())
+
     def test_space_and_ui_effects_are_reachable_in_the_installed_pack(self):
         hub = read_topic("code", "references/global-skill-routing.md#choose-by-task")
         self.assertIn("2D layer order", hub)

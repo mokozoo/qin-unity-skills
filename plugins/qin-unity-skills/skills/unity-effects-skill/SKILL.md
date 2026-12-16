@@ -1,6 +1,6 @@
 ---
 name: unity-effects-skill
-description: Choose 2D, 3D or UI space, compare depth and layer order, compose and verify Unity effects and spells, coordinate particle and material layers, simulate water and compare native motion with a study.
+description: Choose 2D, 3D or UI space, compare depth and layer order, generate playable spells, test independent builds, compose and verify Unity effects, coordinate particle and material layers, simulate water and compare native motion with a study.
 ---
 
 # Unity Effects
@@ -29,6 +29,7 @@ Keep the full requested subject list and its order. The single-subject requireme
 
 | Operation | Read for this task |
 | --- | --- |
+| Generate playable spells, test repeated creation or fit a known cast to video | [Build Tidal Bloom, Frost Ward and Storm Gate](references/spell-lab.md#generate-three-playable-spells) and [check independent projects and reference recovery](references/spell-lab.md#verify-independent-creation-and-recovery). |
 | Rebuild motion from a video | [Measure the original and fit a driver](../unity-vfx-skill/references/natural-motion.md#recover-motion-from-video) and [compare against the clip](references/rendering-and-verification.md#compare-the-native-effect-with-the-original). |
 | Decide how fluid, gravity, drift, streamlines or lightning should move | [Select each driver](../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building), [test layers in stages](../unity-vfx-skill/references/natural-motion.md#build-and-merge-in-stages) and [replay five examples](../unity-vfx-skill/references/natural-motion.md#replay-five-motion-examples). |
 | Decide what a 2D effect can reproduce, what needs 3D and what belongs on a UI control | [Choose the effect space](references/effect-space.md#choose-the-effect-space), [compare seven requests](references/effect-space.md#translate-the-same-request-across-spaces), [author in 2D](references/effect-space.md#author-2d-world-effects), [author in 3D](references/effect-space.md#author-3d-world-effects) or [compose in UI](references/effect-space.md#compose-ui-effects). |

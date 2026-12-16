@@ -20,6 +20,7 @@ For every moving effect, [resolve the receiving space](references/particles.md#c
 | Intent | Procedure |
 | --- | --- |
 | Find a VFX case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |
+| Try editable healing, shield and portal casts and repeat their creation | [Generate the three URP casts](../unity-effects-skill/references/spell-lab.md#generate-three-playable-spells) and [compare their outputs](../unity-effects-skill/references/spell-lab.md#verify-independent-creation-and-recovery). |
 | Compare planar and spatial particle motion or decide which cues are possible | [Choose the effect space](../unity-effects-skill/references/effect-space.md#choose-the-effect-space) and [choose simulation space](references/particles.md#choose-simulation-space). |
 | Animate a UI border with fire, frost, lightning, gleam, cooldown or warning pulses | [Drive a UI border](references/natural-motion.md#drive-a-ui-border) and [test both UI hosts](../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery). |
 | Choose fluid, gravity or gravity-free motion, natural feather drift, streamlines or lightning | [Choose the driver](references/natural-motion.md#choose-the-driver-before-building), [build and merge in stages](references/natural-motion.md#build-and-merge-in-stages) and [verify nonlinear motion](references/natural-motion.md#enforce-nonlinear-motion-throughout). |
