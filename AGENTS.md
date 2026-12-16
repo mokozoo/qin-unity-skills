@@ -2,6 +2,8 @@
 
 This repository owns the Unity Skills listed in the [catalog](README.md), their references, the C# checker, and package tests. It distributes them in one global Codex plugin.
 
+This repository is an explicit exception to workspace-wide company defaults. Use Qin Unity for game development. Do not load company-specific Skills for maintenance, testing or delivery of this pack. Company requirements belong to the receiving project's own workflow.
+
 ## Global Skill pack
 
 - Use `install_skill_pack.py install qin-unity-skills` through Python to install at `~/.agents/skills/qin-unity-skills/`. Each Skill directory is an immediate child of that path.
