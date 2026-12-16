@@ -31,7 +31,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Create or verify 2D water flow, a water spell, a waterfall or fluid collisions | [Effects operations for simulated water](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Preview a star field, aurora or explicitly requested animated material study | [Effects operations for material studies](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Author Shader Graph, HLSL, a Sprite Lit or mesh material, change lighting, masks or emission | [Unity Shader](../../unity-shader-skill/SKILL.md) |
-| Author VFX Graph particles, trails, contact events or convert a Particle System | [Unity VFX](../../unity-vfx-skill/SKILL.md) |
+| Author VFX Graph particles, trails, contact events, nonlinear natural motion, feather drift, gravity-free streamlines or lightning, reproduce an effect from video, or convert a Particle System | [Unity VFX](../../unity-vfx-skill/SKILL.md) |
 | Compose or revise a complete gameplay effect, coordinate multiple layers or compare motion | [Unity Effects](../../unity-effects-skill/SKILL.md) |
 | Reproduce a fault, choose a runner, profile a frame or verify runtime behavior | [Testing](../../unity-testing-skill/SKILL.md) |
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |

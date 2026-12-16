@@ -444,6 +444,29 @@ class InstalledRoutingTests(unittest.TestCase):
                 self.assertIn("standalone project", menu)
                 self.assertIn("effect-cases.md#extend-the-right-casebook", menu)
 
+    def test_motion_routes_reach_physics_layer_controls_and_native_replay(self):
+        for domain in ("vfx", "effects"):
+            menu = read_topic(domain, "#choose-an-operation")
+            for anchor, terms in (
+                ("choose-the-driver-before-building", ("Fluid", "Gravity-free", "Feather", "Lightning")),
+                ("build-and-merge-in-stages", ("Distribution", "Secondary motion", "Surface and light")),
+                ("recover-motion-from-video", ("presentation timestamps", "compare_fountain.py")),
+                ("replay-five-motion-examples", ("replay_motion.py", "Control", "Seed")),
+            ):
+                links = {s for s in re.findall(r"\]\(([^)]+)\)", menu) if s.endswith("natural-motion.md#" + anchor)}
+                self.assertEqual(len(links), 1, (domain, anchor, links))
+                target, = links
+                section = read_topic(domain, target)
+                for term in terms:
+                    self.assertIn(term, section)
+        for domain, page in (("vfx", "particles.md#build-from-a-gameplay-event"),
+                             ("effects", "staged-effects.md#decompose-every-visible-object")):
+            page = read_topic(domain, "references/" + page)
+            self.assertIn("natural-motion.md#enforce-nonlinear-motion-throughout", page)
+        motion = read_topic("vfx", "references/natural-motion.md#enforce-nonlinear-motion-throughout")
+        self.assertIn("scale on each axis", motion)
+        self.assertIn("equal-time samples", motion)
+
     def test_legacy_effect_headings_lead_to_the_specialist_procedures(self):
         for page, heading, domain, needle in (
             ("graph-and-shader", "design-one-vfx-graph", "vfx", "rate × lifetime"),

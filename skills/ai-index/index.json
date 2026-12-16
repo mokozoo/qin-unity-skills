@@ -292,7 +292,7 @@
     },
     {
       "id": "unity-effects",
-      "summary": "Effect case selection and composition, Unity VFX particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
+      "summary": "Effect case selection and composition, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
       "document": "skills/ai-index/modules/unity-effects.md",
       "sources": [
         "unity-effects-skill",
@@ -300,6 +300,7 @@
         "unity-vfx-skill",
         "examples/fluid-mixer",
         "examples/flow-sky-2d",
+        "examples/natural-motion",
         "examples/particle-graphs",
         "examples/sprite-lit-tint"
       ],

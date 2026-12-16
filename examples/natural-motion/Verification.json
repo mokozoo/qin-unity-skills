@@ -1,0 +1,136 @@
+{
+  "device": "6000.7.0f1 Metal Apple M6",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "trials": 2,
+  "cases": {
+    "Water": {
+      "frames": 240,
+      "study_sha256": "227f76506bf4b9be875159dc1a9c3cca3c5104d9acc477c9a2c7ebf24bd82531",
+      "rgb_sha256": "cca52f088ba7f223f533fb99ad94a4abee98656ccb47d752c6a76fda7d05074c",
+      "sample": 44,
+      "rgb_mean_abs_delta": {
+        "seed": 0.6141,
+        "control": 1.3917,
+        "omitBody": 1.3917,
+        "omitDetail": 0.2295,
+        "omitLight": 24.7579,
+        "onlyBody": 0.6326,
+        "onlyDetail": 0.2308,
+        "onlyLight": 23.9536
+      },
+      "measurements": {
+        "arrival_seconds": [
+          0.6,
+          0.9,
+          1.45,
+          2.05
+        ],
+        "landings": 22,
+        "apex_m": 0.8709
+      }
+    },
+    "Feather": {
+      "frames": 300,
+      "study_sha256": "6b2f156a4aa42b70449695132174e8b0f47599792e0950ec915a5dce6077760e",
+      "rgb_sha256": "0c20160bc462b6c42ecf487ab13bd8f67fdcc01e467b3651bad95d05a8992581",
+      "sample": 140,
+      "rgb_mean_abs_delta": {
+        "seed": 1.4068,
+        "control": 8.8271,
+        "omitBody": 4.485,
+        "omitDetail": 0.7879,
+        "omitLight": 5.2305,
+        "onlyBody": 4.2182,
+        "onlyDetail": 0.8496,
+        "onlyLight": 4.4444
+      },
+      "measurements": {
+        "turns": 4,
+        "height_m": 0.2675,
+        "no_gravity_m": 2.5122
+      }
+    },
+    "Stream": {
+      "frames": 300,
+      "study_sha256": "46e0d3ed029c3d10fc737497e5c1581dc170733752279b02428141927a08c1e8",
+      "rgb_sha256": "2bc2248a904193bd05675785870a33b15e0c5dd1b2450b09698a3d1af1d2383a",
+      "sample": 136,
+      "rgb_mean_abs_delta": {
+        "seed": 16.5696,
+        "control": 17.9517,
+        "omitBody": 8.3003,
+        "omitDetail": 6.0083,
+        "omitLight": 6.2151,
+        "onlyBody": 9.5779,
+        "onlyDetail": 4.7908,
+        "onlyLight": 3.7745
+      },
+      "measurements": {
+        "peak_live": 480,
+        "final_live": 0,
+        "forward_speed": [
+          1.016,
+          1.564
+        ]
+      }
+    },
+    "Lightning": {
+      "frames": 240,
+      "study_sha256": "93b47728b8c33c4b6662e803540d87f8abd70328941dfde10dc030de52c52f43",
+      "rgb_sha256": "c374a0eaa9925b318d0a260b5d2ab04e3c7e6fb0e65826fb81bf56de7e0bd297",
+      "sample": 56,
+      "rgb_mean_abs_delta": {
+        "seed": 4.3539,
+        "control": 34.4091,
+        "omitBody": 0.738,
+        "omitDetail": 0.6504,
+        "omitLight": 35.6635,
+        "onlyBody": 1.1309,
+        "onlyDetail": 1.4185,
+        "onlyLight": 36.7011
+      },
+      "measurements": {
+        "channels": [
+          43,
+          44
+        ],
+        "ground": [
+          -0.3634,
+          0.2512
+        ]
+      }
+    },
+    "Fountain": {
+      "frames": 300,
+      "study_sha256": "53af3730bc6d1f803b89dbb77ffc87815daad77c5fe929b5b6e53b7a3493fb67",
+      "rgb_sha256": "ec5a8a5c49bc1ae708866fa998b9c2da6ce4e255a4dc337803701436ac53dd38",
+      "sample": 183,
+      "rgb_mean_abs_delta": {
+        "seed": 0.7865,
+        "control": 1.0665,
+        "omitBody": 0.4186,
+        "omitDetail": 0.1484,
+        "omitLight": 53.2458,
+        "onlyBody": 0.4663,
+        "onlyDetail": 0.2156,
+        "onlyLight": 53.3567
+      },
+      "measurements": {
+        "apex_s": 0.8,
+        "apex_m": 2.8176,
+        "primary_pulse": 21,
+        "landings": 84
+      },
+      "pulse_sha256": "ab7e4f80d222b242a525aefdb7a898430740548f4e064faced76fcde7320d633"
+    }
+  },
+  "play_mode": [
+    "Feather",
+    "Fountain",
+    "Lightning",
+    "Stream",
+    "Water"
+  ]
+}

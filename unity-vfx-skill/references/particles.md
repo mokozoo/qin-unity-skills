@@ -4,6 +4,8 @@ Use the receiving game's existing effect package, trigger and render pipeline. R
 
 ## Build from a gameplay event
 
+Before choosing modules, [assign each part its own driver](natural-motion.md#choose-the-driver-before-building). [Build one job at a time](natural-motion.md#build-and-merge-in-stages) and [verify every moving channel](natural-motion.md#enforce-nonlinear-motion-throughout) through the final frame.
+
 Name the action, emission point and plane, timing, recipient, terminal condition and visible tail. Keep gameplay authority with the game. A gameplay contact can drive a burst. A visual droplet's collision can drive secondary spray. Choose one source per contact. Keep the action's timestamp unchanged when easing its presentation.
 
 With no donor, block the primary path from the reviewed study. For a burst on a plane, choose the time to apex, height and landing span. Under constant downward acceleration of magnitude `g`, an upward launch speed `g*tApex` reaches height `g*tApex²/2`. For equal launch and landing heights without drag, a horizontal speed of `span/(2*tApex)` reaches the specified landing offset. Vary angle and launch time within the brief. Verify apex and return at gameplay scale before adding glow or spray. For a trail store prior positions in the intended space, advance a finite leading edge and retire the oldest samples independently of the moving emitter.
