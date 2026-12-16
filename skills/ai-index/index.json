@@ -285,7 +285,7 @@
           "file": "unity-ui-skill/assets/ScreenViewport.mm",
           "symbol": "QinClearPadTop",
           "anchor": "extern \"C\" int QinClearPadTop()",
-          "summary": "Confirm fullscreen tablet geometry and a hidden status bar before releasing top padding."
+          "summary": "Confirm fullscreen tablet geometry and a hidden status bar before releasing top padding. Use QinPadHiddenBar for rotated occlusion strips on the same view."
         }
       ]
     },
