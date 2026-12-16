@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity UI Art Optimization"
+  short_description: "Reuse UI frames, tiles, tints and portrait layers"
+  default_prompt: "Use $unity-ui-art-optimization-skill to test shared frames, repeat tiles and tinted backgrounds for these icons. Compare appearance, texture bytes and bundle sizes."

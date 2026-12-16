@@ -26,6 +26,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Place or move assets, or inspect, import or compress an image, including 2D Sprites, 3D textures and UI art | [Assets](../../unity-assets-skill/SKILL.md) |
 | Edit or replace any Unity asset, including during AI updates or testing | [Replace an asset and delete the old version](../../unity-assets-skill/SKILL.md#replace-an-asset-and-delete-the-old-version) |
 | Generate or crop art at the game's size, right-size a world Sprite at 1000 PPU, or resize repeatable art | [World sprites](../../unity-assets-skill/SKILL.md#choose-an-operation) · [UI artwork](../../unity-ui-skill/SKILL.md#choose-an-operation) · [Replay the image examples](../../unity-performance-skill/references/performance-cases.md#replay-the-image-optimization-examples) |
+| Reuse an icon frame, tile a background, recolor a plate or swap a portrait | [Unity UI Art Optimization](../../unity-ui-art-optimization-skill/SKILL.md) for 9-slice, Repeat, tint and measured savings within the existing UI system. |
 | Test, fix or lightly optimize uGUI (UGUI), a Canvas Prefab or a RectTransform, including in a mixed scene | [Unity uGUI](../../unity-ugui-skill/SKILL.md) keeps the existing hierarchy and bindings. Do not convert to UI Toolkit. |
 | Build or repair a UI Toolkit screen, use its screen record or reflow its layout | [Unity UI](../../unity-ui-skill/SKILL.md) for layout, artwork, localization and input. Resolve the receiving control first. |
 | Adapt or test iPhone Duo outer and inner displays, cold launch, live folding or physical touch | [Unity iPhone Duo](../../unity-iphone-duo-skill/SKILL.md) |
@@ -59,6 +60,7 @@ Use [Unity Performance](../../unity-performance-skill/SKILL.md#choose-an-operati
 | Evidence or question | Next operation |
 | --- | --- |
 | WebGL download grew, or content moved to first use | [Compare final artifacts](../../unity-performance-skill/SKILL.md#choose-an-operation) and measure the same path through deferred content. |
+| Baked icon variants and oversized UI backings | [Unity UI Art Optimization](../../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) to compare appearance, texture bytes, bundle bytes and geometry. |
 | Repeated uGUI writes or redundant Canvas raycast hits | [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) for a local change and input replay. |
 | Slow frame with unknown cause, cold start or growth on scene reentry | Use [Testing](../../unity-testing-skill/SKILL.md#choose-an-operation) for frame pacing and memory first. Use the observed CPU, GPU, loading or residency evidence to select one owner. |
 | Managed allocations, Job scheduling, recurring CPU work or unreleased leases | Use [Code](../SKILL.md#choose-an-operation) for the allocating operation, Job boundary or resource lifetime. Calibrate an allocation claim. |

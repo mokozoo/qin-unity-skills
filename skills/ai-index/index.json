@@ -243,11 +243,12 @@
     },
     {
       "id": "unity-ui",
-      "summary": "uGUI Canvas preservation, input and local optimization, UI Toolkit adaptation, motion, frame effects, desktop and mobile host selection, screen records, Gold Panner cases, localization and iPhone Duo device diagnosis",
+      "summary": "Shared UI frames, repeat tiles, shader tint and portrait reuse, uGUI Canvas preservation, input and local optimization, UI Toolkit adaptation, motion, frame effects, desktop and mobile host selection, screen records, Gold Panner cases, localization and iPhone Duo device diagnosis",
       "document": "skills/ai-index/modules/unity-ui.md",
       "sources": [
         "unity-ui-skill",
         "unity-ugui-skill",
+        "unity-ui-art-optimization-skill",
         "unity-iphone-duo-skill",
         "examples/element-frames",
         "examples/ui-motion"
@@ -259,6 +260,20 @@
         }
       ],
       "code_targets": [
+        {
+          "id": "extract-ui-art",
+          "file": "unity-ui-art-optimization-skill/scripts/compact_ui.py",
+          "symbol": "extract",
+          "anchor": "def extract(inputs, output, mode, side=0):",
+          "summary": "Verify exact stretch bands, repeat cells and centered icons before counting unique outputs."
+        },
+        {
+          "id": "replay-ui-art",
+          "file": "unity-ui-art-optimization-skill/scripts/UiArtProbe.cs",
+          "symbol": "UiArtProbe.Run",
+          "anchor": "public static void Run()",
+          "summary": "Compare native Canvas renders, geometry and matched WebGL art bundles."
+        },
         {
           "id": "replay-ugui-input",
           "file": "unity-ugui-skill/scripts/CanvasInputTests.cs",

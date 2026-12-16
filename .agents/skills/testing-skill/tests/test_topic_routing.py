@@ -23,6 +23,24 @@ def run_reader(*args):
 
 
 class InstalledRoutingTests(unittest.TestCase):
+    def test_shared_ui_art_routes_keep_the_existing_canvas_owner(self):
+        owner = "unity-ui-art-optimization-skill"
+        self.assertIn(owner + "/SKILL.md", run_reader().stdout)
+        menu = read_topic(owner, "#choose-an-operation")
+        for domain in ("ugui", "ui", "assets", "performance"):
+            route = f"../{owner}/SKILL.md#choose-an-operation"
+            self.assertIn(route, read_topic(domain, "#choose-an-operation"))
+            self.assertEqual(menu, read_topic(domain, route))
+        self.assertIn("unity-ugui-skill/SKILL.md#choose-an-operation", menu)
+        for section in ("design-the-reusable-pieces", "extract-exact-candidates", "bind-to-the-existing-renderer",
+                        "measure-the-tradeoff", "replay-the-unity-example"):
+            address = "references/reuse.md#" + section
+            self.assertIn(address, menu)
+            self.assertIn("hierarchy", read_topic(owner, address))
+        for path in (PROJECT / owner).rglob("*"):
+            if path.is_file() and "__pycache__" not in path.parts:
+                self.assertEqual(path.read_bytes(), (PACK / owner / path.relative_to(PROJECT / owner)).read_bytes())
+
     def test_webgl_size_comparison(self):
         self.assertIn("WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation)", run_reader().stdout)
         route = "references/webgl-size.md#measure-each-change"
