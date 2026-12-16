@@ -78,7 +78,9 @@ public static partial class QinParticleGraphAuthor
             ? "Live attractor center in effect-local meters. XY preview supports ±1.25 m X, ±0.60 m Y."
             : "Emitter offset in effect-local meters, sampled at birth. XY preview supports ±1.25 m X, ±0.60 m Y.");
         float variation = trial - 2;
-        SystemNodes s = new SystemNodes(graph, spawn, groups, subject, 0, Capacity(subject));
+        uint capacity = Capacity(subject);
+        ApplyCastLimit(subject, ref capacity);
+        SystemNodes s = new SystemNodes(graph, spawn, groups, subject, 0, capacity);
         switch (subject)
         {
             case "Rain":
@@ -187,6 +189,8 @@ public static partial class QinParticleGraphAuthor
         size.z = .75f;
         return new AABox {center = center, size = size};
     }
+
+    static partial void ApplyCastLimit(string subject, ref uint capacity);
 
     static uint Capacity(string subject)
     {

@@ -1,0 +1,386 @@
+{
+  "detail": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "captures": {
+      "Tide-1": "2ee774e5c8ff31819c665f60e7d990004abb378e0f9815593fbe4c05e9e0a952",
+      "Tide-30": "0385d37694ea93f2feef7b1cb676d02b7ce15e8c389ca1cf93b9f67eb93e0f93",
+      "Ward-1": "95943a35baeed7cfdca223c0e07d4ed53b5dae74f2628e959d3f9dfc28c8ce6c",
+      "Ward-30": "d03e94e9ee2a345df17f980a9f0be145215e5c0d08b2966303b6b7d7471dadfd",
+      "Gate-1": "43d4f7a0b5d668d48737d7e172dfd499a4e261ae6e55df2809fbc08c37d39679",
+      "Gate-30": "cf8f70269c00f389392fcc648079e2aada2741365115dfd21ae4295346cdaaf1"
+    },
+    "casts": {
+      "Tide-1": {
+        "camera_us": {
+          "p50": 163.83,
+          "p95": 1962.18,
+          "p99": 2061.09,
+          "max": 2084.33
+        },
+        "per_tick_median_us": [
+          1391.0,
+          153.33,
+          120.83
+        ]
+      },
+      "Tide-30": {
+        "camera_us": {
+          "p50": 7633.17,
+          "p95": 8890.88,
+          "p99": 9068.69,
+          "max": 9161.67
+        },
+        "per_tick_median_us": [
+          7681.0,
+          8313.67,
+          7283.17
+        ]
+      },
+      "Ward-1": {
+        "camera_us": {
+          "p50": 77.33,
+          "p95": 120.95,
+          "p99": 159.39,
+          "max": 188.33
+        },
+        "per_tick_median_us": [
+          67.67,
+          77.33,
+          77.33
+        ]
+      },
+      "Ward-30": {
+        "camera_us": {
+          "p50": 1609.83,
+          "p95": 2428.47,
+          "p99": 2510.53,
+          "max": 2531.33
+        },
+        "per_tick_median_us": [
+          791.0,
+          1747.5,
+          1982.67
+        ]
+      },
+      "Gate-1": {
+        "camera_us": {
+          "p50": 89.67,
+          "p95": 1258.48,
+          "p99": 1276.54,
+          "max": 1283.67
+        },
+        "per_tick_median_us": [
+          906.17,
+          71.0,
+          71.33
+        ]
+      },
+      "Gate-30": {
+        "camera_us": {
+          "p50": 3238.17,
+          "p95": 4652.38,
+          "p99": 5140.29,
+          "max": 5167.67
+        },
+        "per_tick_median_us": [
+          3440.17,
+          3014.0,
+          3318.0
+        ]
+      }
+    }
+  },
+  "simple": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "captures": {
+      "Tide-1": "039e1e2296b707dd57f836779a101cefcef73c66283b745b94435b82e9d1b129",
+      "Tide-30": "c9eb5cddd1901cb8222afb838ed6164ded50d257e83bd581ff6f04934b897a26",
+      "Ward-1": "58562f813d819fc19d89cef6b6efbe4a155db554b96bc6f9fad96aed2274241d",
+      "Ward-30": "d904e8e60fc404410c4f4fa8865a82a659c693eba97a39011060e5c5daac9ce9",
+      "Gate-1": "faa9432c836f1ac523d3987fa011d752ed8a8fdab398149ebd64c1ffc9b18e5e",
+      "Gate-30": "d07e96fec51e8a31d762b56aac75f9e50cf9529cb69beea825b8ac429d833606"
+    },
+    "casts": {
+      "Tide-1": {
+        "camera_us": {
+          "p50": 124.67,
+          "p95": 1618.33,
+          "p99": 1751.72,
+          "max": 1819.33
+        },
+        "per_tick_median_us": [
+          1025.33,
+          107.5,
+          105.5
+        ]
+      },
+      "Tide-30": {
+        "camera_us": {
+          "p50": 6237.0,
+          "p95": 7499.2,
+          "p99": 7688.09,
+          "max": 7767.33
+        },
+        "per_tick_median_us": [
+          6113.0,
+          7004.17,
+          6175.17
+        ]
+      },
+      "Ward-1": {
+        "camera_us": {
+          "p50": 75.33,
+          "p95": 119.68,
+          "p99": 143.89,
+          "max": 182.67
+        },
+        "per_tick_median_us": [
+          66.33,
+          75.83,
+          75.33
+        ]
+      },
+      "Ward-30": {
+        "camera_us": {
+          "p50": 1659.0,
+          "p95": 2435.88,
+          "p99": 2525.6,
+          "max": 2539.0
+        },
+        "per_tick_median_us": [
+          1057.83,
+          1983.0,
+          1844.67
+        ]
+      },
+      "Gate-1": {
+        "camera_us": {
+          "p50": 79.33,
+          "p95": 712.82,
+          "p99": 880.57,
+          "max": 916.33
+        },
+        "per_tick_median_us": [
+          471.0,
+          68.67,
+          68.5
+        ]
+      },
+      "Gate-30": {
+        "camera_us": {
+          "p50": 3131.0,
+          "p95": 4441.9,
+          "p99": 4619.85,
+          "max": 4674.33
+        },
+        "per_tick_median_us": [
+          3298.17,
+          3286.5,
+          2713.5
+        ]
+      }
+    }
+  },
+  "lookup": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "captures": {
+      "Tide-1": "1ea3bd6f3c2661225bb20adabbe1fbc9921760dc9838d78c94d2600473623d10",
+      "Tide-30": "6ea0301e93756dbd93ab51e7e93dd7ed2eea5d1585bdc90216a3e420378b69cf",
+      "Ward-1": "562071bf9da5df1647c556e45e2ec4defb8c61cecbf1964c6e7adde1bb8b2aff",
+      "Ward-30": "087f15f7c694c8d5199c34f7e913cf16dc9d185cf1e3bca634d23baeb6e82c2c",
+      "Gate-1": "eb95e02390ed14b27b1e0645e33914d0428c5be5903f7e835192facab21b11c9",
+      "Gate-30": "102b395a21b981b9bd8e91ff20c71731ca563fdd233d5385dbca5864fff8d3db"
+    },
+    "casts": {
+      "Tide-1": {
+        "camera_us": {
+          "p50": 117.5,
+          "p95": 1512.12,
+          "p99": 1568.3,
+          "max": 1587.33
+        },
+        "per_tick_median_us": [
+          1083.33,
+          100.67,
+          102.5
+        ]
+      },
+      "Tide-30": {
+        "camera_us": {
+          "p50": 5991.0,
+          "p95": 6732.0,
+          "p99": 7038.29,
+          "max": 7203.67
+        },
+        "per_tick_median_us": [
+          5925.33,
+          6366.17,
+          5918.0
+        ]
+      },
+      "Ward-1": {
+        "camera_us": {
+          "p50": 77.33,
+          "p95": 126.83,
+          "p99": 184.79,
+          "max": 200.0
+        },
+        "per_tick_median_us": [
+          67.5,
+          77.67,
+          81.5
+        ]
+      },
+      "Ward-30": {
+        "camera_us": {
+          "p50": 1928.17,
+          "p95": 2701.55,
+          "p99": 2855.96,
+          "max": 2875.67
+        },
+        "per_tick_median_us": [
+          1118.83,
+          2069.83,
+          2169.0
+        ]
+      },
+      "Gate-1": {
+        "camera_us": {
+          "p50": 97.17,
+          "p95": 1118.55,
+          "p99": 1135.59,
+          "max": 1172.33
+        },
+        "per_tick_median_us": [
+          872.67,
+          74.33,
+          73.0
+        ]
+      },
+      "Gate-30": {
+        "camera_us": {
+          "p50": 3147.67,
+          "p95": 4461.63,
+          "p99": 4686.97,
+          "max": 4755.0
+        },
+        "per_tick_median_us": [
+          3188.67,
+          3541.0,
+          2903.33
+        ]
+      }
+    }
+  },
+  "reference": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "captures": {
+      "Tide-1": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+      "Tide-30": "aad8e98622c7e7831603414e482b9c0e0c9f9119824055cb4e6a448a041d6f49",
+      "Ward-1": "562071bf9da5df1647c556e45e2ec4defb8c61cecbf1964c6e7adde1bb8b2aff",
+      "Ward-30": "087f15f7c694c8d5199c34f7e913cf16dc9d185cf1e3bca634d23baeb6e82c2c",
+      "Gate-1": "eb95e02390ed14b27b1e0645e33914d0428c5be5903f7e835192facab21b11c9",
+      "Gate-30": "102b395a21b981b9bd8e91ff20c71731ca563fdd233d5385dbca5864fff8d3db"
+    },
+    "casts": {
+      "Tide-1": {
+        "camera_us": {
+          "p50": 154.83,
+          "p95": 1465.0,
+          "p99": 1529.34,
+          "max": 1533.0
+        },
+        "per_tick_median_us": [
+          1248.83,
+          128.83,
+          132.0
+        ]
+      },
+      "Tide-30": {
+        "camera_us": {
+          "p50": 7139.5,
+          "p95": 7906.17,
+          "p99": 7963.38,
+          "max": 8005.67
+        },
+        "per_tick_median_us": [
+          7031.5,
+          7647.33,
+          7145.5
+        ]
+      },
+      "Ward-1": {
+        "camera_us": {
+          "p50": 78.17,
+          "p95": 115.98,
+          "p99": 131.21,
+          "max": 178.0
+        },
+        "per_tick_median_us": [
+          75.0,
+          78.17,
+          79.0
+        ]
+      },
+      "Ward-30": {
+        "camera_us": {
+          "p50": 1928.33,
+          "p95": 2797.0,
+          "p99": 2893.01,
+          "max": 2947.67
+        },
+        "per_tick_median_us": [
+          898.83,
+          2021.33,
+          2167.67
+        ]
+      },
+      "Gate-1": {
+        "camera_us": {
+          "p50": 95.0,
+          "p95": 1084.7,
+          "p99": 1151.34,
+          "max": 1160.33
+        },
+        "per_tick_median_us": [
+          697.0,
+          77.83,
+          78.0
+        ]
+      },
+      "Gate-30": {
+        "camera_us": {
+          "p50": 2930.83,
+          "p95": 4005.85,
+          "p99": 4230.3,
+          "max": 4282.33
+        },
+        "per_tick_median_us": [
+          2853.33,
+          3196.5,
+          2847.67
+        ]
+      }
+    }
+  }
+}

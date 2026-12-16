@@ -58,6 +58,13 @@ namespace Qin.Spells
         readonly Vector3[] branches=new Vector3[5], ends=new Vector3[5];
         readonly float[] birth=new float[5];
 
+        // Only the leading 23 rings have no seed or per-instance controls.
+        // Capture their exact mesh output so cancellation and altered timing cannot change the math.
+        static class Vortex
+        {
+            public static readonly SpellMesh.StripHistory History = new SpellMesh.StripHistory(23, 111);
+        }
+
         void Rift(float r, float w)
         {
             // Nested spatial loops pull material into the moving vanishing point.
@@ -79,7 +86,6 @@ namespace Qin.Spells
                     lightMesh.Pair(ctr+axis*d,axis*(.035f+.115f*(1-u)),Ink(tint,energy*w*glow*.46f),q,i>0,0,j);
                 }
             }
-            lightMesh.Spot(new Vector3(-r*.11f,0,r),r*.39f,Ink(Iris,w*.7f));
         }
 
         void Gate()
@@ -88,7 +94,15 @@ namespace Qin.Spells
             if (w<=0) return;
             float r=1.94f*w*(1+.036f*Sin(7*t));
             float phase=2.2f*t+.52f*Sin(3*t);
-            if (Has(Parts.Field)) Rift(r,w);
+            if (Has(Parts.Field))
+            {
+                if (!Vortex.History.Restore(lightMesh, Tick, t))
+                {
+                    Rift(r,w);
+                    Vortex.History.Save(lightMesh, Tick, t);
+                }
+                lightMesh.Spot(new Vector3(-r*.11f,0,r),r*.39f,Ink(Iris,w*.7f));
+            }
             if (Has(Parts.Form))
             {
                 for(int j=0;j<3;j++)

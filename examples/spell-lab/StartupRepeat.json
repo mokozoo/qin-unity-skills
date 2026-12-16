@@ -1,0 +1,128 @@
+[
+  {
+    "mode": "cold",
+    "prepare_us": 0,
+    "rgb_sha256": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+    "frames": 216,
+    "interval_us": {
+      "p50": 499.5,
+      "p95": 719.5,
+      "p99": 930.55,
+      "max": 1607.0
+    },
+    "over_16667": 0,
+    "over_33333": 0,
+    "advance_us": {
+      "p50": 255.0,
+      "p95": 389.25,
+      "p99": 492.8,
+      "max": 601.0
+    },
+    "start_us": 73117
+  },
+  {
+    "mode": "warm",
+    "prepare_us": 78416,
+    "rgb_sha256": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+    "frames": 216,
+    "interval_us": {
+      "p50": 503.5,
+      "p95": 738.25,
+      "p99": 823.85,
+      "max": 894.0
+    },
+    "over_16667": 0,
+    "over_33333": 0,
+    "advance_us": {
+      "p50": 254.0,
+      "p95": 390.25,
+      "p99": 451.95,
+      "max": 491.0
+    },
+    "start_us": 1153
+  },
+  {
+    "mode": "warm",
+    "prepare_us": 77685,
+    "rgb_sha256": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+    "frames": 216,
+    "interval_us": {
+      "p50": 500.5,
+      "p95": 724.5,
+      "p99": 889.0,
+      "max": 1123.0
+    },
+    "over_16667": 0,
+    "over_33333": 0,
+    "advance_us": {
+      "p50": 251.0,
+      "p95": 394.75,
+      "p99": 443.05,
+      "max": 524.0
+    },
+    "start_us": 1427
+  },
+  {
+    "mode": "cold",
+    "prepare_us": 0,
+    "rgb_sha256": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+    "frames": 216,
+    "interval_us": {
+      "p50": 500.5,
+      "p95": 798.75,
+      "p99": 1005.0,
+      "max": 1790.0
+    },
+    "over_16667": 0,
+    "over_33333": 0,
+    "advance_us": {
+      "p50": 259.0,
+      "p95": 396.0,
+      "p99": 510.5,
+      "max": 608.0
+    },
+    "start_us": 70998
+  },
+  {
+    "mode": "cold",
+    "prepare_us": 0,
+    "rgb_sha256": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+    "frames": 216,
+    "interval_us": {
+      "p50": 616.0,
+      "p95": 963.75,
+      "p99": 1624.85,
+      "max": 2341.0
+    },
+    "over_16667": 0,
+    "over_33333": 0,
+    "advance_us": {
+      "p50": 269.0,
+      "p95": 500.0,
+      "p99": 576.3,
+      "max": 1648.0
+    },
+    "start_us": 81469
+  },
+  {
+    "mode": "warm",
+    "prepare_us": 82261,
+    "rgb_sha256": "cf17febd39859bd57c692b94ff54dd24e4a0231e72df4a5186d767cf5213737c",
+    "frames": 216,
+    "interval_us": {
+      "p50": 511.0,
+      "p95": 805.5,
+      "p99": 977.55,
+      "max": 1163.0
+    },
+    "over_16667": 0,
+    "over_33333": 0,
+    "advance_us": {
+      "p50": 255.0,
+      "p95": 434.25,
+      "p99": 484.15,
+      "max": 520.0
+    },
+    "start_us": 1372
+  }
+]

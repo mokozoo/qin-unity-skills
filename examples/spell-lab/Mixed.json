@@ -1,0 +1,83 @@
+{
+  "control_first": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "rgb_sha256": "0d31cb789a2a20f2f568f72002f4acfcb661fa90805a63586181a097142507bc",
+    "frames": 3267,
+    "duration_s": 60.01,
+    "activations": 499,
+    "restarts": 498,
+    "interval_us": {
+      "p50": 18250.0,
+      "p95": 19382.1,
+      "p99": 19966.68,
+      "max": 22246.0
+    },
+    "advance_us": {
+      "p50": 15698.0,
+      "p95": 16570.4,
+      "p99": 17035.36,
+      "max": 18356.0
+    },
+    "over_16667": 3267,
+    "over_33333": 0
+  },
+  "optimized": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "rgb_sha256": "0d31cb789a2a20f2f568f72002f4acfcb661fa90805a63586181a097142507bc",
+    "frames": 53519,
+    "duration_s": 59.977,
+    "activations": 501,
+    "restarts": 498,
+    "interval_us": {
+      "p50": 518.0,
+      "p95": 2950.1,
+      "p99": 6195.1,
+      "max": 17649.0
+    },
+    "advance_us": {
+      "p50": 0.0,
+      "p95": 2193.0,
+      "p99": 5011.92,
+      "max": 10298.0
+    },
+    "over_16667": 1,
+    "over_33333": 0
+  },
+  "control": {
+    "device": [
+      "6000.7.0f1",
+      "OSXPlayer",
+      "Metal",
+      "Apple M6"
+    ],
+    "rgb_sha256": "0d31cb789a2a20f2f568f72002f4acfcb661fa90805a63586181a097142507bc",
+    "frames": 3280,
+    "duration_s": 60.003,
+    "activations": 499,
+    "restarts": 498,
+    "interval_us": {
+      "p50": 18087.0,
+      "p95": 19615.15,
+      "p99": 20692.39,
+      "max": 21985.0
+    },
+    "advance_us": {
+      "p50": 15688.0,
+      "p95": 16930.25,
+      "p99": 18046.09,
+      "max": 19156.0
+    },
+    "over_16667": 3280,
+    "over_33333": 0
+  }
+}

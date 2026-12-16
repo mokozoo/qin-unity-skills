@@ -32,18 +32,20 @@ def unity(work, step, subject="", params=None):
     env.update(params or {})
     label = step + ("-"+subject if subject else "")
     log = work/(label+".log")
-    batch = step in ("setup", "author", "scene")
+    batch = step in ("setup", "author", "scene", "player")
     args = [sys.executable, "-B", str(CLI), "run" if batch else "test", str(project),
             "--editor-version", EDITOR, "--non-interactive", "--no-pager", "--timeout", "840"]
     if batch:
         method = {"setup":"GraphTrialReplay.Configure","author":"QinParticleGraphAuthor.CreateSelected",
-                  "scene":"SpellExport.Save"}[step]
+                  "scene":"SpellExport.Save", "player":"SpellLoadBuild.Build"}[step]
         args.extend(["--log-file", str(log), "--no-tail", "--", "-executeMethod", method])
     else:
         method = "EntryPoint" if step=="entry" else "Render"
         report = work/("entry.xml" if step=="entry" else "tests.xml")
         args.extend(["--mode", "PlayMode", "--filter", "SpellCapture."+method,
                      "--output", str(report), "--", "-logFile", str(log)])
+    if step == "player" and env.get("QIN_SPELL_ANDROID") == "1":
+        args.extend(["-buildTarget", "Android"])
     with tempfile.TemporaryDirectory(prefix="cast-", dir=native_parent(work)) as temp:
         env.update(TMPDIR=temp, TMP=temp, TEMP=temp)
         run_command([*args, "-job-worker-count", "4"], project, env, work/(label+"-cli.log"), timeout=910)
@@ -154,6 +156,8 @@ def project_zip(work, output):
                      "ProjectSettings/URPProjectSettings.asset","ProjectSettings/TimeManager.asset",
                      "Packages/manifest.json","Packages/packages-lock.json"):
             archive.write(assets.parent/name,name)
+    from verify_spells import verify_archive
+    verify_archive(output)
     print("Exported",output,flush=True)
 
 

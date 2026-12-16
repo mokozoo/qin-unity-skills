@@ -1,5 +1,5 @@
 {
-  "reference": "Verification.json",
+  "reference": "https://github.com/qinbatista/qin-unity-skills/blob/cd8206f/examples/spell-lab/Verification.json",
   "before_revision": "7c34f08",
   "before": {
     "Tide": {

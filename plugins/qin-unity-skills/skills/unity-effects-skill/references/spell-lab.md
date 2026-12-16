@@ -52,3 +52,49 @@ qin-python -B "$runner" "$UNITY_TASK_RUN/check" --single --baseline "$BASELINE"
 - `--profile` additionally measures one warmed real-time playback per ability in the first receiver with the capture clock off and no pixel readback. Inspect `pacing` in Verification.json for actual Editor intervals, CPU time on advancing calls and managed bytes in Advance. The run fails if the 99th percentile exceeds 16.67 ms or any interval exceeds 33.33 ms. Inspect the worst frame and over-budget counts too. In a game, measure first use, concurrent casts, GPU time and presentation on the target device separately.
 
 If only the elapsed clock misses, inspect the fractional remainder at the first wrong tick. If time agrees but particles drift at lower rates, isolate the particle layer and compare its driver at every substep. Multiple simulation steps within one render can share a single exposed property value. Keep that motion inside the simulation. If all runs agree with one another but differ from the stored record, identify the changed input before replacing it.
+
+## Compare player load and shader alternatives
+
+Use the [standalone player probe](../scripts/profile_spell_player.py) for a question about visible quality, GPU work or simultaneous casts. Pin the same camera, target device and seed sequence. Use the [timing procedure](#verify-timing-and-repeatability) first. Work in the tagged run and use only trusted local Spell Lab exports. The probe imports each archive into an empty project and compiles its scripts. The runtime ZIP contains no probe, Metal plug-in or benchmark scene.
+
+On macOS use Xcode, the 6000.7.0f1 Editor with Mac Build Support and a working Metal GPU. The runner compiles the [native timing plug-in](../scripts/spell-load/SpellMeter.mm) against the installed Editor headers. For a different Hub location pass `--headers` with the absolute PluginAPI directory. Use an earlier approved ZIP for `CONTROL` and the freshly generated ZIP for `CANDIDATE`.
+
+```sh
+load="$PACK/unity-effects-skill/scripts/profile_spell_player.py"
+qin-python -B "$load" "$UNITY_TASK_RUN/control" "$CONTROL"
+qin-python -B "$load" "$UNITY_TASK_RUN/candidate" "$CANDIDATE" --variants --startup --baseline "$UNITY_TASK_RUN/control/Player.json"
+```
+
+1. [Build the non-development player](../scripts/spell-load/SpellLoadBuild.cs). The [playback scene](../scripts/spell-load/SpellLoad.cs) targets 960 × 540. It uses distinct seeds for 1, 10 and 30 visible instances of each ability, with smaller anchors in overlapping rows for the larger groups. In batch mode explicitly render the camera. Check the actual RGB output before interpreting timings.
+2. Compare the first activation, a repeat on the pool, normal elapsed time and 30 casts staggered one tick apart. The first Tide frame includes initial pipeline setup. Subsequent groups reuse resources. Use the 216 fixed intervals per repeat for matched work. The uncapped live pass also includes renders between simulation ticks. Inspect over-budget counts and the worst interval in each mode. A counter that misses the allocation control cannot prove zero allocations.
+3. [Measure the GPU separately](../scripts/spell-load/SpellSweep.cs) at ticks 60, 96 and 154 with one or 30 casts. Warm each view, then time 40 groups of three renders at the same tick. Use Metal command-buffer completion timestamps and divide by three. Reject split, missing and nonpositive samples. This measures the whole offscreen camera workload including the backdrop. CPU simulation, screen presentation and isolated fragment cost require separate evidence.
+4. With `--variants`, compare [simplified shading, the reference, a lattice texture and extra accents](../scripts/spell-load/variants.py). Toggling a detail or baking a function can change other costs. Inspect the [animated comparison and measurements](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/spell-lab) with the subject in motion. Repeat measurements if the apparent margin is close to run-to-run variation. Preserve the approved result if an alternative fails the required image or timing check.
+5. Inspect Player.json and the [result checks](../scripts/spell-load/results.py). The reference render must match the normal camera captures and the prior report byte for byte. Alternate looks stay separate. A completed comparison can still report slow frames. Check frame budgets before integration.
+
+Use `--startup` for six fresh processes in a balanced order with three cold and three prepared launches. The private Tide preview advances to tick 52 in the loading phase, renders offscreen and restarts before the first activation at tick 56. Measure preparation and the first user-visible cast separately. Check all six image hashes. Keep any gameplay listeners off the private preview. The exported gallery does no hidden preload.
+
+For a sustained test use the [mixed cast loop](../scripts/spell-load/SpellMixed.cs). It starts ten groups of three different abilities, offsets successive groups by 21 ticks and checks every activation against its release tick. It compares a fixed three-frame prelude, then warms the pool for four seconds and records a full minute with the normal elapsed clock. Keep other builds and recordings off the test machine during this comparison.
+
+```sh
+qin-python -B "$load" "$UNITY_TASK_RUN/mixed-before" "$CONTROL" --mixed
+qin-python -B "$load" "$UNITY_TASK_RUN/mixed-after" "$CANDIDATE" --mixed --baseline "$UNITY_TASK_RUN/mixed-before/Mixed.json"
+```
+
+Size particle graphs for the actual emission window. This fixture stops bursts at ticks 81, 66 and 55. Its [burst overrides](../scripts/SpellDriver.cs) do not change the continuous systems. Check live peaks against each new cap and compare the whole cast to the old film. Verify the specific texture slot in each exported graph. A mask from another export can turn ice motes into rectangles while the particle count still looks correct.
+
+Keep the planar grid topology resident and upload the varying wave response. Retire fully faded ribbons. Cache only the exact unseeded vortex geometry for the same local time. Seeded discharge paths, particle simulation, cancellation and cues remain per instance. If new controls affect that geometry, include them in the cache key or disable the history and compare the full films again.
+
+### Measure on an Android phone
+
+With Unity Android Build Support, SDK, NDK and OpenJDK installed, use the same runner with a fresh output and `--android`. It produces an ARM64 IL2CPP Vulkan test APK. Use a compatible development device that can run the graphs. On an authorized connected device with the test package name available, install and run the probe. Keep the screen on and the test in the foreground. The run exits when all cases have completed.
+
+```sh
+qin-python -B "$load" "$UNITY_TASK_RUN/mobile" "$CANDIDATE" --android
+adb -s "$SERIAL" install "$UNITY_TASK_RUN/mobile/SpellLoad.apk"
+adb -s "$SERIAL" shell monkey -p com.qin.spellload 1
+# After completion, pull the data into the tagged workspace.
+adb -s "$SERIAL" pull /sdcard/Android/data/com.qin.spellload/files "$UNITY_TASK_RUN/phone"
+qin-python -B "$PACK/unity-effects-skill/scripts/spell-load/results.py" "$UNITY_TASK_RUN/phone"
+```
+
+The [reader](../scripts/spell-load/results.py) checks the Android and Vulkan identifiers, done.txt, device.txt, samples.csv and nine RGB files. Keep the first Player.json for the same phone and pass it to the next run with `--baseline`. Use the same device, display settings and thermal conditions for both builds. Inspect actual presentation and the mobile GPU separately. Only report physical device measurements from an observed device run. Remove a task-only install after verification using the selected project's device workflow.

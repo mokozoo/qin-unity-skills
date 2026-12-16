@@ -29,7 +29,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Build or repair a UI Toolkit screen, use the common screen record, or reflow a portrait game into landscape | [Unity UI](../../unity-ui-skill/SKILL.md) for layout, artwork, localization and input |
 | Adapt or test iPhone Duo outer and inner displays, cold launch, live folding or physical touch | [Unity iPhone Duo](../../unity-iphone-duo-skill/SKILL.md) |
 | Author motion, fix a jittering gait or sliding foot, or change Animator, 2D rig, Spine or 3D clip playback | [Animation](../../unity-animation-skill/SKILL.md) |
-| Repeat a Shader Graph and VFX Graph brief or isolate playback stutter | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) for repeatability and frame timing |
+| Repeat a Shader Graph and VFX Graph brief, compare shader alternatives or isolate playback stutter | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) for repeatability and frame timing |
 | Generate playable spells, verify fresh creation or recover a known cast from video | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Compare 2D layer order, 3D depth and UI composition | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Animate a button, reward card, badge, health bar, mana orb or charge gauge | [Unity UI](../../unity-ui-skill/SKILL.md#choose-an-operation) |

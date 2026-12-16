@@ -67,6 +67,41 @@ def analyze(work,name):
                 renderer=api+" / "+device,absolute_rgb_delta_at_76_92_115=scores)
 
 
+MASKS = {"Fountain-2.vfx": "Droplet-mask.png", "Motes-2.vfx": "Motes-mask.png",
+         "Embers-2.vfx": "Embers-mask.png"}
+CAPACITIES = {"Fountain-2.vfx": 48, "Motes-2.vfx": 56, "Embers-2.vfx": 40}
+
+
+def verify_bindings(graphs, ids, check_limits=True):
+    check(set(graphs) == set(MASKS), "Unexpected Spell Lab graph set")
+    for name, mask in MASKS.items():
+        # A stale GUID elsewhere in the YAML cannot validate the active texture input.
+        slots = re.findall(r"m_SerializableObject: '(\{[^\n]*\})'\s+m_Space: -?\d+\s+"
+                           r"m_Property:\s+name: _BaseMap\s", graphs[name])
+        bound = [json.loads(slot).get("obj") for slot in slots]
+        check(mask in ids and bound == [{"fileID": 2800000, "guid": ids[mask], "type": 3}],
+              name + " missing its own " + mask)
+        if check_limits:
+            capacities = re.findall(r"^  capacity: (\d+)$", graphs[name], re.M)
+            check(capacities == [str(CAPACITIES[name])], name + " unexpected burst capacity")
+
+
+def verify_archive(path, check_limits=True):
+    from zipfile import ZipFile
+    prefix = "Assets/SpellLab/Resources/QinSpells/"
+    with ZipFile(path) as archive:
+        graphs = {key: archive.read(prefix + key).decode() for key in MASKS}
+        ids = {}
+        for mask in MASKS.values():
+            check(archive.getinfo(prefix + mask).file_size > 0, "Empty " + mask)
+            meta = archive.read(prefix + mask + ".meta").decode()
+            match = re.search(r"^guid: ([0-9a-f]{32})$", meta, re.M)
+            check(match, "Missing mask GUID " + mask)
+            ids[mask] = match[1]
+        check(len(set(ids.values())) == len(ids), "Duplicate mask identity")
+        verify_bindings(graphs, ids, check_limits)
+
+
 def inspect_project(work):
     cases=list(ElementTree.parse(work/"tests.xml").iter("test-case"))
     check(len(cases)==1 and cases[0].get("result")=="Passed","Missing Play Mode evidence")
@@ -87,9 +122,7 @@ def inspect_project(work):
                 for key in ("m_ExposedName: Driver","shaderGraph: {fileID:","_BaseMap","m_Topology",
                             "Operator.PeriodicTotalTime", "Operator.Sine"):
                     check(key in source,path.name+" disconnected "+key)
-    for path in folder.glob("*.vfx"):
-        check(any(guid in path.read_text() for n,guid in guids.items() if n.endswith(".png")),
-              "Mask not referenced by "+path.name)
+    verify_bindings({path.name: path.read_text() for path in folder.glob("*.vfx")}, guids)
     return dict(graph_and_mask_guids=guids,asset_sha256=hashes,
                 rgb_sha256={path.name:digest(path) for path in sorted((work/"out").glob("*.rgb"))})
 

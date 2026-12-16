@@ -7,20 +7,20 @@
   "independent_projects": [
     {
       "graph_and_mask_guids": {
-        "Embers-2.vfx": "b651cc7d69ed04a8299743366a9e359e",
-        "Fountain-2.vfx": "7e279554bc313443d940838c1e876188",
-        "Motes-2.vfx": "2036078250a7e4fb9867c6e2d71b393e",
-        "Body.shadergraph": "6a2ac1439709443eb936118ae1db3322",
-        "Crystal.shadergraph": "30af287ae6f7b4987abd06b72add7a34",
-        "Light.shadergraph": "4087c3919193c4ce7b42e62614f8cf7a",
-        "Droplet-mask.png": "a8bdc212b918d43d780ca736c3c162f1",
-        "Embers-mask.png": "c86bf96920d5b479a8b447b327e88c2c",
-        "Motes-mask.png": "af8c48e8cd7824eb284d591e46c41745"
+        "Embers-2.vfx": "399a4f73fe7954cca886439fe1089a47",
+        "Fountain-2.vfx": "89606cbfbb42d4a29aa94ad1fab8a462",
+        "Motes-2.vfx": "df37ee3ca0d5f48c88d21e2478a84098",
+        "Body.shadergraph": "f2ad31cc82c614fef91d83de4772ae6d",
+        "Crystal.shadergraph": "ad2dd02adf2b440acac07a4c228b596f",
+        "Light.shadergraph": "f0710c362048d44c9a8b89c7cb2af5fc",
+        "Droplet-mask.png": "e2e8d965cae0644da9b50fcc3a921bca",
+        "Embers-mask.png": "e14a2d02c624f4daf81bf5729dfd5936",
+        "Motes-mask.png": "43a175b893de540c88b68d5fafa9dc43"
       },
       "asset_sha256": {
-        "Embers-2.vfx": "94d2677b9241b34a7d7888ab678c7d72c4c905be3e993e7107e4a8494a839bce",
-        "Fountain-2.vfx": "70eed10a91c70860d2cbbbe6157ce79986012498b1b348678bc649188e7dd32a",
-        "Motes-2.vfx": "34e8557b31352248881110a87cd329a01900a8a7b03ea9f5c3db022a7131eeca",
+        "Embers-2.vfx": "3072ef6745124a5b664b159b8605518687d4353a8aa2d0f8cd983cc72e7df50c",
+        "Fountain-2.vfx": "824b2445872ccc11c66085ea4e492eb22e7da19e531a33b2af3f4f5892ea8185",
+        "Motes-2.vfx": "9e12ccd3cc19cee49b8ba56953a203e6197a6f7d6765e35cda0e3d46c21b5a4f",
         "Body.shadergraph": "1ca49c113ac0d22fcef3a61f2cfe871a14a2b4edda566f9c5e6ca03a96958459",
         "Crystal.shadergraph": "6ce7c85fa9562573ef3b42a63e67d476e0b3b53edc453187384ad6ef9482030c",
         "Light.shadergraph": "73095645c651a1398160a653df1634397e00f3f07252b1b41194a054e70a7b9a",
@@ -40,20 +40,20 @@
     },
     {
       "graph_and_mask_guids": {
-        "Embers-2.vfx": "c73e5c18d32274afabf385d60f4eb2c4",
-        "Fountain-2.vfx": "27bea06bde967422faf5bd17d700e708",
-        "Motes-2.vfx": "f4f9893892eab4aaf902715494afcc5b",
-        "Body.shadergraph": "96d3a03b1f42e481e82163e06735c1d1",
-        "Crystal.shadergraph": "cad50aabe3d86448484b63b24455888e",
-        "Light.shadergraph": "96aba7e570e2946cd9f5598ebe779e93",
-        "Droplet-mask.png": "90d4d5a69c95840f68e105084e3e9641",
-        "Embers-mask.png": "9cdc184c7778f410689474cdf50733da",
-        "Motes-mask.png": "ce0584863d7fd4057832b758cbde2abf"
+        "Embers-2.vfx": "86a4582428e6c4dd3977b428dc9f8cf3",
+        "Fountain-2.vfx": "e5c71d065ed7740448d516a2c9fd4f60",
+        "Motes-2.vfx": "9f63844254ee24b6f98dfec95a33d3a6",
+        "Body.shadergraph": "6c8a61eb85054471f96425d6805afc57",
+        "Crystal.shadergraph": "696b3ac4e5fef4009a36f461436198cb",
+        "Light.shadergraph": "98582a61606c74614943b4264e4f3429",
+        "Droplet-mask.png": "867ef53cc1af7487083f77ebcde83b6a",
+        "Embers-mask.png": "78226961e2aa14e8c98ab5a320f4a9a2",
+        "Motes-mask.png": "c158e4af9093c4bb39424fbb0e7794f6"
       },
       "asset_sha256": {
-        "Embers-2.vfx": "fd56543149131d83b7fc5e49da75b643c1cbd78e5c0a7ef86ff7d41895f0e9cf",
-        "Fountain-2.vfx": "3e88a9a48f7f7849f7f609722f05759856b4b7849438f6c5e72b1024e9a0c203",
-        "Motes-2.vfx": "d8e66e05b79d6b5a773fbc06590b66cb77b36338e95a34336ec15f0651beb2e8",
+        "Embers-2.vfx": "622563dbaa09f19497bda0d451820e90e1af54acee913cdf85a8dbea1ffedf29",
+        "Fountain-2.vfx": "cb39f600a47ea92b4b1281ec27420b1cdaed2d0a8da746b325d66babdd0a10f5",
+        "Motes-2.vfx": "01fd0a55b8905941f8e563aa9e7086e9f51413e5160aafde042951e3d5555b40",
         "Body.shadergraph": "1ca49c113ac0d22fcef3a61f2cfe871a14a2b4edda566f9c5e6ca03a96958459",
         "Crystal.shadergraph": "6ce7c85fa9562573ef3b42a63e67d476e0b3b53edc453187384ad6ef9482030c",
         "Light.shadergraph": "73095645c651a1398160a653df1634397e00f3f07252b1b41194a054e70a7b9a",
@@ -73,20 +73,20 @@
     },
     {
       "graph_and_mask_guids": {
-        "Embers-2.vfx": "bd0fecb5c7f6142e5ba9ee4304eb2075",
-        "Fountain-2.vfx": "d05a8b8f85a4143c3af278680ea8aaa8",
-        "Motes-2.vfx": "b6ff992fd13344410b57a3a624a7746c",
-        "Body.shadergraph": "3d4afe7d8502a43cca607e8d37086dc6",
-        "Crystal.shadergraph": "97e2cfe4668584efda05f1ac28fd0fb9",
-        "Light.shadergraph": "8a323ef9bc1334d17b3108363521b7c1",
-        "Droplet-mask.png": "962f6df4c693e42dbb3ff394ad4a2e0a",
-        "Embers-mask.png": "c35202c202189419c9f04ee423f8ef7f",
-        "Motes-mask.png": "a3eb6148f578b4240ad70ab25f0dabb6"
+        "Embers-2.vfx": "23c9cc096d5c84565b2a893e309c2a9d",
+        "Fountain-2.vfx": "f7bae66d65d244703811508397a0a559",
+        "Motes-2.vfx": "f641d8d7c6eca4055aeeb7ac9afea4da",
+        "Body.shadergraph": "47cdb654351c44b52a26e5210cac5d53",
+        "Crystal.shadergraph": "671175a31c025406c8051e4f42c0113e",
+        "Light.shadergraph": "aff34ee0537844550929590c9fc80ce0",
+        "Droplet-mask.png": "5ca29cb28d1794fea95189827edaf513",
+        "Embers-mask.png": "c2cc6c56c848f43e480f4480bf132f6f",
+        "Motes-mask.png": "456800f4024ce4854a225dc28ec5df75"
       },
       "asset_sha256": {
-        "Embers-2.vfx": "765cacce24bc8f258cc2d1488650564f39e181ab3f41d9c26bc3ad3c0bffc73f",
-        "Fountain-2.vfx": "749ef86d29fe7bd0ad3a1433056249191c83c0a6fa3cf095c69794fe83cb092d",
-        "Motes-2.vfx": "14b325973616fb1de2426e39378bcae568fe7a401386b79b5052d00397be787a",
+        "Embers-2.vfx": "477ca2167760f83e9f451ca282eba734001481eabb8004a5525159267417a9ad",
+        "Fountain-2.vfx": "5d726fb34bdbb40e7cd1e156fdb9172204942931e49c8588c09246ef2de8704e",
+        "Motes-2.vfx": "4e1edc39254eb95bbd1fd3bfdce51e18cb03b9fe9c274d802348a6057fe89c60",
         "Body.shadergraph": "1ca49c113ac0d22fcef3a61f2cfe871a14a2b4edda566f9c5e6ca03a96958459",
         "Crystal.shadergraph": "6ce7c85fa9562573ef3b42a63e67d476e0b3b53edc453187384ad6ef9482030c",
         "Light.shadergraph": "73095645c651a1398160a653df1634397e00f3f07252b1b41194a054e70a7b9a",
@@ -354,13 +354,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 145273,
-            "30": 75494,
-            "24": 62321,
-            "90": 145696,
-            "120": 145298,
-            "144": 145177,
-            "irregular": 76720
+            "60": 60556,
+            "30": 30967,
+            "24": 25121,
+            "90": 53275,
+            "120": 54100,
+            "144": 56573,
+            "irregular": 29845
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -372,20 +372,20 @@
             "irregular": 0
           },
           "real_time": {
-            "editor_frames": 13291,
-            "duration_s": 3.594,
+            "editor_frames": 10005,
+            "duration_s": 3.597,
             "frame_us": {
-              "p50": 220,
-              "p95": 405,
-              "p99": 1180,
-              "max": 1655
+              "p50": 294,
+              "p95": 626,
+              "p99": 1437,
+              "max": 6912
             },
             "advancing_calls": 216,
             "advance_cpu_us": {
-              "p50": 848,
-              "p95": 906,
-              "p99": 981,
-              "max": 1064
+              "p50": 337,
+              "p95": 567,
+              "p99": 2276,
+              "max": 3382
             },
             "over_16_67_ms": 0,
             "over_33_33_ms": 0,
@@ -398,13 +398,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 53488,
-            "30": 27018,
-            "24": 21871,
-            "90": 53537,
-            "120": 53545,
-            "144": 56444,
-            "irregular": 28599
+            "60": 47437,
+            "30": 24164,
+            "24": 19707,
+            "90": 47607,
+            "120": 47148,
+            "144": 48911,
+            "irregular": 24433
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -416,20 +416,20 @@
             "irregular": 0
           },
           "real_time": {
-            "editor_frames": 11544,
-            "duration_s": 3.595,
+            "editor_frames": 7053,
+            "duration_s": 3.597,
             "frame_us": {
-              "p50": 300,
-              "p95": 444,
-              "p99": 706,
-              "max": 1999
+              "p50": 460,
+              "p95": 984,
+              "p99": 2319,
+              "max": 12222
             },
             "advancing_calls": 216,
             "advance_cpu_us": {
-              "p50": 384,
-              "p95": 416,
-              "p99": 447,
-              "max": 451
+              "p50": 344,
+              "p95": 629,
+              "p99": 1841,
+              "max": 2887
             },
             "over_16_67_ms": 0,
             "over_33_33_ms": 0,
@@ -442,13 +442,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 110401,
-            "30": 56424,
-            "24": 44063,
-            "90": 111243,
-            "120": 111271,
-            "144": 110057,
-            "irregular": 55009
+            "60": 103446,
+            "30": 51780,
+            "24": 43965,
+            "90": 109558,
+            "120": 104014,
+            "144": 104044,
+            "irregular": 51262
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -460,20 +460,20 @@
             "irregular": 0
           },
           "real_time": {
-            "editor_frames": 11814,
-            "duration_s": 3.595,
+            "editor_frames": 7781,
+            "duration_s": 3.597,
             "frame_us": {
-              "p50": 298,
-              "p95": 441,
-              "p99": 1023,
-              "max": 1895
+              "p50": 405,
+              "p95": 891,
+              "p99": 1968,
+              "max": 7145
             },
             "advancing_calls": 216,
             "advance_cpu_us": {
-              "p50": 670,
-              "p95": 831,
-              "p99": 884,
-              "max": 1279
+              "p50": 663,
+              "p95": 1542,
+              "p99": 2970,
+              "max": 3145
             },
             "over_16_67_ms": 0,
             "over_33_33_ms": 0,
@@ -515,13 +515,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 146270,
-            "30": 75824,
-            "24": 63494,
-            "90": 148608,
-            "120": 145776,
-            "144": 145665,
-            "irregular": 76852
+            "60": 50970,
+            "30": 28172,
+            "24": 23596,
+            "90": 51012,
+            "120": 50500,
+            "144": 51163,
+            "irregular": 28855
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -539,13 +539,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 53567,
-            "30": 27133,
-            "24": 21771,
-            "90": 53241,
-            "120": 55171,
-            "144": 57732,
-            "irregular": 29131
+            "60": 44500,
+            "30": 22573,
+            "24": 18300,
+            "90": 44594,
+            "120": 44702,
+            "144": 45645,
+            "irregular": 23434
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -563,13 +563,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 112778,
-            "30": 57278,
-            "24": 44105,
-            "90": 109663,
-            "120": 109265,
-            "144": 109189,
-            "irregular": 55668
+            "60": 96612,
+            "30": 49075,
+            "24": 38317,
+            "90": 93969,
+            "120": 93276,
+            "144": 94660,
+            "irregular": 47118
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -616,13 +616,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 156549,
-            "30": 82461,
-            "24": 67105,
-            "90": 156671,
-            "120": 155791,
-            "144": 155457,
-            "irregular": 90375
+            "60": 51607,
+            "30": 28663,
+            "24": 24069,
+            "90": 52295,
+            "120": 52695,
+            "144": 53261,
+            "irregular": 29236
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -640,13 +640,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 54012,
-            "30": 27878,
-            "24": 21855,
-            "90": 56212,
-            "120": 58207,
-            "144": 55516,
-            "irregular": 27920
+            "60": 45844,
+            "30": 23316,
+            "24": 20320,
+            "90": 45960,
+            "120": 45439,
+            "144": 47685,
+            "irregular": 28545
           },
           "advance_managed_bytes": {
             "60": 0,
@@ -664,13 +664,13 @@
           "matching_samples": 42,
           "clock_checks": 1530,
           "cpu_us": {
-            "60": 118849,
-            "30": 59655,
-            "24": 49166,
-            "90": 113279,
-            "120": 117460,
-            "144": 119694,
-            "irregular": 59632
+            "60": 99896,
+            "30": 50418,
+            "24": 39079,
+            "90": 102113,
+            "120": 99104,
+            "144": 97795,
+            "irregular": 48618
           },
           "advance_managed_bytes": {
             "60": 0,

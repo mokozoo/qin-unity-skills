@@ -5,6 +5,14 @@ using UnityEditor.VFX.Operator;
 // Installed alongside the shared graph author only for the three Spell Lab systems.
 public static partial class QinParticleGraphAuthor
 {
+    // SpellCast stops these bursts after 33, 65 and 54 ticks. Continuous emitters keep their own limits.
+    static partial void ApplyCastLimit(string subject, ref uint capacity)
+    {
+        if (subject == "Fountain") capacity = 48;
+        if (subject == "Motes") capacity = 56;
+        if (subject == "Embers") capacity = 40;
+    }
+
     static partial void AnimateDriver(string subject, VFXParameter param, ref VFXSlot input, ref Vector2 position)
     {
         if (subject != "Fountain" && subject != "Motes" && subject != "Embers") return;

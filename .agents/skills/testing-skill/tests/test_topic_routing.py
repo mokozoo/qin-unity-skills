@@ -479,6 +479,10 @@ class InstalledRoutingTests(unittest.TestCase):
         for owner in ("effects", "shader", "vfx"):
             menu = read_topic(owner, "#choose-an-operation")
             self.assertIn("spell-lab.md#verify-timing-and-repeatability", menu)
+            self.assertIn("spell-lab.md#compare-player-load-and-shader-alternatives", menu)
+        stress = read_topic("effects", "references/spell-lab.md#compare-player-load-and-shader-alternatives")
+        for phrase in ("profile_spell_player.py", "SpellMeter.mm", "30 visible", "--mixed", "--startup"):
+            self.assertIn(phrase, stress)
         self.assertIn("--baseline", read_topic("effects", "references/spell-lab.md#verify-timing-and-repeatability"))
         for domain in ("effects", "vfx"):
             menu = read_topic(domain, "#choose-an-operation")
@@ -490,7 +494,10 @@ class InstalledRoutingTests(unittest.TestCase):
         folder = PACK / "unity-effects-skill"
         for filename in ("SpellCapture.cs", "SpellPacing.cs", "SpellDriver.cs", "spell_pacing.py",
                          "SpellExport.cs", "replay_spells.py", "spell_graph.py",
-                         "fit_tide.py", "spell_study.py", "verify_spells.py"):
+                         "fit_tide.py", "spell_study.py", "verify_spells.py", "profile_spell_player.py",
+                         "spell-load/SpellLoad.cs", "spell-load/SpellLoadBuild.cs", "spell-load/SpellSweep.cs",
+                         "spell-load/SpellMeter.mm", "spell-load/SpellLattice.cs", "spell-load/variants.py",
+                         "spell-load/results.py"):
             self.assertTrue((folder / "scripts" / filename).is_file())
         self.assertIn("IEnumerator EntryPoint()", (folder / "scripts/SpellCapture.cs").read_text())
         self.assertIn('unity(work,"entry")', (folder / "scripts/replay_spells.py").read_text())

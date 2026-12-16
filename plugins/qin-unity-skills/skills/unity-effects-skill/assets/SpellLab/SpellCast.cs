@@ -44,9 +44,10 @@ namespace Qin.Spells
 
         void Awake()
         {
-            solid = new SpellMesh(transform, "Crystal", -3);
-            body = new SpellMesh(transform, "Body", -2);
-            lightMesh = new SpellMesh(transform, "Light", 2);
+            // Twelve six-sided crystals, one water grid or shield, and the largest arc batch.
+            solid = new SpellMesh(transform, "Crystal", -3, 512, 320);
+            body = new SpellMesh(transform, "Body", -2, N * N, 2 * (N - 1) * (N - 1));
+            lightMesh = new SpellMesh(transform, "Light", 2, 12288, 12288);
             GameObject dust = new GameObject("Phase particles") { layer = gameObject.layer };
             dust.transform.SetParent(transform, false);
             dust.SetActive(false);

@@ -1,0 +1,90 @@
+{
+  "fps": 60,
+  "frames": 217,
+  "source_shape": [
+    540,
+    960,
+    3
+  ],
+  "crop_xywh": [
+    210,
+    0,
+    540,
+    540
+  ],
+  "scale": 255,
+  "casts": {
+    "Tide": {
+      "reference_sha256": "960528be968e1dcfd7412214fd07b58d83473e59e71fa11a2d806026a352701d",
+      "simple": {
+        "rgb_sha256": "aad56fb710f7bc938ff38527b7b5e88fd9de9756e5bd12d405ff87328e4d6f54",
+        "changed_frames": 207,
+        "changed_channels": 54256402,
+        "mean_absolute_error": 0.8225105,
+        "max_absolute_error": 67
+      },
+      "lookup": {
+        "rgb_sha256": "1dd240b31988d2c02dbe8069e1f99b822853ad0dc0ee96fedd5e3a00db1b3ac8",
+        "changed_frames": 207,
+        "changed_channels": 1046571,
+        "mean_absolute_error": 0.0057867,
+        "max_absolute_error": 16
+      },
+      "detail": {
+        "rgb_sha256": "5303e8f403a11e76c829d477429bb70812efd38a762625c4b9ed7646d3fbbf3d",
+        "changed_frames": 208,
+        "changed_channels": 38977132,
+        "mean_absolute_error": 0.9594778,
+        "max_absolute_error": 108
+      }
+    },
+    "Ward": {
+      "reference_sha256": "d53684add5b92de9678555c5804904f8136064568b91348e83a47699ac29d2a1",
+      "simple": {
+        "rgb_sha256": "e73792b8a86ca02a4f981591862d8d96f76d481f55587f6287726c85ff379212",
+        "changed_frames": 198,
+        "changed_channels": 4855944,
+        "mean_absolute_error": 0.2850291,
+        "max_absolute_error": 83
+      },
+      "lookup": {
+        "rgb_sha256": "d53684add5b92de9678555c5804904f8136064568b91348e83a47699ac29d2a1",
+        "changed_frames": 0,
+        "changed_channels": 0,
+        "mean_absolute_error": 0.0,
+        "max_absolute_error": 0
+      },
+      "detail": {
+        "rgb_sha256": "d707817896c75e62b90c1f9231d38dcb5793ba87a7ab1e13cbb3e5f8dfaf3dab",
+        "changed_frames": 198,
+        "changed_channels": 24380482,
+        "mean_absolute_error": 0.8361193,
+        "max_absolute_error": 155
+      }
+    },
+    "Gate": {
+      "reference_sha256": "bd19f14d7946971cd83e3038008716112f804d59faf84d58458619751b21a151",
+      "simple": {
+        "rgb_sha256": "b68633d7557ecdc0b652590e6f8f13a4740be55a5bcda7865b8405ea6cd1404a",
+        "changed_frames": 195,
+        "changed_channels": 2220388,
+        "mean_absolute_error": 0.0495216,
+        "max_absolute_error": 65
+      },
+      "lookup": {
+        "rgb_sha256": "bd19f14d7946971cd83e3038008716112f804d59faf84d58458619751b21a151",
+        "changed_frames": 0,
+        "changed_channels": 0,
+        "mean_absolute_error": 0.0,
+        "max_absolute_error": 0
+      },
+      "detail": {
+        "rgb_sha256": "ee17b629a1fa518abe5adbeba84ebf2061e9d73a92cb14a52585ec4f5c1171e4",
+        "changed_frames": 196,
+        "changed_channels": 29763313,
+        "mean_absolute_error": 0.9517035,
+        "max_absolute_error": 65
+      }
+    }
+  }
+}
