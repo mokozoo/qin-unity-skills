@@ -2,10 +2,12 @@
 
 Use this template for gameplay data that has no existing owner. When an existing wallet, inventory or replicated component already owns the value, apply server updates through its current API. An endpoint change belongs in the existing connection settings or adapter.
 
-Copy the Skill's `assets/script` folder into the receiving project's `Assets`. Its runtime entry is `Assets/script/SODataController/SODataController.cs`. Install `com.unity.nuget.newtonsoft-json` (tested with 3.2.2). If the project uses assembly definitions, the runtime assembly needs a reference to `Unity.Newtonsoft.Json`. When moving an existing game script, move its Unity `.meta` with it so existing asset references retain their GUID.
+Reuse an existing game or shared engine installation in place. For a first install, copy the `SODataController` directory from the Skill's `assets/script/` into the game's shared runtime script directory. Use `Assets/Scripts/` when the game has no convention. The tree below shows that default.
+
+Install `com.unity.nuget.newtonsoft-json` (tested with 3.2.2). If the project uses assembly definitions, the runtime assembly needs a reference to `Unity.Newtonsoft.Json`. When moving an existing game script, move its Unity `.meta` with it so existing asset references retain their GUID.
 
 ```text
-Assets/script/SODataController/
+Assets/Scripts/SODataController/
   SODataController.cs
   Modes/                    one implementation for each of the six modes
   Proviers/UnityCloudSaveKeyStore.cs   persistent account data

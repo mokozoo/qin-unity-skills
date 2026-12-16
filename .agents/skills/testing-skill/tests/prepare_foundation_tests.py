@@ -20,7 +20,7 @@ def prepare(run, cloud=False, netcode=False, clock=False, pack=PACK):
         raise ValueError("Use an allocated task directory under the project Cache.")
     fixture = run / "foundations"
     fixture.mkdir()
-    runtime = fixture / "Assets/script"
+    runtime = fixture / "Assets/Scripts"
     editor = fixture / "Assets/Editor"
     runtime.mkdir(parents=True)
     editor.mkdir()

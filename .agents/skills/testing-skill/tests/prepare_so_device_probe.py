@@ -22,7 +22,7 @@ def prepare(run, pack, settings):
         raise ValueError("Supply projectId, environment and a disposable authentication profile.")
     receiver = run / "device-probe"
     receiver.mkdir()
-    runtime = receiver / "Assets/script"
+    runtime = receiver / "Assets/Scripts"
     editor = receiver / "Assets/Editor"
     resources = receiver / "Assets/Resources"
     for directory in [runtime, editor, resources, receiver / "Packages", receiver / "ProjectSettings"]:

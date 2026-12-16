@@ -10,7 +10,9 @@ For YoFaAssets-linked work, resolve the registered owner and read `explain task-
 
 For a folder layout or code structure question, resolve the intended or named reference game from the request, conversation or registered workspace, including when the working directory contains only this Skill pack. Follow that game's project rules and registered shared source. For a YoFaAssets-linked game, read `unity-project`, `game-code-logic` and the applicable game feature Skill.
 
-Show the verified Assets roots and trace the closest existing feature through its Prefab package, shared code, authored configuration and serialized bindings. Identify proposed files as new and place them with the existing owners. If the intended game remains unclear after checking context, ask for its name or path before giving a project-specific tree. Use a standalone template for an explicitly standalone or project-independent request.
+For a project-specific tree, show the verified Assets roots and trace the closest existing feature through its Prefab package, shared code, authored configuration and serialized bindings. Identify proposed files as new and place them with the existing owners. If the intended game remains unclear after checking context, ask for its name or path before giving a project-specific tree.
+
+For a new game, a general layout question or an uncovered decision in an existing game, use the [project folder defaults](../../unity-assets-skill/references/project-folders.md#choose-project-folders). Preserve shared engine and package boundaries. Leave folder compliance checks to the game or an explicit review request.
 
 ## Install only required Unity packages
 

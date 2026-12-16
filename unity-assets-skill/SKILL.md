@@ -1,6 +1,6 @@
 ---
 name: unity-assets-skill
-description: Import, move, replace or remove Unity assets while preserving references. Tune sprite scale, atlases and texture compression.
+description: Plan Unity project folders, name and place new content, and move, replace or remove assets while preserving references. Tune sprite imports, atlases and texture compression.
 ---
 
 # Unity Assets
@@ -13,7 +13,7 @@ Treat the Skill's methods as adaptable defaults. Use the approach that best fits
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py).
 
-Bind the receiving project's declared asset owner, existing paths and consumers. For linked layout use `explain unity-project`. For linked image work use `explain texture-compression`. For proposed feature trees use the [existing-game architecture workflow](../unity-code-skill/references/unity-cli.md#existing-game-architecture).
+For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. For linked layout use `explain unity-project`. For linked image work use `explain texture-compression`.
 
 For duplicates, obsolete controls, oversized textures or a request to replace art, [trace the real consumers and peak zoom](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before changing a game asset. Use the Game Assets List texture workflow for a measured canvas and check the replacement at peak scale in the owning scene.
 
@@ -28,6 +28,7 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 | Check dimensions, disk size, dynamic use or safe removal | [Audit individual assets](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before modifying source art. |
 | Add game art or clean unused assets from an existing project | [Establish who uses each asset](#establish-who-uses-each-asset). |
 | Edit or replace any Unity asset, including AI updates and test assets | [Replace an asset and delete the old version](#replace-an-asset-and-delete-the-old-version). |
+| Plan a project tree, name a folder or review a layout on request | [Choose project folders](references/project-folders.md#choose-project-folders). |
 | Place a Prefab, scene or tool | [Place by owner](#place-by-owner). |
 | Move, rename or remove an asset | [Move with identity](#move-with-identity). |
 | Generate, extract or crop artwork to match existing game assets | Size world art or select **Size UI artwork** from the `ui` domain menu. [World sizing](references/texture-intake.md#size-new-world-art) · [Crop verification](references/texture-intake.md#verify-generated-and-cropped-dimensions) |
@@ -62,9 +63,7 @@ Apply this to all Unity assets, including artwork, models, audio, Prefabs, scene
 
 ## Place by owner
 
-- Place shared runtime in the project's declared script owner. Keep a Prefab's exclusive code, artwork, clips, materials, UI and effects with the object package where the project defines that ownership. Reference shared assets from their existing owners.
-- Keep dedicated effect preview and test scenes with their effect owner. Keep integrated gameplay scenes, Editor tools, and test fixtures in the project's declared locations and assemblies.
-- Preserve native loading and assembly locations, project settings and vendor structures. Create folders only for actual consumers.
+Find the feature that uses the file and follow its existing layout. For a new location, [choose project folders](references/project-folders.md#choose-project-folders) and create only the directories that the feature needs. Keep a Prefab's private assets together and reference shared assets in place.
 
 ## Move with identity
 

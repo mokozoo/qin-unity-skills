@@ -30,7 +30,7 @@ After sign-in, the account owner awaits `pickupData.OpenAsync(slot, channel)` on
 
 ## Detailed explanation and steps
 
-After copying the Skill's `assets/script` into Unity's `Assets`, select **Tools → SODataController → Run Pickup Walkthrough**. Follow the seven Console entries or step into these calls in VS Code. [Editor command](../../unity-code-skill/assets/script/SODataController/Examples/Pickups/Editor/SOPickupWalkthrough.cs)
+With the optional pickup example installed under the game's existing `SODataController/` folder, select **Tools → SODataController → Run Pickup Walkthrough**. Follow the seven Console entries or step into these calls in VS Code. [Editor command](../../unity-code-skill/assets/script/SODataController/Examples/Pickups/Editor/SOPickupWalkthrough.cs)
 
 1. `OpenAsync` chooses DirectAccessOnline and loads 37 from the example slot.
 2. `PickupController.OnPickup` assigns 5. C# invokes `SOPickupData.value.set`, which passes `ref _value` and 5 to `SODataController.Write`.

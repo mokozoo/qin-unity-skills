@@ -145,7 +145,7 @@
     },
     {
       "id": "unity-assets",
-      "summary": "Asset placement, GUID-preserving moves, replacement and deletion, world scale, import caps, tiled ground and adjustable trunks",
+      "summary": "Project folder defaults, shared engine boundaries, asset placement, GUID-preserving moves, replacement and deletion, world scale, import caps, tiled ground and adjustable trunks",
       "document": "skills/ai-index/modules/unity-assets.md",
       "sources": [
         "unity-assets-skill",

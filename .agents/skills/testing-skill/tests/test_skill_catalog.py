@@ -300,6 +300,10 @@ class PublicSkillCatalogTests(unittest.TestCase):
                                 "admit-artwork-and-textures",
                                 "replace-an-asset-and-delete-the-old-version",
                             }
+                        ) or (
+                            package.name == "unity-code-skill"
+                            and resolved == PROJECT / "unity-assets-skill/references/project-folders.md"
+                            and target.endswith("#choose-project-folders")
                         )
                         content_review_cases = {
                             PROJECT / "unity-assets-skill/SKILL.md": "trace-a-ui-image-to-painted-output",

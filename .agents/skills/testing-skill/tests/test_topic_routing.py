@@ -81,6 +81,33 @@ class InstalledRoutingTests(unittest.TestCase):
                 with self.subTest(name=name):
                     self.assertEqual(read_topic(name, "#choose-an-operation"), expected)
 
+    def test_project_folders_follow_one_guide_from_code_and_assets(self):
+        guide = "references/project-folders.md"
+        path = Path("unity-assets-skill") / guide
+        self.assertEqual((PACK / path).read_bytes(), (PROJECT / path).read_bytes())
+        expected = read_topic("assets", guide + "#choose-project-folders")
+        for domain, address in (("code", "references/global-skill-routing.md#choose-by-task"),
+                                ("code", "references/unity-cli.md#existing-game-architecture"),
+                                ("code", "#choose-an-operation"), ("assets", "#choose-an-operation"),
+                                ("assets", "#place-by-owner")):
+            with self.subTest(domain=domain, address=address):
+                links = re.findall(r"\]\(([^)]+#choose-project-folders)\)", read_topic(domain, address))
+                self.assertTrue(links)
+                parent = Path(address.partition("#")[0]).parent
+                for link in links:
+                    self.assertEqual(expected, read_topic(domain, (parent / link).as_posix()))
+
+        layout = read_topic("unity-assets-skill", guide + "#default-assets-layout")
+        self.assertEqual(set(re.findall(r"^\| `([A-Za-z]+)/", layout, re.MULTILINE)), {
+            "Scripts", "Prefabs", "SOFiles", "Scenes", "Editor", "Settings", "Plugins", "AddressableAssetsData"
+        })
+        for anchor in ("default-assets-layout", "place-a-new-feature", "review-or-move-folders"):
+            section = read_topic("qin-unity-skills:unity-assets-skill", guide + "#" + anchor)
+            self.assertIn("decisions the project leaves open", section)
+            self.assertIn("shared engines", section)
+            self.assertIn("`FolderName`", section)
+            self.assertIn("off by default", section)
+
     def test_server_data_entry_points_resolve_the_same_ownership_decision(self):
         decision = "references/so-data-controller.md#choose-the-owner-for-server-data"
         expected = read_topic("code", decision)
