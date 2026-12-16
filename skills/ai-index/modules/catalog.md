@@ -14,6 +14,8 @@ The [graphics routes](unity-effects.md) share one case selection and replay work
 
 The [Pages builder](../../../docs/ui-guide/build.py) renders the three Unity UI Skill documents into the guide, Gold Panner casebook and downloadable record. The [publication workflow](../../../.github/workflows/ui-guide.yml) deploys only this static output. Change rules and examples in the Skill, and visual presentation in `docs/ui-guide/`. Verify the live source revision, navigation, narrow layout and downloaded record under the [test map](../../../.agents/skills/testing-skill/SKILL.md).
 
+[Encode](../../../docs/ui-guide/encode.py) only verified UI replays. The [video builder](../../../docs/ui-guide/videos.py) derives the close-ups, combined films and downloadable bundle from eleven group and comparison clips. Pages reads the published archive by digest. [Run the publication checks](../../../docs/ui-guide/README.md) before changing the public URLs or sources.
+
 The [purchase environment cases](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md#verify-the-purchase-environment) cover the initialized backend, the first purchase on the minimum supported OS, the verified order, exact grant recovery and the active wallet after restart.
 
 ## Extend the task menu

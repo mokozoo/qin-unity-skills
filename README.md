@@ -18,6 +18,8 @@ Start a material with [Unity Shader](unity-shader-skill/SKILL.md) and a particle
 
 [Play Tidal Bloom, Frost Ward and Storm Gate](examples/spell-lab/README.md) or [build the three spells in fresh Unity projects](unity-effects-skill/references/spell-lab.md#generate-three-playable-spells). The replay compares independent creation and a separate motion fit from video.
 
+[Download 15 UI effects](https://qinbatista.github.io/qin-unity-skills/videos/) · [All 33 MP4s in one ZIP](https://qinbatista.github.io/qin-unity-skills/videos/ui-videos.zip) · [Landscape](https://qinbatista.github.io/qin-unity-skills/videos/all.mp4) · [Portrait](https://qinbatista.github.io/qin-unity-skills/videos/all-portrait.mp4)
+
 [Try nine live UI effects](examples/ui-motion/README.md) for clicks, rewards and meters, or [bind one to a control](unity-ui-skill/references/ui-motion.md#bind-a-motion-tile).
 
 [Compare a 2D orbit with true 3D occlusion and try six animated UI borders](examples/element-frames/README.md). Use the [space guide](unity-effects-skill/references/effect-space.md) to decide which depth cues a flat view can represent. [Bind a frame](unity-ui-skill/references/frame-effects.md) to the existing button and test masks, resizing and input.

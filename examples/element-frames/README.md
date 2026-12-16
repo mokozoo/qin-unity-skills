@@ -1,5 +1,6 @@
 # Six UI frame effects and a depth comparison
 
+[Download the six frames in landscape](https://qinbatista.github.io/qin-unity-skills/videos/frames.mp4) · [Portrait](https://qinbatista.github.io/qin-unity-skills/videos/frames-portrait.mp4) · [Individual effects and editable projects](https://qinbatista.github.io/qin-unity-skills/videos/) · [Fire close-up](https://qinbatista.github.io/qin-unity-skills/videos/fire.mp4)
 [Download the Unity examples](ElementFrames.zip) · [Optional adapter for existing uGUI projects](CanvasAdapter.zip) · [Read the 2D, 3D and UI guide](../../unity-effects-skill/references/effect-space.md)
 
 ## UI effects
@@ -36,7 +37,7 @@ In [WorldComparison](../../unity-effects-skill/assets/WorldSpace/WorldComparison
 
 ## What passed
 
-The [native replay](../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery) ran in two fresh projects on Unity 6000.7.0f1, Metal, Apple M6. Each project recorded 240 samples at 60 Hz for each of the three clips. The 720 raw frames and control images matched across runs. The animations on this page play at 20 samples per second. [Verification.json](Verification.json) records raw sequence hashes, RGB differences for the layers and controls, and the orbit comparison.
+The [native replay](../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery) ran in two fresh projects on Unity 6000.7.0f1, Metal, Apple M6. Each project recorded 240 samples at 60 Hz for each of the three clips. The original 720 frames and control images matched across runs. Two additional 240-frame portrait clips at 720 × 1280 also matched in both projects with `--portrait`. The animations on this page play at 20 samples per second. [Verification.json](Verification.json) records raw sequence hashes, RGB differences for the layers and controls, and the orbit comparison.
 
 - Each UI Toolkit run delivered ten synthetic clicks to ten intended activations across tab, orientation and reactivation checks. The six 166 × 166 central regions stayed pixel-identical to their unadorned controls throughout the complete clips.
 - In the 640 × 360 Canvas fixture, the unmasked flame extended outside its 224 × 180 control. RectMask2D and the stencil Mask both confined the visible effect to the correct rectangle. A graphic raycast at the center returned the button alone. At 0%, 25%, 50%, 75% and 100%, the correct zero through four quadrant probes were illuminated.

@@ -9,6 +9,7 @@ from string import Template
 from urllib.parse import quote, urlsplit, urlunsplit
 from xml.etree import ElementTree
 
+from videos import build_videos
 from markdown import Markdown
 from markdown.treeprocessors import Treeprocessor
 
@@ -70,9 +71,11 @@ def build(output, revision):
         for destination, label in PAGES.values():
             current = ' aria-current="page"' if destination == filename else ""
             nav.append(f'<a href="{destination}"{current}>{label}</a>')
+        nav.append('<a href="videos/">Videos</a>')
         download = '<a class="download" href="screen-adaptation-record.md" download>Download Markdown</a>' if source == RECORD else ""
         page = theme.substitute(title=title, nav="".join(nav), toc=renderer.toc, body=body, download=download, revision=escape(revision))
         (output / filename).write_text(page, encoding="utf-8")
+    build_videos(output / "videos", revision)
     shutil.copyfile(RECORD, output / "screen-adaptation-record.md")
     shutil.copyfile(THEME / "guide.css", output / "guide.css")
 

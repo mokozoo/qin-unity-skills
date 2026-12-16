@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="source-revision" content="$revision">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI effects · Unity Skills</title>
+  <link rel="stylesheet" href="../guide.css">
+  <style>
+    main { max-width: 66rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 5rem; }
+    .hero, .group { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 2rem; }
+    .group, .projects { padding: 1.6rem 0; border-top: 1px solid var(--line); }
+    .hero { margin: 1rem 0 2rem; }
+    small { color: #476658; font: 650 .75rem system-ui; text-transform: uppercase; letter-spacing: .105em; }
+    h1, h2 { margin: .35rem 0 .65rem; padding: 0; border: none; }
+    .row { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .35rem 0 1rem; }
+    .row:last-child { margin-bottom: 0; }
+    a[download] { font-size: .95rem; font-weight: 600; padding-block: .25rem; }
+    a[download]::before { content: "↓ "; }
+    a.download { margin-top: .25rem; padding: .8rem 1.1rem; }
+    .sets { padding: .25rem 1.1rem; border: 1px solid var(--line); border-radius: .6rem; background: #f2f4eb; }
+    .sets p { display: flex; flex-wrap: wrap; gap: .6rem; align-items: baseline; margin: .75rem 0; }
+    .sets strong { margin-right: auto; font-size: .96rem; }
+    video { display: block; width: 100%; background: #090d19; border-radius: .6rem; aspect-ratio: 16/9; }
+    @media (max-width: 49rem) {
+      .hero, .group { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+      .sets strong { flex-basis: 100%; }
+      .sets p { gap: .1rem 1rem; }
+      .sets { padding-inline: .75rem; }
+      main { padding-top: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="../index.html">Unity Skills</a>
+    <nav aria-label="Jump to"><a href="#elements">Frames</a><a href="#touch">Motion</a><a href="#projects">Projects</a></nav>
+  </div></header>
+  <main>
+    <div class="hero">
+      <div>
+        <small>Unity UI Toolkit &nbsp; / &nbsp; 60 fps</small>
+        <h1>15 UI effects</h1>
+        <p>Play each group below or save the recordings. The bundle includes all $count videos, with close-ups, both layouts and the depth comparison.</p>
+        <a class="download" href="ui-videos.zip" download>All videos · ZIP · $size MB</a>
+      </div>
+      <div class="sets">
+        <p><strong>All 15 effects · 20 s</strong><a download href="all.mp4">Landscape</a><a download href="all-portrait.mp4">Portrait</a></p>
+        <p><strong>6 frames · 8 s</strong><a download href="frames.mp4">Landscape</a><a download href="frames-portrait.mp4">Portrait</a></p>
+        <p><strong>9 controls · 12 s</strong><a download href="motion.mp4">Landscape</a><a download href="motion-portrait.mp4">Portrait</a></p>
+      </div>
+    </div>
+    $groups
+    <section id="projects" class="projects">
+      <h2>Editable Unity projects</h2>
+      <p>Import the frame pack into a blank Built-in project and choose <b>Tools → Qin → Set up UI frame gallery</b>. For the nine controls, open the extracted project and play <b>Assets/UI Motion.unity</b>. Both examples use Unity 6000.7.0f1.</p>
+      <p class="row"><a download href="ElementFrames.zip">Frame pack</a><a download href="CanvasAdapter.zip">Optional uGUI adapter</a><a download href="UIMotion.zip">Motion project</a></p>
+      <h3>2D and 3D comparison</h3>
+      <p class="row"><a download href="world.mp4">Orbit and depth · 4 s</a><a download href="frames-world.mp4">Frames with depth comparison · 12 s</a></p>
+    </section>
+  </main>
+</body>
+</html>
