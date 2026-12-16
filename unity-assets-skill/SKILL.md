@@ -13,7 +13,7 @@ Treat the Skill's methods as adaptable defaults. Use the approach that best fits
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py).
 
-For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. For linked layout use `explain unity-project`. For linked image work use `explain texture-compression`.
+For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. Folder planning and checks work independently of YoFaAssets. For linked image work use `explain texture-compression`.
 
 For duplicates, obsolete controls, oversized textures or a request to replace art, [trace the real consumers and peak zoom](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before changing a game asset. Use the Game Assets List texture workflow for a measured canvas and check the replacement at peak scale in the owning scene.
 
@@ -29,6 +29,7 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 | Add game art or clean unused assets from an existing project | [Establish who uses each asset](#establish-who-uses-each-asset). |
 | Edit or replace any Unity asset, including AI updates and test assets | [Replace an asset and delete the old version](#replace-an-asset-and-delete-the-old-version). |
 | Plan a project tree, name a folder or review a layout on request | [Choose project folders](references/project-folders.md#choose-project-folders). |
+| Review folder names, root placement or GUIDs when requested or required by the game | Follow the game's checker first. Otherwise [check selected paths](references/project-folders.md#check-selected-paths) read-only. |
 | Place a Prefab, scene or tool | [Place by owner](#place-by-owner). |
 | Move, rename or remove an asset | [Move with identity](#move-with-identity). |
 | Generate, extract or crop artwork to match existing game assets | Size world art or select **Size UI artwork** from the `ui` domain menu. [World sizing](references/texture-intake.md#size-new-world-art) · [Crop verification](references/texture-intake.md#verify-generated-and-cropped-dimensions) |

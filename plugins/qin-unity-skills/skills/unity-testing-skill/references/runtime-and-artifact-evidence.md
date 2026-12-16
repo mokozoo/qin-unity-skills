@@ -14,6 +14,12 @@ Record the source revision, Editor and package versions, scene and formal entry,
 
 Exercise the actual consumer path through normal startup, readiness, affected interaction and the relevant failure, retirement or reentry. Read the state produced by the action and actual visual output when in scope. Identify direct method calls, fixtures, scripted or virtual input, simulated geometry, and actual device touch with their corresponding evidence. For scene switching record each readiness milestone, including deferred content or subscenes, and verify teardown and another entry. Keep the task output, native harness and user data under their actual owners.
 
+## Verify a runtime manager
+
+Use the game's declared fixture. A shared scene, focused saved scene or in-memory Editor fixture can all exercise real bindings. For an abstract manager, use a concrete implementation. Keep dependencies such as shared data, camera, light and the relevant clock available in the right initialization order. Keep automated drivers in the game's test assembly and verification scenes outside production routes.
+
+Record the component, source Prefab or data, startup steps, actual input, observable result and reentry in the game's existing evidence format. Inspect rendered output for visual behavior. Retire listeners, asynchronous work, instances and jobs before restoring borrowed data, materials, dirty state and persistence paths. State which Player or device paths remain unverified. A saved fixture or a clean folder check alone says nothing about runtime behavior.
+
 ## Isolated test packaging
 
 Use this workflow when the requested test needs a new Player package. For a requested or project-declared YoFaPublisher build, resolve `yofapublisher` through its installed `publisher-location.json` and follow the canonical checkout's named-game packaging and resource-cleanup references. Use the registered YoFaAssets source when applicable. Publisher determines its source/configuration staging, native build paths and provider handoff. Select that owner before creating a workspace so one request results in one build route.

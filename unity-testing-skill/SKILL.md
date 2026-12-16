@@ -23,6 +23,7 @@ Reproduce the reported failure at the lowest layer that can observe it. If the m
 | --- | --- |
 | Editor compile, Edit Mode logic, Play Mode interaction or teardown | [Inputs and runner](references/runtime-and-artifact-evidence.md#verify-the-actual-inputs-and-runner). Select the smallest native case that reaches the actual consumer. |
 | Replace an asset in a test fixture or verify a permanent asset replacement | [Replace an asset and delete the old version](../unity-assets-skill/SKILL.md#replace-an-asset-and-delete-the-old-version). |
+| Runtime manager behavior and cleanup | [Verify a runtime manager](references/runtime-and-artifact-evidence.md#verify-a-runtime-manager) in the game's own fixture. |
 | Scene loading or transition readiness | [Inputs, readiness and reentry](references/runtime-and-artifact-evidence.md#verify-the-actual-inputs-and-runner). |
 | Whole-game UI coverage or a repeat audit | [Register the production inventory, run the native cases and verify coverage](../unity-ui-skill/references/layout-and-input.md#run-whole-game-ui-verification). Choose complete, focused or changed scope before replay. |
 | Display, input or motion | [Playable scene review](references/runtime-and-artifact-evidence.md#playable-scene-review). Exercise the affected state and reentry at the actual viewport. |

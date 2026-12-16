@@ -145,7 +145,7 @@
     },
     {
       "id": "unity-assets",
-      "summary": "Project folder defaults, shared engine boundaries, asset placement, GUID-preserving moves, replacement and deletion, world scale, import caps, tiled ground and adjustable trunks",
+      "summary": "Project folder defaults, optional layout and GUID checks, shared engine boundaries, asset placement, GUID-preserving moves, replacement and deletion, world scale, import caps, tiled ground and adjustable trunks",
       "document": "skills/ai-index/modules/unity-assets.md",
       "sources": [
         "unity-assets-skill",
@@ -153,6 +153,13 @@
       ],
       "dependencies": [],
       "code_targets": [
+        {
+          "id": "review-project-folders",
+          "file": "unity-assets-skill/scripts/check_unity_assets_layout.py",
+          "symbol": "audit_layout",
+          "anchor": "def audit_layout(",
+          "summary": "Review selected paths and metadata read-only with explicit game exclusions and optional stricter rules."
+        },
         {
           "id": "configure-repeat-sprite-import",
           "file": "unity-assets-skill/assets/Editor/WorldRepeatSprite.cs",

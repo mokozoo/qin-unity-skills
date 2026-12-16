@@ -55,7 +55,7 @@ Use the [Skill](../../unity-assets-skill/SKILL.md) and [texture intake](../../un
 | A06 Native assembly placement <a id="a06"></a> | [Editor test assembly](Assets/Editor/Tests/ChargePulse.EditorTests.asmdef), [Assets04](Assets/Editor/Tests/AssetCases.cs) | Query the assemblies selected for Player. The runtime is included and this Editor fixture assembly is excluded. |
 | A07 Serialized name migration <a id="a07"></a> | [FormerlySerializedAs](Assets/Scripts/ChargePulse/StepMotionController.cs), [Assets05](Assets/Editor/Tests/AssetCases.cs) | Reimport a prefab containing the former field name. The same child Transform binds to the current field. |
 
-The fixture moves and importer changes run on isolated assets. A production removal needs its actual Addressables, build, native, tooling and test consumers. Layout rules for a linked game come from `explain unity-project`.
+The fixture moves and importer changes run on isolated assets. A production removal needs its actual Addressables, build, native, tooling and test consumers. Use the game's folder Skill and [Unity Assets defaults](../../unity-assets-skill/references/project-folders.md#choose-project-folders) for any gaps.
 
 ## Unity UI
 

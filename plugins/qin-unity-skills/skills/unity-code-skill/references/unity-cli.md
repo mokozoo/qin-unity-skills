@@ -8,7 +8,7 @@ For YoFaAssets-linked work, resolve the registered owner and read `explain task-
 
 ## Existing-game architecture
 
-For a folder layout or code structure question, resolve the intended or named reference game from the request, conversation or registered workspace, including when the working directory contains only this Skill pack. Follow that game's project rules and registered shared source. For a YoFaAssets-linked game, read `unity-project`, `game-code-logic` and the applicable game feature Skill.
+For a folder layout or code structure question, resolve the intended or named reference game from the request, conversation or registered workspace, including when the working directory contains only this Skill pack. Follow the game's own folder and feature Skills. Unity Assets owns the portable folder rules and optional checker. A registered `unity-project` link points to the same rules. Read `game-code-logic` for linked gameplay design.
 
 For a project-specific tree, show the verified Assets roots and trace the closest existing feature through its Prefab package, shared code, authored configuration and serialized bindings. Identify proposed files as new and place them with the existing owners. If the intended game remains unclear after checking context, ask for its name or path before giving a project-specific tree.
 
