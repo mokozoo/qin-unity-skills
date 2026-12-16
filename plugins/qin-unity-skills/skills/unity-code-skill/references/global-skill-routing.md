@@ -41,6 +41,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Author VFX Graph particles, trails, contact events, nonlinear natural motion, feather drift, gravity-free streamlines or lightning, reproduce an effect from video, or convert a Particle System | [Unity VFX](../../unity-vfx-skill/SKILL.md) |
 | Compose or revise a complete gameplay effect, coordinate multiple layers or compare motion | [Unity Effects](../../unity-effects-skill/SKILL.md) |
 | Reproduce a fault, choose a runner, profile a frame or verify runtime behavior | [Testing](../../unity-testing-skill/SKILL.md) |
+| Reduce WebGL build size, explain a larger first download or compare CI gzip bytes | [WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation). The game's optimization workflow takes precedence. |
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |
 | Choose a simulation or physics model, remove recurring work, reuse effects, or manage asset lifetimes | [Performance](../../unity-performance-skill/SKILL.md) |
 | Diagnose CPU, GC, GPU time, texture size or an unexplained frame spike | [Optimization by cost](#optimize-by-cost) |
@@ -57,6 +58,7 @@ Use [Unity Performance](../../unity-performance-skill/SKILL.md#choose-an-operati
 
 | Evidence or question | Next operation |
 | --- | --- |
+| WebGL download grew, or content moved to first use | [Compare final artifacts](../../unity-performance-skill/SKILL.md#choose-an-operation) and measure the same path through deferred content. |
 | Repeated uGUI writes or redundant Canvas raycast hits | [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) for a local change and input replay. |
 | Slow frame with unknown cause, cold start or growth on scene reentry | Use [Testing](../../unity-testing-skill/SKILL.md#choose-an-operation) for frame pacing and memory first. Use the observed CPU, GPU, loading or residency evidence to select one owner. |
 | Managed allocations, Job scheduling, recurring CPU work or unreleased leases | Use [Code](../SKILL.md#choose-an-operation) for the allocating operation, Job boundary or resource lifetime. Calibrate an allocation claim. |

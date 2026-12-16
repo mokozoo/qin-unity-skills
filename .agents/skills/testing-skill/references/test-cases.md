@@ -49,6 +49,8 @@ Select the case that reaches the affected consumer. Follow the [test workspace i
 
 ## Runtime costs and frame pacing
 
+Run [test_webgl_size.py](../tests/test_webgl_size.py) for the packaged WebGL comparison tool. It checks exact file bytes, CI listings, payload identity and ambiguous or missing inputs.
+
 | Purpose | Level | Runner and owner |
 | --- | --- | --- |
 | Mobile frame pacing installs from the shipped Skill, preserves an existing owner and applies the four tiers in Unity | 2 | [Install and replay mobile frame pacing](native-replays.md#run-the-mobile-frame-pacing-replay). |

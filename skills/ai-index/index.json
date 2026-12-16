@@ -448,7 +448,7 @@
     },
     {
       "id": "unity-performance",
-      "summary": "Mobile device pressure, adaptive FPS installation and policy, recurring runtime cost, content lifetime, simulation, and matched performance verification",
+      "summary": "WebGL download size, mobile pressure, adaptive FPS, runtime cost, content lifetime, simulation and matched performance verification",
       "document": "skills/ai-index/modules/unity-performance.md",
       "sources": [
         "unity-performance-skill",
@@ -469,6 +469,13 @@
         }
       ],
       "code_targets": [
+        {
+          "id": "compare-webgl-size",
+          "file": "unity-performance-skill/scripts/webgl_size.py",
+          "symbol": "compare",
+          "anchor": "def compare(before, after, name=None):",
+          "summary": "Compare the three compressed Player files in paired build directories or CI listings."
+        },
         {
           "id": "install-mobile-frame-pacing",
           "file": "unity-performance-skill/scripts/ensure_mobile_frame_pacing.py",

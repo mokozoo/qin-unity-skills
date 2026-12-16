@@ -23,6 +23,14 @@ def run_reader(*args):
 
 
 class InstalledRoutingTests(unittest.TestCase):
+    def test_webgl_size_comparison(self):
+        self.assertIn("WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation)", run_reader().stdout)
+        route = "references/webgl-size.md#measure-each-change"
+        self.assertIn(route, read_topic("performance", "#choose-an-operation"))
+        self.assertIn("webgl_size.py", read_topic("performance", route))
+        self.assertEqual((PACK / "unity-performance-skill/scripts/webgl_size.py").read_bytes(),
+                         (PROJECT / "unity-performance-skill/scripts/webgl_size.py").read_bytes())
+
     def test_each_asset_size_and_cleanup_routes(self):
         self.assertIn("trace skill IDs", run_reader().stdout)
         menu = run_reader("game-assets-list").stdout

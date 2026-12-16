@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Optimize Unity texture size, repeated assets, zoom budgets, allocations, asset lifetimes, physics and rendering. Set up adaptive mobile frame pacing.
+description: Reduce Unity WebGL initial downloads and build size, compare compressed CI artifacts, optimize textures, allocations, asset lifetimes, physics and rendering, and tune mobile frame pacing.
 ---
 
 # Unity Performance
@@ -35,6 +35,7 @@ For every new or replaced image that also appears in a catalog, save or shared g
 
 | When reviewing | Read |
 | --- | --- |
+| WebGL first download, compressed Player size or a CI size regression | [Measure each change](references/webgl-size.md#measure-each-change). Use the receiving project's steps, exclusions, budgets and evidence first. |
 | Existing Canvas controls, repeated uGUI updates or extra raycast hits | [Unity uGUI](../unity-ugui-skill/SKILL.md#choose-an-operation) for small verified changes within the existing structure. |
 | Large mobile package, memory termination, menu art in gameplay or a full content audit | [Mobile content review](references/mobile-content-review.md) |
 | A group seems too large for the visible choices, or the user asks whether every shipped asset is used | [Reconcile shipped bytes and prove use](references/mobile-content-review.md#reconcile-shipped-bytes-and-prove-use) |
