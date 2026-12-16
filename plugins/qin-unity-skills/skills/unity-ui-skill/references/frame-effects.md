@@ -44,6 +44,8 @@ Provide a static state with a clear icon or label for reduced motion. Suppress a
 
 ## Replay the frame gallery
 
+[Download the six frames in landscape](https://qinbatista.github.io/qin-unity-skills/videos/frames.mp4) · [Portrait](https://qinbatista.github.io/qin-unity-skills/videos/frames-portrait.mp4) · [Individual effects and editable projects](https://qinbatista.github.io/qin-unity-skills/videos/)
+
 Use Unity 6000.7.0f1 with graphics enabled and a blank Built-in project for the verified examples. Import ElementFrames and choose **Tools → Qin → Set up UI frame gallery** in an empty scene. Play at 16∶9, then 9∶16. Click Elements or Feedback to select three examples. Click a tile to restart it during regular playback. In the Inspector set Scrub and Seconds to inspect the same phase, vary Seed and disable one layer at a time. The [component](../assets/ElementFrames/FrameGallery.cs) uses the [UXML](../assets/ElementFrames/Resources/QinFrames/Gallery.uxml), [USS](../assets/ElementFrames/Resources/QinFrames/Gallery.uss), [theme](../assets/ElementFrames/Resources/QinFrames/Frames.tss) and [glyph material](../assets/ElementFrames/Resources/QinFrames/Plate.shader). Use a separate scene for the [2D and 3D orbit](../../unity-effects-skill/references/effect-space.md#compare-one-orbit-in-both-spaces).
 
 For the native checks, use Python 3.11+, NumPy and Pillow. The test projects also resolve Unity Test Framework 1.8.0 and uGUI 2.7.0. From the project's allocated Unity workspace under `unity_task_workspace.py exec`, set `PACK` to the installed pack root and run
@@ -51,6 +53,8 @@ For the native checks, use Python 3.11+, NumPy and Pillow. The test projects als
 ```sh
 qin-python -B "$PACK/unity-ui-skill/scripts/replay_frames.py" "$UNITY_TASK_RUN/frames"
 ```
+
+Append `--portrait` to also capture the reflowed 720 × 1280 panel at 60 Hz. The [recorder](../scripts/GalleryCapture.cs) seeks the same 240 ticks per group. Each project writes Elements/portrait.rgb and Feedback/portrait.rgb under its output folder. Check the two sequence hashes and movement in all three rows. These are ordinary Editor viewports. Confirm touch and safe areas separately on the receiving device.
 
 The [runner](../scripts/replay_frames.py) compares two [timing studies](../scripts/frame_study.py), creates two fresh projects and runs [Toolkit input and capture](../scripts/FrameTest.cs), [Canvas raycast and mask](../scripts/CanvasFrameTest.cs) and [world-space controls](../scripts/WorldTest.cs). The [verifier](../scripts/verify_frames.py) compares the complete raw clips and matching probes, then checks each mechanism independently. Inspect verification.json, the registered layers and the clips in each output. The two panel sequences are 1280 × 720. World is 1088 × 544. All three use bottom-up RGB24 at 60 samples/s. The masks and thresholds are specific to these fixtures.
 

@@ -135,7 +135,6 @@ public sealed class FrameTest
     public IEnumerator LayersAndReplay()
     {
         File.WriteAllText(Path.Combine(output, "device.txt"), Application.unityVersion + " " + SystemInfo.graphicsDeviceType + " " + SystemInfo.graphicsDeviceName);
-        byte[] rgb = new byte[target.width * target.height * 3];
         for (int page = 0; page < 2; page++)
         {
             string name = page == 0 ? "Elements" : "Feedback";
@@ -145,17 +144,7 @@ public sealed class FrameTest
             gallery.seconds = 0;
             gallery.layers = FrameLayers.All;
             yield return Settle(6);
-            using FileStream movie = File.Create(Path.Combine(folder, "frames.rgb"));
-            // The first frame presents before the next update is sampled.
-            for (int index = 0; index < 240; index++)
-            {
-                gallery.seconds = index / 60f;
-                yield return null;
-                yield return null;
-                Read();
-                pixels.GetRawTextureData<byte>().CopyTo(rgb);
-                movie.Write(rgb, 0, rgb.Length);
-            }
+            yield return GalleryCapture.Record(Path.Combine(folder, "frames.rgb"), pixels, Read, t => gallery.seconds = t);
             gallery.seconds = 1.34f;
             yield return Settle();
             Save(name + "/all");
@@ -182,6 +171,18 @@ public sealed class FrameTest
             gallery.layers = FrameLayers.All;
             yield return Settle();
             Save(name + "/again");
+        }
+
+        if (!GalleryCapture.Portrait) yield break;
+        Resize(720, 1280);
+        for (int page = 0; page < 2; page++)
+        {
+            gallery.feedback = page == 1;
+            gallery.seconds = 0;
+            yield return Settle(7);
+            Assert.Greater(gallery.Control(1).worldBound.yMin, gallery.Control(0).worldBound.yMax);
+            string folder = Path.Combine(output, page == 0 ? "Elements" : "Feedback");
+            yield return GalleryCapture.Record(Path.Combine(folder, "portrait.rgb"), pixels, Read, t => gallery.seconds = t);
         }
     }
 }

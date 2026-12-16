@@ -25,6 +25,7 @@ For a new screen follow [Build a screen](#build-a-screen). For an existing page 
 
 | Problem | Read and verify |
 | --- | --- |
+| Download recorded UI examples | [All 15 effects, individual clips and projects](https://qinbatista.github.io/qin-unity-skills/videos/) · [Video ZIP](https://qinbatista.github.io/qin-unity-skills/videos/ui-videos.zip). Use the portrait option in the [frame](references/frame-effects.md#replay-the-frame-gallery) or [control](references/ui-motion.md#replay-the-ui-motion-gallery) replay for new recordings. |
 | Animate clicks, hearts, unlocks, reward flights, card flips, ranks or live meters | [Choose a control effect](references/ui-motion.md#choose-a-control-effect), [bind the tile](references/ui-motion.md#bind-a-motion-tile) and [replay the gallery](references/ui-motion.md#replay-the-ui-motion-gallery). |
 | A button, card or status needs fire, frost, lightning, gleam, cooldown or warning effects | [Choose a UI response](references/frame-effects.md#choose-a-ui-response), [attach the frame](references/frame-effects.md#attach-a-frame-to-a-control) and [replay the frame gallery](references/frame-effects.md#replay-the-frame-gallery). |
 | Tell UI overlays apart from planar sprites and real 3D effects | [Choose the effect space](../unity-effects-skill/references/effect-space.md#choose-the-effect-space) and [budget visible effects](references/frame-effects.md#budget-visible-effects). |

@@ -15,7 +15,7 @@ sys.path.insert(0, str(CLI.parent))
 from hidden_process import hidden_process_options
 
 
-def run(folder, tag, version):
+def run(folder, tag, version, portrait=False):
     project = folder / "Project"
     for path in ("Packages", "ProjectSettings", "home/Library/Caches", "home/Library/Preferences"):
         (project / path).mkdir(parents=True)
@@ -29,12 +29,14 @@ def run(folder, tag, version):
     tests = assets / "Tests"
     shutil.copytree(HERE.parent / "assets/UIMotion", runtime)
     tests.mkdir()
+    shutil.copyfile(HERE / "GalleryCapture.cs", tests / "GalleryCapture.cs")
     shutil.copyfile(HERE / "MotionTest.cs", tests / "MotionTest.cs")
     (runtime / "Motion.asmdef").write_text(json.dumps({"name": "MotionLab"}))
     (tests / "MotionTests.asmdef").write_text(json.dumps(dict(
         name="MotionTests", references=["MotionLab"], optionalUnityReferences=["TestAssemblies"])))
     env = dict(os.environ, CFFIXED_USER_HOME=str(project / "home"), DOTNET_PROCESSOR_COUNT="4",
                QIN_MOTION_OUTPUT=str(folder / "output"))
+    env["QIN_UI_PORTRAIT"] = "1" if portrait else "0"
     command = [sys.executable, "-B", str(CLI), "test", str(project), "--mode", "PlayMode",
                "--output", str(folder / "tests.xml"), "--editor-version", version, "--timeout", "300",
                "--non-interactive", "--no-pager", "--", "-logFile", str(folder / "editor.log"), "-job-worker-count", "4"]
@@ -134,7 +136,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     parser.add_argument("--editor-version",default="6000.7.0f1")
-    args=parser.parse_args()
+    parser.add_argument("--portrait", action="store_true", help="Also record and compare 720 x 1280 UI clips")
+    args = parser.parse_args()
     tag=os.environ.get("UNITY_TEST_ASSET_TAG","")
     parent=os.environ.get("UNITY_TASK_RUN")
     root=args.output.resolve()
@@ -142,8 +145,12 @@ def main():
         parser.error("Use a new direct child of an allocated Unity workspace.")
     root.mkdir()
     for label in ("first","second"):
-        run(root/label,tag,args.editor_version)
-    result=compare(root)
+        run(root / label, tag, args.editor_version, args.portrait)
+    result = compare(root)
+    if args.portrait:
+        from verify_frames import verify_portrait
+        for group in range(3):
+            verify_portrait(root / "first/output" / f"portrait{group}.rgb")
     result["unity"]=args.editor_version
     export(root/"first",tag,args.editor_version)
     (root/"Verification.json").write_text(json.dumps(result,indent=2)+"\n")

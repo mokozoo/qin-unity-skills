@@ -5,7 +5,9 @@
   "frames_per_clip": 240,
   "sequence_sha256": {
     "Elements/frames.rgb": "c68e5a154725c0eff66282714465ef81c33f78cb2a98c3d8c3d6e519926ecbc3",
+    "Elements/portrait.rgb": "9f6c9b01313f3f037ab0b7a30ffdd8c9c2cfda2434f4d1a8fcc70d564f2e996c",
     "Feedback/frames.rgb": "890e63bbcfa3f13e031a3dca575b316135bbed29603b421a48579c4e97489f7b",
+    "Feedback/portrait.rgb": "8559a99ee07914d640ea9e6b3f6521501f1fb98831cf1bec2216f7c5353e11cb",
     "World/frames.rgb": "7de375ade6e3a614cc805cb00fa720f4a796fddd7585abf9f2e61fed615d3706"
   },
   "cooldown_quadrants": [

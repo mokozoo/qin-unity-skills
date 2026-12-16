@@ -37,6 +37,8 @@ Each visible tile uses a private material, one 448 × 448 RGBA8 target (784 KiB 
 
 ## Replay the UI motion gallery
 
+[Download the nine controls in landscape](https://qinbatista.github.io/qin-unity-skills/videos/motion.mp4) · [Portrait](https://qinbatista.github.io/qin-unity-skills/videos/motion-portrait.mp4) · [Individual effects and editable projects](https://qinbatista.github.io/qin-unity-skills/videos/)
+
 The [gallery](../assets/UIMotion/MotionGallery.cs) uses [UXML](../assets/UIMotion/Resources/MotionLab/Gallery.uxml), [USS](../assets/UIMotion/Resources/MotionLab/Gallery.uss) and a [theme](../assets/UIMotion/Resources/MotionLab/MotionLab.tss). Open the example project and play **Assets/UI Motion.unity**. Alternatively choose **Tools → Qin → Create UI motion gallery** in an empty scene after importing the assets. Selecting a group or replaying a tile pauses automatic page rotation. Restore Cycle in the Inspector to resume.
 
 Run [the replay tool](../scripts/replay_ui_motion.py) inside a tagged workspace with Python 3.11+, Pillow, NumPy and a graphics-enabled Unity 6000.7.0f1 Editor. Set PACK to the installed pack root under the workspace's exec command. Select a fresh directory.
@@ -44,6 +46,8 @@ Run [the replay tool](../scripts/replay_ui_motion.py) inside a tagged workspace 
 ```sh
 qin-python -B "$PACK/unity-ui-skill/scripts/replay_ui_motion.py" "$UNITY_TASK_RUN/motion"
 ```
+
+Append `--portrait` to also capture the reflowed 720 × 1280 panel at 60 Hz. The [recorder](../scripts/GalleryCapture.cs) seeks the same 240 ticks per group. Each project writes portrait0.rgb through portrait2.rgb under its output folder. Check the two sequence hashes and movement in all three rows. These are ordinary Editor viewports. Confirm touch and safe areas separately on the receiving device.
 
 The [native test](../scripts/MotionTest.cs) captures three groups and checks 24 pointer activations per project. The runner compares both projects, validates every motion interval, replays after seeking, checks accents and half opacity against the empty background and measures five fill states. The last step [exports the scene](../scripts/MotionExport.cs) into UIMotion.zip. Check Verification.json and the portrait captures. The raw clips are bottom-up RGB24 at 1280 × 720 with 240 samples per group.
 

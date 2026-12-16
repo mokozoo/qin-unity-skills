@@ -88,23 +88,12 @@ public sealed class MotionTest
     [UnityTest,Timeout(420000)]
     public IEnumerator Capture()
     {
-        byte[] buffer=new byte[1280*720*3];
         for(int tab=0;tab<3;tab++)
         {
             gallery.page=tab;
             gallery.seconds=0;
             yield return Settle(6);
-            using (FileStream movie=File.Create(Path.Combine(output,"group"+tab+".rgb")))
-            {
-                for(int frame=0;frame<240;frame++)
-                {
-                    gallery.seconds=frame/60f;
-                    yield return Settle(2);
-                    Read();
-                    pixels.GetRawTextureData<byte>().CopyTo(buffer);
-                    movie.Write(buffer,0,buffer.Length);
-                }
-            }
+            yield return GalleryCapture.Record(Path.Combine(output, "group" + tab + ".rgb"), pixels, Read, t => gallery.seconds = t);
             gallery.seconds=1.07f;
             yield return Settle();
             Save("again"+tab);
@@ -143,6 +132,19 @@ public sealed class MotionTest
                 host.SetActive(true);
             }
             yield return Settle(6);
+            if (tall && GalleryCapture.Portrait)
+            {
+                for (int group = 0; group < 3; group++)
+                {
+                    gallery.page = group;
+                    gallery.seconds = 0;
+                    yield return Settle(6);
+                    Assert.Greater(gallery.Root.Q<Button>("second").worldBound.yMin,
+                        gallery.Root.Q<Button>("first").worldBound.yMax);
+                    string path = Path.Combine(output, "portrait" + group + ".rgb");
+                    yield return GalleryCapture.Record(path, pixels, Read, t => gallery.seconds = t);
+                }
+            }
             foreach (string tab in new[]{"touch","rewards","meters"})
             {
                 Click(tab);

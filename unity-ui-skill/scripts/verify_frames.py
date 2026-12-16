@@ -32,6 +32,17 @@ def movie(folder, w, h):
     return frames[:, ::-1]
 
 
+def verify_portrait(path):
+    # The full sequence hashes were compared across both projects by the caller.
+    check(path.stat().st_size == 240 * 1280 * 720 * 3, f"Missing portrait frames in {path}")
+    frames = np.memmap(path, "u1", mode="r", shape=(240, 1280, 720, 3))[:, ::-1]
+    for row, y in enumerate((315, 650, 985)):
+        region = frames[:, y-140:y+140, 116:604]
+        reference = region[0].astype(np.int16)
+        changes = [np.abs(region[t] - reference).sum() for t in (30, 85, 145, 200)]
+        check(max(changes) > 10000, f"Frozen portrait row {row} in {path}")
+
+
 def measure_panel(folder, names):
     frames = movie(folder, 1280, 720)
     snapshots = {p.stem: read(p) for p in folder.glob("*.png")}

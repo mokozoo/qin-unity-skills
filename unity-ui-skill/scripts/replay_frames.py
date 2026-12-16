@@ -15,7 +15,7 @@ sys.path.insert(0, str(CLI.parent))
 from hidden_process import hidden_process_options
 
 
-def run(folder, tag, version):
+def run(folder, tag, version, portrait=False):
     project = folder / "Project"
     for path in ("Packages", "ProjectSettings", "home/Library/Caches", "home/Library/Preferences"):
         (project / path).mkdir(parents=True)
@@ -32,6 +32,7 @@ def run(folder, tag, version):
     shutil.copytree(HERE.parent / "assets/CanvasFrames", runtime / "CanvasFrames")
     shutil.copytree(HERE.parents[1] / "unity-effects-skill/assets/WorldSpace", runtime / "WorldSpace")
     tests.mkdir()
+    shutil.copyfile(HERE / "GalleryCapture.cs", tests / "GalleryCapture.cs")
     shutil.copyfile(HERE / "WorldTest.cs", tests / "WorldTest.cs")
     shutil.copyfile(HERE / "FrameTest.cs", tests / "FrameTest.cs")
     shutil.copyfile(HERE / "CanvasFrameTest.cs", tests / "CanvasFrameTest.cs")
@@ -40,6 +41,7 @@ def run(folder, tag, version):
         name="FrameTests", references=["Frames", "UnityEngine.UI"], optionalUnityReferences=["TestAssemblies"])))
     env = dict(os.environ, CFFIXED_USER_HOME=str(project / "home"), DOTNET_PROCESSOR_COUNT="4",
                QIN_FRAME_OUTPUT=str(folder / "output"))
+    env["QIN_UI_PORTRAIT"] = "1" if portrait else "0"
     command = [sys.executable, "-B", str(CLI), "test", str(project), "--mode", "PlayMode",
                "--output", str(folder / "tests.xml"), "--editor-version", version, "--timeout", "300",
                "--non-interactive", "--no-pager", "--", "-logFile", str(folder / "editor.log"), "-job-worker-count", "4"]
@@ -58,10 +60,11 @@ def run(folder, tag, version):
 
 def main():
     from frame_study import study
-    from verify_frames import compare
+    from verify_frames import compare, verify_portrait
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--editor-version", default="6000.7.0f1")
+    parser.add_argument("--portrait", action="store_true", help="Also record and compare 720 x 1280 UI clips")
     args = parser.parse_args()
     tag = os.environ.get("UNITY_TEST_ASSET_TAG", "")
     run_root = os.environ.get("UNITY_TASK_RUN")
@@ -73,8 +76,11 @@ def main():
     if timeline != study(out / "repeat.gif"):
         raise ValueError("Timing study mismatch")
     for label in ("first", "second"):
-        run(out / label, tag, args.editor_version)
+        run(out / label, tag, args.editor_version, args.portrait)
     report = compare(out)
+    if args.portrait:
+        for group in ("Elements", "Feedback"):
+            verify_portrait(out / "first/output" / group / "portrait.rgb")
     report["study_sha256"] = timeline
     (out / "verification.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Verified", out / "verification.json")

@@ -243,7 +243,7 @@
     },
     {
       "id": "unity-ui",
-      "summary": "UI Toolkit control motion, Toolkit and Canvas frame effects, desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
+      "summary": "UI Toolkit motion and portrait video replay, Toolkit and Canvas frame effects, desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
       "document": "skills/ai-index/modules/unity-ui.md",
       "sources": [
         "unity-ui-skill",
@@ -586,7 +586,7 @@
           "file": "docs/ui-guide/build.py",
           "symbol": "build",
           "anchor": "def build(output, revision):",
-          "summary": "Render the packaged UI guide, Gold Panner casebook and screen record. Bind repository links to the revision and copy the editable Markdown record into the site."
+          "summary": "Render the packaged UI guide, casebook, screen record and public video downloads. Bind repository links to the revision."
         }
       ]
     }

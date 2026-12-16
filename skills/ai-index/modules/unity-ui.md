@@ -1,5 +1,7 @@
 # Unity UI
 
+[Download the 15 UI effects](https://qinbatista.github.io/qin-unity-skills/videos/) as groups or single clips. Both native replays accept `--portrait` to record the vertical layout at the same ticks. [Publish the recordings](catalog.md#ui-guide-website) with the site.
+
 For [clicks, rewards and animated gauges](../../../unity-ui-skill/references/ui-motion.md#choose-a-control-effect), [replay input, state and visibility](../../../unity-ui-skill/references/ui-motion.md#replay-the-ui-motion-gallery) and compare the [interactive examples](../../../examples/ui-motion/README.md).
 
 For frame effects, [bind the actual control](../../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control) and [test UI Toolkit and uGUI](../../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery). The [six animated examples and depth control](../../../examples/element-frames/README.md) use the UI Skill's FrameSurface and the Effects Skill's WorldComparison.
