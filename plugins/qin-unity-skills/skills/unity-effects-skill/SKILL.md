@@ -1,6 +1,6 @@
 ---
 name: unity-effects-skill
-description: Compose and verify complete Unity gameplay effects and spells, coordinate particle and material layers, simulate water and compare native motion with a study.
+description: Choose 2D, 3D or UI space, compare depth and layer order, compose and verify Unity effects and spells, coordinate particle and material layers, simulate water and compare native motion with a study.
 ---
 
 # Unity Effects
@@ -31,6 +31,8 @@ Keep the full requested subject list and its order. The single-subject requireme
 | --- | --- |
 | Rebuild motion from a video | [Measure the original and fit a driver](../unity-vfx-skill/references/natural-motion.md#recover-motion-from-video) and [compare against the clip](references/rendering-and-verification.md#compare-the-native-effect-with-the-original). |
 | Decide how fluid, gravity, drift, streamlines or lightning should move | [Select each driver](../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building), [test layers in stages](../unity-vfx-skill/references/natural-motion.md#build-and-merge-in-stages) and [replay five examples](../unity-vfx-skill/references/natural-motion.md#replay-five-motion-examples). |
+| Decide what a 2D effect can reproduce, what needs 3D and what belongs on a UI control | [Choose the effect space](references/effect-space.md#choose-the-effect-space), [compare seven requests](references/effect-space.md#translate-the-same-request-across-spaces), [author in 2D](references/effect-space.md#author-2d-world-effects), [author in 3D](references/effect-space.md#author-3d-world-effects) or [compose in UI](references/effect-space.md#compose-ui-effects). |
+| Check a moving strand in front of and behind an object | [Compare one orbit in both spaces](references/effect-space.md#compare-one-orbit-in-both-spaces). |
 | Create or revise a 2D sprite shader | [Build a Sprite Lit HDR graph](references/sprite-lit-graphs.md#start-with-the-renderer), [organize its nodes and notes](references/sprite-lit-graphs.md#lay-out-the-editable-graph) and [test its lighting, HDR and coverage](references/sprite-lit-graphs.md#verify-the-rendered-shader). |
 | Reproduce a 2D shader from its authoring inputs | [Generate the same shader three times](references/sprite-lit-graphs.md#generate-the-same-shader-three-times) and compare the editable graphs and native RGBA output. |
 | Create or revise a 3D mesh shader | [Choose the pipeline material and verify its mesh passes](../unity-shader-skill/references/materials.md#author-a-3d-mesh-material). |
@@ -58,6 +60,8 @@ When a design document or image supplies the brief, identify the exact ability a
 For a static material use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) directly. Before building or revising motion, make and inspect a [full motion study](references/staged-effects.md#review-the-full-motion-study) in a standalone GIF. For a design-led effect, review the study before searching the registered library for implementation techniques. For a conversion, first inspect the selected original’s editable simulation and recording. An existing study can serve when it passes the same review for the current brief. When a form or phase changes, revise its motion in the GIF and preserve the other documented mechanics. Adapt useful donor parts to the receiving artwork. Use [the case decision](references/effect-cases.md#select-a-case-for-each-job) for each job. Build uncovered parts from the study and game-owned inputs. Follow the [source and component procedure](references/staged-effects.md#use-an-existing-effect-or-reference).
 
 ## Create or revise an effect
+
+Resolve [2D, 3D and UI requirements](references/effect-space.md#choose-the-effect-space) separately. Explain which cues require depth, how a fixed view can approximate them and which camera changes would expose the difference.
 
 For motion, [choose the driver per job](../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building) before implementation and [verify nonlinear movement, scale and shape](../unity-vfx-skill/references/natural-motion.md#enforce-nonlinear-motion-throughout) after composition.
 

@@ -36,6 +36,21 @@ For a droplet, first verify its descending center. Inject a single pressure impu
 - Inspect equal-time samples and the adjacent frames around onset, peak, turning points, contact, stop and loop seams. Compare signed steps, speed along the path and local shape relative to the parent. Check for constant increments, a single-frame jump, tip flips, stuttering, clipped tails or a static shape under moving light. Correct the responsible force, lifetime, sampling or curve and replay.
 - Save a time sequence through entry, peak and release from two independent native runs. Compare the same seed, a changed seed and a single-driver control. Verify the landmark and the expected direction of change, in addition to the pixel differences. One still, the study GIF alone or an aggregate pixel score cannot establish motion.
 
+## Drive a UI border
+
+Start with the [actual UI control](../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control). Use local shape coordinates, a stable per-instance seed and a clock supplied by the UI state owner. Keep the center clear and layer all motion behind the icon and caption. Separate shape, moving detail and light. Toggle each contribution, resize, inspect the corners and test with the driving signal removed.
+
+| Intent | Motion and independent control |
+| --- | --- |
+| Burning | Inject heat at multiple sites on the rim. Advect and cool the previous field, add rising curl, elongate tips and accelerate individual sparks. Disable heat injection and transport to isolate the base edge. The plume stays screen-up on a stationary button. A rotated control needs an up vector transformed into local coordinates. |
+| Frozen or locked | Stagger nucleation by distance from corners, branch along each parent crystal and build local frost coverage. Keep changes in highlights subordinate to the stable frozen shape. Thaw when the state releases. Remove growth while retaining the frame. |
+| Electric | Seed a continuous channel along rounded perimeter distance. Reveal it quickly, connect smaller branches and reuse the path for a weaker pulse. Retire before reseeding. Keep the moving highlight off the text. Suppress discharge and check the residual outline. |
+| Rarity or focus | Accelerate a soft glint into the turn, then recover smoothly. Run two opposed highlights around a continuous path. Test the wrap and motion-off state. |
+| Cooldown or loading | Bind the true remaining fraction directly. Animate the tip and glow independently. The demo drives a nonlinear recharge. A game timer or server value retains its exact meaning. Test 0%, the seam, halfway and 100%. |
+| Danger | Use a pair of unequal pulses with a soft expansion and recovery constrained to the rim. Retain an explicit icon or label when motion is reduced. Stop on recovery and verify no pulse survives recycling. |
+
+For a resource pickup, button press or temporary status, feed one state transition to the UI. An effect completing does not grant the reward, unlock a button or change authoritative time. Use [the shader coverage rules](../../unity-shader-skill/references/materials.md#shade-a-ui-frame) and [replay the actual control](../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery).
+
 ## Recover motion from video
 
 1. Inspect the supplied clip first. Identify cuts, camera movement, repeated frames, slow motion, the event clock, the primary silhouette and any occluded phases. Record presentation timestamps and the first and last visible samples. If a clip is missing, an explicitly named available example can demonstrate the method. Reserve claims about the requested clip until it can be inspected.

@@ -331,7 +331,18 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             and any(resolved == owner / "SKILL.md" or owner / "references" in resolved.parents
                                     for owner in graphics)
                         )
-                        shared_entry = routed_entry or shared_reader or explanation or graphics_route
+                        ui_owner = PROJECT / "unity-ui-skill"
+                        frame_guide = ui_owner / "references/frame-effects.md"
+                        frame_route = bool(target.partition("#")[2]) and (
+                            (package in graphics and resolved == frame_guide)
+                            or (document in (frame_guide, ui_owner / "SKILL.md") and resolved in {
+                                PROJECT / "unity-effects-skill/references/effect-space.md",
+                                PROJECT / "unity-effects-skill/references/effect-cases.md",
+                                PROJECT / "unity-shader-skill/references/materials.md",
+                                PROJECT / "unity-vfx-skill/references/natural-motion.md",
+                            })
+                        )
+                        shared_entry = routed_entry or shared_reader or explanation or graphics_route or frame_route
                         explanation_style = document == TECH_EXPLAIN and resolved == PROJECT / "unity-code-skill/references/unity-csharp-rules.md"
                         server_data_ownership = (
                             package == TECH_EXPLAIN.parent and resolved == PROJECT / "unity-code-skill/references/so-data-controller.md"

@@ -1,6 +1,6 @@
 ---
 name: unity-ui-skill
-description: Build and adapt Unity UI Toolkit screens for desktop, console, mobile and WebGL hosts, safe areas, orientation changes, localized text, artwork and input.
+description: Build and adapt Unity UI Toolkit screens for desktop, console, mobile and WebGL hosts, safe areas, orientation changes, localized text, artwork and input. Add animated UI frame shaders and VFX to Toolkit controls and existing uGUI Canvases.
 ---
 
 # Unity UI
@@ -25,6 +25,8 @@ For a new screen follow [Build a screen](#build-a-screen). For an existing page 
 
 | Problem | Read and verify |
 | --- | --- |
+| A button, card or status needs fire, frost, lightning, gleam, cooldown or warning effects | [Choose a UI response](references/frame-effects.md#choose-a-ui-response), [attach the frame](references/frame-effects.md#attach-a-frame-to-a-control) and [replay the frame gallery](references/frame-effects.md#replay-the-frame-gallery). |
+| Tell UI overlays apart from planar sprites and real 3D effects | [Choose the effect space](../unity-effects-skill/references/effect-space.md#choose-the-effect-space) and [budget visible effects](references/frame-effects.md#budget-visible-effects). |
 | A menu page, payment view or dialog drops the header or main navigation | [Keep the declared menu shell mounted](references/adaptation-guide.md#keep-the-declared-menu-shell-mounted). Test the genuine page controls while the overlay is visible. |
 | A new or existing surface needs a reusable layout specification | [Apply the common rules](references/adaptation-guide.md) using the [screen record](references/screen-adaptation-record.md). Compare the [completed shop example](references/gold-panner.md#worked-shop-record). |
 | A portrait game must enter landscape on a confirmed foldable display | [Gold Panner orientation policy and reflow](references/gold-panner.md#portrait-game-in-a-landscape-window). Verify both cover turns, inner cold launch, open-page transfer and restoration. |

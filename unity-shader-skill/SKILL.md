@@ -1,6 +1,6 @@
 ---
 name: unity-shader-skill
-description: Author or debug Unity Shader Graph, ShaderLab, HLSL and material bindings. Use for Sprite Lit, mesh shading, masks, emission, dissolve, distortion, lighting and VFX output surfaces.
+description: Author or debug Unity Shader Graph, ShaderLab, HLSL and material bindings. Use for Sprite Lit, mesh shading, masks, emission, dissolve, distortion, lighting, VFX output surfaces and UI frame shaders for fire, frost, lightning and progress.
 ---
 
 # Unity Shader
@@ -19,7 +19,9 @@ For linked work use the game's registered library interface to [check cases by v
 | --- | --- |
 | Find a shader case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |
 | Light or tint a world sprite | [Use the receiving Sprite Lit target](../unity-effects-skill/references/sprite-lit-graphs.md#start-with-the-renderer), [wire the editable tint](../unity-effects-skill/references/sprite-lit-graphs.md#wire-a-minimal-lit-tint) and [test Light 2D response](../unity-effects-skill/references/sprite-lit-graphs.md#verify-the-rendered-shader). |
-| Shade a mesh, UI element, particle output or fullscreen pass | [Select the executing pass](references/materials.md#build-from-the-renderer) and check the [VFX output binding](../unity-effects-skill/references/graph-and-shader.md#author-the-live-graphs) when applicable. |
+| Separate sprite, mesh and UI coverage, including visibility behind a surface | [Choose the effect space](../unity-effects-skill/references/effect-space.md#choose-the-effect-space) and [verify the mesh pass](references/materials.md#author-a-3d-mesh-material). |
+| Shade a fire, frost, lightning, gleam, countdown or warning frame | [Shade a UI frame](references/materials.md#shade-a-ui-frame) and [bind to the control](../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control). |
+| Shade a mesh, particle output or fullscreen pass | [Select the executing pass](references/materials.md#build-from-the-renderer) and check the [VFX output binding](../unity-effects-skill/references/graph-and-shader.md#author-the-live-graphs) when applicable. |
 | Reveal a ring, propagate a hit or dissolve a surface | [Drive coverage and transport separately](references/materials.md#reveal-a-surface-from-a-contact). |
 | Keep an emissive outline on a fading body | [Separate line coverage from opacity](references/materials.md#fade-the-body-and-keep-the-line). |
 | Share HLSL with Shader Graph or compare a migration | [Bind the same calculation to both callers](references/materials.md#share-a-calculation-across-passes). |

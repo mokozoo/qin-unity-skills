@@ -471,6 +471,32 @@ class InstalledRoutingTests(unittest.TestCase):
                 self.assertIn("standalone project", menu)
                 self.assertIn("effect-cases.md#extend-the-right-casebook", menu)
 
+    def test_space_and_ui_effects_are_reachable_in_the_installed_pack(self):
+        hub = read_topic("code", "references/global-skill-routing.md#choose-by-task")
+        self.assertIn("2D layer order", hub)
+        self.assertIn("cooldown or warning borders", hub)
+        for domain in ("effects", "shader", "vfx", "ui"):
+            menu = read_topic(domain, "#choose-an-operation")
+            links = re.findall(r"\]\(([^)]+)\)", menu)
+            route = next(s for s in links if s.endswith("effect-space.md#choose-the-effect-space"))
+            guide = read_topic(domain, route)
+            for host in ("2D world", "3D world", "UI"):
+                self.assertIn(host, guide)
+        for domain, suffix, landmark in (
+            ("ui", "frame-effects.md#attach-a-frame-to-a-control", "RawImage"),
+            ("ui", "frame-effects.md#choose-a-ui-response", "Cooldown"),
+            ("vfx", "natural-motion.md#drive-a-ui-border", "Frozen"),
+            ("shader", "materials.md#shade-a-ui-frame", "perimeter"),
+            ("effects", "effect-space.md#compare-one-orbit-in-both-spaces", "Hide Orbits"),
+        ):
+            menu = read_topic(domain, "#choose-an-operation")
+            target = next(s for s in re.findall(r"\]\(([^)]+)\)", menu) if s.endswith(suffix))
+            self.assertIn(landmark, read_topic(domain, target))
+        guide = read_topic("ui", "references/frame-effects.md#replay-the-frame-gallery")
+        for name in ("replay_frames.py", "CanvasFrameTest.cs", "WorldTest.cs", "verify_frames.py"):
+            self.assertIn(name, guide)
+            self.assertTrue((PACK / "unity-ui-skill" / "scripts" / name).is_file())
+
     def test_motion_routes_reach_physics_layer_controls_and_native_replay(self):
         for domain in ("vfx", "effects"):
             menu = read_topic(domain, "#choose-an-operation")

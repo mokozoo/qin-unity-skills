@@ -1,6 +1,6 @@
 ---
 name: unity-vfx-skill
-description: Create and verify Unity VFX Graph particles, trails, GPU events, impacts and looping emitters. Rebuild motion from reference video, choose fluid, gravity or gravity-free motion, shape nonlinear feather, streamline and lightning effects, test layers and convert editable Particle Systems.
+description: Separate 2D, 3D and UI motion. Create and verify animated UI frames, Unity VFX Graph particles, trails, GPU events, impacts and looping emitters. Rebuild motion from reference video, choose fluid, gravity or gravity-free motion, shape nonlinear feather, streamline and lightning effects, test layers and convert editable Particle Systems.
 ---
 
 # Unity VFX
@@ -13,13 +13,15 @@ Start with the [subject](../unity-effects-skill/SKILL.md#scope-one-subject), rea
 
 For linked work use the game's registered library interface to [check cases by visible mechanism](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job). Reuse verified parts that fit. With no usable case or in a standalone project, [build the simulation from the event](references/particles.md#build-from-a-gameplay-event). For changes [exercise stop, cancellation and reuse](references/particles.md#verify-stop-and-reuse).
 
-For every moving effect, [choose the physical driver for each part](references/natural-motion.md#choose-the-driver-before-building) and [plan separate jobs](references/natural-motion.md#build-and-merge-in-stages) before authoring. Give every moving channel [nonlinear motion](references/natural-motion.md#enforce-nonlinear-motion-throughout), including expansion and contraction. Test each job alone, remove it from the composite and verify the full motion in native replay.
+For every moving effect, [resolve the receiving space](references/particles.md#choose-simulation-space), [choose the physical driver for each part](references/natural-motion.md#choose-the-driver-before-building) and [plan separate jobs](references/natural-motion.md#build-and-merge-in-stages) before authoring. Give every moving channel [nonlinear motion](references/natural-motion.md#enforce-nonlinear-motion-throughout), including expansion and contraction. Test each job alone, remove it from the composite and verify the full motion in native replay.
 
 ## Choose an operation
 
 | Intent | Procedure |
 | --- | --- |
 | Find a VFX case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |
+| Compare planar and spatial particle motion or decide which cues are possible | [Choose the effect space](../unity-effects-skill/references/effect-space.md#choose-the-effect-space) and [choose simulation space](references/particles.md#choose-simulation-space). |
+| Animate a UI border with fire, frost, lightning, gleam, cooldown or warning pulses | [Drive a UI border](references/natural-motion.md#drive-a-ui-border) and [test both UI hosts](../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery). |
 | Choose fluid, gravity or gravity-free motion, natural feather drift, streamlines or lightning | [Choose the driver](references/natural-motion.md#choose-the-driver-before-building), [build and merge in stages](references/natural-motion.md#build-and-merge-in-stages) and [verify nonlinear motion](references/natural-motion.md#enforce-nonlinear-motion-throughout). |
 | Rebuild a natural effect from footage and measure the difference | [Recover motion from video](references/natural-motion.md#recover-motion-from-video) and compare the isolated mechanism and composed result. |
 | Watch or rebuild a water impact, feather, twisting flow, branched discharge or pulsed fountain | [Replay five motion examples](references/natural-motion.md#replay-five-motion-examples) with isolated layers and controls. |

@@ -243,13 +243,19 @@
     },
     {
       "id": "unity-ui",
-      "summary": "Unity UI Toolkit desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
+      "summary": "UI Toolkit and Canvas frame effects, desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
       "document": "skills/ai-index/modules/unity-ui.md",
       "sources": [
         "unity-ui-skill",
-        "unity-iphone-duo-skill"
+        "unity-iphone-duo-skill",
+        "examples/element-frames"
       ],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "module": "unity-effects",
+          "reason": "The frame gallery checks fixed layer order and spatial occlusion against the shared world comparison."
+        }
+      ],
       "code_targets": [
         {
           "id": "window-geometry",
@@ -299,7 +305,7 @@
     },
     {
       "id": "unity-effects",
-      "summary": "Effect case selection and composition, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
+      "summary": "2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
       "document": "skills/ai-index/modules/unity-effects.md",
       "sources": [
         "unity-effects-skill",

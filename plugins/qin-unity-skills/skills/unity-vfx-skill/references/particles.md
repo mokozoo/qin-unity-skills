@@ -12,6 +12,14 @@ With no donor, block the primary path from the reviewed study. For a burst on a 
 
 [Design the graph](#design-one-vfx-graph), then [bind its real output](../../unity-effects-skill/references/graph-and-shader.md#author-the-live-graphs). Use one clock per physical cause. A live wind input can affect airborne particles. Moving a nozzle should only relocate new births when the released particles travel freely. Turn off the force or move the parent mid-flight to distinguish these behaviors. For an editable starting point [create one of the five graph examples](../../unity-effects-skill/references/particle-graph-replay.md#create-one-particle-graph) in a compatible receiver.
 
+## Choose simulation space
+
+Make an explicit [2D, 3D or UI choice](../../unity-effects-skill/references/effect-space.md#choose-the-effect-space) for each job. This is independent of local versus world simulation.
+
+- **2D world.** Constrain the emitter and velocity field to the gameplay plane. Use the correct axis of gravity. Store an emitted trail in the intended plane and move the parent to expose an accidental local trail. Split front and back outputs only where the artwork or gameplay defines crossings. Test sprite flip and sorting.
+- **3D world.** Retain XYZ positions, a stable trail frame and actual collision normals. Rotate the view with a fixed seed and simulation time. Confirm the hidden section disappears and a change of perspective moves the silhouette correctly. Check bounds, depth writes, transparency and lit output in the receiving scene.
+- **UI.** Use the control's local perimeter and [UI state event](natural-motion.md#drive-a-ui-border). Use an isolated camera and transparent target for genuine volumetric content inside a widget. Test masking and input in the mounted hierarchy.
+
 ## Design one VFX Graph
 
 Start with one `.vfx` asset on one `VisualEffect` component for the complete gesture. Pieces with the same birth, motion and lifetime can share one particle system. Add an Output Context when those particles need another draw, or an internal system when a child has its own birth event, state or lifetime. Split the host only for a concrete need such as separately streamed regions or independently owned lifetimes. Check the cost of each draw at the intended overlap.

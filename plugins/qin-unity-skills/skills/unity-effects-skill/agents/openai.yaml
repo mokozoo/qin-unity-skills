@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity Effects"
-  short_description: "Compose gameplay effects and simulate moving water"
+  short_description: "Compose 2D, 3D and UI effects and simulate water"
   default_prompt: "Use $unity-effects-skill to design rain that makes a splash when each drop hits the water."

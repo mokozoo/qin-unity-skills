@@ -1,5 +1,7 @@
 # Unity UI
 
+For frame effects, [bind the actual control](../../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control) and [test UI Toolkit and uGUI](../../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery). The [six animated examples and depth control](../../../examples/element-frames/README.md) use the UI Skill's FrameSurface and the Effects Skill's WorldComparison.
+
 [Host selection](../../../unity-ui-skill/references/adaptation-guide.md#identify-the-running-host) precedes aspect selection. [ScreenViewport](../../../unity-ui-skill/assets/ScreenViewport.cs) filters safe areas and cutouts for ordinary Editor, desktop, console and mobile windows. The [WebGL bridge](../../../unity-ui-skill/assets/ScreenViewport.jslib) identifies the browser host and projects remaining CSS insets onto the canvas. The [iOS bridge](../../../unity-ui-skill/assets/ScreenViewport.mm) verifies clear iPad tops. Use the [same-size regression](../../../unity-ui-skill/references/screen-profiles.md#screen-adaptation-regression) and [Gold Panner case](../../../unity-ui-skill/references/gold-panner.md#clear-window-and-mobile-window) to check restoration.
 
 [UI artwork sizing](../../../unity-ui-skill/references/artwork-intake.md#size-ui-artwork) projects the receiving component's authored bounds into reference viewport pixels and checks new or cropped artwork against same-game peers.

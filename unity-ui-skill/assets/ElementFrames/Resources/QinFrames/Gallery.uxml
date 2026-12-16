@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Gallery.uss" />
+    <ui:VisualElement name="gallery">
+        <ui:Label name="series" text="F R A M E    S T U D I E S     /     0 1" />
+        <ui:Label name="title" text="Elemental borders" />
+        <ui:VisualElement name="row">
+            <ui:Button name="left" class="tile"><ui:Label class="caption" picking-mode="Ignore" /></ui:Button>
+            <ui:Button name="middle" class="tile"><ui:Label class="caption" picking-mode="Ignore" /></ui:Button>
+            <ui:Button name="right" class="tile"><ui:Label class="caption" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="rail">
+            <ui:Button name="elements" text="Elements" class="tab" />
+            <ui:Button name="states" text="Feedback" class="tab" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
