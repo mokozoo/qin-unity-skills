@@ -1,5 +1,7 @@
 # Choosing a screen layout
 
+Keep the receiving game's existing layout owner. For a Canvas use [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) and its native checks. The setup below targets UI Toolkit.
+
 Start with the [shared configuration](../assets/screen-layouts.json) and its [Unity reader](../assets/ScreenLayoutPolicy.cs). Give each screen one geometry owner and bind its mounted Toolkit groups to the selected composition. Keep these inputs as a pair under the receiving project's UI owner. Import the JSON as a TextAsset, bind it once and call `ScreenLayoutPolicy.Read`. Declare each group's bounds, overflow and checks in its [screen record](screen-adaptation-record.md).
 
 ## Resolve the host and current window

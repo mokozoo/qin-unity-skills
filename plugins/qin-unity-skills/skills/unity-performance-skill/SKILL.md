@@ -35,6 +35,7 @@ For every new or replaced image that also appears in a catalog, save or shared g
 
 | When reviewing | Read |
 | --- | --- |
+| Existing Canvas controls, repeated uGUI updates or extra raycast hits | [Unity uGUI](../unity-ugui-skill/SKILL.md#choose-an-operation) for small verified changes within the existing structure. |
 | Large mobile package, memory termination, menu art in gameplay or a full content audit | [Mobile content review](references/mobile-content-review.md) |
 | A group seems too large for the visible choices, or the user asks whether every shipped asset is used | [Reconcile shipped bytes and prove use](references/mobile-content-review.md#reconcile-shipped-bytes-and-prove-use) |
 | SO startup, file stalls, cloud receipt queues or bursts of replicated fields | [Storage costs and measured workloads for all six modes](../unity-code-skill/references/so-data-controller.md#audit-storage-cost-by-mode). |

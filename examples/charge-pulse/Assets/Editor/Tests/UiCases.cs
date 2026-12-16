@@ -101,7 +101,7 @@ namespace Qin.UnitySamples.Tests
         public IEnumerator Ui04_ExistingCanvasKeepsItsAnchorAndConsumesItsOwnPointerEvent()
         {
             yield return new EnterPlayMode();
-            GameObject host = new GameObject("Existing Canvas", typeof(RectTransform), typeof(Canvas));
+            GameObject host = new GameObject("Existing Canvas", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.GraphicRaycaster));
             GameObject control = new GameObject("Anchored button", typeof(RectTransform));
             GameObject events = new GameObject("Fixture EventSystem", typeof(EventSystem));
             GameObject cameraObject = new GameObject("Canvas camera", typeof(Camera));
@@ -139,6 +139,7 @@ namespace Qin.UnitySamples.Tests
                 button.onClick.AddListener(() => requests++);
 
                 Camera camera = cameraObject.GetComponent<Camera>();
+                canvas.worldCamera = camera;
                 cameraObject.transform.position = new Vector3(0f, 0f, -10f);
                 camera.orthographic = true;
                 camera.orthographicSize = 90f;
@@ -155,14 +156,11 @@ namespace Qin.UnitySamples.Tests
                 Canvas.ForceUpdateCanvases();
                 hit.GetWorldCorners(corners);
                 Assert.That(frame.rect.xMax - corners[2].x, Is.EqualTo(12f).Within(0.1f));
-                Vector2 center = camera.WorldToScreenPoint(hit.TransformPoint(hit.rect.center));
-                Assert.That(RectTransformUtility.RectangleContainsScreenPoint(hit, center, camera), Is.True);
-
-                PointerEventData pointer = new PointerEventData(events.GetComponent<EventSystem>()) { position = center, button = PointerEventData.InputButton.Left };
-                ExecuteEvents.Execute(control, pointer, ExecuteEvents.pointerClickHandler);
+                EventSystem input = events.GetComponent<EventSystem>();
+                CanvasPointer.ClickCenter(input, hit);
                 Assert.That(requests, Is.EqualTo(1));
                 button.interactable = false;
-                ExecuteEvents.Execute(control, pointer, ExecuteEvents.pointerClickHandler);
+                CanvasPointer.ClickCenter(input, hit);
                 Assert.That(requests, Is.EqualTo(1));
                 camera.Render();
                 using NativeReadback frameImage = new NativeReadback(target);

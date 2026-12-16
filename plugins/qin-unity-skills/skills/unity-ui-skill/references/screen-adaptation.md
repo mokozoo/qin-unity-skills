@@ -1,5 +1,7 @@
 # Screen adaptation
 
+For a Canvas, follow [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) in place. The Toolkit record and panel setup below apply only to Toolkit surfaces.
+
 Start with the [UI Toolkit screen record](screen-adaptation-record.md) and its [implementation guide](adaptation-guide.md). [Resolve the running host](screen-profiles.md#resolve-the-host-and-current-window), then choose a base composition and its reserved-region behavior from the [shared screen profiles](screen-profiles.md). The [Gold Panner shop record](gold-panner.md#worked-shop-record) shows the same format applied to a production surface.
 
 ## Scale and geometry ownership

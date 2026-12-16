@@ -1,0 +1,5 @@
+{
+    "name": "Qin.CanvasInputTests",
+    "references": ["UnityEngine.UI"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -24,11 +24,12 @@ namespace Qin.UnitySamples.Tests
         readonly Vector3[] corners = new Vector3[4];
         RenderTexture target;
         string choice;
+        int responses;
 
         public CanvasConfirmation(Font font)
         {
             this.font = font;
-            host = new GameObject("Confirmation Canvas fixture", typeof(RectTransform), typeof(Canvas));
+            host = new GameObject("Confirmation Canvas fixture", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
             host.layer = FixtureLayer;
             Canvas canvas = host.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
@@ -107,11 +108,9 @@ namespace Qin.UnitySamples.Tests
 
         public string Choose(string name)
         {
-            RectTransform button = groups[name];
-            Vector2 center = camera.WorldToScreenPoint(button.TransformPoint(button.rect.center));
-            Assert.That(RectTransformUtility.RectangleContainsScreenPoint(button, center, camera), Is.True, name);
-            PointerEventData press = new PointerEventData(events) { position = center, button = PointerEventData.InputButton.Left };
-            ExecuteEvents.Execute(button.gameObject, press, ExecuteEvents.pointerClickHandler);
+            int before = responses;
+            CanvasPointer.ClickCenter(events, groups[name]);
+            Assert.That(responses, Is.EqualTo(before + 1), name);
             Assert.That(dialog.gameObject.activeSelf, Is.False);
             return choice;
         }
@@ -126,6 +125,7 @@ namespace Qin.UnitySamples.Tests
             button.transition = Selectable.Transition.None;
             button.onClick.AddListener(() =>
             {
+                responses++;
                 choice = name;
                 dialog.gameObject.SetActive(false);
             });

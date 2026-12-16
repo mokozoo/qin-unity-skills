@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity uGUI"
+  short_description: "Test and tune existing Canvas controls in place"
+  default_prompt: "Use $unity-ugui-skill to check this Canvas button and its modal input without changing the Prefab hierarchy or bindings."

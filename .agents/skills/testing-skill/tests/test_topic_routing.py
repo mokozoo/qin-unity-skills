@@ -128,6 +128,55 @@ class InstalledRoutingTests(unittest.TestCase):
                 for link in links:
                     self.assertEqual(expected, read_topic(domain, (parent / link).as_posix()))
 
+    def test_existing_canvas_is_routed_before_toolkit_construction(self):
+        task = run_reader().stdout
+        route = "unity-ugui-skill/SKILL.md"
+        self.assertIn(f"../../{route})", task)
+        menu = read_topic("ugui", "#choose-an-operation")
+        self.assertIn("Do not convert", menu)
+        self.assertIn("mixed scene", menu)
+        for domain, address in (
+            ("ui", "#choose-an-operation"), ("ui", "#adapt-an-existing-screen"), ("ui", "#build-a-screen"),
+            ("testing", "#choose-an-operation"), ("performance", "#choose-an-operation"),
+            ("iphone-duo", "#repair-layout-and-touch-together"),
+            ("ui", "references/layout-and-input.md#run-whole-game-ui-verification"),
+            ("ui", "references/screen-adaptation.md#scale-and-geometry-ownership"),
+            ("ui", "references/screen-profiles.md#choose-a-composition"),
+            ("ui", "references/ui-motion.md#bind-a-motion-tile"),
+        ):
+            with self.subTest(domain=domain, address=address):
+                source = read_topic(domain, address)
+                links = re.findall(r"\]\(([^)]+/" + re.escape(route) + r"#choose-an-operation)\)", source)
+                self.assertTrue(links)
+                parent = Path(address.partition("#")[0]).parent
+                self.assertEqual(read_topic(domain, (parent / links[0]).as_posix()), menu)
+                for marker in ("[adaptation guide]", "[UI Toolkit screen record]", "[shared configuration]", "Copy the UIMotion"):
+                    if marker in source:
+                        self.assertLess(source.index(links[0]), source.index(marker))
+        toolkit = read_topic("ui", "#adapt-an-existing-screen")
+        self.assertIn("mounted UXML/USS", toolkit)
+        self.assertNotIn("Use Unity UI Toolkit for screen adaptation.", toolkit)
+
+    def test_focused_ugui_operations_retain_preservation_and_native_checks(self):
+        menu = read_topic("qin-unity-skills:unity-ugui-skill", "#choose-an-operation")
+        for anchor, token in (
+            ("work-within-the-existing-canvas", "Graphic.raycastTarget"),
+            ("verify-the-mounted-control", "EventSystem.RaycastAll"),
+            ("check-existing-artwork-and-effects", "Image.Type.Sliced"),
+            ("replay-the-canvas-test", "DecorationKeepsTheButtonAndModalRoute"),
+        ):
+            with self.subTest(anchor=anchor):
+                address = "references/canvas.md#" + anchor
+                self.assertIn(address, menu)
+                section = read_topic("ugui", address)
+                for requirement in ("Do not convert to UI Toolkit", "sibling order", "Prefab", "serialized references", "UnityEvents", token):
+                    self.assertIn(requirement, section)
+
+        for address in ("references/frame-effects.md#existing-ugui-canvas", "references/artwork-intake.md#resize-buttons-and-panels"):
+            section = read_topic("ui", address)
+            self.assertIn("unity-ugui-skill/references/canvas.md#check-existing-artwork-and-effects", section)
+            self.assertNotIn("Add a dedicated RawImage", section)
+
     def test_duo_menus_resolve_the_same_device_workflow_and_lesson_record(self):
         path = "unity-iphone-duo-skill/SKILL.md"
         entry = (PACK / path).read_text(encoding="utf-8")

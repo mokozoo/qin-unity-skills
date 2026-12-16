@@ -1,5 +1,7 @@
 # Animated UI frames
 
+For existing Canvas controls, start with [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation). Keep gallery construction in the isolated example.
+
 ## Attach a frame to a control
 
 Locate the existing button, card or list row. Establish the [effect space](../../unity-effects-skill/references/effect-space.md#choose-the-effect-space), input owner, clipping ancestors, content bounds, theme, state event, reset condition and whether the animation should advance during pause. Use the [UI motion recipes](../../unity-vfx-skill/references/natural-motion.md#drive-a-ui-border) and [frame shader checks](../../unity-shader-skill/references/materials.md#shade-a-ui-frame) for the active host. For linked work [check cases](../../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) by mechanism. Adapt an eligible case or build the missing job.
@@ -23,9 +25,7 @@ Use a dedicated wrapper for internal Unity controls, a clipped viewport or multi
 
 ### Existing uGUI Canvas
 
-In an existing uGUI project include the optional [CanvasFrame adapter](../assets/CanvasFrames/CanvasFrame.cs) and the shared ElementFrames source. Add a dedicated RawImage under the control, above its backing and below the icon and caption. Keep it out of layout with Ignore Layout where applicable. Leave its color white, material at UI default and transform unrotated and unscaled. The adapter stretches it to the parent, adds overhang, disables its raycast target and keeps it maskable. Set Style, Seed, Visibility and Fraction on the component. To provide an external clock enable Scrub and write Seconds. Disabling the component releases its own textures and clears the RawImage.
-
-Select the canvas render mode before judging coverage. Test RectMask2D, Mask and the actual GraphicRaycaster. For a clipped scrolling item, keep the effect inside the same mask. For an outer glow, use an unclipped sibling inside the same sorting context or a padded wrapper around the masked content. Never enlarge the button to accommodate decoration. A world-space Canvas can still be occluded in the scene. Verify the canvas camera and depth separately.
+Use the [uGUI artwork and input checks](../../unity-ugui-skill/references/canvas.md#check-existing-artwork-and-effects) for the receiving control. The [CanvasFrame adapter](../assets/CanvasFrames/CanvasFrame.cs) in the [gallery fixture](../scripts/CanvasFrameTest.cs) uses a decorative RawImage. The fixture supplies its own objects and exercises Style, Fraction and the external clock through Scrub and Seconds.
 
 ## Choose a UI response
 

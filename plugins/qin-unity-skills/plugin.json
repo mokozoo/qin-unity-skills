@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qin-unity-skills",
-  "version": "3.19.0",
-  "description": "Unity code, technical explanations, asset import and shipped-package inventories, UI, animation, Shader Graph, VFX Graph, composed effects, testing and test builds, with a performance review for runtime costs and simulation choices.",
+  "version": "3.20.0",
+  "description": "Unity code, technical explanations, asset import and shipped-package inventories, uGUI, UI Toolkit, animation, Shader Graph, VFX Graph, composed effects, testing and test builds, with a performance review for runtime costs and simulation choices.",
   "repository": "https://github.com/qinbatista/qin-unity-skills",
   "author": { "name": "Qin" },
   "extensions": {

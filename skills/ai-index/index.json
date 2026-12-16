@@ -243,10 +243,11 @@
     },
     {
       "id": "unity-ui",
-      "summary": "UI Toolkit motion and portrait video replay, Toolkit and Canvas frame effects, desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
+      "summary": "uGUI Canvas preservation, input and local optimization, UI Toolkit adaptation, motion, frame effects, desktop and mobile host selection, screen records, Gold Panner cases, localization and iPhone Duo device diagnosis",
       "document": "skills/ai-index/modules/unity-ui.md",
       "sources": [
         "unity-ui-skill",
+        "unity-ugui-skill",
         "unity-iphone-duo-skill",
         "examples/element-frames",
         "examples/ui-motion"
@@ -258,6 +259,13 @@
         }
       ],
       "code_targets": [
+        {
+          "id": "replay-ugui-input",
+          "file": "unity-ugui-skill/scripts/CanvasInputTests.cs",
+          "symbol": "CanvasInputTests.DecorationKeepsTheButtonAndModalRoute",
+          "anchor": "public IEnumerator DecorationKeepsTheButtonAndModalRoute()",
+          "summary": "Compare ordered hits before and after a decorative raycast change, then verify disabled and modal input, reentry and object identity."
+        },
         {
           "id": "window-geometry",
           "file": "unity-ui-skill/assets/ScreenViewport.cs",
@@ -547,6 +555,13 @@
           "summary": "Verify project precedence and the standalone CLI route in every public entry, then resolve package references."
         },
         {
+          "id": "verify-ugui-routing",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "InstalledRoutingTests.test_existing_canvas_is_routed_before_toolkit_construction",
+          "anchor": "def test_existing_canvas_is_routed_before_toolkit_construction(self):",
+          "summary": "Check that public entry points and focused Toolkit procedures route existing Canvas controls to their own Skill."
+        },
+        {
           "id": "verify-job-state-batches",
           "file": "examples/job-state-batches/Assets/Editor/Tools/JobStateBatches/Tests/CompletedBatchCases.cs",
           "symbol": "CompletedBatchCases.EnemyChaseMovesWithoutPresentationAndRetiresOnlyAtPlayer",
@@ -573,6 +588,13 @@
           "symbol": "LayoutText.SelectLocale",
           "anchor": "public void SelectLocale(int localeIndex)",
           "summary": "Apply the selected fixture locale and culture-aware arguments to the existing Toolkit text elements."
+        },
+        {
+          "id": "click-canvas-button",
+          "file": "examples/charge-pulse/Assets/Editor/Tests/CanvasPointer.cs",
+          "symbol": "CanvasPointer.ClickCenter",
+          "anchor": "public static void ClickCenter(EventSystem events, RectTransform button)",
+          "summary": "Dispatch a scripted click from the first GraphicRaycaster hit on the fixture camera and verify the receiving button."
         },
         {
           "id": "draw-canvas-confirmation",

@@ -332,6 +332,14 @@ class PublicSkillCatalogTests(unittest.TestCase):
                                     for owner in graphics)
                         )
                         ui_owner = PROJECT / "unity-ui-skill"
+                        ugui = PROJECT / "unity-ugui-skill"
+                        canvas_route = (
+                            package in {ui_owner, DUO_ENTRY.parent, PROJECT / "unity-testing-skill"}
+                            and resolved == ugui / "SKILL.md" and target.endswith("#choose-an-operation")
+                        ) or (
+                            document in {ui_owner / "references/artwork-intake.md", ui_owner / "references/frame-effects.md"}
+                            and resolved == ugui / "references/canvas.md" and target.endswith("#check-existing-artwork-and-effects")
+                        )
                         frame_guide = ui_owner / "references/frame-effects.md"
                         frame_route = bool(target.partition("#")[2]) and (
                             (package in graphics and resolved == frame_guide)
@@ -360,7 +368,7 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         duo_reference = package == DUO_ENTRY.parent and resolved in DUO_OWNERS
                         self.assertTrue(
                             shared_entry or standard_link or performance_handoff or explained_source
-                            or duo_route or duo_reference or package in resolved.parents
+                            or duo_route or duo_reference or canvas_route or package in resolved.parents
                         )
                         self.assertTrue(resolved.is_file())
                         linked_files.add(resolved)

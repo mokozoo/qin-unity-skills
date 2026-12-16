@@ -20,6 +20,8 @@ The [purchase environment cases](../../../unity-testing-skill/references/runtime
 
 ## Extend the task menu
 
+[Unity uGUI](../../../unity-ugui-skill/SKILL.md) owns existing Canvas controls. Keep UI Toolkit construction in [Unity UI](../../../unity-ui-skill/SKILL.md). Check the [installed routes](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) and the [native input cases](../../../.agents/skills/testing-skill/references/test-cases.md#asset-imports-and-ui) when changing either boundary.
+
 [Protected artwork in a changing window](../../../unity-ui-skill/references/screen-adaptation.md#protect-the-subject-when-the-window-changes-shape) covers projected scenic landmarks, actor registration and the painted height, containment, authored inter-slot gaps, pane-edge coverage and input of every toolbar slot. The [display capture check](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md#capture-the-active-display) binds screenshots to the lit panel, checks that the game window has finished activation and verifies the state reached by a physical touch.
 
 The [portrait game UI matrix](../../../unity-ui-skill/references/screen-profiles.md#portrait-game-ui-matrix) owns the reusable screen and UI-region checklist. Its [wide-window pass](../../../unity-ui-skill/references/screen-profiles.md#verify-the-wide-window-of-a-portrait-game) covers tablet, unfolded and ultrawide layouts, including representative pages. Use the [combined review sheet](../../../unity-ui-skill/references/screen-profiles.md#present-portrait-and-landscape-together) to show the cases from both orientations in one image. Each receiving game owns its concrete viewports, scenes, route assertions, and screenshot export.

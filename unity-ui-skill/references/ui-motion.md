@@ -1,5 +1,7 @@
 # UI motion gallery
 
+The gallery and binding recipe target UI Toolkit. For an existing Canvas follow [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) and keep the control in place.
+
 ## Choose a control effect
 
 Use the [interactive project and native recordings](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/ui-motion) to compare three groups. Use [frame effects](frame-effects.md#attach-a-frame-to-a-control) for a decoration around existing artwork. These nine motifs draw their own subject in a square. Keep the control's label, focus, authoritative state and input in the receiving UI.
