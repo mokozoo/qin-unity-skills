@@ -243,12 +243,13 @@
     },
     {
       "id": "unity-ui",
-      "summary": "UI Toolkit and Canvas frame effects, desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
+      "summary": "UI Toolkit control motion, Toolkit and Canvas frame effects, desktop and mobile host selection, browser canvas insets, per-screen adaptation records, portrait-to-landscape and Gold Panner cases, input, localization and iPhone Duo device diagnosis",
       "document": "skills/ai-index/modules/unity-ui.md",
       "sources": [
         "unity-ui-skill",
         "unity-iphone-duo-skill",
-        "examples/element-frames"
+        "examples/element-frames",
+        "examples/ui-motion"
       ],
       "dependencies": [
         {

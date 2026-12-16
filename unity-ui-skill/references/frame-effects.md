@@ -29,6 +29,8 @@ Select the canvas render mode before judging coverage. Test RectMask2D, Mask and
 
 ## Choose a UI response
 
+For interactive icons, reward reveals and state gauges, [choose a control effect](ui-motion.md#choose-a-control-effect).
+
 | FrameStyle | Typical state | Driver and exit |
 | --- | --- | --- |
 | Fire | Charged or enhanced action | Feed the edge while active. Screen-up heat and rising embers outlive the onset. Fade visibility on removal. |

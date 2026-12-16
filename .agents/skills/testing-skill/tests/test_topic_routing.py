@@ -491,6 +491,23 @@ class InstalledRoutingTests(unittest.TestCase):
                          "SpellCast.cs", "SpellMesh.cs", "SpellStage.cs", "SpellSurface.hlsl"):
             self.assertTrue((folder / "assets" / "SpellLab" / filename).is_file())
 
+    def test_ui_motion_gallery_in_installed_pack(self):
+        hub = read_topic("code", "references/global-skill-routing.md#choose-by-task")
+        self.assertIn("mana orb or charge gauge", hub)
+        menu = read_topic("ui", "#choose-an-operation")
+        for slug, keyword in (("choose-a-control-effect", "Mana"), ("bind-a-motion-tile", "MotionTile"),
+                              ("replay-the-ui-motion-gallery", "MotionExport.cs")):
+            path = "references/ui-motion.md#" + slug
+            self.assertIn(path, menu)
+            self.assertIn(keyword, read_topic("ui", path))
+        folder = PACK / "unity-ui-skill"
+        for src in ("MotionExport.cs", "MotionTest.cs", "replay_ui_motion.py"):
+            self.assertTrue((folder / "scripts" / src).is_file())
+        effects = folder / "assets/UIMotion/Resources/MotionLab"
+        self.assertEqual((effects / "Motion.shader").read_text().count("#pragma fragment"), 9)
+        for group in ("Touch", "Rewards", "Meters"):
+            self.assertTrue((effects / (group + ".cginc")).is_file())
+
     def test_space_and_ui_effects_are_reachable_in_the_installed_pack(self):
         hub = read_topic("code", "references/global-skill-routing.md#choose-by-task")
         self.assertIn("2D layer order", hub)

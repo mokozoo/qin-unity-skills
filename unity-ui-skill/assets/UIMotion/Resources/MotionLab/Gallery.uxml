@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Gallery.uss" />
+    <ui:VisualElement name="screen">
+        <ui:Label name="kicker" />
+        <ui:Label name="title" />
+        <ui:VisualElement name="row">
+            <ui:VisualElement class="item">
+                <ui:Button name="first" class="host" />
+                <ui:Label class="caption" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="item">
+                <ui:Button name="second" class="host" />
+                <ui:Label class="caption" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="item">
+                <ui:Button name="third" class="host" />
+                <ui:Label class="caption" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="tabs">
+            <ui:Button class="tab" text="Touch" name="touch" />
+            <ui:Button class="tab" text="Rewards" name="rewards" />
+            <ui:Button class="tab" text="Meters" name="meters" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

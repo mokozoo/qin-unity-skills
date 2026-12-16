@@ -31,6 +31,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Author motion, fix a jittering gait or sliding foot, or change Animator, 2D rig, Spine or 3D clip playback | [Animation](../../unity-animation-skill/SKILL.md) |
 | Generate playable spells, verify fresh creation or recover a known cast from video | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Compare 2D layer order, 3D depth and UI composition | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) |
+| Animate a button, reward card, badge, health bar, mana orb or charge gauge | [Unity UI](../../unity-ui-skill/SKILL.md#choose-an-operation) |
 | Add fire, frost, lightning, glints, cooldown or warning borders to a UI control | [Unity UI](../../unity-ui-skill/SKILL.md#choose-an-operation) for the control, [Unity VFX](../../unity-vfx-skill/SKILL.md#choose-an-operation) for motion and [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for coverage |
 | Create or verify 2D water flow, a water spell, a waterfall or fluid collisions | [Effects operations for simulated water](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Preview a star field, aurora or explicitly requested animated material study | [Effects operations for material studies](../../unity-effects-skill/SKILL.md#choose-an-operation) |

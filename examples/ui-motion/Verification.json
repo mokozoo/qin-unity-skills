@@ -1,0 +1,166 @@
+{
+  "projects": 2,
+  "frames_per_group": 240,
+  "hz": 60,
+  "clicks_per_project": 24,
+  "groups": {
+    "touch": {
+      "visible_delta": [
+        10273560,
+        8436615,
+        9080649
+      ],
+      "half_delta": [
+        5145949,
+        4225121,
+        4549471
+      ],
+      "accent_delta": [
+        2243951,
+        1191784,
+        437365
+      ],
+      "interval_motion": [
+        [
+          3174829,
+          7538854,
+          3335566
+        ],
+        [
+          2722764,
+          2678735,
+          10382093
+        ],
+        [
+          1364562,
+          5181871,
+          10156671
+        ]
+      ]
+    },
+    "rewards": {
+      "visible_delta": [
+        15495052,
+        17308559,
+        14298288
+      ],
+      "half_delta": [
+        7752905,
+        8673885,
+        7172896
+      ],
+      "accent_delta": [
+        1625431,
+        574060,
+        1690171
+      ],
+      "interval_motion": [
+        [
+          10841395,
+          12196647,
+          13455554
+        ],
+        [
+          2349827,
+          8970754,
+          5534827
+        ],
+        [
+          10130202,
+          19183261,
+          11466818
+        ]
+      ]
+    },
+    "meters": {
+      "visible_delta": [
+        5619155,
+        12170935,
+        6566547
+      ],
+      "half_delta": [
+        2812444,
+        6106275,
+        3284211
+      ],
+      "accent_delta": [
+        243346,
+        1594844,
+        375533
+      ],
+      "interval_motion": [
+        [
+          2151722,
+          4327485,
+          2616826
+        ],
+        [
+          2779656,
+          6620206,
+          6862103
+        ],
+        [
+          4522223,
+          5550295,
+          7065456
+        ]
+      ]
+    }
+  },
+  "bright_pixels_at_quarters": [
+    [
+      4062,
+      12035,
+      3779
+    ],
+    [
+      5098,
+      16464,
+      6675
+    ],
+    [
+      7415,
+      24130,
+      9636
+    ],
+    [
+      9743,
+      31325,
+      12528
+    ],
+    [
+      12029,
+      34052,
+      22277
+    ]
+  ],
+  "sha256": {
+    "again0.png": "d52d251fd953ba932c72920ae0f4cc3d76cab4087ce8c6fa65c4b93ffcc6015e",
+    "again1.png": "c4eb29616cde876d2d302e4a1595ce5c2577c3b0bee4b7f35338eed63ae5c782",
+    "again2.png": "d11f8427c21557bed7b8674e6a0eeeef1c30f8fa04056f3fb4f1abb5227dc5cb",
+    "group0.rgb": "f539e11cce0e50368263e1f07aa9eb8f3caf9d30bea48cc5a28199c2f6efe3c4",
+    "group1.rgb": "476c5587f2465272d7b157e08044677afa0eafbc97568c93a47ac8dbcab43518",
+    "group2.rgb": "b62fea23920e73618af363d4e83fd0e7e3f7cd399457632484cc8e25d33b7e07",
+    "half0.png": "cb930481b0607cd1014579a23e9b1181d941f1e80c8eff0386d450269836d1fd",
+    "half1.png": "c6ec50c6ec8bc541c0fb9daeca597ab25bdf16dd43e4d6c24c6d60a3ec2784f8",
+    "half2.png": "9d1fffdce5a8bc585b3adeead3d52082e7967df0d0938456e4ff4b3d46df2f42",
+    "level0.png": "2ee061713d3ba0d1990deb92a43d345cfc87f49476efd200f359edbf5cac474e",
+    "level1.png": "65539cc5b5f11f67750be6f2f4b9b42065f3e4815f57f3685e75e69ed09cece2",
+    "level2.png": "7f7ffe1b921132974f95d7b2b3a69cccd52ea03842a4a9b6cbe746ff9c8b5190",
+    "level3.png": "a7d5ac0c788a2618af1a229d8a23ab9d8de84cad52b6997ea2374779d33bb357",
+    "level4.png": "af19a4c14490587540aecee3a57c0e23d583732b415d2e5fa5c94a1e50abce83",
+    "none0.png": "c3d6ccdb192c8abc97c9356bb7a5af407473d4d5cc815be7e1e78eef5092cd9b",
+    "none1.png": "ced2a0ea0ec737992031c168f15b7b050cfde35a27af0341fa1212ca0b9de083",
+    "none2.png": "d62d924f221ddc9ceba3c51fd7fbe460434abe1866845ab560df296579146c38",
+    "portrait-meters.png": "435f62402b896c484cd1cfa80fdf78594106ce5f520e1423f404e06284619f87",
+    "portrait-rewards.png": "3c861e8fd407336bbe8833339218ee05912a6e40892dbf836fb262b883f20365",
+    "portrait-touch.png": "c5cabdc79f001336fe9886f78fb5df4422fb786a5cbcf0bb8529a9c5192437e8",
+    "quiet0.png": "d24b56047650f268de3a52d46be5e10c62d1b50cb5da15af65e7ad61ead2a030",
+    "quiet1.png": "b0c2a07bb2bc42fc7ca1b60f0f451b5eaec53ca0da380dc7b271c8688f714394",
+    "quiet2.png": "15bca25174c77e9d74957a8ef5e1b21c93a8be649d83d8aa99b9447a3c476181",
+    "restart0.png": "d52d251fd953ba932c72920ae0f4cc3d76cab4087ce8c6fa65c4b93ffcc6015e",
+    "restart1.png": "c4eb29616cde876d2d302e4a1595ce5c2577c3b0bee4b7f35338eed63ae5c782",
+    "restart2.png": "d11f8427c21557bed7b8674e6a0eeeef1c30f8fa04056f3fb4f1abb5227dc5cb"
+  },
+  "unity": "6000.7.0f1"
+}

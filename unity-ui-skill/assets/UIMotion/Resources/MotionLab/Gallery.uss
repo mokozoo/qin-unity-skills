@@ -1,0 +1,87 @@
+#screen {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(9,13,26);
+}
+#kicker {
+    font-size: 14px;
+    letter-spacing: 4px;
+    -unity-font-style: bold;
+    color: rgb(131,166,213);
+}
+#title {
+    color: rgb(244,245,255);
+    font-size: 42px;
+    margin-top: 7px;
+    margin-bottom: 11px;
+}
+#row, #tabs {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.item {
+    width: 400px;
+    align-items: center;
+    justify-content: center;
+}
+.tab, .host {
+    flex-shrink: 0;
+    border-width: 0;
+    margin: 0;
+    padding: 0;
+    background-image: none;
+    background-color: rgba(0,0,0,0);
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+#row .host {
+    width: 222px;
+    height: 222px;
+    margin-top: 78px;
+    margin-bottom: 71px;
+}
+.caption {
+    color: rgb(222,228,242);
+    font-size: 23px;
+    -unity-font-style: bold;
+}
+#tabs {
+    margin-top: 46px;
+    padding: 5px;
+    border-width: 1px;
+    border-color: rgb(46,56,77);
+    border-radius: 32px;
+    background-color: rgb(17,23,40);
+}
+#tabs .tab {
+    font-size: 17px;
+    width: 135px;
+    height: 40px;
+    border-radius: 24px;
+    color: rgb(147,163,195);
+}
+#tabs .selected {
+    background-color: rgb(44,56,81);
+    color: white;
+}
+#tabs .tab:hover {
+    color: white;
+}
+#screen.tall #row {
+    flex-direction: column;
+}
+#screen.tall .item {
+    height: 350px;
+}
+#screen.tall .host {
+    width: 185px;
+    height: 185px;
+    margin-top: 64px;
+    margin-bottom: 59px;
+}
+#screen.tall #tabs {
+    margin-top: 16px;
+}
