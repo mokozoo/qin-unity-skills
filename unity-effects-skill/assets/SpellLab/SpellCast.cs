@@ -34,7 +34,9 @@ namespace Qin.Spells
         static readonly int[] Stop = { 81, 66, 55 };
         SpellMesh lightMesh, body, solid;
         VisualEffect particles;
-        float accumulator;
+        // Count fractional ticks in double. A float delta may round just below an exact boundary.
+        const double TickTolerance = .00002;
+        double accumulator;
         float t;
         uint seed;
         int cancel;
@@ -79,15 +81,23 @@ namespace Qin.Spells
         void Update()
         {
             if (manual || !Playing) return;
-            accumulator += Time.deltaTime;
-            while (accumulator >= 1f / Rate && Playing)
+            Advance(Time.deltaTime);
+        }
+
+        public void Advance(float deltaSeconds)
+        {
+            if (!Playing || !(deltaSeconds > 0) || float.IsInfinity(deltaSeconds)) return;
+            accumulator += (double)deltaSeconds * Rate;
+            while (Playing && accumulator + TickTolerance >= 1)
             {
-                accumulator -= 1f / Rate;
-                Step();
+                accumulator -= 1;
+                AdvanceTick(accumulator + TickTolerance < 1);
             }
         }
 
-        public void Step()
+        public void Step() => AdvanceTick(true);
+
+        void AdvanceTick(bool present)
         {
             if (!Playing) return;
             ++Tick;
@@ -101,8 +111,10 @@ namespace Qin.Spells
             }
             if (Current == Ability.Tide) WaveStep();
             if (Has(Parts.Particles)) AdvanceParticles();
-            Draw();
-            if (Tick == Release[(int)Current] && cancel < 0) Activated?.Invoke(Current);
+            bool notify = Tick == Release[(int)Current] && cancel < 0 && Activated != null;
+            // Advance every physical step. Only upload a mesh a frame or an event can observe.
+            if (present || notify) Draw();
+            if (notify) Activated?.Invoke(Current);
         }
 
         void AdvanceParticles()
@@ -126,7 +138,6 @@ namespace Qin.Spells
                 float scale = (Current == Ability.Gate ? .75f : .85f) * (1 - Ease(Tick - cancel, 0, 18));
                 particles.transform.localScale = Vector3.one * scale;
             }
-            particles.SetVector3(Driver, new Vector3(.44f * Sin(5 * t), .24f * Cos(4 * t), 0));
             particles.Simulate(1f / Rate, 1);
         }
 
@@ -155,7 +166,8 @@ namespace Qin.Spells
         void ResetCast()
         {
             Tick = LastTick;
-            t = accumulator = 0;
+            accumulator = 0;
+            t = 0;
             Array.Clear(height, 0, height.Length);
             Array.Clear(velocity, 0, velocity.Length);
             if (particles && particles.gameObject.activeSelf)

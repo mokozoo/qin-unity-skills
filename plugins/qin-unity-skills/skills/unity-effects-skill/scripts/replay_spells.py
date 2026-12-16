@@ -25,6 +25,10 @@ def unity(work, step, subject="", params=None):
     env = dict(os.environ, QIN_VFX_SUBJECT=subject, QIN_VFX_TRIAL="2",
                QIN_CAST_OUTPUT=str(work/"out"), CFFIXED_USER_HOME=str(work/"home"),
                UPM_CACHE_ROOT=str(work/"upm"), DOTNET_PROCESSOR_COUNT="4")
+    if sys.platform == "darwin":
+        # Keep IL post-processing independent of parent-directory FSEvents watchers.
+        env.setdefault("DOTNET_USE_POLLING_FILE_WATCHER", "1")
+        env.setdefault("DOTNET_hostBuilder__reloadConfigOnChange", "false")
     env.update(params or {})
     label = step + ("-"+subject if subject else "")
     log = work/(label+".log")
@@ -60,6 +64,7 @@ def receiver(work):
     (project/"Packages/manifest.json").write_text(json.dumps(dict(dependencies=MODULES)))
     shutil.copyfile(HERE/"particle-graph-replay/GraphTrialReplay.cs", project/"Assets/Editor/GraphTrialReplay.cs")
     shutil.copytree(HERE/"particle-graph-trials", project/"Assets/Editor/GraphAuthor")
+    shutil.copyfile(HERE/"SpellDriver.cs", project/"Assets/Editor/GraphAuthor/SpellDriver.cs")
     unity(work, "setup")
     if "QIN_GRAPH_TRIALS_READY" not in (work/"setup.log").read_text(errors="replace"):
         raise ValueError("URP not ready")
@@ -107,12 +112,13 @@ def install(work, names):
     (runtime/"Spells.asmdef").write_text(json.dumps(dict(name="Qin.Spells", references=refs)))
     (tests/"SpellCapture.asmdef").write_text(json.dumps(dict(name="Qin.Spells.Tests",
          references=["Qin.Spells",*refs],optionalUnityReferences=["TestAssemblies"])))
-    shutil.copyfile(HERE/"SpellCapture.cs",tests/"SpellCapture.cs")
+    for name in ("SpellCapture.cs", "SpellPacing.cs"):
+        shutil.copyfile(HERE / name, tests / name)
     return runtime
 
 
 def capture(work, names, extra=None):
-    env = dict(SPELL_NAMES=",".join(names))
+    env = dict(SPELL_NAMES=",".join(names), QIN_SPELL_PACING="", SPELL_PROFILE="0")
     env.update(extra or {})
     unity(work,"capture",params=env)
     report = ElementTree.parse(work/"tests.xml").getroot()
@@ -167,12 +173,18 @@ def encode_reference(work, target):
                     "-color_trc","bt709","-threads","4",str(target)],check=True)
 
 
+def pacing_options(work, profile):
+    return dict(QIN_SPELL_PACING=str(work / "pacing"), SPELL_PROFILE="1" if profile else "0")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output",type=Path,help="Fresh direct child of UNITY_TASK_RUN")
     p.add_argument("--reference",type=Path,help="Optional fixed-seed Tide clip matching the stated camera and clock")
     p.add_argument("--single",action="store_true",help="Export one playable project without the cross-project comparison")
     p.add_argument("--workers",type=int,choices=(1,2),default=1,help="Parallel isolated project imports")
+    p.add_argument("--profile", action="store_true", help="Also measure real frame intervals and managed cast work")
+    p.add_argument("--baseline", type=Path, help="Require an exact match to a previous native Spell Lab report")
     args = p.parse_args()
     base = os.environ.get("UNITY_TASK_RUN")
     root = args.output.resolve()
@@ -181,6 +193,8 @@ def main():
         p.error("Use a new direct child of an allocated Unity workspace.")
     if args.single and args.reference:
         p.error("Reference comparison requires the full replay.")
+    if args.baseline and not args.baseline.is_file():
+        p.error("Provide an existing Spell Lab Verification.json")
     from spell_study import create, NAMES
     root.mkdir()
     for d in ("plans","again"):
@@ -190,7 +204,10 @@ def main():
             raise ValueError("Study mismatch for "+n)
     if args.single:
         build(root/"cast")
-        capture(root/"cast",list(SOURCES))
+        work = root / "cast"
+        capture(work, list(SOURCES), pacing_options(work, args.profile))
+        from verify_spells import verify_single
+        verify_single(work, args.profile, args.baseline)
         project_zip(root/"cast",root/"SpellLab.zip")
         return
 
@@ -214,8 +231,10 @@ def main():
             jobs[n].result()
     for n in range(1,4):
         work=root/f"rebuild{n}"
-        capture(work,list(SOURCES),dict(TIDE_INPUT=f"{params['radius_m']},{params['gather_s']}"))
-    verify(root,target,first,params)
+        options = pacing_options(work, args.profile and n == 1)
+        options["TIDE_INPUT"] = f"{params['radius_m']},{params['gather_s']}"
+        capture(work, list(SOURCES), options)
+    verify(root, target, first, params, args.profile, args.baseline)
     project_zip(root/"rebuild2",root/"SpellLab.zip")
 
 

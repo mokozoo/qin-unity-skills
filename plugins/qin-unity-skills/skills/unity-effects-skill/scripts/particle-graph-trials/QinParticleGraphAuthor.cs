@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.VFX;
 
 // Install both files in an Editor-only folder in a URP receiver using VFX Graph 17.6.
-public static class QinParticleGraphAuthor
+public static partial class QinParticleGraphAuthor
 {
     const string Folder = "Assets/GraphTrials";
     static readonly string[] Subjects = { "Rain", "Embers", "Fountain", "Leaves", "Motes" };
@@ -69,7 +69,7 @@ public static class QinParticleGraphAuthor
     {
         var resource = VisualEffectAssetEditorUtility.CreateNewAsset(path).GetResource();
         var graph = resource.GetGraph();
-        var groups = new List<VFXUI.GroupInfo>();
+        List<VFXUI.GroupInfo> groups = new List<VFXUI.GroupInfo>();
         var spawn = Node<VFXBasicSpawner>(graph, 200, 0);
         spawn.label = "Continuous emission";
         var rate = Block<VFXSpawnerConstantRate>(spawn);
@@ -78,12 +78,12 @@ public static class QinParticleGraphAuthor
             ? "Live attractor center in effect-local meters. XY preview supports ±1.25 m X, ±0.60 m Y."
             : "Emitter offset in effect-local meters, sampled at birth. XY preview supports ±1.25 m X, ±0.60 m Y.");
         float variation = trial - 2;
-        var s = new SystemNodes(graph, spawn, groups, subject, 0, Capacity(subject));
+        SystemNodes s = new SystemNodes(graph, spawn, groups, subject, 0, Capacity(subject));
         switch (subject)
         {
             case "Rain":
                 rate.inputSlots[0].value = 62f + variation * 4f;
-                Birth(s.init, driver, XY(-2.4f, 2.1f), XY(2.4f, 2.5f));
+                Birth(subject, s.init, driver, XY(-2.4f, 2.1f), XY(2.4f, 2.5f));
                 Range(s.init, "velocity", XY(-.15f, -3.1f), XY(.2f, -2.65f));
                 Set(s.init, "lifetime", 1.65f);
                 GravityAt(s.update, .25f, -9.81f);
@@ -102,7 +102,7 @@ public static class QinParticleGraphAuthor
                 evt.label = "Three droplets per contact";
                 Wire(trigger.outputSlots[0], evt.inputSlots[0]);
                 // 66 contacts/s × 3 fragments × 0.50 s = 99, with margin for coincident impacts.
-                var splash = new SystemNodes(graph, evt, groups, "Splash", 1320, 128);
+                SystemNodes splash = new SystemNodes(graph, evt, groups, "Splash", 1320, 128);
                 var contact = Node<VFXAttributeParameter>(graph, 1160, 420);
                 contact.SetSettingValue("attribute", "collisionEventPosition");
                 contact.SetSettingValue("location", VFXAttributeLocation.Source);
@@ -116,7 +116,7 @@ public static class QinParticleGraphAuthor
                 break;
             case "Embers":
                 rate.inputSlots[0].value = 39f + variation * 2;
-                Birth(s.init, driver, XY(-.42f, -1.70f), XY(.42f, -1.43f));
+                Birth(subject, s.init, driver, XY(-.42f, -1.70f), XY(.42f, -1.43f));
                 Range(s.init, "velocity", XY(-1.3f, .45f), XY(1.35f, 1.65f));
                 Range(s.init, "lifetime", 1.35f, 2.15f);
                 GravityAt(s.update, .43f, 3.2f + variation * .21f);
@@ -125,7 +125,7 @@ public static class QinParticleGraphAuthor
                 break;
             case "Fountain":
                 rate.inputSlots[0].value = 76f + variation * 4;
-                Birth(s.init, driver, XY(-.10f, -1.72f), XY(.10f, -1.65f));
+                Birth(subject, s.init, driver, XY(-.10f, -1.72f), XY(.10f, -1.65f));
                 Range(s.init, "velocity", XY(-1.72f, 6.35f), XY(1.72f, 7.95f + variation * .14f));
                 Range(s.init, "lifetime", 1.10f, 1.50f);
                 GravityAt(s.update, 0, -9.81f);
@@ -133,7 +133,7 @@ public static class QinParticleGraphAuthor
                 break;
             case "Leaves":
                 rate.inputSlots[0].value = 14f + variation;
-                Birth(s.init, driver, XY(-2.70f, .8f), XY(-1.30f, 2.15f));
+                Birth(subject, s.init, driver, XY(-2.70f, .8f), XY(-1.30f, 2.15f));
                 Range(s.init, "velocity", XY(.0f, -.3f), XY(1.35f, .5f));
                 Range(s.init, "lifetime", 1.60f, 2.55f);
                 Range(s.init, "angle", -65f, 65f, VariadicChannelOptions.Z);
@@ -153,7 +153,7 @@ public static class QinParticleGraphAuthor
                 Range(s.init, "lifetime", 1.25f, 2.05f);
                 var pull = Block<ConformToSphere>(s.update);
                 pull.inputSlots[0].value = new Sphere {radius = .44f + .035f * variation};
-                Bind(driver, pull.inputSlots[0][0], new Vector2(-150, 1490), s.forces);
+                Bind(driver, pull.inputSlots[0][0], new Vector2(-150, 1490), s.forces, subject);
                 pull.inputSlots[1].value = 2.05f;
                 pull.inputSlots[2].value = 5.7f;
                 pull.inputSlots[3].value = .20f;
@@ -261,8 +261,11 @@ public static class QinParticleGraphAuthor
         return parameter;
     }
 
-    static void Bind(VFXParameter param, VFXSlot input, Vector2 position, List<VFXNodeID> group = null)
+    static partial void AnimateDriver(string subject, VFXParameter param, ref VFXSlot input, ref Vector2 position);
+
+    static void Bind(VFXParameter param, VFXSlot input, Vector2 position, List<VFXNodeID> group = null, string subject = null)
     {
+        AnimateDriver(subject, param, ref input, ref position);
         var id = param.AddNode(position);
         Wire(param.outputSlots[0], input);
         param.GetNode(id).linkedSlots = new List<VFXParameter.NodeLinkedSlot> {
@@ -271,12 +274,12 @@ public static class QinParticleGraphAuthor
         group?.Add(new VFXNodeID(param, id));
     }
 
-    static void Birth(VFXContext init, VFXParameter driver, Vector3 low, Vector3 high)
+    static void Birth(string subject, VFXContext init, VFXParameter driver, Vector3 low, Vector3 high)
     {
         Range(init, "position", low, high);
         var offset = Attribute(init, "position");
         offset.SetSettingValue("Composition", AttributeCompositionMode.Add);
-        Bind(driver, offset.inputSlots[0], new Vector2(-160, 450));
+        Bind(driver, offset.inputSlots[0], new Vector2(-160, 450), subject: subject);
     }
 
     static void GravityAt(VFXContext update, float x, float y) => Block<Gravity>(update).inputSlots[0].value = (Vector)XY(x, y);
@@ -303,11 +306,11 @@ public static class QinParticleGraphAuthor
         const int side = 64;
         if (!File.Exists(path))
         {
-            var pixels = new Color32[side * side];
+            Color32[] pixels = new Color32[side * side];
             for (int y = 0; y < side; ++y)
                 for (int x = 0; x < side; ++x)
                     pixels[y * side + x] = SampleShape(shape, (2 * x + 1f) / side - 1, (2 * y + 1f) / side - 1);
-            var texture = new Texture2D(side, side, TextureFormat.RGBA32, false);
+            Texture2D texture = new Texture2D(side, side, TextureFormat.RGBA32, false);
             try
             {
                 texture.SetPixels32(pixels);

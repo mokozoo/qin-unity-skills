@@ -10,11 +10,12 @@ using UnityEngine.UIElements;
 using Qin.Spells;
 using Object = UnityEngine.Object;
 
-public sealed class SpellCapture
+public sealed partial class SpellCapture
 {
     const int W = 960, H = 540;
     Camera camera;
     Texture2D image;
+    readonly byte[] readback = new byte[W * H * 3];
     RenderTexture target;
     SpellCast cast;
 
@@ -28,8 +29,8 @@ public sealed class SpellCapture
             image.ReadPixels(new Rect(0,0,W,H),0,0,false);
         }
         finally { RenderTexture.active = previous; }
-        byte[] bytes = image.GetRawTextureData();
-        stream.Write(bytes,0,bytes.Length);
+        image.GetRawTextureData<byte>().CopyTo(readback);
+        stream.Write(readback, 0, readback.Length);
     }
 
     IEnumerator Probe(Stream stream,Ability ability,uint seed=1729)
@@ -215,6 +216,8 @@ public sealed class SpellCapture
                     }
                 }
             }
+            string pacing = Environment.GetEnvironmentVariable("QIN_SPELL_PACING");
+            if (!string.IsNullOrEmpty(pacing)) yield return Pacing(pacing);
             yield return CheckButtons(root);
         }
         finally

@@ -474,6 +474,12 @@ class InstalledRoutingTests(unittest.TestCase):
     def test_spell_generation_and_recovery_are_available_after_install(self):
         self.assertIn("Generate playable spells",
                       read_topic("code", "references/global-skill-routing.md#choose-by-task"))
+        self.assertIn("isolate playback stutter",
+                      read_topic("code", "references/global-skill-routing.md#choose-by-task"))
+        for owner in ("effects", "shader", "vfx"):
+            menu = read_topic(owner, "#choose-an-operation")
+            self.assertIn("spell-lab.md#verify-timing-and-repeatability", menu)
+        self.assertIn("--baseline", read_topic("effects", "references/spell-lab.md#verify-timing-and-repeatability"))
         for domain in ("effects", "vfx"):
             menu = read_topic(domain, "#choose-an-operation")
             for slug, evidence in (("generate-three-playable-spells", "replay_spells.py"),
@@ -482,7 +488,8 @@ class InstalledRoutingTests(unittest.TestCase):
                          if s.endswith("spell-lab.md#" + slug)]
                 self.assertIn(evidence, read_topic(domain, link))
         folder = PACK / "unity-effects-skill"
-        for filename in ("SpellCapture.cs", "SpellExport.cs", "replay_spells.py", "spell_graph.py",
+        for filename in ("SpellCapture.cs", "SpellPacing.cs", "SpellDriver.cs", "spell_pacing.py",
+                         "SpellExport.cs", "replay_spells.py", "spell_graph.py",
                          "fit_tide.py", "spell_study.py", "verify_spells.py"):
             self.assertTrue((folder / "scripts" / filename).is_file())
         self.assertIn("IEnumerator EntryPoint()", (folder / "scripts/SpellCapture.cs").read_text())

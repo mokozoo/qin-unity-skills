@@ -34,6 +34,24 @@ Three blank projects each created their own masks, editable VFX Graphs and gener
 
 One cast was active at a time. Peak vertices count the procedural cast batches and exclude the preview stage. The test exercised isolated and omitted layers, changed seeds, shader and driver controls, two cancellation times, reuse and five button callbacks. An additional Play Mode test loaded the actual saved scene, checked the three activation events through a full cycle and clicked each control. Importing the exported assets in another clean project reproduced all three default sequences and control captures. Neither the counts nor the fixed clock measure achievable device frame rate.
 
+## Repeating a cast at different frame rates
+
+[Run the same test](../../unity-effects-skill/references/spell-lab.md#verify-timing-and-repeatability) with the [full report](Verification.json) as the baseline. The [regression record](Regression.json) includes the earlier failure, a fourth independent creation and a fresh import of the ZIP. The three previews above come from the second rebuilt project.
+
+In [3.17.0](https://github.com/qinbatista/qin-unity-skills/tree/7c34f08/examples/spell-lab) the float accumulator could end three seconds on tick 179 at 24, 90 or 144 Hz. At 30 Hz the tick was correct but particle substeps could share the last driver value. Across seven schedules, 486 of 4,590 clock checks and 84 of 126 images differed from the expected tick or the 60 Hz film. These measurements used a test hook to feed controlled deltas to the previous Update loop.
+
+In 3.18.0 the clock accumulates fractional ticks in double precision. The VFX Graph evaluates the driver on simulation time. The renderer skips unseen intermediate mesh uploads, while keeping the simulation and activation callbacks. Switching the driver to graph math changed 454 of 1,012,435,200 RGB channel values in the three original 60 Hz films. This version has a new reference.
+
+Across four clean builds, all 18,360 clock checks and all 504 sampled images matched. The three full-length standard films and the corresponding controls also matched across builds. Reopening the exported ZIP in another empty directory reproduced the same six sequences and passed the 126 additional image comparisons.
+
+| Cast | Old CPU at 30 Hz | New CPU at 30 Hz | Editor frame p99 | Longest frame |
+| --- | ---: | ---: | ---: | ---: |
+| Tidal Bloom | 149.54 ms | 75.82 ms | 1.18 ms | 1.66 ms |
+| Frost Ward | 53.09 ms | 27.13 ms | 0.71 ms | 2.00 ms |
+| Storm Gate | 108.43 ms | 57.28 ms | 1.02 ms | 1.90 ms |
+
+CPU columns total the cast update calls over three simulated seconds at 30 Hz, comparing the original run with the median of the three rebuilds. The last two columns use the first rebuild's separate warmed, uncapped Editor playback on Metal at 960 × 540. The fourth project's repeat also showed zero intervals above 16.67 ms and zero managed bytes inside Advance. The test covers a single active cast. First use, multiple simultaneous effects, mobile frame presentation and other GPUs need their own measurements.
+
 ## Recovering motion from a separate take
 
 ![Reference, default settings and recovered motion at matching timestamps](TideMatch.webp)

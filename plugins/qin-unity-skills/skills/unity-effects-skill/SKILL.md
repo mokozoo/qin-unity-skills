@@ -29,6 +29,7 @@ Keep the full requested subject list and its order. The single-subject requireme
 
 | Operation | Read for this task |
 | --- | --- |
+| Reproduce the same Shader Graph and VFX Graph brief or diagnose frame hitches | [Compare clocks, particles, pixels and measured frame times](references/spell-lab.md#verify-timing-and-repeatability). |
 | Generate playable spells, test repeated creation or fit a known cast to video | [Build Tidal Bloom, Frost Ward and Storm Gate](references/spell-lab.md#generate-three-playable-spells) and [check independent projects and reference recovery](references/spell-lab.md#verify-independent-creation-and-recovery). |
 | Rebuild motion from a video | [Measure the original and fit a driver](../unity-vfx-skill/references/natural-motion.md#recover-motion-from-video) and [compare against the clip](references/rendering-and-verification.md#compare-the-native-effect-with-the-original). |
 | Decide how fluid, gravity, drift, streamlines or lightning should move | [Select each driver](../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building), [test layers in stages](../unity-vfx-skill/references/natural-motion.md#build-and-merge-in-stages) and [replay five examples](../unity-vfx-skill/references/natural-motion.md#replay-five-motion-examples). |

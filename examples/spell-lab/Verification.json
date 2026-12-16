@@ -7,20 +7,20 @@
   "independent_projects": [
     {
       "graph_and_mask_guids": {
-        "Embers-2.vfx": "ec85e05dbcba4495fbd3011b29f376ed",
-        "Fountain-2.vfx": "0ac60d24fa4c44cff926243883ac2e57",
-        "Motes-2.vfx": "d169ee719978d425a874faf772033d0e",
-        "Body.shadergraph": "ba5b4a2b62a6a43a3995a95f00c05af6",
-        "Crystal.shadergraph": "70d55a1eda1d548db89601d50da00c4e",
-        "Light.shadergraph": "7a38a75ede7bb41aeb0e37d22634a4a6",
-        "Droplet-mask.png": "52477e9fdc2ef4dcfb1ebbcf2a8b6695",
-        "Embers-mask.png": "338791d2904284327876850803d89f39",
-        "Motes-mask.png": "8dce2df7878064214ad770bea8dc9bda"
+        "Embers-2.vfx": "b651cc7d69ed04a8299743366a9e359e",
+        "Fountain-2.vfx": "7e279554bc313443d940838c1e876188",
+        "Motes-2.vfx": "2036078250a7e4fb9867c6e2d71b393e",
+        "Body.shadergraph": "6a2ac1439709443eb936118ae1db3322",
+        "Crystal.shadergraph": "30af287ae6f7b4987abd06b72add7a34",
+        "Light.shadergraph": "4087c3919193c4ce7b42e62614f8cf7a",
+        "Droplet-mask.png": "a8bdc212b918d43d780ca736c3c162f1",
+        "Embers-mask.png": "c86bf96920d5b479a8b447b327e88c2c",
+        "Motes-mask.png": "af8c48e8cd7824eb284d591e46c41745"
       },
       "asset_sha256": {
-        "Embers-2.vfx": "a0c7ead7a2f031ded1f7de1741210fef46cbdfa365a868f43f1fa0978f97d3b7",
-        "Fountain-2.vfx": "786e91d379be645a9bfa742e7f583556fc4a0a8f5784f14a7e93cd0fa89dcadd",
-        "Motes-2.vfx": "6f3b34a3d4f0a09994ba7afc6792a79267b84591516a405992e1e58fdccaafc3",
+        "Embers-2.vfx": "94d2677b9241b34a7d7888ab678c7d72c4c905be3e993e7107e4a8494a839bce",
+        "Fountain-2.vfx": "70eed10a91c70860d2cbbbe6157ce79986012498b1b348678bc649188e7dd32a",
+        "Motes-2.vfx": "34e8557b31352248881110a87cd329a01900a8a7b03ea9f5c3db022a7131eeca",
         "Body.shadergraph": "1ca49c113ac0d22fcef3a61f2cfe871a14a2b4edda566f9c5e6ca03a96958459",
         "Crystal.shadergraph": "6ce7c85fa9562573ef3b42a63e67d476e0b3b53edc453187384ad6ef9482030c",
         "Light.shadergraph": "73095645c651a1398160a653df1634397e00f3f07252b1b41194a054e70a7b9a",
@@ -29,31 +29,31 @@
         "Motes-mask.png": "a5acb600cfd2d65b77de23669111b394107cc398102daa25d5d787b1ae3120c4"
       },
       "rgb_sha256": {
-        "Gate-probes.rgb": "4edb4de3978232d03c6955131d35aa6967aed75f975594b8aca58397451d2575",
-        "Gate.rgb": "955cf02e3fe6f47b0d4916f3a931998382e4b1d9b4366fe5d2bc75b91f60ce92",
-        "Tide-probes.rgb": "4c4e551eb464646e482ce50bdb69d20fba0c4d8406ea5dc0460996addfd046f5",
-        "Tide.rgb": "d9409c8ff8f296052e47b0ace5b2cbb9a45203d24cab31df789cb243cb789df3",
-        "Variant.rgb": "8013f70f75074f54eb22025bbdae57ad99183d823ff92fb3b19870e9c9c56b87",
-        "Ward-probes.rgb": "e377eae21ca85d745e28cd5471a0db5ee29f9ab2340d9ff35a9f0ae41abf7b9a",
-        "Ward.rgb": "9b86fad8010867eec752e13454947b7e5c5ad2eb951f389a1e3457ee417f2d46"
+        "Gate-probes.rgb": "ee4457797918753ada372f063a5dee8ce2df39c9169bf3145ac9dc2a4a7308b0",
+        "Gate.rgb": "bd19f14d7946971cd83e3038008716112f804d59faf84d58458619751b21a151",
+        "Tide-probes.rgb": "9565d31847e71b7aaab6527da361dd53ee43872faa55c9925d04b7f38ed4ef52",
+        "Tide.rgb": "960528be968e1dcfd7412214fd07b58d83473e59e71fa11a2d806026a352701d",
+        "Variant.rgb": "77c367f4fff98985ca81223d729eef75c0bd9082e6130ebe958fa109a2e944bb",
+        "Ward-probes.rgb": "541c4c115648707d7d31095a3feaa368edde83d4344921025e45283ce335c97d",
+        "Ward.rgb": "d53684add5b92de9678555c5804904f8136064568b91348e83a47699ac29d2a1"
       }
     },
     {
       "graph_and_mask_guids": {
-        "Embers-2.vfx": "6b092251cbc6b4738b623c1806af2863",
-        "Fountain-2.vfx": "9b7bf6ae9b7304bf781861e27ea65670",
-        "Motes-2.vfx": "07a3e09cd98704e1092ed2fe8a461726",
-        "Body.shadergraph": "ea2433b68912346a99bd65b8e65db9ad",
-        "Crystal.shadergraph": "0ba33e48206974df48880a14fadf889c",
-        "Light.shadergraph": "1a0a85d10fe3049ccbc45ccab733f3ae",
-        "Droplet-mask.png": "b6723ef37db04468a9dc322840501068",
-        "Embers-mask.png": "6043d75e323954400af137f2d039c24d",
-        "Motes-mask.png": "3fcefc87a89f941bb8dc3200bb50465f"
+        "Embers-2.vfx": "c73e5c18d32274afabf385d60f4eb2c4",
+        "Fountain-2.vfx": "27bea06bde967422faf5bd17d700e708",
+        "Motes-2.vfx": "f4f9893892eab4aaf902715494afcc5b",
+        "Body.shadergraph": "96d3a03b1f42e481e82163e06735c1d1",
+        "Crystal.shadergraph": "cad50aabe3d86448484b63b24455888e",
+        "Light.shadergraph": "96aba7e570e2946cd9f5598ebe779e93",
+        "Droplet-mask.png": "90d4d5a69c95840f68e105084e3e9641",
+        "Embers-mask.png": "9cdc184c7778f410689474cdf50733da",
+        "Motes-mask.png": "ce0584863d7fd4057832b758cbde2abf"
       },
       "asset_sha256": {
-        "Embers-2.vfx": "0da08dae5492681b8b658dd571a61b0ba9ca10ba7f8d8ed80166454821874f36",
-        "Fountain-2.vfx": "83b5f70b3f0e46dae177b5943e0da88fabc4dc3da9742916493e8392fbc76621",
-        "Motes-2.vfx": "8c13ee2d04e8301fba2fb7af7204325996f88c0e8c1ace67c5de8606a586fcbc",
+        "Embers-2.vfx": "fd56543149131d83b7fc5e49da75b643c1cbd78e5c0a7ef86ff7d41895f0e9cf",
+        "Fountain-2.vfx": "3e88a9a48f7f7849f7f609722f05759856b4b7849438f6c5e72b1024e9a0c203",
+        "Motes-2.vfx": "d8e66e05b79d6b5a773fbc06590b66cb77b36338e95a34336ec15f0651beb2e8",
         "Body.shadergraph": "1ca49c113ac0d22fcef3a61f2cfe871a14a2b4edda566f9c5e6ca03a96958459",
         "Crystal.shadergraph": "6ce7c85fa9562573ef3b42a63e67d476e0b3b53edc453187384ad6ef9482030c",
         "Light.shadergraph": "73095645c651a1398160a653df1634397e00f3f07252b1b41194a054e70a7b9a",
@@ -62,31 +62,31 @@
         "Motes-mask.png": "a5acb600cfd2d65b77de23669111b394107cc398102daa25d5d787b1ae3120c4"
       },
       "rgb_sha256": {
-        "Gate-probes.rgb": "4edb4de3978232d03c6955131d35aa6967aed75f975594b8aca58397451d2575",
-        "Gate.rgb": "955cf02e3fe6f47b0d4916f3a931998382e4b1d9b4366fe5d2bc75b91f60ce92",
-        "Tide-probes.rgb": "4c4e551eb464646e482ce50bdb69d20fba0c4d8406ea5dc0460996addfd046f5",
-        "Tide.rgb": "d9409c8ff8f296052e47b0ace5b2cbb9a45203d24cab31df789cb243cb789df3",
-        "Variant.rgb": "8013f70f75074f54eb22025bbdae57ad99183d823ff92fb3b19870e9c9c56b87",
-        "Ward-probes.rgb": "e377eae21ca85d745e28cd5471a0db5ee29f9ab2340d9ff35a9f0ae41abf7b9a",
-        "Ward.rgb": "9b86fad8010867eec752e13454947b7e5c5ad2eb951f389a1e3457ee417f2d46"
+        "Gate-probes.rgb": "ee4457797918753ada372f063a5dee8ce2df39c9169bf3145ac9dc2a4a7308b0",
+        "Gate.rgb": "bd19f14d7946971cd83e3038008716112f804d59faf84d58458619751b21a151",
+        "Tide-probes.rgb": "9565d31847e71b7aaab6527da361dd53ee43872faa55c9925d04b7f38ed4ef52",
+        "Tide.rgb": "960528be968e1dcfd7412214fd07b58d83473e59e71fa11a2d806026a352701d",
+        "Variant.rgb": "77c367f4fff98985ca81223d729eef75c0bd9082e6130ebe958fa109a2e944bb",
+        "Ward-probes.rgb": "541c4c115648707d7d31095a3feaa368edde83d4344921025e45283ce335c97d",
+        "Ward.rgb": "d53684add5b92de9678555c5804904f8136064568b91348e83a47699ac29d2a1"
       }
     },
     {
       "graph_and_mask_guids": {
-        "Embers-2.vfx": "5ee58064bffec4a1cbe3451df64d6583",
-        "Fountain-2.vfx": "2ddf70370e05b4f69a591a1bac10e361",
-        "Motes-2.vfx": "0a67642a9fa8d4fa6acb482c699159e4",
-        "Body.shadergraph": "0737062b8c5f44a8685d65c475697492",
-        "Crystal.shadergraph": "0990bd46b3f6e4f739208be1db68cb6c",
-        "Light.shadergraph": "72b62033d446b4a6aaa370cb450f6eb8",
-        "Droplet-mask.png": "0cc9985c79a9c42e2a7f73bd63882b86",
-        "Embers-mask.png": "5b88b45427c1847f28f16dfc2f70a754",
-        "Motes-mask.png": "556a9bd06ced944c08ed41b56f875c03"
+        "Embers-2.vfx": "bd0fecb5c7f6142e5ba9ee4304eb2075",
+        "Fountain-2.vfx": "d05a8b8f85a4143c3af278680ea8aaa8",
+        "Motes-2.vfx": "b6ff992fd13344410b57a3a624a7746c",
+        "Body.shadergraph": "3d4afe7d8502a43cca607e8d37086dc6",
+        "Crystal.shadergraph": "97e2cfe4668584efda05f1ac28fd0fb9",
+        "Light.shadergraph": "8a323ef9bc1334d17b3108363521b7c1",
+        "Droplet-mask.png": "962f6df4c693e42dbb3ff394ad4a2e0a",
+        "Embers-mask.png": "c35202c202189419c9f04ee423f8ef7f",
+        "Motes-mask.png": "a3eb6148f578b4240ad70ab25f0dabb6"
       },
       "asset_sha256": {
-        "Embers-2.vfx": "209690e6f3b658680fbcf218a6d12eecba6f8864aa634e6c36a14cf1afe5ea2b",
-        "Fountain-2.vfx": "0a43e32a83e887ce3625a91fd3b281a24f8f339dc5fdff6d4424e14b21cd2684",
-        "Motes-2.vfx": "8ed016b9d4cca545ef0b8f0867e4d3cd6fb6338527d0591683af4aeab239d6a8",
+        "Embers-2.vfx": "765cacce24bc8f258cc2d1488650564f39e181ab3f41d9c26bc3ad3c0bffc73f",
+        "Fountain-2.vfx": "749ef86d29fe7bd0ad3a1433056249191c83c0a6fa3cf095c69794fe83cb092d",
+        "Motes-2.vfx": "14b325973616fb1de2426e39378bcae568fe7a401386b79b5052d00397be787a",
         "Body.shadergraph": "1ca49c113ac0d22fcef3a61f2cfe871a14a2b4edda566f9c5e6ca03a96958459",
         "Crystal.shadergraph": "6ce7c85fa9562573ef3b42a63e67d476e0b3b53edc453187384ad6ef9482030c",
         "Light.shadergraph": "73095645c651a1398160a653df1634397e00f3f07252b1b41194a054e70a7b9a",
@@ -95,13 +95,13 @@
         "Motes-mask.png": "a5acb600cfd2d65b77de23669111b394107cc398102daa25d5d787b1ae3120c4"
       },
       "rgb_sha256": {
-        "Gate-probes.rgb": "4edb4de3978232d03c6955131d35aa6967aed75f975594b8aca58397451d2575",
-        "Gate.rgb": "955cf02e3fe6f47b0d4916f3a931998382e4b1d9b4366fe5d2bc75b91f60ce92",
-        "Tide-probes.rgb": "4c4e551eb464646e482ce50bdb69d20fba0c4d8406ea5dc0460996addfd046f5",
-        "Tide.rgb": "d9409c8ff8f296052e47b0ace5b2cbb9a45203d24cab31df789cb243cb789df3",
-        "Variant.rgb": "8013f70f75074f54eb22025bbdae57ad99183d823ff92fb3b19870e9c9c56b87",
-        "Ward-probes.rgb": "e377eae21ca85d745e28cd5471a0db5ee29f9ab2340d9ff35a9f0ae41abf7b9a",
-        "Ward.rgb": "9b86fad8010867eec752e13454947b7e5c5ad2eb951f389a1e3457ee417f2d46"
+        "Gate-probes.rgb": "ee4457797918753ada372f063a5dee8ce2df39c9169bf3145ac9dc2a4a7308b0",
+        "Gate.rgb": "bd19f14d7946971cd83e3038008716112f804d59faf84d58458619751b21a151",
+        "Tide-probes.rgb": "9565d31847e71b7aaab6527da361dd53ee43872faa55c9925d04b7f38ed4ef52",
+        "Tide.rgb": "960528be968e1dcfd7412214fd07b58d83473e59e71fa11a2d806026a352701d",
+        "Variant.rgb": "77c367f4fff98985ca81223d729eef75c0bd9082e6130ebe958fa109a2e944bb",
+        "Ward-probes.rgb": "541c4c115648707d7d31095a3feaa368edde83d4344921025e45283ce335c97d",
+        "Ward.rgb": "d53684add5b92de9678555c5804904f8136064568b91348e83a47699ac29d2a1"
       }
     }
   ],
@@ -122,7 +122,7 @@
         ],
         "omit_field": [
           8583792,
-          8342527,
+          8342530,
           7555245
         ],
         "form": [
@@ -132,7 +132,7 @@
         ],
         "omit_form": [
           2091563,
-          6393296,
+          6393295,
           9510365
         ],
         "accents": [
@@ -147,7 +147,7 @@
         ],
         "particles": [
           468298,
-          547368,
+          547364,
           343632
         ],
         "omit_particles": [
@@ -194,7 +194,7 @@
         "omit_field": [
           6264669,
           9226835,
-          10213009
+          10213012
         ],
         "form": [
           20627508,
@@ -204,7 +204,7 @@
         "omit_form": [
           15240256,
           14074747,
-          14740582
+          14740584
         ],
         "accents": [
           7022194,
@@ -219,27 +219,27 @@
         "particles": [
           511128,
           366415,
-          153461
+          153465
         ],
         "omit_particles": [
           148003,
           90497,
-          33001
+          33007
         ],
         "seed": [
-          2729901,
-          2441170,
-          2388732
+          2729903,
+          2441169,
+          2388738
         ],
         "material_time": [
           1839736,
           2607031,
-          2245236
+          2245239
         ],
         "driver": [
           15240256,
           14074747,
-          14740582
+          14740584
         ],
         "reuse": [
           0,
@@ -265,7 +265,7 @@
         "omit_field": [
           6481750,
           6217747,
-          6445207
+          6445206
         ],
         "form": [
           10014536,
@@ -290,17 +290,17 @@
         "particles": [
           230370,
           169737,
-          63958
+          63960
         ],
         "omit_particles": [
           157376,
           97178,
-          44217
+          44218
         ],
         "seed": [
           5800727,
-          4320745,
-          5613569
+          4320748,
+          5613568
         ],
         "material_time": [
           134273,
@@ -320,7 +320,372 @@
       }
     }
   },
-  "reference_sha256": "c3efee198245329c13bd3b9822f3f9140007e5abc89cb9522ce95c8981886589",
+  "pacing": [
+    {
+      "rates_hz": [
+        60,
+        30,
+        24,
+        90,
+        120,
+        144
+      ],
+      "irregular_units_at_720_hz": [
+        3,
+        9,
+        24,
+        48,
+        12,
+        4,
+        20
+      ],
+      "checkpoints": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "casts": {
+        "Tide": {
+          "release": 56,
+          "reference_sha256": "0c9435f256d3718505621b796323b2d46fcee49ddb7676d338636ebd4f4381f8",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 145273,
+            "30": 75494,
+            "24": 62321,
+            "90": 145696,
+            "120": 145298,
+            "144": 145177,
+            "irregular": 76720
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          },
+          "real_time": {
+            "editor_frames": 13291,
+            "duration_s": 3.594,
+            "frame_us": {
+              "p50": 220,
+              "p95": 405,
+              "p99": 1180,
+              "max": 1655
+            },
+            "advancing_calls": 216,
+            "advance_cpu_us": {
+              "p50": 848,
+              "p95": 906,
+              "p99": 981,
+              "max": 1064
+            },
+            "over_16_67_ms": 0,
+            "over_33_33_ms": 0,
+            "advance_managed_bytes": 0
+          }
+        },
+        "Ward": {
+          "release": 59,
+          "reference_sha256": "406cdd8edc4f852ecbebc5756affeca5cf1a00c5b26754a2b6c9af90ff95226b",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 53488,
+            "30": 27018,
+            "24": 21871,
+            "90": 53537,
+            "120": 53545,
+            "144": 56444,
+            "irregular": 28599
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          },
+          "real_time": {
+            "editor_frames": 11544,
+            "duration_s": 3.595,
+            "frame_us": {
+              "p50": 300,
+              "p95": 444,
+              "p99": 706,
+              "max": 1999
+            },
+            "advancing_calls": 216,
+            "advance_cpu_us": {
+              "p50": 384,
+              "p95": 416,
+              "p99": 447,
+              "max": 451
+            },
+            "over_16_67_ms": 0,
+            "over_33_33_ms": 0,
+            "advance_managed_bytes": 0
+          }
+        },
+        "Gate": {
+          "release": 67,
+          "reference_sha256": "efb115fce5b946dfbdd668464d19183e839500de6da7f8d99f3947dcd245eac7",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 110401,
+            "30": 56424,
+            "24": 44063,
+            "90": 111243,
+            "120": 111271,
+            "144": 110057,
+            "irregular": 55009
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          },
+          "real_time": {
+            "editor_frames": 11814,
+            "duration_s": 3.595,
+            "frame_us": {
+              "p50": 298,
+              "p95": 441,
+              "p99": 1023,
+              "max": 1895
+            },
+            "advancing_calls": 216,
+            "advance_cpu_us": {
+              "p50": 670,
+              "p95": 831,
+              "p99": 884,
+              "max": 1279
+            },
+            "over_16_67_ms": 0,
+            "over_33_33_ms": 0,
+            "advance_managed_bytes": 0
+          }
+        }
+      }
+    },
+    {
+      "rates_hz": [
+        60,
+        30,
+        24,
+        90,
+        120,
+        144
+      ],
+      "irregular_units_at_720_hz": [
+        3,
+        9,
+        24,
+        48,
+        12,
+        4,
+        20
+      ],
+      "checkpoints": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "casts": {
+        "Tide": {
+          "release": 56,
+          "reference_sha256": "0c9435f256d3718505621b796323b2d46fcee49ddb7676d338636ebd4f4381f8",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 146270,
+            "30": 75824,
+            "24": 63494,
+            "90": 148608,
+            "120": 145776,
+            "144": 145665,
+            "irregular": 76852
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          }
+        },
+        "Ward": {
+          "release": 59,
+          "reference_sha256": "406cdd8edc4f852ecbebc5756affeca5cf1a00c5b26754a2b6c9af90ff95226b",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 53567,
+            "30": 27133,
+            "24": 21771,
+            "90": 53241,
+            "120": 55171,
+            "144": 57732,
+            "irregular": 29131
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          }
+        },
+        "Gate": {
+          "release": 67,
+          "reference_sha256": "efb115fce5b946dfbdd668464d19183e839500de6da7f8d99f3947dcd245eac7",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 112778,
+            "30": 57278,
+            "24": 44105,
+            "90": 109663,
+            "120": 109265,
+            "144": 109189,
+            "irregular": 55668
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          }
+        }
+      }
+    },
+    {
+      "rates_hz": [
+        60,
+        30,
+        24,
+        90,
+        120,
+        144
+      ],
+      "irregular_units_at_720_hz": [
+        3,
+        9,
+        24,
+        48,
+        12,
+        4,
+        20
+      ],
+      "checkpoints": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "casts": {
+        "Tide": {
+          "release": 56,
+          "reference_sha256": "0c9435f256d3718505621b796323b2d46fcee49ddb7676d338636ebd4f4381f8",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 156549,
+            "30": 82461,
+            "24": 67105,
+            "90": 156671,
+            "120": 155791,
+            "144": 155457,
+            "irregular": 90375
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          }
+        },
+        "Ward": {
+          "release": 59,
+          "reference_sha256": "406cdd8edc4f852ecbebc5756affeca5cf1a00c5b26754a2b6c9af90ff95226b",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 54012,
+            "30": 27878,
+            "24": 21855,
+            "90": 56212,
+            "120": 58207,
+            "144": 55516,
+            "irregular": 27920
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          }
+        },
+        "Gate": {
+          "release": 67,
+          "reference_sha256": "efb115fce5b946dfbdd668464d19183e839500de6da7f8d99f3947dcd245eac7",
+          "matching_samples": 42,
+          "clock_checks": 1530,
+          "cpu_us": {
+            "60": 118849,
+            "30": 59655,
+            "24": 49166,
+            "90": 113279,
+            "120": 117460,
+            "144": 119694,
+            "irregular": 59632
+          },
+          "advance_managed_bytes": {
+            "60": 0,
+            "30": 0,
+            "24": 0,
+            "90": 0,
+            "120": 0,
+            "144": 0,
+            "irregular": 0
+          }
+        }
+      }
+    }
+  ],
+  "reference_sha256": "f60da96ff643efe8e0112be04e8424c9f965f5d11d8f2c14476f052218d37534",
   "initial_fit": {
     "radius_m": 1.8062,
     "gather_s": 0.868
@@ -336,13 +701,13 @@
       "held_mean_px": 33.5532,
       "held_max_px": 45.318,
       "gather_rgb_mae": 11.3647,
-      "full_rgb_mae": 4.2706
+      "full_rgb_mae": 4.2698
     },
     "recovered": {
       "held_mean_px": 0.3278,
       "held_max_px": 0.7274,
       "gather_rgb_mae": 2.1385,
-      "full_rgb_mae": 2.0933
+      "full_rgb_mae": 2.0925
     }
   }
 }
