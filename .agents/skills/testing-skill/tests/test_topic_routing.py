@@ -32,7 +32,8 @@ class InstalledRoutingTests(unittest.TestCase):
             self.assertIn(route, read_topic(domain, "#choose-an-operation"))
             self.assertEqual(menu, read_topic(domain, route))
         self.assertIn("unity-ugui-skill/SKILL.md#choose-an-operation", menu)
-        for section in ("design-the-reusable-pieces", "extract-exact-candidates", "bind-to-the-existing-renderer",
+        for section in ("design-the-reusable-pieces", "extract-exact-candidates", "compare-compressed-frames-in-unity",
+                        "bind-to-the-existing-renderer",
                         "measure-the-tradeoff", "replay-the-unity-example"):
             address = "references/reuse.md#" + section
             self.assertIn(address, menu)

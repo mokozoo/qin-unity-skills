@@ -8,8 +8,10 @@ from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 
 
-def cuts(image):
-    """Count fixed columns around a flat middle. Keep a guard on each side."""
+def cuts(image, block=1):
+    """Protect both corners at each end, then guard the flat band from filtering."""
+    if type(block) is not int or block < 1:
+        raise ValueError("invalid compression block extent")
     width, height = image.size
     middle = width // 2
 
@@ -24,7 +26,13 @@ def cuts(image):
         right += 1
     if right - left <= 3 or left > (width - 1) // 2:
         raise ValueError("no compressible band across the center")
-    return left + 1, width - right + 1
+    # Keep every block touching nonconstant pixels, plus a flat texel on
+    # either side of the stretch region. The two ends may be different.
+    return round_up(left, block) + 1, round_up(width - right, block) + 1
+
+
+def round_up(value, unit):
+    return (value + unit - 1) // unit * unit
 
 
 def resize_middle(image, start, end, width):
@@ -52,14 +60,19 @@ def period(image):
     return image.width
 
 
-def compact(image, mode):
-    """Return the smallest supported sample and borders ordered as Unity L,B,R,T."""
+def compact(image, mode, block=(1, 1)):
+    """Use the resolved block footprint. Offline 1x1 samples are provisional."""
     width, height = image.size
     if mode == "slice":
-        left, right = cuts(image)
-        top, bottom = cuts(transpose(image))
-        horizontal = resize_middle(image, left, right, left + right + 1)
-        part = transpose(resize_middle(transpose(horizontal), top, bottom, top + bottom + 1))
+        bx, by = block
+        left, right = cuts(image, bx)
+        top, bottom = cuts(transpose(image), by)
+        w = round_up(left + right + 1, bx)
+        h = round_up(top + bottom + 1, by)
+        if w > width or h > height or (w, h) == image.size:
+            raise ValueError("guarded blocks leave no smaller two-axis sample")
+        horizontal = resize_middle(image, left, right, w)
+        part = transpose(resize_middle(transpose(horizontal), top, bottom, h))
         rows = transpose(resize_middle(transpose(part), top, bottom, height))
         restored = resize_middle(rows, left, right, width)
         border = [left, bottom, right, top]
@@ -151,7 +164,7 @@ def extract(inputs, output, mode, side=0):
         items.append({"source": str(path), "sha256": hashlib.sha256(payload).hexdigest(),
                       "original": source.size, "part": save(part, mode, border),
                       "size": part.size, "border": border, "pngBytes": len(payload), **extra})
-    report = {"mode": mode, "items": items, "rejected": rejected,
+    report = {"mode": mode, "items": items, "rejected": rejected, "status": "unverified",
               "inputBytes": sum(item["pngBytes"] for item in items),
               "outputBytes": sum((output / name).stat().st_size for name in parts.values())}
     (output / "plan.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

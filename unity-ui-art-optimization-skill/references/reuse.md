@@ -14,7 +14,7 @@ For a family of portraits, author the common pieces once. Record the frame, fill
 | Unique picture, logo or face | One independent foreground with transparent margins trimmed to its registration | Aspect ratio, mask and intended overlap with the rim |
 | Highlights, diagonal ornament, text or gradients crossing a cut | Keep the authored artwork or obtain clean layers | A visually similar rectangle cannot prove repeatability |
 
-A crisp one-pixel stroke can use a 5×5 sample with two-pixel cuts. A rounded corner needs more. Treat each axis separately during design. Stretch only through a constant run. A repeated motif needs tiling to keep its spacing. Body color and a portrait should be independent even when the first version has only one palette.
+An uncompressed one-pixel stroke can use a 5×5 sample with two-pixel cuts. For a target build [derive the cuts from the actual blocks](#compare-compressed-frames-in-unity). A rounded corner needs more. Treat each axis separately during design. Stretch only through a constant run. A repeated motif needs tiling to keep its spacing. Body color and a portrait should be independent even when the first version has only one palette.
 
 ## Extract exact candidates
 
@@ -26,12 +26,45 @@ python3 -B "$skill/scripts/compact_ui.py" tile "$art/pattern.png" --output "$UNI
 python3 -B "$skill/scripts/compact_ui.py" icon --side 94 "$art/first.png" "$art/second.png" --output "$UNITY_TASK_RUN/icons"
 ```
 
-- `slice` requires full identical rows and columns crossing the center, with room for guards on both axes. It records borders in Unity order, left, bottom, right, top. Full-size reconstruction must match every decoded RGBA byte. A one-axis design, off-center strip or decorative divider needs separate review at other sizes.
+- `slice` requires full identical rows and columns crossing the center, with room for guards on both axes. Its output is provisional until [Unity checks the compressed frame](#compare-compressed-frames-in-unity). It records borders in Unity order, left, bottom, right, top. Full-size reconstruction must match every decoded RGBA byte. A one-axis design, off-center strip or decorative divider needs separate review at other sizes.
 - `tile` finds the smallest exact whole period in each direction, retaining the other dimension when only one repeats. Keep that dimension fixed. A cropped final cell belongs in the rendered test. An incomplete input pattern, a seam hidden by a mask or a lossy approximation cannot establish a seamless tile.
 - `icon` accepts a centered, fully opaque square patch inside a uniform-color silhouette. Include a pixel of the matte around the subject and align the crop with target compression blocks when possible. The output is a white alpha mask, its tint and the center patch. **This patch retains its original matte.** Swap it only on the same color. For independent recoloring use a clean transparent foreground. Reject gradient plates, mismatched alpha and artwork crossing the guard. A baked bitmap cannot reliably reveal pixels hidden beneath its subject.
 - Check every rejection in `plan.json`. The totals include accepted distinct sources and unique output textures once. Equal samples with different cuts stay separate. Recheck the source hash before replay. Keep paths, copied metadata and reports local. A valid reconstruction may still cost more in the build.
 
 [Measure the tradeoff](#measure-the-tradeoff) with the real importer before accepting any candidate.
+
+## Compare compressed frames in Unity
+
+**Keep the original until the native comparison passes.** A smaller PNG or a lossless source reconstruction alone cannot establish that the imported control still looks the same. Preserve the receiving hierarchy. The probe writes candidates and captures only in a fresh tagged scratch project. It never replaces a game file.
+
+### Derive the cuts
+
+1. Compare complete RGBA columns and rows through the central flat band. A column protects both the upper and lower corners on that side. A row protects both the left and right corners. Retain the four independent extents, including antialiasing and transparent RGB. Unity stores them as left, bottom, right, top.
+2. Inspect the original Sprite with its own importer on the intended build target. Use the resolved graphics format's block width horizontally and height vertically. Automatic import settings require this check. Uncompressed formats use one texel per axis.
+3. Round each fixed extent up to its block boundary, then keep one flat guard texel on that side. For each axis, add the two guarded borders and at least one stretch texel, then round the total up to a complete block. Fill the remaining middle from the verified flat run. Never impose equal corners, a fixed output size or a one-pixel stroke on unrelated artwork.
+4. Reject candidates that cannot fit, save no area or fail byte-exact source reconstruction. Share a candidate only across matching cuts, pixels, format and sampling settings. Keep the original if importing changes dimensions, borders, filtering or format.
+
+### Run the comparison
+
+Use the [tagged Unity setup](#replay-the-unity-example) and [driver](../scripts/replay.py). Match the receiving platform, color space and import configuration. The standalone frame probe accepts WebGL, Android, iOS and Standalone target families. These reference runs use WebGL and Gamma. For each target and input group, use a fresh tagged run, with graphics enabled.
+
+1. Run [offline extraction](#extract-exact-candidates) in `slice` mode. Check the rejected inputs separately. Run `python3 -B "$skill/scripts/replay.py" prepare --plan "$UNITY_TASK_RUN/frames/plan.json"`. This stages the original PNGs and their adjacent .meta files. Each needs one full unrotated Sprite, native dimensions, 100 PPU and no mips. Other layouts require a matched project fixture.
+2. Through the project's Unity CLI, open `$UNITY_TASK_RUN/Project` with the chosen build target and `-executeMethod UiArtProbe.Inspect`. The [probe](../scripts/UiArtProbe.cs) records the effective block footprint and import settings. A raw plan cannot skip inspection.
+3. Run `python3 -B "$skill/scripts/replay.py" align`. Read the candidate filenames, dimensions and cuts in the log and staged `probe.json`. Use these candidates for testing. Leave the preliminary offline samples out of the build.
+4. Run the same Unity project and target with `-executeMethod UiArtProbe.Run`. This draws the original imported Sprite, the sliced candidate and the decoded PNG at 50%, 75%, 100% and 125% on both light and dark backgrounds. It checks the nine quads and builds matched art bundles.
+5. Run `python3 -B "$skill/scripts/replay.py" verify`. Require a successful exit and `matched` in `results/art/comparison.json`. Every captured RGBA pixel must match the original **imported** render. Even one changed pixel blocks the group. The report gives affected bounds, differing pixels and peak channel error. Differences from the decoded source are separate diagnostics for pre-existing import losses.
+6. Failures, missing evidence, stale inputs, an unsupported profile or a visible seam, halo, distorted corner or tint shift mean **keep the original**. Isolate failed assets before retesting. Never reuse an old pass. A match permits review on the mounted control only. Recheck atlas neighbors, project shaders, responsive sizes, input, all shipping targets and [the actual cost](#measure-the-tradeoff) before any authorized replacement.
+
+### Reproduce the two frame cases
+
+Substitute `prepare --frame-example rounded` or `prepare --frame-example asymmetric` for step 1. Keep the remaining steps identical. Both fixtures were captured in Unity 6000.3.6f1. The second case deliberately documents a rejected comparison. Pixel rounding can differ by GPU.
+
+| Input and format | Guarded sample | Native original | Native sliced |
+| --- | --- | --- | --- |
+| ![160 by 88 rounded frame](../assets/rounded.png) DXT5, 4×4 blocks | ![Compact teal frame](../assets/rounded-slice.png) 20×20, borders 9/9/9/9 | ![Rounded original](../assets/captures/rounded-before.png) | ![Rounded sliced](../assets/captures/rounded-after.png) |
+| ![216 by 120 asymmetric frame](../assets/asymmetric.png) ASTC, 6×6 blocks | ![Compact orange frame](../assets/asymmetric-slice.png) 30×36, borders 7/13/19/19 | ![Asymmetric original](../assets/captures/asymmetric-before.png) | ![Asymmetric sliced](../assets/captures/asymmetric-after.png) |
+
+The rounded frame kept all eight views identical. Its level-zero data fell from 14,080 to 400 bytes and its isolated bundle from 4,550 to 4,445 bytes. Geometry rose from four to 36 vertices. The captures show 100% on dark. The asymmetric frame passed six views. At 75% the maximum difference was 1/255 on 284 dark-background pixels and 134 light-background pixels. The captures show the light case. The verifier returned `keep-original` despite the smaller texture.
 
 ## Bind to the existing renderer
 
@@ -47,11 +80,11 @@ python3 -B "$skill/scripts/compact_ui.py" icon --side 94 "$art/first.png" "$art/
 1. Count distinct sources and actual dependencies, including any old copies still used elsewhere. Check the same target, importer overrides, mips, block padding and atlas pages. Report PNG bytes, format-derived texture payload and matched compressed build bytes separately. Atlas space or an unused source can yield zero shipped savings.
 2. Compare the same rendered state at the game's logical and peak sizes. Check edges on contrasting backdrops, color states, partial repeats, animation, clipping and reopening. Compare against the current imported result as well as the raw source. The saved PNG may differ from the game's existing compressed output.
 3. Check vertices, batches, texture switches, overdraw, memory lifetime and input on a representative screen. Test the busiest scrolling list with reused rows. A smaller texture can add geometry or submissions. Retain the original if appearance changes, more work outweighs the benefit or the existing hierarchy cannot support the change.
-4. Use [the replay](#replay-the-unity-example) for a controlled comparison. Confirm actual package savings with the receiving game's matched builds. Keep a whole-game percentage out of an isolated bundle result.
+4. Use [the frame comparison](#compare-compressed-frames-in-unity) for sliced assets and [the portrait replay](#replay-the-unity-example) for layered artwork. Confirm actual package savings with the receiving game's matched builds. Keep a whole-game percentage out of an isolated bundle result.
 
 ## Replay the Unity example
 
-The fixture bakes two portraits × three tints × three square sizes. It independently renders the same variants from four parts using the shared UI/Default shader. A 110-pixel square clips the last 16-pixel repeat. The center portrait stays 64×64.
+For a sliced frame plan, follow [the compressed frame procedure](#compare-compressed-frames-in-unity) including inspection and alignment. The portrait fixture bakes two portraits × three tints × three square sizes. It independently renders the same variants from four parts using the shared UI/Default shader. A 110-pixel square clips the last 16-pixel repeat. The center portrait stays 64×64.
 
 | 96×96 frame | 96×96 background | First portrait | Second portrait | Shared 5×5 rim | Shared 16×16 tile |
 | --- | --- | --- | --- | --- | --- |

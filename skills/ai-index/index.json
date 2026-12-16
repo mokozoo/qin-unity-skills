@@ -272,7 +272,7 @@
           "file": "unity-ui-art-optimization-skill/scripts/UiArtProbe.cs",
           "symbol": "UiArtProbe.Run",
           "anchor": "public static void Run()",
-          "summary": "Compare native Canvas renders, geometry and matched WebGL art bundles."
+          "summary": "Resolve imported texture blocks and compare original and sliced Canvas renders across scales and backgrounds before considering replacement."
         },
         {
           "id": "replay-ugui-input",
