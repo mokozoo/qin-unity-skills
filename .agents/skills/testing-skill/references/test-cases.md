@@ -36,6 +36,8 @@ Select the case that reaches the affected consumer. Follow the [test workspace i
 
 ## Asset imports and UI
 
+Run [game-wide reuse checks](../tests/test_ui_reuse_audit.py) against the packaged scripts and [the Unity example](../../../../unity-ui-art-optimization-skill/references/game-audit.md#replay-the-public-audit). Compare per-control dimensions, state tints and sub-sprite identity. Exercise retained originals for invalid evidence, changed packed neighbors and a worse single-language load.
+
 | Purpose | Level | Runner and owner |
 | --- | --- | --- |
 | Shared UI pieces preserve appearance and reduce real bytes | 2 | Run [extraction cases](../tests/test_ui_art.py) with Pillow, [installed routing](../tests/test_topic_routing.py) and the [native uGUI replay](../../../../unity-ui-art-optimization-skill/references/reuse.md#replay-the-unity-example). Include rejected details, partial tiles, palette changes, measured geometry and matched bundles. [Replay both compressed frames](../../../../unity-ui-art-optimization-skill/references/reuse.md#compare-compressed-frames-in-unity) and check exact agreement, seam and tint rejection, missing captures and stale inputs. |

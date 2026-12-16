@@ -27,11 +27,17 @@ class InstalledRoutingTests(unittest.TestCase):
         owner = "unity-ui-art-optimization-skill"
         self.assertIn(owner + "/SKILL.md", run_reader().stdout)
         menu = read_topic(owner, "#choose-an-operation")
-        for domain in ("ugui", "ui", "assets", "performance"):
+        for domain in ("ugui", "ui", "assets", "performance", "game-assets-list"):
             route = f"../{owner}/SKILL.md#choose-an-operation"
             self.assertIn(route, read_topic(domain, "#choose-an-operation"))
             self.assertEqual(menu, read_topic(domain, route))
         self.assertIn("unity-ugui-skill/SKILL.md#choose-an-operation", menu)
+        self.assertIn("similar buttons", run_reader().stdout)
+        self.assertIn("unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures", menu)
+        for section in ("audit-a-whole-game", "evaluate-each-family", "replay-the-public-audit"):
+            address = "references/game-audit.md#" + section
+            self.assertIn(address, menu)
+            self.assertIn("Unity", read_topic(owner, address))
         for section in ("design-the-reusable-pieces", "extract-exact-candidates", "compare-compressed-frames-in-unity",
                         "bind-to-the-existing-renderer",
                         "measure-the-tradeoff", "replay-the-unity-example"):

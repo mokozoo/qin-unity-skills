@@ -65,7 +65,7 @@ namespace Qin.UnityAssets
 
                 var build = settings.GetType().GetMethods(Static).Single(method => method.Name == "BuildPlayerContent" &&
                     method.GetParameters().Length == 1 && method.GetParameters()[0].IsOut);
-                var result = new object[] { null };
+                object[] result = new object[] { null };
                 var plan = BuildContent(assembly, settings, packed.IsInstanceOfType(builder), processor, build, result);
                 string error = Member(result[0], "Error") as string;
                 if (plan != null && error == "SBP ErrorCanceled")
@@ -216,7 +216,7 @@ namespace Qin.UnityAssets
 
         private static IEnumerable<string> BundleAssets(Assembly assembly, object result, string[] streamingPaths)
         {
-            var local = new HashSet<string>(StringComparer.Ordinal);
+            HashSet<string> local = new HashSet<string>(StringComparer.Ordinal);
             foreach (var bundle in Items(result, "AssetBundleBuildResults"))
             {
                 var file = WorkspacePath((string)Member(bundle, "FilePath"));
@@ -276,9 +276,13 @@ namespace Qin.UnityAssets
             var filename = Path.Combine(directory, session + ".buildreport");
             if (!File.Exists(filename))
                 filename = Path.Combine(directory, "LastBuild.buildreport");
-            var report = BuildReport.LoadReport(filename);
+            // Only Content Directory builds need these newer Editor APIs.
+            var loader = typeof(BuildReport).GetMethod("LoadReport", Static, null, new[] { typeof(string) }, null);
+            if (loader == null)
+                throw new NotSupportedException("This Editor cannot read a Content Directory build report.");
+            var report = loader.Invoke(null, new object[] { filename }) as BuildReport;
             if (report == null || report.summary.result != BuildResult.Succeeded ||
-                !string.Equals(report.summary.buildSessionGuid.ToString(), session, StringComparison.OrdinalIgnoreCase))
+                !string.Equals(Member(report.summary, "buildSessionGuid")?.ToString(), session, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("The local Content Directory has no matching successful native build report.");
             if (report.summary.totalErrors > 0 && !issues.Contains("content-directory-build-errors"))
                 issues.Add("content-directory-build-errors");
@@ -288,8 +292,8 @@ namespace Qin.UnityAssets
             if (!File.Exists(layoutPath))
                 throw new InvalidOperationException("The local Content Directory has no native source layout.");
             var layout = JsonUtility.FromJson<ContentLayoutReceipt>(File.ReadAllText(layoutPath));
-            if (layout?.SerializedFiles == null || !string.Equals(layout.BuildManifestHash,
-                    report.summary.buildManifestHash.ToString(), StringComparison.OrdinalIgnoreCase))
+            if (layout?.SerializedFiles == null || string.IsNullOrEmpty(layout.BuildManifestHash) ||
+                !string.Equals(layout.BuildManifestHash, Member(report.summary, "buildManifestHash")?.ToString(), StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("The local Content Directory layout differs from the native build report.");
             return layout.SerializedFiles.SelectMany(file => file.SourceAssets ?? Array.Empty<string>());
         }

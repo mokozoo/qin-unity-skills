@@ -261,6 +261,13 @@
       ],
       "code_targets": [
         {
+          "id": "audit-ui-art",
+          "file": "unity-ui-art-optimization-skill/scripts/audit_ui.py",
+          "symbol": "discover",
+          "anchor": "def discover(project, inventory, extra=()):",
+          "summary": "Group saved Sprite bindings, similar buttons and repeated backgrounds before comparing imported artwork and packed neighbors in a copy."
+        },
+        {
           "id": "extract-ui-art",
           "file": "unity-ui-art-optimization-skill/scripts/compact_ui.py",
           "symbol": "extract",

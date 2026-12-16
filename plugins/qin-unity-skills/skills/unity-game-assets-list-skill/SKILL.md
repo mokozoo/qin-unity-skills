@@ -27,6 +27,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Choose an operation
 
+- For a whole-game optimization review or similar buttons, colors, sizes and repeating fills, run [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) alongside the source and consumer check.
 - [Open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Capture current scene inputs directly and keep the review in that game’s Cache.
 - [Measure and optimize textures](references/texture-optimization.md) across scenes, including zoom, cover crops, UVs, render targets, fallbacks, obsolete UI and flipbooks.
 - [Audit each asset and explain its disk size](references/asset-audit.md#check-sizes-without-launching-unity) for an entire project, a scene or selected files. Start read-only.
@@ -42,6 +43,8 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 - Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for technical explanations, [review affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before completion and [share verified improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change) through the package owner.
 
 ## Review and optimize textures
+
+Include the [UI reuse audit](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for a full game optimization request. Check shared Sprite IDs, state graphics, size and tint families, Repeat and sliced candidates before recommending independent texture reductions. Keep the scene inventory separate from the UI comparison report.
 
 Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) with `plan --packed` to count every Player image once, including unassigned files. For each use, compute demand in screen pixels at the largest supported layout, zoom and animation scale. Include crop, fit, nine-slicing, padding and atlas cells. Keep the largest verified requirements across all consumers. Large file size alone cannot authorize resizing or deletion. Use [native pixel verification](references/texture-optimization.md#verify-native-pixels) for exact RGBA32 claims. Never infer use from a dependency or retirement from an unseen frame.
 

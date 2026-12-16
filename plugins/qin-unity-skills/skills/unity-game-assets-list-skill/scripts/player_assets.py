@@ -187,6 +187,8 @@ def embed_resolved_packages(project, destination):
     if not locked.is_file() or not installed.is_dir() or installed.resolve() != installed:
         return
     packages = json.loads(locked.read_bytes())["dependencies"]
+    project_manifest = project / "Packages/manifest.json"
+    testables = json.loads(project_manifest.read_bytes()).get("testables", []) if project_manifest.exists() else []
     git = resolved_git_packages(project, packages)
     for candidate in sorted(installed.iterdir()):
         name, sep, _ = candidate.name.partition("@")
@@ -202,6 +204,18 @@ def embed_resolved_packages(project, destination):
                  else metadata.get("version") == package.get("version"))
         if match and metadata.get("name") == name:
             copy_inventory_tree(candidate, destination / name, exclude_git=True)
+            # Embedding cached dependencies otherwise enables their test assemblies
+            # even when the game's registry or Git dependency never compiled them.
+            tests = destination / name / "Tests"
+            if name in testables or not tests.is_dir() or tests.is_symlink():
+                continue
+            definitions = list(tests.rglob("*.asmdef"))
+            if definitions and all(not path.is_symlink() and re.search(
+                    rb'"(?:UNITY_INCLUDE_TESTS|TestAssemblies|Unity(?:Engine|Editor)\.TestRunner)"',
+                    path.read_bytes()) for path in definitions):
+                hidden = tests.with_name("Tests~")
+                if not hidden.exists() and not hidden.is_symlink():
+                    tests.rename(hidden)
 
 
 def select_target(command, target):

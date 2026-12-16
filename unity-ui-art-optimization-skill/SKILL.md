@@ -1,6 +1,6 @@
 ---
 name: unity-ui-art-optimization-skill
-description: Optimize Unity UI artwork by reusing frames, repeat tiles, shader tints and replaceable icon or portrait layers. Use for block-aligned 9-slice, seam and color checks in Unity, shared backgrounds, baked variants and measured texture or bundle savings in uGUI and UI Toolkit.
+description: Audit a whole Unity game for similar buttons, repeated artwork, size or color variants, tiled backgrounds and shared frames. Use for material reuse, Repeat, shader tint, swappable icons, block-aligned 9-slice and Unity seam, color and bundle checks in uGUI and UI Toolkit.
 ---
 
 # Unity UI Art Optimization
@@ -15,6 +15,8 @@ Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations.
 
 | Request | Procedure |
 | --- | --- |
+| Review a game, find similar buttons or compare size and color variants without a file list | [Audit a whole game](references/game-audit.md#audit-a-whole-game) with [Game Assets List](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures). Run the reuse comparisons on a copy. |
+| Decide if repeated art can ship or test a retained original | [Evaluate each family](references/game-audit.md#evaluate-each-family) and [replay the public audit](references/game-audit.md#replay-the-public-audit). |
 | Generate icons in several colors, ranks, sizes or portraits | [Design the reusable pieces](references/reuse.md#design-the-reusable-pieces). |
 | Optimize an existing frame, background or baked icon family | [Extract exact candidates](references/reuse.md#extract-exact-candidates) with the [offline tool](scripts/compact_ui.py). |
 | Optimize a compressed border or check its four corners | [Compare compressed frames in Unity](references/reuse.md#compare-compressed-frames-in-unity). Retain the original on any mismatch or incomplete comparison. |

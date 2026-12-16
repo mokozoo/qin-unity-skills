@@ -1,5 +1,7 @@
 # Game Assets List
 
+Pair a whole-game optimization scan with [UI art discovery](../../../unity-ui-art-optimization-skill/references/game-audit.md#audit-a-whole-game) to identify similar graphics, existing Sprite reuse and repeat cells. Preserve the difference between local Player inputs, remote group dependencies and serialized controls.
+
 [Texture optimization](../../../unity-game-assets-list-skill/references/texture-optimization.md) uses [consumer bounds](../../../unity-game-assets-list-skill/scripts/texture_budget.py) and [the optimizer](../../../unity-game-assets-list-skill/scripts/optimize_textures.py) to plan by path, apply selected reductions, verify native imports and compare scene totals. Distinguish the pre-change `--bounds` evidence from a completed `--usage` review. The import-only probe works without the test framework. Only the Play probe enables its test method.
 
 Use `plan --packed` to include unassigned Player images in the count. For [native pixel comparisons](../../../unity-game-assets-list-skill/references/texture-optimization.md#verify-native-pixels), run [the isolated probe](../../../unity-game-assets-list-skill/scripts/probe_asset_use.py) with `--native-hash` and verify the current audit with `verify-native`. Check prior import equality separately through `--before`.

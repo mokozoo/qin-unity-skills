@@ -9,7 +9,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 // Editor-only. Copy to Assets/<asset_tag>/Editor in the disposable replay project.
-public static class UiArtProbe
+public static partial class UiArtProbe
 {
     [Serializable]
     private sealed class Layer
@@ -27,7 +27,7 @@ public static class UiArtProbe
         public int width, height;
         public string fixtureFormat, format, settings, sourceHash, partHash;
         public int blockWidth, blockHeight;
-        public int[] block, size;
+        public int[] block, size, renderSize;
         public Layer original;
         public Layer[] parts;
     }
@@ -257,12 +257,12 @@ public static class UiArtProbe
         Object.DestroyImmediate(texture);
     }
 
-    private static void Capture(string name, Sample sample, Layer[] layers, Dictionary<string, Sprite> sprites, int zoom, bool light)
+    private static int Capture(string name, Sample sample, Layer[] layers, Dictionary<string, Sprite> sprites, int zoom, bool light, bool surround = false)
     {
         GameObject host = new GameObject("Probe", typeof(RectTransform), typeof(Canvas)) { layer = 31 };
         Camera camera = new GameObject("Probe camera").AddComponent<Camera>();
         float scale = zoom / 100f;
-        int padding = zoom == 100 ? 0 : 16;
+        int padding = zoom == 100 && !surround ? 0 : 16;
         int width = Mathf.CeilToInt(sample.width * scale) + padding;
         int height = Mathf.CeilToInt(sample.height * scale) + padding;
         RenderTexture target = new RenderTexture(width, height, 24);
@@ -305,7 +305,7 @@ public static class UiArtProbe
             {
                 Mesh mesh = image.canvasRenderer.GetMesh();
                 if (!mesh || mesh.vertexCount == 0 || image.material.shader.name != "UI/Default") throw new InvalidOperationException(image.name);
-                if (image.type == Image.Type.Sliced && mesh.vertexCount != 36) throw new InvalidDataException("Expected nine sliced quads");
+                if (!surround && image.type == Image.Type.Sliced && mesh.vertexCount != 36) throw new InvalidDataException("Expected nine sliced quads");
                 vertices += mesh.vertexCount;
             }
             RenderTexture.active = target;
@@ -313,6 +313,7 @@ public static class UiArtProbe
             capture.Apply();
             File.WriteAllBytes(name + ".png", capture.EncodeToPNG());
             Debug.Log($"UI_ART {name} layers={layers.Length} vertices={vertices}");
+            return vertices;
         }
         finally
         {

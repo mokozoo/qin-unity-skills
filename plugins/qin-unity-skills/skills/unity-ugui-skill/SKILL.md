@@ -19,6 +19,6 @@ Trace the requested screen or control from its production opener. A `UnityEngine
 | --- | --- |
 | An existing button misses taps, a label clips or a panel needs a small optimization | [Work within the existing Canvas](references/canvas.md#work-within-the-existing-canvas), then [verify the result](references/canvas.md#verify-the-mounted-control). |
 | Test a screen, modal, scroll view or mixed input route | [Verify the mounted control](references/canvas.md#verify-the-mounted-control). |
-| Check a frame, repeated fill or tinted icon within existing slots | [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for reusable artwork and a measured comparison. |
+| Review similar buttons, SpriteSwap states, shared frames or tiled fills across existing Canvas screens | [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for game-wide discovery and a measured comparison. |
 | Review a sliced backing or a decorative frame | [Check existing artwork and effects](references/canvas.md#check-existing-artwork-and-effects). |
 | Reproduce an input optimization without a game | [Replay the Canvas test](references/canvas.md#replay-the-canvas-test). |

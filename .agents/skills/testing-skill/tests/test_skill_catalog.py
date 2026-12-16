@@ -335,8 +335,12 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         ugui = PROJECT / "unity-ugui-skill"
                         art = PROJECT / "unity-ui-art-optimization-skill"
                         art_route = (
-                            document in {ui_owner / "SKILL.md", ugui / "SKILL.md", PROJECT / "unity-assets-skill/SKILL.md"}
+                            document in {ui_owner / "SKILL.md", ugui / "SKILL.md", PROJECT / "unity-assets-skill/SKILL.md",
+                                         PROJECT / "unity-game-assets-list-skill/SKILL.md"}
                             and resolved == art / "SKILL.md" and target.endswith("#choose-an-operation")
+                        ) or (
+                            document == art / "SKILL.md" and resolved == PROJECT / "unity-game-assets-list-skill/SKILL.md"
+                            and target.endswith("#review-and-optimize-textures")
                         )
                         canvas_route = (
                             package in {ui_owner, art, DUO_ENTRY.parent, PROJECT / "unity-testing-skill"}
