@@ -17,3 +17,9 @@ Write down the behavior and the budget before choosing an implementation. A 60 H
 | Shaders and VFX | GPU pass time, covered pixels or overdraw, draw calls and live particles at peak camera coverage | Same visible cue, simultaneous hit positions, lifetime, sorting and culling |
 
 Use the receiving game's [runtime evidence workflow](../../unity-testing-skill/references/runtime-and-artifact-evidence.md#observe-the-native-runtime) for the actual replay. For example, replay the same pickup wave twice, check that each item awards once, and compare the frame that attracts the whole wave. A lower physics sample with higher total frame time calls for another design. If the second capture is unavailable, report the verified behavior and leave the size of the improvement open.
+
+## Compare game builds and API changes
+
+Restore the same starting state and warm up the same scene on the same device. Alternate baseline and candidate builds for at least three runs each. Replay the same inputs and check the resulting game state. Compare median and p95 frame time in milliseconds, peak memory and allocations per frame. Report changes in their original units and as a percentage of the baseline when it is nonzero. Identify missing measurements and regressions.
+
+For a gameplay API, replay the same mix of requests and concurrency against isolated test data. Compare cold and warm runs separately. Measure end-to-end p95 latency, errors and retries per logical operation. Check the returned and persisted state, including after an interrupted response and retry. Lost data or a repeated write fails the comparison even when latency improves.

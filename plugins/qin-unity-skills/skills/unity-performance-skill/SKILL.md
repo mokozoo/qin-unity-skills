@@ -52,4 +52,5 @@ For every new or replaced image that also appears in a catalog, save or shared g
 | Decide whether game art can be optimized | [Trace actual use and alternatives](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) before format tuning. |
 | Audit the game for similar buttons or compare shared frames, icons and Repeat tiles | [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for reusable artwork and a measured comparison. |
 | Repeated world art, resizable UI or a large sprite import | [Replay the image optimization examples](references/performance-cases.md#replay-the-image-optimization-examples). |
+| Compare game builds, request latency or retries | [Run a matched comparison](references/measure-and-verify.md#compare-game-builds-and-api-changes) |
 | A frame spike has no known cause, or a proposed improvement needs proof | [Compare the same workload](references/measure-and-verify.md#compare-the-same-workload) |

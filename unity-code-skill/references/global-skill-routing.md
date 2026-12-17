@@ -2,6 +2,8 @@
 
 Apply project rules first. Route scene review and texture optimization straight to [Game Assets List](../../unity-game-assets-list-skill/SKILL.md). Route project folder decisions and requested checks to [Unity Assets](../../unity-assets-skill/SKILL.md). These operations run independently in the selected Unity project. For other linked workflows read the registered YoFaAssets task entry, matching workflow and mandatory sources.
 
+A game with a downloaded asset collection may have only project and artwork Skills. Use this menu directly for Unity work. Follow an external topic only when the project registers that workflow. Use the project's asset connector for authorized originals and game-specific acceptance checks.
+
 The Skill library offers adaptable defaults. Use the approach that best solves the task and verify it against the receiving project's requirements. When the shared guidance falls short, [improve it and submit the change](contributing.md#submit-a-skill-change).
 
 ## Choose by task
@@ -45,6 +47,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Reproduce a fault, choose a runner, profile a frame or verify runtime behavior | [Testing](../../unity-testing-skill/SKILL.md) |
 | Reduce WebGL build size, explain a larger first download or compare CI gzip bytes | [WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation). The game's optimization workflow takes precedence. |
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |
+| Compare game builds or a gameplay API change under the same load | [Performance comparisons](../../unity-performance-skill/SKILL.md#choose-an-operation) |
 | Choose a simulation or physics model, remove recurring work, reuse effects, or manage asset lifetimes | [Performance](../../unity-performance-skill/SKILL.md) |
 | Diagnose CPU, GC, GPU time, texture size or an unexplained frame spike | [Optimization by cost](#optimize-by-cost) |
 | Build a Player for testing, or verify a package already produced | [Build](../../unity-testing-skill/SKILL.md#test-packaging) or [inspect an existing package](../../unity-testing-skill/SKILL.md#existing-test-package) |
