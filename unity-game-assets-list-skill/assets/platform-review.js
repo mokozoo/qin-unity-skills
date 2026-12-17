@@ -8,6 +8,7 @@ const files = delivery?.files ?? [];
 const scenes = [...data.scenes, ...(data.addressableScenes ?? [])];
 const assets = new Map(data.assets.map(a => [a.path, a]));
 const dialog = el("details");
+let previewSize;
 const sourceName = a => a.path.split("/").at(-1);
 const sum = rows => rows.reduce((n, a) => n + a.bytes, 0);
 const size = (n, compact = false) => {
@@ -46,16 +47,13 @@ function node(tag, cls, text) {
 function pair(parent, packed, source, compact = false) {
   parent.append(node("b", "", size(packed, compact)), node("i", "", "｜"), node("span", "", size(source, compact)));
 }
-function open(title, preview) {
+function open(title) {
+  previewSize?.disconnect();
+  dialog.className = "";
+  dialog.setAttribute("aria-label", title);
   dialog.querySelector("h2").textContent = title;
   const fields = node("dl");
   el("body").replaceChildren(fields);
-  if (preview) {
-    const img = node("img");
-    img.src = preview;
-    img.alt = title;
-    fields.before(img);
-  }
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   return (name, value) => {
@@ -63,6 +61,81 @@ function open(title, preview) {
     dd.append(value);
     fields.append(node("dt", "", name), dd);
   };
+}
+function tool(text, title, action) {
+  const button = node("button", "", text);
+  button.title = title;
+  button.setAttribute("aria-label", title);
+  button.onclick = action;
+  return button;
+}
+function assetView(a, side) {
+  const body = el("body");
+  const fields = body.querySelector("dl");
+  const picture = node("div", "picture");
+  const bar = node("div", "asset-bar");
+  const stats = node("div", "stats");
+  const actions = node("div", "asset-actions");
+  const name = sourceName(a);
+  const packed = amount(a, side);
+  const [w, h] = a.dimensions ?? [];
+  dialog.className = "asset";
+  dialog.style.setProperty("--width", (w || 0) + "px");
+  dialog.style.setProperty("--height", (h || 0) + "px");
+  fields.hidden = true;
+  const filename = node("span", "filename", name);
+  filename.title = a.path;
+  const amountLabel = node("b");
+  amountLabel.append(node("span", "prefix", tr("Packed ", "包内 ")), size(packed));
+  amountLabel.title = sideName(side) + " · " + exact(packed);
+  const sourceLabel = node("span");
+  sourceLabel.append(node("span", "prefix", tr("Source ", "原文件 ")), size(a.bytes));
+  sourceLabel.title = exact(a.bytes);
+  stats.append(node("span", "", data.target), amountLabel, sourceLabel);
+  if (w && h) stats.append(node("span", "", w + "×" + h + " px"));
+
+  if (a.fullImage || a.preview) {
+    const img = node("img");
+    img.alt = name;
+    img.draggable = false;
+    // Never stretch a card thumbnail to the source dimensions.
+    if (a.fullImage && w && h) {
+      img.width = w;
+      img.height = h;
+    }
+    const fit = tool(tr("Fit", "适应"), tr("Fit to window", "适应窗口"), () => {
+      const fitted = picture.classList.toggle("fit");
+      fit.textContent = fitted ? "1:1" : tr("Fit", "适应");
+      fit.title = fitted ? tr("Actual pixels", "原始像素") : tr("Fit to window", "适应窗口");
+      fit.setAttribute("aria-label", fit.title);
+    });
+    fit.className = "fit-button";
+    fit.hidden = true;
+    img.onload = () => {
+      if (!dialog.open || !picture.isConnected) return;
+      previewSize = new ResizeObserver(() => {
+        fit.hidden = img.naturalWidth <= picture.clientWidth && img.naturalHeight <= picture.clientHeight;
+      });
+      previewSize.observe(picture);
+    };
+    img.onerror = () => picture.replaceChildren(node("span", "file", tr("Preview unavailable", "无法预览")));
+    picture.append(img);
+    actions.append(fit);
+    img.src = a.fullImage || a.preview;
+  } else {
+    picture.append(node("span", "file", name));
+  }
+  const info = tool("ⓘ", tr("Details", "素材信息"), () => {
+    fields.hidden = !fields.hidden;
+    picture.hidden = !fields.hidden;
+    info.setAttribute("aria-expanded", String(!fields.hidden));
+  });
+  info.setAttribute("aria-expanded", "false");
+  actions.append(info, tool("×", tr("Close", "关闭"), () => dialog.close()));
+  bar.append(filename, stats, actions);
+  fields.before(picture);
+  body.append(bar);
+  actions.lastElementChild.focus({preventScroll: true});
 }
 function showFiles(side) {
   const list = files.filter(f => !side || f.location === side);
@@ -72,7 +145,7 @@ function showFiles(side) {
   for (const f of list.sort((a, b) => b.bytes - a.bytes)) line(size(f.bytes), f.name);
 }
 function inspect(a, side) {
-  const line = open(sourceName(a), a.preview);
+  const line = open(sourceName(a));
   line(tr("Delivery", "交付位置"), sideName(side));
   line(tr("Source", "素材来源"), route(a));
   line(tr("Packed", "平台包内"), exact(amount(a, side)));
@@ -95,6 +168,7 @@ function inspect(a, side) {
   line(tr("Measurement", "计量方式"), tr(
     "Green shows the direct Unity record before archive compression. Shared textures are counted under their atlas. Download totals use the final files.",
     "绿色为 Unity 直接记录的包内字节，共用贴图单独记在图集里。整包压缩后的下载量按最终文件统计。"));
+  assetView(a, side);
 }
 function card(a, side) {
   const button = node("button", "card");
@@ -129,6 +203,11 @@ el("total").title = tr("Build output ｜ Unity source files", "实际发布大�
 el("total").onclick = () => showFiles();
 el("close").setAttribute("aria-label", tr("Close", "关闭"));
 el("close").onclick = () => dialog.close();
+dialog.onclose = () => {
+  if (dialog.open) return;
+  previewSize?.disconnect();
+  el("body").replaceChildren();
+};
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 for (const side of ["site", "remote"]) {
   const heading = el(side === "site" ? "local-title" : "remote-title");

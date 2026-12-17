@@ -40,20 +40,34 @@ def last_ipa(project, path):
             "bytes": item["packageSizeBytes"], "sha256": item["packageSha256"]}
 
 
-def thumbnail(path, length, *, compact=False):
+def thumbnail(path, length, *, compact=False, native=False):
     if path.suffix.lower() not in IMAGES:
         return None
     from PIL import Image
     try:
         if path.resolve(strict=True) != path or not path.is_file() or path.stat().st_size != length:
             return None
-        with Image.open(path) as image:
-            dimensions = list(image.size)
+        with path.open("rb") as source, Image.open(source) as image:
+            result = {"dimensions": list(image.size)}
+            if native:
+                if image.format in {"PNG", "JPEG", "GIF", "BMP", "WEBP"}:
+                    mime = "image/" + image.format.lower()
+                    position = source.tell()
+                    source.seek(0)
+                    payload = source.read()
+                    source.seek(position)
+                else:
+                    # Browser-incompatible formats need a flattened, full-size raster.
+                    mime = "image/png"
+                    raster = BytesIO()
+                    image.convert("RGBA").save(raster, format="PNG")
+                    payload = raster.getvalue()
+                result["fullImage"] = f"data:{mime};base64," + base64.b64encode(payload).decode("ascii")
             image.thumbnail((128, 128) if compact else (240, 180))
             output = BytesIO()
             image.convert("RGBA").save(output, format="WEBP", quality=83 if compact else 82)
-        return {"dimensions": dimensions,
-                "preview": "data:image/webp;base64," + base64.b64encode(output.getvalue()).decode("ascii")}
+        result["preview"] = "data:image/webp;base64," + base64.b64encode(output.getvalue()).decode("ascii")
+        return result
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
         return None
 
@@ -212,7 +226,7 @@ def write_review(report, output, *, title, language, player=None):
         if not row or row["bytes"] != item["bytes"] or "width" not in row["image"]:
             continue
         item["dimensions"] = [row["image"]["width"], row["image"]["height"]]
-        item.update(thumbnail(project / row["path"], row["bytes"], compact=True) or {})
+        item.update(thumbnail(project / row["path"], row["bytes"], compact=True, native=bool(player)) or {})
         previews += int("preview" in item)
     if source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
         raise ValueError("The saved inputs changed while preparing previews. Run the review again.")

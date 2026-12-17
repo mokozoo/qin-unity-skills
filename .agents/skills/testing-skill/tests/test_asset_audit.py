@@ -1,8 +1,10 @@
 """Exercise the public asset review commands against disposable Unity source trees."""
 
+import base64
 import csv
 from hashlib import sha256
 import http.client
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -358,12 +360,21 @@ class AssetAuditTests(unittest.TestCase):
                 self.assertNotIn(b"stale()", content)
                 self.assertIn(b"setTimeout(checkFiles, 800)", content)
                 self.assertIn(ART.encode(), content)
+                # Only this revision's opaque native preview is addressable.
+                remote = json.loads(content.split(b'id="data">')[1].split(b'</script>')[0])
+                image = audit.unique(remote["assets"])[ART]["fullImage"]
+                self.assertRegex(image, r"^image/[A-Za-z0-9_-]+$")
+                self.assertNotIn(b"data:image/png;base64,", content)
+                self.assertEqual(get(url.path + image), (200, (self.project / ART).read_bytes()))
+                for unknown in (ART, "image/" + ART, image + "?source", image + "/../audit.json"):
+                    self.assertEqual(get(url.path + unknown)[0], 404)
                 revision = get(url.path + "revision")
                 for _ in range(3):
                     time.sleep(.8)
                     self.assertEqual(get(url.path + "revision"), revision)
                 (self.project / ART).unlink()
                 self.assertNotEqual(get(url.path + "revision"), revision)
+                self.assertEqual(get(url.path + image)[0], 404)
                 self.assertNotIn(ART.encode(), get(url.path)[1])
                 self.assertIsNone(saved_gallery(self.project, args))
                 self.assertEqual(proc.wait(timeout=8), 0)
@@ -402,6 +413,74 @@ class AssetAuditTests(unittest.TestCase):
         self.assertIn(script, hints[caption])
         self.assertFalse(incoming[caption])
         self.assertNotIn(script, hints[LEAF])
+
+    def test_native_detail_keeps_card_small_and_preserves_full_raster(self):
+        from player_gallery import thumbnail
+        for suffix in ("png", "jpg", "tga"):
+            file = self.project / f"Assets/Picture.{suffix}"
+            image = Image.new("RGB", (519, 257), "orange")
+            image.putpixel((512, 254), (2, 3, 4))
+            image.save(file)
+            length = file.stat().st_size
+            self.assertIsNone(thumbnail(file, length + 1, native=True))
+            self.assertNotIn("fullImage", thumbnail(file, length))
+            item = thumbnail(file, length, compact=True, native=True)
+            self.assertEqual(item["dimensions"], [519, 257])
+            with Image.open(BytesIO(base64.b64decode(item["preview"].split(",")[1]))) as icon:
+                self.assertEqual(max(icon.size), 128)
+            blob = base64.b64decode(item["fullImage"].split(",")[1])
+            if suffix != "tga":
+                self.assertEqual(blob, file.read_bytes())
+            with Image.open(BytesIO(blob)) as detail, Image.open(file) as source:
+                self.assertEqual(detail.size, source.size)
+                self.assertEqual(detail.convert("RGBA").tobytes(), source.convert("RGBA").tobytes())
+
+    @unittest.skipUnless(shutil.which("node"), "Node is required for the platform card renderer")
+    def test_platform_card_opens_native_pixels_with_a_collapsed_inspector(self):
+        script = SCRIPTS.parent / "assets/platform-review.js"
+        harness = """
+const assert = require("node:assert/strict");
+function element(tag) {
+  return {
+    tag, children: [], style: {setProperty() {}}, add() {}, setAttribute() {}, focus() {},
+    append(...items) { this.children.push(...items); },
+    replaceChildren(...items) { this.children = items; },
+    querySelector(type) { return this.children.find(c => c.tag === type) || element(type); },
+    before(child) { fields.body.children.unshift(child); },
+    get lastElementChild() { return this.children.at(-1); },
+    showModal() { this.open = true; }
+  };
+}
+const fields = {};
+global.document = {documentElement: {}, createElement: element, getElementById: id => fields[id] ??= element(id)};
+global.Option = class {};
+document.getElementById("data").textContent = JSON.stringify({
+  target: "WebGL", scenes: [], locale: process.argv[2],
+  assets: [{path: "a.png", type: "Texture2D", includedBy: ["resources", "remote-addressables"],
+    dimensions: [1988, 1524], bytes: 4190000, preview: "thumbnail", fullImage: "native"}],
+  webgl: {byLocation: {site: {"a.png": 487000}, remote: {"a.png": 211000}}}
+});
+require(process.argv[1]);
+for (const [side, size] of [["site", "487 KB"], ["remote", "211 KB"]]) {
+  const card = fields[side].children[0];
+  assert.equal(card.children[1].children[0].src, "thumbnail");
+  card.onclick();
+  const [picture, details, footer] = fields.body.children;
+  const image = picture.children[0];
+  assert.deepEqual([image.src, image.width, image.height], ["native", 1988, 1524]);
+  assert.equal(details.hidden, true);
+  const [,stats,actions] = footer.children;
+  const [platform,packed,source,dimensions] = stats.children;
+  assert.deepEqual([platform.textContent, packed.children.at(-1), source.children.at(-1), dimensions.textContent],
+                   ["WebGL", size, "4.19 MB", "1988×1524 px"]);
+  actions.children.at(-2).onclick();
+  assert.equal(details.hidden, false);
+  assert.equal(picture.hidden, true);
+}
+"""
+        for language in ("zh", "en"):
+            subprocess.run(["node", "-e", harness, str(script), language], cwd=self.root, check=True,
+                           timeout=10, **hidden_process_options())
 
     @unittest.skipUnless(shutil.which("node"), "Node is required for the platform card renderer")
     def test_platform_cards_rank_images_then_other_files_by_column_packed_bytes(self):
@@ -496,10 +575,18 @@ for (const id of ["site", "remote"])
         for obsolete in ('type="search"', 'id="asset-categories"', "createTransferControls"):
             self.assertNotIn(obsolete, html)
         self.assertEqual(audit.unique(view["assets"])[ART]["includedBy"], ["resources", "remote-addressables"])
+        # Reopening an old thumbnail-only review should fill in native pixels.
+        audit.unique(view["assets"])[ART].pop("fullImage", None)
+        render_page(review / "index.html", view)
         gallery = Gallery(self.project, review, expected=expected)
-        (self.project / ART).write_bytes((self.project / LEAF).read_bytes())
+        self.assertIn("fullImage", gallery.assets[ART])
+        self.assertFalse(gallery.build_changed)
+        Image.new("RGBA", (25, 33), "blue").save(self.project / ART)
         gallery.refresh()
         self.assertIn(b'"buildChanged":true', gallery.page)
+        self.assertEqual(gallery.assets[ART]["dimensions"], [25, 33])
+        full = gallery.assets[ART]["fullImage"]
+        self.assertEqual(base64.b64decode(full.split(",")[1]), (self.project / ART).read_bytes())
         for invalid in (dict(view, sceneOnly=True), dict(view, assets=view["assets"][:-1]),
                         dict(view, webgl=dict(measurement, packed={}))):
             render_page(review / "index.html", invalid)
@@ -618,6 +705,8 @@ for (const id of ["site", "remote"])
         self.assertNotIn("review", player[ART])
         self.assertEqual(player[ART]["dimensions"], [64, 32])
         self.assertTrue(player[ART]["preview"].startswith("data:image/webp;base64,"))
+        full = player[ART]["fullImage"]
+        self.assertEqual(base64.b64decode(full.split(",")[1]), (self.project / ART).read_bytes())
         for unwanted in (LEAF, "extraSources", "review-tools", "optgroup", "choices.push", "function createProjectBrowser"):
             self.assertNotIn(unwanted, text)
         report = audit.read(page.parent / "audit.json")

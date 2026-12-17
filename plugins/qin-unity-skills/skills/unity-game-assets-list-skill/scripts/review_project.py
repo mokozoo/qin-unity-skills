@@ -1,11 +1,13 @@
 """Open a read-only Unity source review with all output in the selected game's Cache."""
 
 import argparse
+import base64
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -93,26 +95,65 @@ def review_directory(project, task, keep):
         raise
 
 
+def browser_page(page):
+    """Defer native rasters on loopback. The saved HTML stays self-contained."""
+    images = {}
+
+    def defer(match):
+        key = "image/" + secrets.token_urlsafe(16)
+        images[key] = (match[1].decode("ascii"), match.span(2))
+        return b'"fullImage":"' + key.encode("ascii") + b'"'
+
+    # Keep only offsets into this snapshot. A request never names a file on disk.
+    content = re.sub(rb'"fullImage":"data:(image/(?:png|jpeg|gif|webp|bmp));base64,([^"]+)"', defer, page)
+    if images:
+        content = content.replace(b"img-src data: blob:", b"img-src 'self' data: blob:", 1)
+    return content, images
+
+
 def serve(page, summary, gallery=None, *, idle_timeout=3600):
-    """Serve just the generated page, with no directory or source-file access."""
+    """Serve a private review and its embedded images without directory access."""
     route = "/" + secrets.token_urlsafe(24) + "/"
+    snapshot = page
+    html, images = browser_page(snapshot)
 
     class ReviewHandler(BaseHTTPRequestHandler):
         timeout = 10
 
         def do_GET(self):
-            revision = gallery is not None and self.path == route + "revision"
-            if (self.path != route and not revision) or self.headers.get("Host") != host:
+            nonlocal snapshot, html, images
+            if self.headers.get("Host") != host or not self.path.startswith(route):
                 self.send_error(404)
                 return
-            self.server.last_seen = time.monotonic()
-            content = page
+            revision = gallery is not None and self.path == route + "revision"
             if gallery is not None:
                 with gallery.lock:
                     gallery.refresh()
-                    content = gallery.revision.encode() if revision else gallery.page
+                    if snapshot is not gallery.page:
+                        snapshot = gallery.page
+                        html, images = browser_page(snapshot)
+                    source, content, lookup = snapshot, gallery.revision.encode() if revision else html, images
+            else:
+                source, content, lookup = snapshot, html, images
+            mime = ("text/plain" if revision else "text/html") + "; charset=utf-8"
+            if self.path != route and not revision:
+                image = lookup.get(self.path[len(route):])
+                if image is None:
+                    self.send_error(404)
+                    return
+                mime, (start, end) = image
+                try:
+                    content = base64.b64decode(memoryview(source)[start:end], validate=True)
+                except ValueError:
+                    self.send_error(404)
+                    return
+            if not content:
+                self.send_error(404)
+                return
+            self.server.last_seen = time.monotonic()
             self.send_response(200)
-            self.send_header("Content-Type", ("text/plain" if revision else "text/html") + "; charset=utf-8")
+            self.send_header("Content-Type", mime)
+            self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Length", str(len(content)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("Referrer-Policy", "no-referrer")

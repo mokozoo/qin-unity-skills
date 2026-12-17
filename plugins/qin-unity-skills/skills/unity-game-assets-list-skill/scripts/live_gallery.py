@@ -142,11 +142,13 @@ class Gallery:
                 if not changed and expected and "preview" in entry:
                     with source.open("rb") as stream:
                         changed = sha256(stream.read()).hexdigest() != expected
-                if changed:
-                    self.build_changed = True
+                native = bool(self.view.get("platformReview"))
+                if changed or (native and "preview" in entry and "fullImage" not in entry):
+                    self.build_changed |= changed
                     item.pop("preview", None)
+                    item.pop("fullImage", None)
                     item.pop("dimensions", None)
-                    item.update(thumbnail(source, info.st_size, compact=True) or {})
+                    item.update(thumbnail(source, info.st_size, compact=True, native=native) or {})
                 self.assets[name] = item
                 self.states[name] = stamp
                 dirty = True
