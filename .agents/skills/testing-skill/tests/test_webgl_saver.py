@@ -41,6 +41,13 @@ class SaverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             saver.verify(self.release, self.roles)
 
+    def test_strongest_format_must_agree_with_the_verified_inventory(self):
+        self.roles["sky"] = "compact"
+        with self.assertRaises(ValueError):
+            saver.verify(self.release, self.roles)
+        self.lite["images"]["sky"]["format"] = "ASTC_12x12"
+        self.assertEqual(saver.verify(self.release, self.roles)["textureCount"], 3)
+
     def test_reject_false_wins(self):
         for target, key, value in [
             (self.trace, "url", "/?quality=lite"), (self.trace, "noticeBeforeLoad", False),

@@ -18,7 +18,7 @@ def prepare(plan, inventory):
     if len(tiers) != len(result["tiers"]) or DEFAULT not in tiers:
         raise ValueError("Use unique tiers including lite")
     if any(not key or surface not in BLOCKS for key, surface in inventory.items()):
-        raise ValueError("Classify every artwork texture as detail, frame or background")
+        raise ValueError("Classify every artwork texture as detail, frame, background or compact")
     result.update(defaultTier=DEFAULT, quality=100)
     tiers[DEFAULT]["imports"] = [
         {"name": name, "block": BLOCKS[surface]} for name, surface in sorted(inventory.items())

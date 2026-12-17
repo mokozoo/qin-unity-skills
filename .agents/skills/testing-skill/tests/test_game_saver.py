@@ -34,6 +34,17 @@ class DeliveryTests(unittest.TestCase):
                 else:
                     self.assertEqual(formats, ["Automatic"] * 3)
 
+    def test_minimum_candidate_respects_backend_and_preserved_data(self):
+        trial = {"Assets/x.png": {"surface": "compact"}, "Assets/y.png": {"surface": "data", "preserve": "Lookup"}}
+        for target in ("iOS", "Android", "WebGL"):
+            x, y = saver.plan(target, trial, astc=True)["imports"]
+            self.assertEqual(x["format"], "ASTC_12x12")
+            self.assertEqual(y["format"], "Preserve")
+        for target in [*saver.DESKTOP, "Android"]:
+            x, y = saver.plan(target, trial)["imports"]
+            self.assertTrue(x["format"].endswith("Crunched"))
+            self.assertEqual(x["quality"], 25)
+
     def test_target_constraints(self):
         self.assertEqual(saver.plan("iOS", self.art)["platform"], "iPhone")
         for target in ["Android", "WebGL"]:

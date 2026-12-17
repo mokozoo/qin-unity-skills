@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import sys
 
 DEFAULT = "lite"
-BLOCKS = {"detail": 6, "frame": 8, "background": 10}
+BLOCKS = {"detail": 6, "frame": 8, "background": 10, "compact": 12}
 DESKTOP = {"StandaloneOSX", "StandaloneWindows", "StandaloneWindows64", "StandaloneLinux64"}
 MOBILE = {"iOS": "iPhone", "Android": "Android", "tvOS": "tvOS", "VisionOS": "VisionOS"}
 
@@ -34,10 +34,10 @@ def plan(target, inventory, *, astc=None):
             fmt = f"ASTC_{block}x{block}"
         elif target in DESKTOP:
             fmt = "DXT5Crunched" if alpha else "DXT1Crunched"
-            quality = {"detail": 65, "frame": 50, "background": 35}[surface]
+            quality = {"detail": 65, "frame": 50, "background": 35, "compact": 25}[surface]
         elif target == "Android":
             fmt = "ETC2_RGBA8Crunched" if alpha else "ETC_RGB4Crunched"
-            quality = {"detail": 65, "frame": 50, "background": 35}[surface]
+            quality = {"detail": 65, "frame": 50, "background": 35, "compact": 25}[surface]
         else:
             fmt = "Automatic"
         imports.append(dict(path=path, format=fmt, quality=quality, reason=spec.get("preserve", "")))

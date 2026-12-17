@@ -36,6 +36,10 @@ Copy `QinGameSaver.cs` to an Editor folder in the build copy and call `Qin.Unity
 
 Use Release, size-oriented code generation and safe stripping supported by that project. Measure engine and metadata separately. Exclude unused release dependencies, reference art, debug files, diagnostics and alternate tiers after proving they are unnecessary. Compare packaging compression, required architectures, fonts, audio codecs, shared bundles and repeated content. Preserve required device coverage, localization, gameplay and runtime quality. A build intended for diagnostics keeps its required instrumentation.
 
+## Test the minimum before selecting it
+
+For a size-first release, compare the role-based settings with a stronger encoding of the same inputs. Use the `compact` class for an isolated trial of 12×12 ASTC on compatible devices or Crunch quality 25 on a supported desktop or Android route. Keep special-purpose exceptions intact. Inspect the actual package, text, alpha, moving specular highlights, high-value symbols and reward states. Compare matching code and repeat gameplay. Promote the smallest passing result into the build profile, archive and initial selection. Keep the original preset available for comparison. State fine-detail loss before download. Do not carry one game's device approval to a different game.
+
 ## Choose the smallest complete result
 
 For each platform compare the same content and device scope. Feed `game_saver.smallest(candidates, required)` the independent inventory IDs and final candidate records with `target`, `assets`, `packageBytes`, `remoteBytes` and `passed`. Require a real package, inspected formats, matched rendering, input, effects and settlement checks before passing a candidate. Separate install size, cold transfer, total downloaded content and memory. Include remote bytes once and compare full delivery for the same journey. Preserve the previous working release if verification fails. With one candidate report only its measured size.
