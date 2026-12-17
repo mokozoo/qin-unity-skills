@@ -93,6 +93,13 @@
           "summary": "Resolve a short domain, grouped Skill name or plugin name to the same menu or reference section with enclosing instructions."
         },
         {
+          "id": "codex-session-pack-update",
+          "file": "unity-code-skill/scripts/skill_pack_update.py",
+          "symbol": "session_start",
+          "anchor": "def session_start(event, plugin):",
+          "summary": "Admit Codex startup or resume once per local day and update the grouped pack or native plugin through its installer."
+        },
+        {
           "id": "unity-cli-daily-check",
           "file": "unity-code-skill/scripts/unity_cli_daily.py",
           "symbol": "check_update",
@@ -652,6 +659,13 @@
       ],
       "dependencies": [],
       "code_targets": [
+        {
+          "id": "verify-pack-update",
+          "file": ".agents/skills/testing-skill/tests/test_skill_pack_update.py",
+          "symbol": "PackUpdateTests.test_concurrent_sessions_offline_and_next_local_day",
+          "anchor": "def test_concurrent_sessions_offline_and_next_local_day(self):",
+          "summary": "Verify daily admission across windows and days, including a failed attempt."
+        },
         {
           "id": "verify-package-discovery",
           "file": ".agents/skills/testing-skill/tests/test_skill_catalog.py",

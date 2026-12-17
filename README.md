@@ -36,7 +36,21 @@ For particle effects, [design one VFX Graph](unity-vfx-skill/references/particle
 
 Choose one installation method to avoid duplicate entries. The grouped installer below exposes names such as `$unity-ui-skill`. The [native Codex plugin](https://developers.openai.com/plugins/build/plugins) exposes `$qin-unity-skills:unity-ui-skill`. Both use the same Skill folders and support automatic selection.
 
-For a native installation from this checkout, run `codex plugin marketplace add .` at the repository root, then `codex plugin add qin-unity-skills@qin-unity-skills`. Check `codex plugin list --marketplace qin-unity-skills` and open the Skill picker in a fresh chat.
+### Automatic updates in Codex
+
+After setup, review and trust the Qin Unity `SessionStart` hook in **Settings → Hooks** or CLI `/hooks`. The first new or resumed local Codex session each day checks for changes and installs them in the background. No session means no check. A failed attempt counts for that local date. A fresh session picks up any changed Skill metadata. See [setup, status and removal](unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex).
+
+### Native plugin
+
+Use the Git marketplace for automatic updates from `master`. The plugin includes its hook. It needs Python 3 and the Codex CLI on PATH.
+
+```sh
+codex plugin marketplace add qinbatista/qin-unity-skills --ref master
+codex plugin add qin-unity-skills@qin-unity-skills
+codex plugin list --marketplace qin-unity-skills
+```
+
+For development, use `codex plugin marketplace add .` from this checkout as the first command. Local installations follow the files in that checkout and leave its Git history and working tree alone.
 
 ### Grouped installation
 
@@ -45,16 +59,27 @@ Paste this into an AI assistant with a local terminal.
 ```text
 Install qin-unity-skills on this computer using the Python 3 installer at
 https://raw.githubusercontent.com/qinbatista/qin-codex-skills/master/management-skill/scripts/install_skill_pack.py
-Run its install qin-unity-skills action and verify the listed SKILL.md files
-under ~/.agents/skills/qin-unity-skills/. Report the installed Skill names.
+Run its install qin-unity-skills action. In the installed pack run
+unity-code-skill/scripts/skill_pack_update.py enable --installer <path-to-install_skill_pack.py>
+with Python 3. Verify the installed SKILL.md files and the Codex SessionStart hook.
+Report the installed Skill names and where I can review the hook.
 ```
 
 For manual setup, save [install_skill_pack.py](https://raw.githubusercontent.com/qinbatista/qin-codex-skills/master/management-skill/scripts/install_skill_pack.py) and run it from the download directory.
 
-| Host | Command |
+| Host | Install the pack |
 | --- | --- |
 | macOS or Linux | `python3 -B install_skill_pack.py install qin-unity-skills` |
 | Windows PowerShell | `py -3 -B install_skill_pack.py install qin-unity-skills` |
+
+Register the update hook once from the same directory. For an older installation, run the current installer's `update qin-unity-skills` action once first.
+
+| Host | Enable automatic updates |
+| --- | --- |
+| macOS or Linux | `python3 -IB "$HOME/.agents/skills/qin-unity-skills/unity-code-skill/scripts/skill_pack_update.py" enable --installer ./install_skill_pack.py` |
+| Windows PowerShell | `py -3 -IB "$HOME/.agents/skills/qin-unity-skills/unity-code-skill/scripts/skill_pack_update.py" enable --installer ./install_skill_pack.py` |
+
+Review the hook in Codex as described under [automatic updates](#automatic-updates-in-codex). To remove it, run the same script with `disable` before uninstalling.
 
 Check `~/.agents/skills/qin-unity-skills/<skill>/SKILL.md` and select `$unity-code-skill` in Codex. Use the current installer linked above. `install_skill_pack.py update qin-unity-skills` replaces the published Skills. `install_skill_pack.py uninstall qin-unity-skills` removes them. Both preserve the group's local `Cache/`. Older installers can delete that directory. [Shared installer guide](https://github.com/qinbatista/qin-codex-skills/blob/master/management-skill/SKILL.md#install) · [Codex Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

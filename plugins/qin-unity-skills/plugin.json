@@ -1,12 +1,30 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qin-unity-skills",
-  "version": "3.30.0",
+  "version": "3.31.0",
   "description": "Unity code, technical explanations, Qin Artstation UI splitting and art styles, asset import and shipped-package inventories, uGUI, reusable UI art, UI Toolkit, animation, procedural artwork, Shader Graph, VFX Graph, composed effects, testing and test builds, with a performance review for runtime costs and simulation choices.",
   "repository": "https://github.com/qinbatista/qin-unity-skills",
   "author": { "name": "Qin" },
   "extensions": {
     "com.openai": {
+      "hooks": {
+        "hooks": {
+          "SessionStart": [
+            {
+              "matcher": "startup|resume",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 -IB \"$PLUGIN_ROOT/skills/unity-code-skill/scripts/skill_pack_update.py\" plugin",
+                  "commandWindows": "py -3 -IB -c \"import os,runpy; runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'], 'skills/unity-code-skill/scripts/skill_pack_update.py'), run_name='__main__')\" plugin",
+                  "async": true,
+                  "timeout": 120
+                }
+              ]
+            }
+          ]
+        }
+      },
       "interface": {
         "displayName": "Qin Unity Skills",
         "shortDescription": "Unity development, testing and code walkthroughs",

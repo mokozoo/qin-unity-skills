@@ -26,6 +26,7 @@ For a mixed defect, start with the first incorrect state visible to a caller. Tr
 | Operation | Read for this task |
 | --- | --- |
 | Fix or extend this Skill pack, including findings from a local test | [Submit a Skill change](references/contributing.md#submit-a-skill-change). |
+| Enable, inspect or disable Qin Unity Skill updates | [Automatic updates in Codex](references/skill-pack-updates.md#automatic-updates-in-codex). |
 | Install Unity or add Build Support for a platform | [Install only required Unity packages](references/unity-cli.md#install-only-required-unity-packages). |
 | Plan folders for a new or existing game | [Choose project folders](../unity-assets-skill/references/project-folders.md#choose-project-folders) within the game's rules and shared engine boundaries. |
 | Design a feature in an existing game | [Existing-game architecture](references/unity-cli.md#existing-game-architecture), then [Controller, Manager and data ownership](references/unity-game-code-structure-design.md#ownership) for a code design. |

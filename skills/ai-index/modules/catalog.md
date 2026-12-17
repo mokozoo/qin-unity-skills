@@ -40,6 +40,8 @@ The [Game Assets List domain](game-assets-list.md) owns package-backed inventory
 
 ## Distribution
 
+The [Codex session updater](../../../unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex) serves both installations. The [manifest](../../../plugins/qin-unity-skills/plugin.json) supplies the native hook. Grouped setup registers its user hook once and uses the shared installer. [Distribution tests](../../../.agents/skills/testing-skill/tests/test_skill_pack_update.py) cover daily admission, replacement and source selection.
+
 Each public Skill owns its discovery description in `SKILL.md` and its picker label, summary and starter prompt in `agents/openai.yaml`. Use [the catalog and routing cases](../../../.agents/skills/testing-skill/references/test-cases.md#catalog-and-routing) to check the published metadata and both installed name formats. The repository [test menu](../../../.agents/skills/testing-skill/SKILL.md) links to the case tables and [native fixture procedures](../../../.agents/skills/testing-skill/references/native-replays.md).
 
 The [project memory owner catalog](../../../unity-code-skill/assets/project-memory-owners.json) declares the Documents-relative game checkouts used by the general memory reader. Its [identity regression](../../../.agents/skills/testing-skill/tests/test_project_memory_owners.py) covers historical and current checkout names.

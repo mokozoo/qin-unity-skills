@@ -1,5 +1,7 @@
 # Unity Code
 
+The [Skill pack updater](../../../unity-code-skill/scripts/skill_pack_update.py) records the first Codex startup or resume attempt of each local date. Keep this separate from the Unity CLI launcher's successful check record. See [distribution](catalog.md#distribution) for both installation paths.
+
 The [section reader](../../../unity-code-skill/references/global-skill-routing.md#read-one-section) accepts short domains and both grouped and plugin Skill names. The [installed routing cases](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) compare their menus and check invalid paths and foreign plugin names.
 
 The [Unity installation rule](../../../unity-code-skill/references/unity-cli.md#install-only-required-unity-packages) owns package selection for Editor setup and missing Build Support during a build. The pack menu, Code menu and test packaging workflow link to that rule.
