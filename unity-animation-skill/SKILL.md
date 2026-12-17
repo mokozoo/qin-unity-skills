@@ -1,6 +1,6 @@
 ---
 name: unity-animation-skill
-description: Author or fix Unity character motion, Animator clips, Blend Trees and 2D rigs. Use for sliding feet, gait timing and Spine migration.
+description: Author or fix Unity character motion, Animator clips, Blend Trees and 2D rigs. Use for sliding feet, gait timing, Spine migration and the playback contract for flipbook optimization.
 ---
 
 # Unity Animation
@@ -27,6 +27,7 @@ When feet slide, compare the planted foot in clip space and in the moving charac
 | Tune easing, tangents or synchronized VFX values | [Design each channel](references/motion-curves.md#design-and-inspect-each-channel) and [verify interior motion and seams](references/motion-curves.md#verify-the-resulting-motion). |
 | Articulate parts of a gameplay effect | Use the [section reader](../unity-code-skill/scripts/read_topic.py) with `effects references/staged-effects.md#decompose-every-visible-object` to bind each pivot, driver and phase before fitting its curve. |
 | Match reference footage or diagnose a foot roll, knee pop or turn | [Timed key poses](references/reference-motion-review.md#timed-key-poses-and-loop-closure) for the source, [foot contacts and turns](references/reference-motion-review.md#foot-contact-and-stride-alignment) for the affected leg, then [matched playback](references/reference-motion-review.md#matched-native-playback). |
+| Reduce frames in a Sprite sequence, Spine attachment track or flipbook | Keep the [playback contract](references/playback-and-animator.md#playback-contract). Use [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) to compare VFX Graph, shader math or fewer Blender views without losing events, holds or timing. |
 | Reuse a 2D rig or migrate Spine | [Select the transfer mode](references/rig-transfer.md#establish-the-mode). For inventory use the [source schema](references/spine-to-unity-contract.md#source-inventory-schema). For migration also [map the source](references/spine-to-unity-contract.md#mapping-table), verify the [rig signature](references/spine-to-unity-contract.md#conversion-and-rig-signature) and [prove parity](references/spine-to-unity-contract.md#parity-and-reuse). |
 
 For every changed motion, reopen the saved bindings and watch the final rendered pose at normal speed through the affected entry, blend, loop seam, interruption or reuse. Inspect adjacent frames at any discontinuity. Reject unintended jitter or a one-frame snap in a continuous channel. Rig changes also require [saved rig acceptance](references/rig-transfer.md#accept-the-saved-rig). Identify delivered assets and editable values. Follow [Unity CLI and recording output locations](../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations): keep all capture frames, comparison GIFs, and review `.mp4` videos inside `<project>/Cache/temp-<task>/` (unless another destination is explicitly declared), never create or commit `Delivery/`, `Deliver/`, or `Documentation/GameplayReview/` folders, and clean up disposable media immediately after delivery.

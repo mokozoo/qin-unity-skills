@@ -14,7 +14,7 @@ For 2D water flow and water spells, [choose a water simulation](unity-effects-sk
 
 For side-view rain over a riverbed, [replay the five-metre cloudburst](unity-effects-skill/references/wide-cloudburst.md). For rain seen from above, [stage a shower on a woodland pool](unity-effects-skill/references/rain-on-water.md). The [woodland film](unity-effects-skill/assets/rain-study-preview.mp4) and its [wave measurements](examples/fluid-mixer/RainStudy.json) follow an isolated first drop through a dense shower and settling water.
 
-[Unity Procedural Art](unity-procedural-art-skill/SKILL.md) identifies visuals with no corresponding image, generates texture-free Unity surfaces and checks fidelity against the original. [Compare the aurora and three failed substitutions](unity-procedural-art-skill/assets/aurora-comparison.png).
+[Unity Procedural Art](unity-procedural-art-skill/SKILL.md) identifies visuals with no corresponding image, generates texture-free Unity surfaces and checks fidelity against the original. [Trace frame animations and replay the VFX Graph, shader and Blender cases](unity-procedural-art-skill/references/frame-animation.md). [Compare the aurora and three failed substitutions](unity-procedural-art-skill/assets/aurora-comparison.png).
 
 For phase-animated material studies, the [2D water, sky and spell catalog](unity-effects-skill/references/flow-sky-2d.md) pairs 24 editable surfaces with an XY prefab, an optional URP Shader Graph and a per-subject graphics replay. Watch the [chaptered film](unity-effects-skill/assets/flow-sky-2d.mp4) or use the [numbered frame index](examples/flow-sky-2d/Subjects.jpg) and [native results](examples/flow-sky-2d/Replay.json).
 

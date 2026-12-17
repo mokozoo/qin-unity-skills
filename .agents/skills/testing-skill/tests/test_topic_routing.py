@@ -28,13 +28,18 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn(owner + "/SKILL.md", run_reader().stdout)
         menu = read_topic(owner, "#choose-an-operation")
         route = "../" + owner + "/SKILL.md#choose-an-operation"
-        for domain in ("game-assets-list", "assets", "ui-art-optimization", "effects", "vfx", "shader", "performance"):
+        for domain in ("game-assets-list", "assets", "ui-art-optimization", "animation", "effects", "vfx", "shader", "performance"):
             self.assertIn(route, read_topic(domain, "#choose-an-operation"))
             self.assertEqual(menu, read_topic(domain, route))
         self.assertIn(route, read_topic("game-assets-list", "#review-and-optimize-textures"))
         for section, token in (("trace-the-actual-draw", "--all-effects"), ("generate-a-surface-family", "--recipe"),
                                ("verify-appearance-and-motion", "Freeze")):
             address = "references/procedural-art.md#" + section
+            self.assertIn(address, menu)
+            self.assertIn(token, read_topic(owner, address))
+        for section, token in (("trace-frame-players", "--all-frames"), ("choose-a-replacement", "VFX Graph"),
+                               ("replay-the-frame-cases", "FlipbookReplay.RunCrystal")):
+            address = "references/frame-animation.md#" + section
             self.assertIn(address, menu)
             self.assertIn(token, read_topic(owner, address))
         self.assertIn("ProceduralArtReplay.CompareAurora", read_topic(owner, "references/aurora.md#replay-the-aurora"))

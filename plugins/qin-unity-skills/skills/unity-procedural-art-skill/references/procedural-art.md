@@ -10,7 +10,7 @@ For a saved Unity owner use Python 3.11+ with Pillow. Set `SKILL` to this direct
 python3 -B "$SKILL/scripts/trace_effect.py" --project "$GAME" --path Assets/Environment/Night.prefab
 ~~~
 
-For a whole game, replace the path arguments with `--all-effects`. It checks materials, VFX assets and serialized particle hosts under Assets, including test and Editor content. Follow `incoming` to distinguish an active effect from a demo or an unbound material. Use matching clock hints to locate moving surfaces. Search the game code separately for runtime-created draws.
+For a whole game, replace the path arguments with `--all-effects`. It checks materials, VFX assets and serialized particle hosts under Assets, including test and Editor content. Follow `incoming` to distinguish an active effect from a demo or an unbound material. Use matching clock hints to locate moving surfaces. Include the [frame player review](frame-animation.md#trace-frame-players) for game-wide audits and baked motion. Search the game code separately for runtime-created draws.
 
 The read-only trace follows serialized references and local shader includes. It lists materials, shader code, particle owners, images and clock hints. Check each relevant draw in isolation and on its backdrop. Inspect scripts, binary imports, driven shader properties, VFX overrides and external includes separately. An empty image list cannot prove zero texture use. An effect texture may only store a mask or noise. For an image, go through the game-use trace to its renderer before deciding which pixels can go. Keep procedural, image and mixed contributors separate in a whole-game audit.
 
@@ -21,7 +21,7 @@ Choose the simplest mechanism that reproduces the reference in the receiving ren
 | Observed behavior | Try first | Preserve or check |
 | --- | --- | --- |
 | Continuous aurora, gleam, radial halo or color ramp | Shared material with a smooth envelope, color stops and a phase clock | Silhouette, band order, filament detail, speed, alpha falloff, dark and bright composites |
-| Sparks, drifting leaves, falling particles or contact bursts | Existing emitter, compatible particle system or VFX Graph | Local versus world simulation, trajectory, seed, spawn budget, depth, collision and tail |
+| Sparks, drifting leaves, falling particles or contact bursts | Verify the [VFX Graph target](frame-animation.md#choose-a-replacement) and trace any existing emitter | Local versus world simulation, trajectory, seed, spawn budget, depth, collision and tail |
 | Ribbon attached to moving anchors | A strip mesh or trail with distance-based UVs | Width in the chosen space, bends, occlusion, moving endpoints and release |
 | A highlight over a portrait, logo or painted silhouette | Preserve the unique base or a small mask. Generate just the light in the existing pass | Text, facial detail, branding, authored edges, mask and color space |
 | Flat reusable UI or a repeated patterned strip | Prefer a shared fill, tint, tile or sliced Sprite when sufficient | Four corners, minimum size, seams and geometry cost |

@@ -338,7 +338,7 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         gallery = PROJECT / "unity-game-assets-list-skill"
                         procedural_route = (
                             document in {gallery / "SKILL.md", gallery / "references/image-use.md", art / "SKILL.md",
-                                         PROJECT / "unity-assets-skill/SKILL.md"}
+                                         PROJECT / "unity-assets-skill/SKILL.md", PROJECT / "unity-animation-skill/SKILL.md"}
                             and resolved == procedural / "SKILL.md" and target.endswith("#choose-an-operation")
                         ) or (
                             document == procedural / "SKILL.md" and resolved == gallery / "SKILL.md"
