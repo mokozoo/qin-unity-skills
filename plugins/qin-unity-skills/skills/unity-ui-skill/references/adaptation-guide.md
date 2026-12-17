@@ -8,6 +8,18 @@ Open the page through its production route. Identify its UIDocument or PanelRend
 
 Put the region structure and reading order in UXML. Use USS classes for the approved arrangements and visual states. Let one C# owner read current window geometry and apply classes or local offsets to the mounted elements. Keep focus, scroll position, selected item and action bindings with that instance. The game-wide profile and geometry reader feed every screen record. [Screen profiles and binding](screen-profiles.md#bind-the-result)
 
+## Isolate a device report
+
+Separate where the bug was seen from what needs to change. A screenshot from one phone identifies a reproduction case. It does not establish a device exception or a new default for every page.
+
+1. **Reproduce.** Read the existing [screen record](screen-adaptation-record.md) and the last accepted layout. Identify the requested Skill, page or control. Record the reported model, runtime, inner or cover display, posture, orientation, app window, scale, insets, obstruction and actual page state. Mark missing facts unknown. Keep the original frame and measured painted and hit bounds. Label a simulated window separately.
+2. **Isolate.** Keep the page open. Change one input at a time. Compare a clear window at the same size, another phone with the same obstruction, the opposite orientation and a nearby size on each side of the failing threshold. Compare a sibling page with the same header or component. Find the first incorrect value from host and active window through safe pane, scale, container, content, artwork and input.
+3. **Choose the smallest owner.** Fix a bad local constraint in that group. Use measured available width, obstruction intersection or content overflow as the trigger. Apply it to every phone that meets the condition and restore the original values when it clears. Avoid model and resolution switches. Change a shared reader, profile or template only when its output is wrong across consumers or a measured platform contract is violated. List its consumers and keep the existing clear layout as a control.
+4. **Compare layouts.** Try the authored arrangement with correct bounds first. Then compare local spacing, wrapping, reflow or scrolling where needed. Reject obscured actions, unreadable copy, distorted artwork, missed taps or lost state. Among valid options prefer the arrangement that preserves hierarchy and anchor positions with the most usable content. Record the deciding measurement.
+5. **Replay and restore.** Run the game's local Unity CLI from the production route. Recheck every affected state and locale through host selection, window and safe area, fit, open overlays, input and return. Include the failing phone, comparable phones, clear tablets, supported foldable displays and a desktop window. Test mobile and desktop browser hosts when supported. Exercise resize or transfer without closing the page. Compare before, changed and restored frames. Check an unaffected screen at the same size and all consumers of any shared change.
+
+Update the same record with the trigger, bound, exit, preserved controls, rejected alternatives and evidence. Keep repeatable cases in the receiving game's test map. On later merges, replay the failing case and its clear control before revising the accepted rule. Preserve independent features from the incoming change.
+
 ## Identify the running host
 
 Decide which platform owns the window before measuring layout. The same 9:16 rectangle can be a desktop Game view, a resizable browser or a phone. Window shape chooses the composition. Only the running host can report a physical obstruction.

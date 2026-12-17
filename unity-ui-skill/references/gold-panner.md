@@ -20,6 +20,10 @@ If an incoming policy restores two rows, preserve independent changes and repair
 
 Run the game's full `shared-header` replay. From this Skill directory run `python3 -B scripts/verify_gold_panner_header.py CAPTURE` with the directory containing `screen-fixture.json`, `responsive-profiles.json` and the original frames. Require a successful exit and counts for Inner, Outer and iPad. The [checker](../scripts/verify_gold_panner_header.py) compares the five measured centers within two physical pixels across Camp and River in Chinese, English and Spanish. It rejects a split line even when an older replay calls that layout correct. Inspect the actual pictures and retest on the device after a display transfer.
 
+## Example of a scoped repair
+
+On the Duo cover, the camera can consume the upper-right space beside Settings. Compare a clear 1398 × 2034 window, the same window with the reported lens and the same open page after a display transfer. Measure the first-row span, painted trim, touch clearance and five center heights. Fit the group to the clear lane. Lowering the three counters for every page breaks the clear control and both Duo display contracts. Preserve the same anchors on Camp, World Travel and the River within a fixed pane. When only a merchant list overflows, adjust its viewport and scroll range. The camera policy and shared header stay unchanged.
+
 ## Clear window and mobile window
 
 Camp and River use the same viewport source. In ordinary Editor Play and on a PC, console or desktop browser, the header starts at the game window’s top edge. The merchant preview uses its whole panel. A mobile build target in the Editor does not enable a phone preview.

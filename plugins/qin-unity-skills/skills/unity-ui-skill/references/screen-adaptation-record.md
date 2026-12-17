@@ -9,6 +9,14 @@ Copy this record into the receiving game's UI documentation for one mounted surf
 - **Persistent shell** — [owning scene, shared header and navigation nodes, action order and anchors, pages and modal states that inherit them, body shield bounds, separately owned gameplay HUD if applicable]
 - **States and locales** — [state IDs that change layout or input, installed locale IDs, font/fallback owner]
 
+## Report and scope
+
+- **Reported case** — [requested Skill, page or control, actual model and OS if known, app or browser, active display and posture, orientation, state, locale, build and original frame]
+- **Reproduction** — [steps, observed vs expected result, first incorrect measurement and owner, pixels or panel units, real or replayed inputs]
+- **General trigger** — [condition shared by affected phones, same-size clear control, another matching window, nearest passing and failing bounds, restore condition]
+- **Change boundary** — [smallest affected group, unchanged anchors and sibling pages, reason and consumers if shared code must change]
+- **Decision** — [chosen arrangement, alternative and measured reason, preserved hierarchy, readability and target limits]
+
 ## Window policy
 
 - **Host** — [mobile or non-mobile, observed runtime and browser signals, normal view or explicit geometry replay, source of active reservations and clear top baseline]
@@ -39,3 +47,4 @@ Use “None observed” when the base layout meets the declared limits in every 
 - **Live sequence** — [clear entry → same-size obstruction and restoration when applicable → rotate/fold/resize with the page open → interact → restore → return]
 - **Pass conditions** — [measurable painted gaps, readable glyph bounds, hit size, picked element, action result, retained state]
 - **Evidence** — [build/source revision, runtime and input source, window and raster sizes, geometry units, frame/measurement/receipt IDs, result and missing cases]
+- **Regression record** — [before, corrected and restored values for the failed control and an unaffected control, local Unity CLI case IDs, actual action results, separate device evidence and coverage gaps]
