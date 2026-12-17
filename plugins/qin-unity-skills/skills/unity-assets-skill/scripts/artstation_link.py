@@ -21,8 +21,7 @@ from hidden_process import hidden_process_options
 
 NAME = "qin-artstation-skill"
 REMOTE = "https://github.com/qinbatista/" + NAME + ".git"
-INDEX = Path.home() / ".config/qin-unity-skills/artstation.json"
-DEFAULT = Path.home() / "Documents/AIProject" / NAME
+GROUP = Path.home().resolve() / ".agents" / "skills" / "qin-unity-skills"
 ENTRIES = {
     "instructions": "AGENTS.md", "index": "skills/ai-index/SKILL.md",
     "styles": "skills/artstation/SKILL.md", "panels": "skills/ui-split/SKILL.md",
@@ -65,8 +64,8 @@ def git(root, *args):
 
 def checkout(path):
     """Reject a similarly named directory or a parent repository before running code."""
-    if not (path / ".git").exists() or Path(git(path, "rev-parse", "--show-toplevel")).resolve() != path:
-        raise ValueError(f"Expected an independent Git checkout at {path}. Set QIN_ARTSTATION.")
+    if not (path / ".git").is_dir() or Path(git(path, "rev-parse", "--show-toplevel")).resolve() != path:
+        raise ValueError(f"Expected the independent Qin Artstation Git repository at {path}.")
     remotes = set(git(path, "remote").splitlines())
     for remote in ("origin", "upstream"):
         if remote in remotes and re.fullmatch(
@@ -81,30 +80,15 @@ def checkout(path):
     return path
 
 
-def resolve(requested, state, install):
-    chosen = requested or os.environ.get("QIN_ARTSTATION") or state.get("root")
-    if chosen:
-        root = Path(chosen).expanduser().resolve()
-        if not root.is_dir():
-            raise ValueError(f"Artstation moved from {root}. Use --checkout PATH setup to reconnect.")
-        return checkout(root)
-    # Only use a sibling of the actual source repository, never a random caller's working directory.
-    for owner in (PACK, PACK.parent.parent.parent):
-        if owner.name == "qin-unity-skills" and (owner / ".git").exists():
-            sibling = owner.parent / NAME
-            if sibling.exists():
-                return checkout(sibling.resolve())
-    if DEFAULT.exists():
-        return checkout(DEFAULT.resolve())
+def resolve(install):
+    """Source, plugin and installed launchers all operate on one working copy per user."""
+    dest = GROUP / "Cache" / f"remote-{NAME}"
+    if dest.resolve() != dest or dest.is_symlink():
+        raise ValueError(f"Expected a direct Artstation checkout without redirected folders: {dest}")
+    if dest.exists():
+        return checkout(dest)
     if not install:
-        raise ValueError("No Artstation checkout found. Run setup or specify --checkout PATH.")
-    dest = DEFAULT.resolve()
-    parent = next(p for p in dest.parents if p.is_dir())
-    inside = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=parent, timeout=10,
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                            **hidden_process_options()).returncode == 0
-    if inside or PACK in dest.parents:
-        raise ValueError("Choose an independent checkout outside the current repository with --checkout.")
+        raise ValueError(f"No Artstation checkout at {dest}. Run setup first.")
     dest.parent.mkdir(parents=True, exist_ok=True)
     run(["git", "clone", "--branch", "main", "--", REMOTE, dest], dest.parent,
         capture=False, timeout=300)
@@ -113,36 +97,24 @@ def resolve(requested, state, install):
 
 @contextmanager
 def session():
-    """Serialize discovery, initial setup and server start across games and pack updates."""
-    INDEX.parent.mkdir(parents=True, exist_ok=True)
-    with INDEX.with_suffix(".lock").open("a+b") as stream:
-        if os.name == "nt":
-            import msvcrt
-            if not stream.tell():
-                stream.write(b"0")
-                stream.flush()
-            deadline = time.monotonic() + 360
-            while True:
-                stream.seek(0)
-                try:
-                    msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
-                    break
-                except OSError:
-                    if time.monotonic() >= deadline:
-                        raise
-                    time.sleep(.25)
-        else:
-            import fcntl
-            fcntl.flock(stream, fcntl.LOCK_EX)
-        state = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {}
-        if not isinstance(state, dict):
-            raise ValueError(f"Invalid Artstation registration in {INDEX}")
-        before = dict(state)
-        yield state
-        if before != state:
-            tmp = INDEX.with_suffix(".new")
-            tmp.write_text(json.dumps(state, ensure_ascii=False) + "\n", encoding="utf-8")
-            tmp.replace(INDEX)
+    """Serialize setup and server startup with the grouped Skill installer."""
+    if GROUP.resolve() != GROUP:
+        raise ValueError(f"Expected a direct Skill group directory at {GROUP}")
+    GROUP.parent.mkdir(parents=True, exist_ok=True)
+    lock = GROUP.parent / f".{GROUP.name}.install-lock"
+    deadline = time.monotonic() + 360
+    while True:
+        try:
+            lock.mkdir()
+            break
+        except FileExistsError:
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"Another operation owns this Skill pack: {lock}")
+            time.sleep(.25)
+    try:
+        yield resolve(install=True)
+    finally:
+        lock.rmdir()
 
 
 def environment(root):
@@ -231,7 +203,7 @@ def open_views(args, info, cli, root, python, cache, state):
     if key is not None and (len(views) != 1 or not re.fullmatch("[0-9a-f]{12}", key)):
         raise ValueError("Use a single view and a 12-character lowercase hex ID.")
     identity = library_identity(root, python, cache)
-    saved = state.get("port") if state.get("root") == str(root) and state.get("cache") == cache else None
+    saved = state.get("port") if state.get("cache") == cache else None
     selected = args.port if args.port is not None else saved or 8765
     if type(selected) is not int or not 1 <= selected <= 65535:
         raise ValueError("Invalid port.")
@@ -255,12 +227,11 @@ def open_views(args, info, cli, root, python, cache, state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkout", help="Existing independent qin-artstation-skill checkout")
     parser.add_argument("--cache", type=Path, help="Explicit station.py library override for this call")
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("route", help="Classify only, without setup or browser access").add_argument("text")
     sub.add_parser("path", help="Print the existing Git root without cloning")
-    sub.add_parser("setup", help="Locate or clone, prepare the environment and index the checkout")
+    sub.add_parser("setup", help="Prepare the fixed Qin Unity Cache checkout and its environment")
     view = sub.add_parser("open", help="Open the selected local gallery")
     view.add_argument("view", help="panels, styles, both, or a short artwork request")
     view.add_argument("--id")
@@ -276,21 +247,27 @@ def main():
         args.view = route(args.view)
         if not args.view:
             parser.error("No art workspace matched. Choose panels, styles or both.")
+    if args.action == "path":
+        print(resolve(install=False))
+        return 0
     cache = str(args.cache.expanduser().resolve()) if args.cache else None
-    with session() as state:
-        root = resolve(args.checkout, state, args.action != "path")
-        if args.action == "path":
-            print(root)
-            return 0
+    with session() as root:
         python = environment(root)
         cli = [str(python), "-B", str(root / "station.py")] + (["--cache", cache] if cache else [])
         info = dict(root=str(root), python=str(python), branch=git(root, "branch", "--show-current"),
                     head=git(root, "rev-parse", "HEAD"), entries={k: str(root / f) for k, f in ENTRIES.items()})
-        if state.get("root") != str(root):
-            state.clear()
         if args.action == "open":
+            index = root / "Cache" / "temp-server" / "unity-launcher.json"
+            state = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
+            if not isinstance(state, dict):
+                raise ValueError(f"Invalid local server settings in {index}")
+            before = dict(state)
             open_views(args, info, cli, root, python, cache, state)
-        state["root"] = str(root)
+            if state != before:
+                index.parent.mkdir(parents=True, exist_ok=True)
+                tmp = index.with_suffix(".new")
+                tmp.write_text(json.dumps(state, ensure_ascii=False) + "\n", encoding="utf-8")
+                tmp.replace(index)
     if args.action == "test":
         # On a clean clone the atlas suite creates its first temporary library under Cache.
         (root / "Cache").mkdir(exist_ok=True)

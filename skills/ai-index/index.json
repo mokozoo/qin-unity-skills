@@ -157,8 +157,15 @@
           "id": "open-artstation",
           "file": "unity-assets-skill/scripts/artstation_link.py",
           "symbol": "open_views",
-          "anchor": "def open_views(",
+          "anchor": "def open_views(args, info, cli, root, python, cache, state):",
           "summary": "Open the matching style or UI workspace from the independent Qin Artstation checkout."
+        },
+        {
+          "id": "artstation-checkout",
+          "file": "unity-assets-skill/scripts/artstation_link.py",
+          "symbol": "resolve",
+          "anchor": "def resolve(install):",
+          "summary": "Locate the single Artstation Git repository for setup, use, tests and edits."
         },
         {
           "id": "review-project-folders",

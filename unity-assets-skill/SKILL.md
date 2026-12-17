@@ -13,7 +13,7 @@ Treat the Skill's methods as adaptable defaults. Use the approach that best fits
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py).
 
-For UI artwork splitting or art style work, [open Qin Artstation](references/artstation.md#open-a-style-collection-or-split-a-ui) first. Resolve its own Git checkout and show the matching gallery even when the user only says "UI拆分" or "画风".
+For UI artwork splitting or art style work, [open Qin Artstation](references/artstation.md#open-a-style-collection-or-split-a-ui) first, even when the user only says "UI拆分" or "画风". On first use the launcher clones the independent Git repository into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-artstation-skill/`. Always run, test and edit it there. Show the matching gallery.
 
 For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. Folder planning and checks work independently of YoFaAssets. For linked compression work use `explain texture-compression`.
 

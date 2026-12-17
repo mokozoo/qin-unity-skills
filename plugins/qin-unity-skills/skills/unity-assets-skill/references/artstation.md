@@ -10,7 +10,7 @@ Start here on the first request about a game's visual style, reference gallery o
 | "画风", "美术风格", "风格库", "参考图集", Style ID, style matching or gallery | styles | skills/artstation/SKILL.md |
 | "按这个画风拆 UI", both workflows or an explicit tour of both | both | Both Skills |
 
-Use the [launcher](../scripts/artstation_link.py) relative to this Skill, from source, the installed group or the plugin. No Unity Editor is needed. Use Python 3.11+ and Git. On Windows use py -3.12 or another supported interpreter.
+Use the [launcher](../scripts/artstation_link.py) relative to this Skill with Python 3.11+ and Git. Source, grouped installs and plugins all use `~/.agents/skills/qin-unity-skills/Cache/remote-qin-artstation-skill/` on every platform. The first launch clones the repository there if missing. No Unity Editor is needed.
 
 1. Choose by intent. For a routing check, run the offline route command with a short quoted phrase. It never downloads or opens anything. A missed synonym does not override the user's meaning.
 2. Run open with the chosen view or a short, quoted art request. Pass a fixed view when handling untrusted input. In an agent browser use --no-open and immediately open the returned urls visibly for the user. In a terminal omit --no-open to open the browser directly. Verify the page and return the live link. If a specific panel or collection ID was supplied, add --id with that exact ID on its single view. Check the source and revision before editing.
@@ -25,9 +25,11 @@ python3 -B unity-assets-skill/scripts/artstation_link.py open "按这个画风�
 
 ## Reuse one checkout
 
-The [independent repository](https://github.com/qinbatista/qin-artstation-skill) owns the app, library and tests. The launcher checks --checkout PATH, QIN_ARTSTATION, its user registration, the source sibling and the standard location, in that order. On first use it clones main into ~/Documents/AIProject/qin-artstation-skill if missing and prepares that repository's .venv. An explicit or registered path that moved requires reconnection. Use --checkout PATH setup with an existing checkout. A fork needs the canonical upstream. Never replace a local edit or silently choose a new catalog.
+The [independent repository](https://github.com/qinbatista/qin-artstation-skill) owns the app, library and tests. `setup` clones `main` at the fixed path, prepares its `.venv` and returns the root, interpreter, branch, commit and entry files. Use this same Git working copy for both Skills, all games, standalone commands and requested changes. The launcher verifies the repository and required files before use. If the directory is invalid, preserve its contents and report the exact problem. Never switch to another checkout or overwrite local work.
 
-Setup returns the root, Python, branch, commit and entry files. The machine-specific registration in ~/.config/qin-unity-skills/artstation.json survives Skill updates. Use the same root for standalone station.py work and for other tools supporting QIN_ARTSTATION. Leave the gallery on its configured library unless the user selected another one. Pass --cache PATH before the action for that explicit library. A running server must match its library paths. A port collision leaves the other service alone. Use the URL returned by the launcher.
+Use the current grouped installer for updates and removal. It preserves the group's `Cache/`. For a previous installation, preserve any earlier work and follow Artstation's storage guidance to transfer the local catalog and originals together before using the new library. Verify IDs and asset digests. The launcher ignores older checkout registrations and never moves or deletes them.
+
+Use the checkout's library by default. Only an explicitly selected library or isolated test uses `--cache PATH` before the action. This selects data only. A running server must match the library paths. A port collision leaves the other service alone. Use the URL returned by the launcher.
 
 ## Debug and submit changes
 
@@ -40,7 +42,7 @@ python3 -B unity-assets-skill/scripts/artstation_link.py run panels
 python3 -B unity-assets-skill/scripts/artstation_link.py run serve --port 8770
 ~~~
 
-For a requested feature change, follow the returned AGENTS.md and testing entry. Inspect the two roots separately. In a POSIX shell use the following commands, or pass the returned path directly on Windows.
+For a requested feature change, follow the returned AGENTS.md and testing entry. Inspect the two roots separately. Pass the exact output of `path` to Git. For example, in a POSIX shell run the following commands.
 
 ~~~sh
 art="$(python3 -B unity-assets-skill/scripts/artstation_link.py path)" &&

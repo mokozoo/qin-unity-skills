@@ -56,7 +56,7 @@ For manual setup, save [install_skill_pack.py](https://raw.githubusercontent.com
 | macOS or Linux | `python3 -B install_skill_pack.py install qin-unity-skills` |
 | Windows PowerShell | `py -3 -B install_skill_pack.py install qin-unity-skills` |
 
-Check `~/.agents/skills/qin-unity-skills/<skill>/SKILL.md` and select `$unity-code-skill` in Codex. `install_skill_pack.py update qin-unity-skills` replaces the whole directory from the published package. `install_skill_pack.py uninstall qin-unity-skills` removes the pack. [Shared installer guide](https://github.com/qinbatista/qin-codex-skills/blob/master/management-skill/SKILL.md#install) · [Codex Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Check `~/.agents/skills/qin-unity-skills/<skill>/SKILL.md` and select `$unity-code-skill` in Codex. Use the current installer linked above. `install_skill_pack.py update qin-unity-skills` replaces the published Skills. `install_skill_pack.py uninstall qin-unity-skills` removes them. Both preserve the group's local `Cache/`. Older installers can delete that directory. [Shared installer guide](https://github.com/qinbatista/qin-codex-skills/blob/master/management-skill/SKILL.md#install) · [Codex Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 For automatic selection across projects, use the [installed Unity routing guide](unity-code-skill/references/global-skill-routing.md#require-routing-across-projects).
 
@@ -68,7 +68,7 @@ To extend the pack with another operation or domain, follow the [catalog mainten
 
 ## UI splitting and art styles
 
-Ask for "UI拆分" or "画风" to open [Qin Artstation](https://github.com/qinbatista/qin-artstation-skill) through [Unity Assets](unity-assets-skill/references/artstation.md#open-a-style-collection-or-split-a-ui). The gallery and UI panels share one independent checkout and its existing library. The first launch needs Git and Python 3.11+. Run these commands here to see both workspaces or run the companion tests.
+Ask for "UI拆分" or "画风" to open [Qin Artstation](https://github.com/qinbatista/qin-artstation-skill) through [Unity Assets](unity-assets-skill/references/artstation.md#open-a-style-collection-or-split-a-ui). The first launch uses Git and Python 3.11+ to prepare `~/.agents/skills/qin-unity-skills/Cache/remote-qin-artstation-skill/`. Every game, source checkout and plugin uses that same independent repository and library. Run these commands here to see both workspaces or run the companion tests.
 
 ~~~sh
 python3 -B unity-assets-skill/scripts/artstation_link.py open both
