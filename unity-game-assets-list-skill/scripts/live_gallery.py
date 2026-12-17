@@ -13,32 +13,23 @@ from webgl_delivery import validate
 
 WATCH = """
 <script>
-const picker = document.getElementById("asset-categories");
+const panes = document.querySelectorAll("main .grid[id]");
 const store = (key, value) => {
   try {
     if (value === undefined) return sessionStorage.getItem(location.pathname + key);
     sessionStorage.setItem(location.pathname + key, value);
   } catch {}
 };
-const savedScene = store("scene");
-if (picker && savedScene) {
-  const match = Array.from(picker.options).find(o => (o.dataset.sceneGuid || o.dataset.scope) === savedScene);
-  if (match) { picker.selectedIndex = match.index; picker.dispatchEvent(new Event("change")); }
-}
-picker?.addEventListener("change", () => {
-  const selected = picker.selectedOptions[0]?.dataset;
-  store("scene", selected?.sceneGuid || selected?.scope || "");
-});
-const previousY = Number(store("scroll"));
-if (previousY > 0) {
-  store("scroll", "0");
-  requestAnimationFrame(() => window.scrollTo(0, previousY));
+for (const pane of panes) {
+  const y = Number(store(pane.id));
+  if (y > 0) pane.scrollTop = y;
+  store(pane.id, "0");
 }
 async function checkFiles() {
   try {
     const response = await fetch("revision", {cache: "no-store"});
     if (response.ok && await response.text() !== "__REV__") {
-      store("scroll", String(window.scrollY));
+      for (const pane of panes) store(pane.id, String(pane.scrollTop));
       return location.reload();
     }
   } catch {}
@@ -84,7 +75,8 @@ def read_review(review, root=None, *, expected=None, verify_snapshot=False):
         cards = {a["path"]: (a["bytes"], a.get("sceneIndices", []), a["includedBy"]) for a in view["assets"]}
         if cards != sources or sum(a[0] for a in cards.values()) != player["bytes"]:
             raise ValueError("The saved platform cards do not match their audit.")
-        if view.get("webgl") != player.get("webgl") or (expected and target == "WebGL" and not view.get("webgl")):
+        if view.get("webgl") != player.get("webgl") or (expected and target == "WebGL" and
+                not view.get("webgl", {}).get("byLocation")):
             raise ValueError("Refresh the WebGL build evidence.")
         if "webgl" in view and validate(view["webgl"], dict(
                 view, sourceInputsFingerprint=report["sourceInputsFingerprint"])) != player["coreBytes"]:
@@ -104,16 +96,12 @@ class Gallery:
         self.top, body = page_template(self.view).split(marker, 1)
         self.bottom = body.split("</script>", 1)[1]
         self.top = self.top.replace("default-src 'none';", "default-src 'none'; connect-src 'self';")
-        initial = "const initialScene = "
-        if self.bottom.count(initial) != 1:
-            raise ValueError("Check the installed scene picker.")
         if scene:
             paths = self.view["scenes"] + self.view.get("addressableScenes", [])
             matches = [path for path in paths if scene in (path, Path(path).stem)]
             if len(matches) != 1:
                 raise ValueError("Select a unique scene name or the full Unity scene path.")
-            self.bottom = self.bottom.replace(initial, initial + "sceneFilters.find(s => s.scenePath === "
-                                              + json_script(matches[0]) + ") ?? ")
+            self.view["initialScene"] = matches[0]
         self.files = {r["path"]: (r.get("guid"), r.get("sha256")) for r in report["rows"]}
         self.lock = Lock()
         self.assets = {a["path"]: a for a in self.view["assets"]}

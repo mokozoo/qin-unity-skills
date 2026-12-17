@@ -36,7 +36,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 - [Resolve dynamic game IDs](references/asset-audit.md#resolve-game-ids) before [removing obsolete assets or excluding test content](references/asset-audit.md#remove-or-disconnect-one-asset). Preserve possible runtime and authoring use, including skills and shared shaders.
 - [Open the standalone asset website](#open-the-standalone-asset-website) to browse any local project, saved Unity inventory or mobile package.
 - [Inventory the current Unity build inputs](#inventory-the-current-unity-build-inputs) for the website or a source asset size review.
-- [Find a scene and its assets by ID](#find-a-scene-and-its-assets-by-id) when the user supplies an ID from the scene toolbar.
+- [Find a scene and its assets by ID](#find-a-scene-and-its-assets-by-id) when the user supplies an ID from Unity or standalone scene browsing.
 - [Build and review a fresh package](#build-and-review-a-fresh-package) when the task requires final compressed bytes from a new archive.
 - [Run the local audit](#run-the-local-package-audit) or [open the gallery](#inspect-a-package) for an explicitly selected existing package.
 - [Refresh an existing gallery](#refresh-a-gallery) with its saved inventory.
@@ -55,9 +55,9 @@ Start with [the image and its game consumers](references/image-use.md#trace-an-i
 
 Use this for an explicit website or platform inventory request. For an image optimization question, [trace usage](#review-and-optimize-textures) instead.
 
-Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. Default to the complete WebGL build. Follow project release preparation and profile selection in the isolated copy. Keep the platform page `index.html`, `audit.json` and `assets.csv` together in the selected game's ignored `Cache/temp-*/review/`. Check `target`, `playerStatus`, `deliveryBytes` and `coreBytes`. Use the final output for download sizes. Report missing measurements explicitly. When the user wants to see the result, open the returned URL in the built-in browser and verify the full view, a Resources or bundle input and one scene against the inventory. Rebuild after changing inputs.
+Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. Default to the complete WebGL build. Follow project release preparation and profile selection in the isolated copy. Keep the platform page `index.html`, `audit.json` and `assets.csv` together in the selected game's ignored `Cache/temp-*/review/`. Check `target`, `playerStatus`, `deliveryBytes` and `coreBytes`. Use the final output for download sizes. Report missing measurements explicitly. When the user wants to see the result, open the returned URL in the built-in browser and verify both columns, one Resources input and one Addressables input against the inventory. Rebuild after changing inputs.
 
-Keep the platform total visible while filtering by scene, Resources, Addressables, StreamingAssets or files without a scene. Show all verified inputs, including dynamically loaded art. A scene filter shows only confirmed references. The live page drops deleted paths and replaced GUIDs and refreshes changed thumbnails. Keep optimization findings in JSON and CSV. For retired screens, [check the old and current entry points](references/asset-audit.md#retire-obsolete-ui-art) before removal.
+Show one platform selector and two values. Lead with the actual WebGL release size in green, then a vertical divider and the distinct Unity source size. Use separate local and remote columns with one measured total each. Put direct Unity packed bytes and source bytes on every card. Keep scene, Resources, Addressables and atlas details available on hover or click. Keep the main grid free of additional filters, section titles, counts and legends. Retain all inputs without scene references.
 
 ## Open the standalone asset website
 

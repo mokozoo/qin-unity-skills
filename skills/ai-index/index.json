@@ -171,7 +171,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Image usage, replacement and reuse, WebGL platform gallery, scene filters, build inputs, Addressables and exact archive byte accounting",
+      "summary": "Image usage, replacement and reuse, WebGL local and remote columns, scene references, build inputs, Addressables and exact archive byte accounting",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill"
@@ -202,7 +202,7 @@
           "file": "unity-game-assets-list-skill/scripts/webgl_delivery.py",
           "symbol": "attach",
           "anchor": "def attach(inventory, project, release, packed_report, remote=None, layout=None):",
-          "summary": "Count final WebGL output files once and join Unity packed records and matching Addressables bundles to platform inputs."
+          "summary": "Split local and remote WebGL files and join each source to its side-specific packed size and final output."
         },
         {
           "id": "verify-native-pixels",

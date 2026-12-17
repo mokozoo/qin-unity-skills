@@ -13,12 +13,10 @@ function createSceneToolbar() {
   for (const tone of ["blue", "rose", "mint"]) sky.append(node("div", tone));
   document.body.prepend(sky);
   scenes.id = "asset-categories";
-  scenes.setAttribute("aria-label", data.platformReview ? tr("Filter by source or scene", "按来源或场景筛选") : tr("Filter by scene", "按场景查看素材"));
+  scenes.setAttribute("aria-label", tr("Filter by scene", "按场景查看素材"));
   for (const [index, scene] of choices.entries()) {
-    const option = new Option(scene.name + " · " + (data.platformReview
-      ? number.format(scene.items.length) + tr(" files", " 项") : size(scene.bytes)), index);
+    const option = new Option(scene.name + " · " + size(scene.bytes), index);
     if (scene.guid) option.dataset.sceneGuid = scene.guid;
-    if (scene.scope) option.dataset.scope = scene.scope;
     scenes.add(option);
   }
   scenes.onchange = () => showScene(scenes.selectedIndex);
@@ -33,10 +31,7 @@ function createSceneToolbar() {
     scenes.selectedIndex = index;
     const {guid} = choices[index];
     copy.hidden = !guid;
-    if (!guid) {
-      delete copy.dataset.sceneId;
-      return;
-    }
+    if (!guid) return;
     const identity = data.projectId ? data.projectId + ":" + guid : guid;
     copy.title = identity;
     copy.dataset.sceneId = identity;
@@ -57,7 +52,6 @@ function createSceneToolbar() {
     };
   }
 
-  if (data.platformReview) return platformToolbar(actions, picker, select);
   if (!data.sceneOnly) return createProjectBrowser({actions, picker, scenes, copy, select});
   document.body.classList.add("scene-only");
   el("package-info").remove();

@@ -436,6 +436,9 @@ class AssetAuditTests(unittest.TestCase):
         self.assertEqual(webgl_delivery.validate(measurement, self.inventory), 12)
         self.assertEqual(sum(row["bytes"] for row in measurement["files"]), 24)
         self.assertEqual(measurement["packed"], {ART: 31, LEAF: 5})
+        self.assertEqual(measurement["byLocation"], {"site": {ART: 26}, "remote": {ART: 5, LEAF: 5}})
+        with self.assertRaises(ValueError):
+            webgl_delivery.validate(dict(measurement, byLocation={"site": {}, "remote": {}}), self.inventory)
         self.assertEqual(len(self.inventory["assets"]), 3)
         for change in (dict(target="Android"), dict(sourceInputsFingerprint="stale")):
             with self.assertRaises(ValueError):
@@ -451,6 +454,11 @@ class AssetAuditTests(unittest.TestCase):
         expected = (self.inventory["sourceInputsFingerprint"], "WebGL", None, "zh")
         _, view = read_review(review, self.project, expected=expected)
         self.assertEqual(len(view["assets"]), 3)
+        html = (review / "index.html").read_text(encoding="utf-8")
+        for marker in ('id="platform"', 'id="site"', 'id="remote"', '｜'):
+            self.assertIn(marker, html)
+        for obsolete in ('type="search"', 'id="asset-categories"', "createTransferControls"):
+            self.assertNotIn(obsolete, html)
         self.assertEqual(audit.unique(view["assets"])[ART]["includedBy"], ["resources", "remote-addressables"])
         gallery = Gallery(self.project, review, expected=expected)
         (self.project / ART).write_bytes((self.project / LEAF).read_bytes())

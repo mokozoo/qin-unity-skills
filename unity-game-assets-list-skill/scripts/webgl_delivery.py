@@ -1,6 +1,7 @@
 """Bind a WebGL release and its detailed BuildReport to one Player inventory."""
 
-from collections import Counter
+from collections import Counter, defaultdict
+import json
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -77,6 +78,7 @@ def validate(evidence, inventory):
             core[item["role"]] += 1
     if core != Counter(ROLES):
         raise ValueError("Expected one WebGL data, Wasm and framework file.")
+    validate_sides(evidence, inventory)
     if any(type(n) is not int or n < 0 for n in evidence["packed"].values()):
         raise ValueError("Invalid Unity packed byte count.")
     for key in ("sections", "groups", "related"):
@@ -87,6 +89,26 @@ def validate(evidence, inventory):
     if not all(isinstance(v, str) for v in evidence.get("keywords", {}).values()):
         raise ValueError("Invalid WebGL search terms.")
     return sum(item["bytes"] for item in evidence["files"] if item["role"] in ROLES)
+
+
+def validate_sides(evidence, inventory):
+    """A single source can have different physical records in the two downloads."""
+    if "byLocation" not in evidence:
+        return
+    sides = evidence["byLocation"]
+    if set(sides) != {"site", "remote"}:
+        raise ValueError("Expected local and remote measurements.")
+    paths = {r["path"] for r in inventory["assets"]}
+    combined = Counter()
+    for key, sizes in sides.items():
+        if not isinstance(sizes, dict) or any(path not in paths or type(n) is not int or n < 0
+                                              for path, n in sizes.items()):
+            raise ValueError("Invalid source in platform measurements.")
+        if sizes and not any(f["location"] == key for f in evidence["files"]):
+            raise ValueError("The source has no matching delivery file.")
+        combined.update(sizes)
+    if dict(combined) != evidence["packed"]:
+        raise ValueError("Local and remote measurements do not reconcile.")
 
 
 TYPES = {".prefab": "GameObject", ".mat": "Material", ".shader": "Shader", ".asset": "ScriptableObject",
@@ -102,6 +124,7 @@ def attach(inventory, project, release, packed_report, remote=None, layout=None)
     sources = {a["path"]: a for a in inventory["assets"]}
     groups = {}
     recorded = set()
+    sides = {"site": Counter(), "remote": Counter()}
 
     def include(path, route, kind):
         if not path.startswith(("Assets/", "Packages/")) or path.lower().endswith((".cs", ".dll")):
@@ -122,16 +145,16 @@ def attach(inventory, project, release, packed_report, remote=None, layout=None)
 
     with packed_report.open(encoding="utf-8-sig") as stream:
         for line in stream:
-            file, path, kind, _, _ = line.rstrip("\r\n").split("\t")
+            file, path, kind, amount, _ = line.rstrip("\r\n").split("\t")
             if include(path, "build-report", kind.split(".")[-1]):
                 groups.setdefault(path, set()).add(file)
+                sides["site"][path] += int(amount)
 
     bundles = {}
     for item in evidence["files"]:
         if item["role"] == "bundle":
             bundles.setdefault((Path(item["name"]).name, item["bytes"]), []).append(item)
     if layout and layout.is_file() and bundles:
-        import json
         report = json.loads(layout.read_text(encoding="utf-8-sig"))
         if report.get("BuildError"):
             raise ValueError("Addressables reported a failed content build.")
@@ -155,8 +178,7 @@ def attach(inventory, project, release, packed_report, remote=None, layout=None)
                     if not include(path, route, "Object"):
                         continue
                     groups.setdefault(path, set()).update((group, item["name"]))
-                    sizes = evidence["packed"]
-                    sizes[path] = sizes.get(path, 0) + asset["SerializedSize"] + asset["StreamedSize"]
+                    sides[item["location"]][path] += asset["SerializedSize"] + asset["StreamedSize"]
 
         for group in entries(report["Groups"]):
             for bundle in entries(group["Bundles"]):
@@ -165,6 +187,9 @@ def attach(inventory, project, release, packed_report, remote=None, layout=None)
             collect(bundle, "Built-in")
     evidence["unmappedBundles"] = sum(len(items) for key, items in bundles.items() if key not in recorded)
     evidence["groups"] = {k: sorted(v) for k, v in groups.items()}
-    evidence["packed"] = {path: n for path, n in evidence["packed"].items() if path in sources}
+    evidence["byLocation"] = {side: dict(counts) for side, counts in sides.items()}
+    combined = sides["site"].copy()
+    combined.update(sides["remote"])
+    evidence["packed"] = dict(combined)
     validate(evidence, inventory)
     inventory["webgl"] = evidence
