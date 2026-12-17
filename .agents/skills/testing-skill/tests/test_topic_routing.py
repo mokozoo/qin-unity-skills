@@ -23,6 +23,26 @@ def run_reader(*args):
 
 
 class InstalledRoutingTests(unittest.TestCase):
+    def test_whole_game_optimization_opens_the_same_per_image_review(self):
+        owner = "unity-procedural-art-skill"
+        address = "references/image-review.md#work-through-the-whole-game"
+        menu = owner + "/SKILL.md#choose-an-operation"
+        self.assertIn("../../" + menu, run_reader().stdout)
+        procedure = read_topic(owner, "#choose-an-operation")
+        self.assertIn(address, procedure)
+        section = read_topic(owner, address)
+        for cue in ["image_review.py", "--check", "--before", "decisions.json", "every numbered sheet"]:
+            self.assertIn(cue, section)
+        for domain, entry in [("game-assets-list", "#review-and-optimize-textures"),
+                              ("ui-art-optimization", "#choose-an-operation")]:
+            link = "../" + menu
+            self.assertIn(link, read_topic(domain, entry))
+            self.assertEqual(procedure, read_topic(domain, link))
+        direct = "../" + owner + "/" + address
+        self.assertIn(direct, read_topic("performance", "#choose-an-operation"))
+        self.assertEqual(section, read_topic("performance", direct))
+        self.assertNotIn("image_review.py", read_topic("game-assets-list", "#open-asset-review-mode"))
+
     def test_procedural_art_routes_begin_with_the_draw_and_reach_replay(self):
         owner = "unity-procedural-art-skill"
         self.assertIn(owner + "/SKILL.md", run_reader().stdout)

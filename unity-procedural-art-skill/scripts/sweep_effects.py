@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from review_frames import review as review_frames
-from trace_effect import trace
-from audit_assets import IMAGES, sources
+from trace_effect import IMAGE_INPUTS, trace
+from audit_assets import IMAGES, sources, unique
 from player_assets import source_fingerprint
 from review_usage import review as review_images
 import webgl_delivery
@@ -28,7 +28,8 @@ def delivery(project, stamp, audit):
     if (player["target"] != "WebGL" or player["deliveryBytes"] != sum(totals.values())
             or player["coreBytes"] != core or "byLocation" not in web):
         raise ValueError("Incomplete or inconsistent WebGL delivery records.")
-    return dict(profile=web["profile"], fileBytes=totals, totalBytes=sum(totals.values())), web["byLocation"]
+    return (dict(profile=web["profile"], fileBytes=totals, totalBytes=sum(totals.values())),
+            web["byLocation"], unique(report["rows"]))
 
 
 def atlas_hints(project, owners):
@@ -44,7 +45,7 @@ def atlas_hints(project, owners):
         header = True
         for line in source.read_text("utf-8-sig", errors="replace").splitlines():
             name = line.strip()
-            if header and name and Path(name).suffix.lower() in IMAGES:
+            if header and name and Path(name).suffix.lower() in IMAGE_INPUTS:
                 hints[(atlas.parent / name).as_posix()].append(path)
             header = not name
     return hints
@@ -53,25 +54,24 @@ def atlas_hints(project, owners):
 def sweep(project, audit=None):
     project = project.resolve(strict=True)
     stamp = source_fingerprint(project, direct=True)
-    build, sides = delivery(project, stamp, audit) if audit else (None, {})
+    build, sides, inventory = delivery(project, stamp, audit) if audit else (None, {}, {})
     frames = review_frames(project)
     effects = trace(project, None)
     hosts = defaultdict(list)
     for owner, record in effects["owners"].items():
         for image in record["images"]:
             hosts[image].append(owner)
-    # Shader-only projects can have emitters but no images supported by review_usage.
-    if any(p.startswith("Assets/") and Path(p).suffix.lower() in IMAGES for p in sources(project)):
+    # Include unattached sources, embedded package images and build-only records.
+    images = {p for p in sources(project) if p.startswith(("Assets/", "Packages/"))
+              and Path(p).suffix.lower() in IMAGE_INPUTS}
+    if any(p.startswith("Assets/") and Path(p).suffix.lower() in IMAGES for p in images):
         usage = review_images(argparse.Namespace(project=project, target="WebGL" if build else None,
                                                 path=None, probe=None, inventory=None, bounds=None, routes=None))
     else:
         usage = dict(sourceInputsFingerprint=stamp, rows=[], owners={}, coverageGaps=["No supported images."])
-    if (any(scan["sourceInputsFingerprint"] != stamp for scan in (frames, effects, usage))
-            or source_fingerprint(project, direct=True) != stamp):
-        raise ValueError("Saved inputs changed. Repeat all scans on one revision.")
-
-    rows = {row["path"]: row for row in usage["rows"]}
-    for path in hosts:
+    rows = unique(usage["rows"])
+    images.update(p for p, item in inventory.items() if item.get("image") or Path(p).suffix.lower() in IMAGE_INPUTS)
+    for path in images.union(hosts):
         rows.setdefault(path, dict(path=path, manual=True))
     hints = atlas_hints(project, frames["owners"])
     for path, row in rows.items():
@@ -80,6 +80,10 @@ def sweep(project, audit=None):
         row["frameHosts"] = sorted(set(row["effectHosts"] + row.get("incoming", [])) & frames["owners"].keys())
         row["packedByLocation"] = {key: sizes[path] for key, sizes in sides.items() if path in sizes}
         row["packedBytes"] = sum(row["packedByLocation"].values()) if row["packedByLocation"] else None
+        row["packedBy"] = inventory.get(path, {}).get("packedBy", [])
+    if (any(scan["sourceInputsFingerprint"] != stamp for scan in (frames, effects, usage))
+            or source_fingerprint(project, direct=True) != stamp):
+        raise ValueError("Saved inputs changed. Repeat all scans on one revision.")
     usage["rows"] = sorted(rows.values(), key=lambda r: (r["packedBytes"] is None, -(r["packedBytes"] or 0), r["path"]))
     return dict(schema="qin-effect-sweep/1", sourceInputsFingerprint=stamp, delivery=build,
                 images=usage, frames=frames, effects=effects,

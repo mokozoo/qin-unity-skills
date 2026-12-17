@@ -16,6 +16,7 @@ Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations.
 | Request | Procedure |
 | --- | --- |
 | Split a UI screenshot or work with a reference art style | [Open Qin Artstation via Unity Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures) for "UI拆分" or "画风". |
+| Optimize a whole game without a list | [Inspect every image and test each candidate](../unity-procedural-art-skill/SKILL.md#choose-an-operation). Include controls and motion beyond the examples. |
 | Optimize animated buttons, flipbooks or a moving layer without an image | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) to test VFX Graph, shader math or fewer Blender views in the existing host. Preserve static detail and all control structure. |
 | Review a game, find similar buttons or compare size and color variants without a file list | Start with [Game Assets List](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) and [discover reuse](references/game-audit.md#audit-a-whole-game) without a build. | |
 | Decide if repeated art can ship or test a retained original | [Run native comparisons](references/game-audit.md#run-native-comparisons) on a copy. [Evaluate each family](references/game-audit.md#evaluate-each-family) and [replay the public audit](references/game-audit.md#replay-the-public-audit). |

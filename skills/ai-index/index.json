@@ -381,6 +381,20 @@
       ],
       "code_targets": [
         {
+          "id": "image-review",
+          "file": "unity-procedural-art-skill/scripts/image_review.py",
+          "symbol": "prepare",
+          "anchor": "def prepare(project, output, audit=None, before=None):",
+          "summary": "Prepare numbered image sheets and include unmapped hosts, added and retired paths in the review."
+        },
+        {
+          "id": "review-coverage",
+          "file": "unity-procedural-art-skill/scripts/image_review.py",
+          "symbol": "check",
+          "anchor": "def check(project, directory):",
+          "summary": "Check decisions against the saved source revision and report unfinished or unsupported paths."
+        },
+        {
           "id": "trace-effect",
           "file": "unity-procedural-art-skill/scripts/trace_effect.py",
           "symbol": "trace",

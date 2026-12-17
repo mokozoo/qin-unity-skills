@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Decide if Unity artwork can be optimized by tracing real game use, required format, peak size, replacement, sharing, splitting and safe removal. Review images, duplicates and flipbooks without a build. For an explicit asset website request, open the full WebGL review including Resources and Addressables. Inspect requested APK, AAB and IPA packages.
+description: Inspect and optimize every Unity image across local and remote content without a user-supplied list. Decide if Unity artwork can be optimized by tracing real game use, required format, peak size, replacement, sharing, splitting and safe removal. Review images, duplicates and flipbooks without a build. For an explicit asset website request, open the full WebGL review including Resources and Addressables. Inspect requested APK, AAB and IPA packages.
 ---
 
 # Game Assets List
@@ -45,6 +45,8 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 - Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for technical explanations, [review affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before completion and [share verified improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change) through the package owner.
 
 ## Review and optimize textures
+
+For a game-wide optimization, [inspect every image](../unity-procedural-art-skill/SKILL.md#choose-an-operation). Treat screenshots as examples unless explicitly scoped. Perform the review, trials and verification yourself, including unassigned inputs, titles, locale variants and shared data textures.
 
 Identify what produces the visible result first. For moving light, procedural backgrounds, particles, baked motion or a game-wide art audit, use [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation). Trace the actual renderer even without an image. Include the saved frame inventory for game-wide reviews. Check VFX Graph, shader math and Blender key views before thinning a sequence. Require matched Unity motion and appearance before substitution.
 

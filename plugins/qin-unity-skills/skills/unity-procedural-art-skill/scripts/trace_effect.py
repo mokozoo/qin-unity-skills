@@ -13,6 +13,8 @@ from asset_routes import source_graph
 from audit_assets import IMAGES, exact_path, sources
 from player_assets import source_fingerprint
 
+# The usage scanner handles common formats. Other textures still need a native inspection.
+IMAGE_INPUTS = IMAGES | {".exr", ".hdr", ".psb", ".ktx", ".ktx2", ".svg", ".avif", ".heic", ".pvr", ".astc"}
 SHADERS = {".shader", ".shadergraph", ".shadersubgraph", ".cginc", ".hlsl", ".compute"}
 PARTICLES = {".vfx", ".vfxoperator", ".vfxblock"}
 HOSTS = {".unity", ".prefab", ".mat", ".asset", ".anim", ".controller", ".playable"}
@@ -53,7 +55,7 @@ def trace(project, paths):
             if name not in files:
                 categories["unresolved"].add(name)
                 continue
-            if suffix in IMAGES | {".exr", ".hdr", ".psb", ".ktx", ".ktx2"}:
+            if suffix in IMAGE_INPUTS:
                 categories["images"].add(name)
                 continue
             if suffix in PARTICLES:

@@ -2,6 +2,8 @@
 
 ## Audit a whole game
 
+For an implementation request, use the whole-game operation in [the task menu](../SKILL.md#choose-an-operation). Evaluate UI families within that review. Use the discovery-only steps below for a feasibility question.
+
 Start here when asked to review a game for optimization, discover similar controls, compare button states or find reuse and Repeat opportunities without a list of files. Run Game Assets List and this Skill together. Use the existing production entry, screen and asset owners. Ask for a game only if its identity is ambiguous. Keep the original renderer, Prefabs, groups, input, transitions and GUIDs intact. Do not publish game data.
 
 Use Game Assets List's `review_usage.py` with `--all-images` or repeated `--path` for a selection. For game-wide reviews also trace frame animations through Unity Procedural Art. Identify the owner, clock and state of every animated layer before testing reuse. The image scan includes this Skill's pixel, alpha, similarity, stretch and Repeat checks. Follow the production consumers and compare candidates using steps 1 through 4 of [family evaluation](#evaluate-each-family). Inspect the real controls and the current game's captured or measured Unity layouts. Keep a feasibility review read-only. Skip bundle comparisons and Player capture.

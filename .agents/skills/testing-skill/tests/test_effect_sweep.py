@@ -12,6 +12,7 @@ from PIL import Image
 PACK = Path(__file__).resolve().parents[4] / "plugins/qin-unity-skills/skills"
 sys.path.insert(0, str(PACK / "unity-procedural-art-skill/scripts"))
 from sweep_effects import atlas_hints, source_fingerprint, sweep
+from image_review import check, prepare
 
 
 class SweepTests(unittest.TestCase):
@@ -54,6 +55,96 @@ class SweepTests(unittest.TestCase):
         self.assertEqual([b["packedBytes"], a["packedBytes"], unknown["packedBytes"]], [15, 6, None])
         self.assertEqual(b["packedByLocation"], {"site": 4, "remote": 11})
         self.assertEqual(report["delivery"]["fileBytes"], {"site": 30, "remote": 20})
+
+    def test_numbered_review_preserves_unknowns_and_never_auto_approves(self):
+        (self.assets / "Unknown.exr").write_bytes(b"native importer required")
+        (self.assets / "Emitter.prefab").write_text("ParticleSystem:\n  lengthInSec: 1\n")
+        icons = self.root / "Packages" / "tools" / "Editor"
+        icons.mkdir(parents=True)
+        Image.new("RGB", (5, 8), "white").save(icons / "A.png")
+        report = self.fixture()
+        report["rows"][1]["packedBy"] = ["resources", "remote-addressables"]
+        report["rows"].append(dict(path="Packages/game/OnlyInBuild.png", image={"width": 20}))
+        self.audit.write_text(json.dumps(report))
+        out = self.root / "review"
+        with patch.dict("os.environ", UNITY_TASK_RUN=str(self.root)), patch(
+                "subprocess.Popen", side_effect=AssertionError("No builds")):
+            result = prepare(self.root, out, self.audit)
+            with self.assertRaises(FileExistsError):
+                prepare(self.root, out, self.audit)
+        self.assertEqual(result["images"], 6)
+        self.assertEqual(result["independentHosts"], 1)
+        self.assertEqual(result["previewNotes"], 2)
+        data = json.loads((out / "sweep.json").read_text())
+        rows = data["images"]["rows"]
+        self.assertEqual([row["number"] for row in rows], list(range(1, 7)))
+        self.assertEqual(rows[0]["packedBytes"], 15)
+        self.assertEqual(rows[0]["packedBy"], ["resources", "remote-addressables"])
+        self.assertIn("check physical copies, locale and fallback", rows[0]["inspect"])
+        self.assertTrue((out / rows[0]["sheet"]).is_file())
+        self.assertEqual(check(self.root, out)["reviewed"], 0)
+        self.assertEqual(check(self.root, out)["total"], 7)
+        (self.assets / "Changed.png").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Stale review"):
+            check(self.root, out)
+
+    def test_coverage_requires_exact_paths_and_records_for_trials(self):
+        self.fixture()
+        out = self.root / "review"
+        with patch.dict("os.environ", UNITY_TASK_RUN=str(self.root)):
+            with self.assertRaisesRegex(ValueError, "under UNITY_TASK_RUN"):
+                prepare(self.root, self.assets / "review")
+            prepare(self.root, out)
+        path = out / "decisions.json"
+        decisions = json.loads(path.read_text())
+        rows = decisions["rows"]
+        for item in rows:
+            item.update(consumer="Menu", decision="kept", finding="Unique state", evidence="capture 1")
+        for changed, error in [(rows[1:], "Missing paths"), (rows + rows[:1], "Duplicate input")]:
+            path.write_text(json.dumps(dict(decisions, rows=changed)))
+            with self.assertRaisesRegex(ValueError, error):
+                check(self.root, out)
+        for state in ("blocked", "candidate", "pending", "optimized", "reverted"):
+            rows[0].update(decision=state)
+            path.write_text(json.dumps(decisions))
+            self.assertEqual(check(self.root, out)["reviewed"], 2)
+        rows[0].update(before="old", after="old ", cost="larger")
+        path.write_text(json.dumps(decisions))
+        self.assertIn("use distinct A/B references", check(self.root, out)["outstanding"][rows[0]["path"]])
+        rows[0].update(after="trial")
+        path.write_text(json.dumps(decisions))
+        self.assertIn("supply two nonempty capture files", check(self.root, out)["outstanding"][rows[0]["path"]])
+        (out / "old").write_bytes((self.assets / "A.png").read_bytes())
+        (out / "trial").hardlink_to(out / "old")
+        self.assertIn("use distinct A/B references", check(self.root, out)["outstanding"][rows[0]["path"]])
+        (out / "trial").unlink()
+        (out / "trial").touch()
+        self.assertEqual(check(self.root, out)["reviewed"], 2)
+        (out / "trial").write_bytes((self.assets / "B.png").read_bytes())
+        self.assertEqual(check(self.root, out)["reviewed"], 3)
+        (out / "sweep.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "another sweep"):
+            check(self.root, out)
+
+    def test_pages_and_baseline_account_for_added_modified_and_retired_art(self):
+        for i in range(21):
+            Image.new("RGBA", (5, 5), (i, 30, 50, 255)).save(self.assets / f"art{i}.png")
+        before, after = self.root / "original", self.root / "final"
+        with patch.dict("os.environ", UNITY_TASK_RUN=str(self.root)):
+            prepare(self.root, before)
+            self.assertTrue((before / "images-002.png").is_file())
+            (self.assets / "art20.png").rename(self.assets / "helper.png")
+            Image.new("RGB", (4, 4), "yellow").save(self.assets / "art1.png")
+            prepare(self.root, after, before=before)
+        path = after / "decisions.json"
+        decisions = json.loads(path.read_text())
+        changes = {r["path"]: r["kind"] for r in decisions["rows"] if r["kind"] != "image"}
+        self.assertEqual(changes, {"Assets/art1.png": "modified", "Assets/art20.png": "removed",
+                                   "Assets/helper.png": "added"})
+        for item in decisions["rows"]:
+            item.update(consumer="Menu", decision="kept", finding="No change", evidence="frame 1")
+        path.write_text(json.dumps(decisions))
+        self.assertEqual(set(check(self.root, after)["outstanding"]), set(changes))
 
     def test_spine_page_headers_exclude_regions_and_unrelated_exports(self):
         (self.assets / "Burst.atlas.txt").write_text(
