@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -401,6 +402,41 @@ class AssetAuditTests(unittest.TestCase):
         self.assertIn(script, hints[caption])
         self.assertFalse(incoming[caption])
         self.assertNotIn(script, hints[LEAF])
+
+    @unittest.skipUnless(shutil.which("node"), "Node is required for the platform card renderer")
+    def test_platform_cards_rank_images_then_other_files_by_column_packed_bytes(self):
+        script = SCRIPTS.parent / "assets/platform-review.js"
+        # Exercise the actual cards, including files without previews and shared assets.
+        harness = """
+const element = () => ({
+  children: [], append(...items) { this.children.push(...items); }, add() {}, setAttribute() {}
+});
+const fields = {};
+global.document = { documentElement: {}, createElement: element,
+  getElementById: id => fields[id] ??= element() };
+global.Option = class {};
+document.getElementById("data").textContent = JSON.stringify({
+  target: "WebGL", scenes: [],
+  assets: ["small.png", "large.png", "tie.png", "zero", "unknown", "sound", "shader"].map((path, i) => ({
+    path, bytes: [9000, 1000, 1200, 0, 8000, 700, 900][i], preview: i === 0 ? "url" : null,
+    type: i < 3 ? "Texture2D" : "TextAsset",
+    includedBy: ["resources", "remote-addressables"]
+  })),
+  webgl: { sections: { symbols: ["small.png"] }, byLocation: {
+    site: { "small.png": 100001, "large.png": 100002, "tie.png": 100002, zero: 0, sound: 1e6, shader: 5 },
+    remote: { "small.png": 80, "large.png": 400, "tie.png": 5, zero: 0, sound: 9, shader: 500 }
+  }}
+});
+require(process.argv[1]);
+for (const id of ["site", "remote"])
+  console.log(fields[id].children.filter(e => e.className === "card").map(c => c.children.at(-1).textContent).join(","));
+"""
+        result = subprocess.run(["node", "-e", harness, str(script)], cwd=self.root, check=True, timeout=10,
+                                capture_output=True, text=True, **hidden_process_options())
+        self.assertEqual(result.stdout.splitlines(), [
+            "tie.png,large.png,small.png,sound,shader,zero,unknown",
+            "large.png,small.png,tie.png,shader,sound,zero,unknown",
+        ])
 
     def test_webgl_build_evidence_and_platform_cache(self):
         import webgl_delivery

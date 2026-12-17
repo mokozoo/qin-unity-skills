@@ -195,7 +195,7 @@
           "file": "unity-game-assets-list-skill/scripts/review_project.py",
           "symbol": "main",
           "anchor": "def main(argv=None):",
-          "summary": "Open all WebGL inputs, reuse matching platform measurements and serve the review locally."
+          "summary": "Reuse matching WebGL measurements and show images first in each column, ranking each group by descending packed bytes."
         },
         {
           "id": "webgl-delivery",

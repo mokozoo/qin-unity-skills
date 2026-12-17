@@ -7,7 +7,6 @@ const delivery = data.webgl;
 const files = delivery?.files ?? [];
 const scenes = [...data.scenes, ...(data.addressableScenes ?? [])];
 const assets = new Map(data.assets.map(a => [a.path, a]));
-const priority = new Map(Object.values(delivery?.sections ?? {}).flat().map((p, i) => [p, i]));
 const dialog = el("details");
 const sourceName = a => a.path.split("/").at(-1);
 const sum = rows => rows.reduce((n, a) => n + a.bytes, 0);
@@ -21,6 +20,8 @@ const size = (n, compact = false) => {
 const exact = n => n == null ? "—" : size(n) + " (" + n.toLocaleString() + " B)";
 const sideName = side => side === "remote" ? tr("Remote", "远程包") : tr("Local", "本地包");
 const amount = (a, side) => delivery?.byLocation?.[side]?.[a.path];
+const isImage = a => !!a.preview || a.type === "Texture2D" || a.type === "Sprite"
+  || /\.(bmp|gif|jpe?g|png|psd|tga|tiff?|webp)$/i.test(a.path);
 const route = a => {
   const labels = [];
   if (a.sceneIndices?.length || a.includedBy.includes("scene")) labels.push(tr("Scene", "场景"));
@@ -136,8 +137,14 @@ for (const side of ["site", "remote"]) {
   heading.onclick = () => showFiles(side);
   const rows = data.assets.filter(a => belongs(a, side) && (!data.initialScene ||
     a.sceneIndices?.includes(scenes.indexOf(data.initialScene))));
-  rows.sort((a, b) => (priority.get(a.path) ?? Infinity) - (priority.get(b.path) ?? Infinity)
-    || Number(!!b.preview) - Number(!!a.preview) || (amount(b, side) ?? -1) - (amount(a, side) ?? -1)
+  rows.sort((a, b) => (amount(b, side) ?? -1) - (amount(a, side) ?? -1)
     || b.bytes - a.bytes || a.path.localeCompare(b.path));
-  el(side).append(...rows.map(a => card(a, side)));
+  const images = [], other = [];
+  for (const a of rows) (isImage(a) ? images : other).push(card(a, side));
+  if (images.length && other.length) {
+    const divider = node("hr", "divider");
+    divider.setAttribute("aria-label", tr("Other files", "其他文件"));
+    images.push(divider);
+  }
+  el(side).append(...images, ...other);
 }
