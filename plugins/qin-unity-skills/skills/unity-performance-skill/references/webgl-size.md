@@ -20,6 +20,8 @@ Set `skill` to the installed `unity-performance-skill` directory. Use `--same-co
 
 Measure time to a visible game with a host signal and a frame check. Distinguish normal configuration from a readiness timeout. Report early-window transfer with explicit endpoints, then total transfer over matched interactions including retries. Count remote content moved past entry separately. A smaller initial download alone establishes neither faster startup nor lower memory use.
 
+For alternative texture payloads, [compare selected quality tiers](webgl-tiers.md#replay-texture-only-variants) at matched browser moments. Keep initial transfer, total hosted variants and decoded texture memory separate.
+
 ## Select an experiment
 
 | Evidence | Candidate and required proof |
