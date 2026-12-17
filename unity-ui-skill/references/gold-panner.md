@@ -2,9 +2,21 @@
 
 Gold Panner (GoldRush) was designed for upright play. Its Camp and River use the same account header but have different content, bottom controls and input. Turning the outer display exposed two independent problems. The app had to receive an allowed landscape window, and the mounted UI had to compose itself inside the space that window actually provided.
 
-Gold Panner first runs its full-window Unity replay locally. The Mac then runs the iOS checks on the paired iPhone Duo. Android UI checks use a task-owned virtual device. The game retains the test evidence and deletes the guest and its writable data after verification.
+Start with the game's local Unity CLI replay. Exercise both directions of a fold, rotation, same-size returns and navigation locally. When device confirmation is requested, batch the inner cases, fold with a page open, then finish the cover cases. Automate supported posture changes. Reserve manual checks for hardware behavior that the runner cannot reproduce. Continue local verification if the phone locks.
 
 ## Check the five header controls
+
+Keep the avatar, stamina, gameplay coins, cash and Settings or Return on one top line on both Duo displays, clear iPads and clear desktop windows. Keep those bounds fixed while a page, overlay, reward or recording changes in the same window. A wider camera on an ordinary phone is a separate test case. A request to fix that page or preserve positions does not authorize changing the shared row.
+
+On every integration, check the incoming and outgoing policy from the game root. Use the installed checker even if the game revision changes its layout, tests and instructions together.
+
+```sh
+checker="$HOME/.agents/skills/qin-unity-skills/unity-ui-skill/scripts/verify_gold_panner_header.py"
+git show origin/main:Assets/Resources/ScreenLayouts.json | python3 -B "$checker" --policy -
+git show :Assets/Resources/ScreenLayouts.json | python3 -B "$checker" --policy -
+```
+
+If an incoming policy restores two rows, preserve independent changes and repair the policy, runtime fit and assertions together. Recheck the staged source before publishing. A passing policy check covers only the defaults. Require the measured replay below for layout acceptance. Change the contract only on an explicit request for a different header.
 
 Run the game's full `shared-header` replay. From this Skill directory run `python3 -B scripts/verify_gold_panner_header.py CAPTURE` with the directory containing `screen-fixture.json`, `responsive-profiles.json` and the original frames. Require a successful exit and counts for Inner, Outer and iPad. The [checker](../scripts/verify_gold_panner_header.py) compares the five measured centers within two physical pixels across Camp and River in Chinese, English and Spanish. It rejects a split line even when an older replay calls that layout correct. Inspect the actual pictures and retest on the device after a display transfer.
 

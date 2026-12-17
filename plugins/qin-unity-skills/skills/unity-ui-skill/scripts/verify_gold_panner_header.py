@@ -4,11 +4,28 @@ import argparse
 import json
 import math
 import struct
+import sys
 from collections import Counter
 from pathlib import Path
 
 DISPLAYS = {1: "Outer", 2: "Inner"}
 LOCALES = ("zh-Hans", "en", "es")
+
+
+def verify_policy(policy):
+    """Check the shipping defaults independently of the game's current replay expectations."""
+    edges = policy["edgeActions"]
+    for name, expected in (("duoOuterHeader", "single-row-at-camera"),
+                           ("duoInnerHeader", "single-row-in-safe-area")):
+        if edges.get(name) != expected:
+            raise ValueError(f"{name} must be {expected}")
+    profiles = policy["profiles"]
+    if not profiles:
+        raise ValueError("missing window profiles")
+    for profile in profiles:
+        if profile.get("header") not in ("single-row", "fit-row"):
+            raise ValueError(f"{profile['id']} must start with a single header row")
+    return len(profiles)
 
 
 def check_frame(root, row, item, scene, group):
@@ -88,8 +105,18 @@ def verify(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("capture", type=Path, help="Unity shared-header capture directory")
+    parser.add_argument("capture", type=Path, nargs="?", help="Unity shared-header capture directory")
+    parser.add_argument("--policy", type=Path, help="Gold Panner ScreenLayouts.json or - for a Git blob on stdin")
+    args = parser.parse_args()
+    if not (args.policy or args.capture):
+        parser.error("supply a capture, --policy, or both")
     try:
-        print(json.dumps(verify(parser.parse_args().capture), sort_keys=True))
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+        counts = {}
+        if args.policy:
+            raw = sys.stdin.buffer.read() if str(args.policy) == "-" else args.policy.read_bytes()
+            counts["profiles"] = verify_policy(json.loads(raw))
+        if args.capture:
+            counts.update(verify(args.capture))
+        print(json.dumps(counts, sort_keys=True))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         parser.exit(1, f"{exc}\n")
