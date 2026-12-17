@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Procedural Art"
+  short_description: "Generate Unity effects and compare motion with the original"
+  default_prompt: "Use $unity-procedural-art-skill to trace the visible effect, choose a procedural or hybrid implementation, and compare its full Unity playback with the source before replacing any art."

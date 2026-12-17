@@ -27,6 +27,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Choose an operation
 
+- For a visual with no named image, an animated layer or a whole-game optimization audit, include [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation). Check materials and particle emitters as well as image files.
 - **Can this artwork be optimized?** [Review and optimize textures](#review-and-optimize-textures) using the [read-only image trace](references/image-use.md#trace-an-image-through-the-game). Start here even when a smaller game is the goal.
 - For a whole-game optimization review or similar buttons, colors, sizes and repeating fills, run [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) alongside the source and consumer check.
 - For a requested website, [open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Start with the complete WebGL output and capture all input routes and keep the review in that game’s Cache.
@@ -44,6 +45,8 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 - Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for technical explanations, [review affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before completion and [share verified improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change) through the package owner.
 
 ## Review and optimize textures
+
+Identify what produces the visible result first. For moving light, procedural backgrounds, particles, baked motion or a game-wide art audit, use [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation). Trace the actual renderer even without an image. Require matched Unity motion and appearance before substitution.
 
 Start with [the image and its game consumers](references/image-use.md#trace-an-image-through-the-game). Run [review_usage.py](scripts/review_usage.py) with the selected `--path` or explicit `--all-images`. Inspect the picture, trace the live control or renderer and its fallback, and compare the imported format and dimensions with peak sampling. Use the [targeted Unity probe](references/asset-audit.md#open-selected-assets-in-unity) as needed. Keep feasibility questions read-only. Skip websites, package searches, builds, packing plans and compression trials by default.
 

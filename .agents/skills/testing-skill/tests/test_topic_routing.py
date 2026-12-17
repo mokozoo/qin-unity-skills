@@ -23,6 +23,23 @@ def run_reader(*args):
 
 
 class InstalledRoutingTests(unittest.TestCase):
+    def test_procedural_art_routes_begin_with_the_draw_and_reach_replay(self):
+        owner = "unity-procedural-art-skill"
+        self.assertIn(owner + "/SKILL.md", run_reader().stdout)
+        menu = read_topic(owner, "#choose-an-operation")
+        route = "../" + owner + "/SKILL.md#choose-an-operation"
+        for domain in ("game-assets-list", "assets", "ui-art-optimization", "effects", "vfx", "shader", "performance"):
+            self.assertIn(route, read_topic(domain, "#choose-an-operation"))
+            self.assertEqual(menu, read_topic(domain, route))
+        self.assertIn(route, read_topic("game-assets-list", "#review-and-optimize-textures"))
+        for section, token in (("trace-the-actual-draw", "--all-effects"), ("generate-a-surface-family", "--recipe"),
+                               ("verify-appearance-and-motion", "Freeze")):
+            address = "references/procedural-art.md#" + section
+            self.assertIn(address, menu)
+            self.assertIn(token, read_topic(owner, address))
+        self.assertIn("ProceduralArtReplay.CompareAurora", read_topic(owner, "references/aurora.md#replay-the-aurora"))
+        self.assertIn("unity-ugui-skill/SKILL.md#choose-an-operation", menu)
+
     def test_shared_ui_art_routes_keep_the_existing_canvas_owner(self):
         owner = "unity-ui-art-optimization-skill"
         self.assertIn(owner + "/SKILL.md", run_reader().stdout)

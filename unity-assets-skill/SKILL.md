@@ -25,6 +25,7 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 
 | Operation | Read for this task |
 | --- | --- |
+| Is a moving image really a baked texture, a material or a particle effect? | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for layer ownership and a matched replacement trial. |
 | Check dimensions, disk size, dynamic use or safe removal | [Audit individual assets](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before modifying source art. |
 | Add game art or clean unused assets from an existing project | [Establish who uses each asset](#establish-who-uses-each-asset). |
 | Decide if an existing image can be optimized | [Review the image in its game](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) for retirement, reuse, splitting, target format and peak size. |

@@ -325,7 +325,7 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             resolved == entry_path or (entry_path.parent / "references") in resolved.parents
                             for entry_path in entries
                         )
-                        graphics = {PROJECT / f"unity-{kind}-skill" for kind in ("effects", "shader", "vfx")}
+                        graphics = {PROJECT / f"unity-{kind}-skill" for kind in ("effects", "shader", "vfx", "procedural-art")}
                         graphics_route = (
                             package in graphics and resolved.suffix == ".md" and target.partition("#")[2]
                             and any(resolved == owner / "SKILL.md" or owner / "references" in resolved.parents
@@ -334,6 +334,16 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         ui_owner = PROJECT / "unity-ui-skill"
                         ugui = PROJECT / "unity-ugui-skill"
                         art = PROJECT / "unity-ui-art-optimization-skill"
+                        procedural = PROJECT / "unity-procedural-art-skill"
+                        gallery = PROJECT / "unity-game-assets-list-skill"
+                        procedural_route = (
+                            document in {gallery / "SKILL.md", gallery / "references/image-use.md", art / "SKILL.md",
+                                         PROJECT / "unity-assets-skill/SKILL.md"}
+                            and resolved == procedural / "SKILL.md" and target.endswith("#choose-an-operation")
+                        ) or (
+                            document == procedural / "SKILL.md" and resolved == gallery / "SKILL.md"
+                            and target.endswith("#review-and-optimize-textures")
+                        )
                         art_route = (
                             document in {ui_owner / "SKILL.md", ugui / "SKILL.md", PROJECT / "unity-assets-skill/SKILL.md",
                                          PROJECT / "unity-game-assets-list-skill/SKILL.md"}
@@ -344,7 +354,7 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             and target.endswith("#review-and-optimize-textures")
                         )
                         canvas_route = (
-                            package in {ui_owner, art, DUO_ENTRY.parent, PROJECT / "unity-testing-skill"}
+                            package in {ui_owner, art, procedural, DUO_ENTRY.parent, PROJECT / "unity-testing-skill"}
                             and resolved == ugui / "SKILL.md" and target.endswith("#choose-an-operation")
                         ) or (
                             document in {ui_owner / "references/artwork-intake.md", ui_owner / "references/frame-effects.md"}
@@ -378,7 +388,7 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         duo_reference = package == DUO_ENTRY.parent and resolved in DUO_OWNERS
                         self.assertTrue(
                             shared_entry or standard_link or performance_handoff or explained_source
-                            or duo_route or duo_reference or canvas_route or art_route or package in resolved.parents
+                            or duo_route or duo_reference or canvas_route or art_route or procedural_route or package in resolved.parents
                         )
                         self.assertTrue(resolved.is_file())
                         linked_files.add(resolved)

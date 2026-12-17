@@ -29,6 +29,7 @@ Keep the full requested subject list and its order. The single-subject requireme
 
 | Operation | Read for this task |
 | --- | --- |
+| Create a procedural replacement or audit an effect with no named texture | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for renderer tracing, generated presets and a matched visual comparison. |
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](references/spell-lab.md#compare-player-load-and-shader-alternatives). |
 | Reproduce the same Shader Graph and VFX Graph brief or diagnose frame hitches | [Compare clocks, particles, pixels and measured frame times](references/spell-lab.md#verify-timing-and-repeatability). |
 | Generate playable spells, test repeated creation or fit a known cast to video | [Build Tidal Bloom, Frost Ward and Storm Gate](references/spell-lab.md#generate-three-playable-spells) and [check independent projects and reference recovery](references/spell-lab.md#verify-independent-creation-and-recovery). |

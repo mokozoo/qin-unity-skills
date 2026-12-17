@@ -34,6 +34,8 @@ Each domain links to the same [contribution workflow](../../../unity-code-skill/
 
 [Asset replacement](../../../unity-assets-skill/SKILL.md#replace-an-asset-and-delete-the-old-version) is a shared procedure that domain menus link to when their work supersedes an existing Unity asset.
 
+Use [Procedural Art](unity-procedural-art.md) for non-image effects, generated surfaces and full-motion visual comparisons.
+
 The [Game Assets List domain](game-assets-list.md) owns package-backed inventory, archive reconciliation, the offline gallery and the Gold Panner example.
 
 ## Distribution

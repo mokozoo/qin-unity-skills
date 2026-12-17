@@ -1,0 +1,7 @@
+# Unity Procedural Art
+
+[Unity Procedural Art](../../../unity-procedural-art-skill/SKILL.md) owns the choice between procedural, baked and hybrid visual layers. Trace existing materials, particle hosts and non-image visuals with [the effect trace](../../../unity-procedural-art-skill/scripts/trace_effect.py). Combine this with [Game Assets List](game-assets-list.md) for whole-game reviews. Keep placement, dynamic use and delivery evidence separate.
+
+The [generator](../../../unity-procedural-art-skill/scripts/generate_surfaces.py) consumes a named family and the [FlowSky2D runtime](../../../unity-effects-skill/references/flow-sky-2d.md#use-the-prefab). Generate fresh outputs, preserve GUIDs, reuse the original pass at neutral settings and install common runtime assets once. [Unity Effects](unity-effects.md) owns composition, Unity Shader owns the material and Unity VFX owns particle simulation.
+
+[Compare full Unity takes](../../../unity-procedural-art-skill/scripts/compare_motion.py) using the [replay procedure](../../../unity-procedural-art-skill/references/aurora.md#replay-the-aurora). A passing pair requires a separate in-game and runtime cost review. Keep the original on failure. Verify [installed behavior](../../../.agents/skills/testing-skill/tests/test_procedural_art.py), [task routing](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) and [native captures](../../../unity-procedural-art-skill/scripts/replay/ProceduralArtReplay.cs) together.

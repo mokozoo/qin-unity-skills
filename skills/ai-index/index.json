@@ -356,6 +356,47 @@
       ]
     },
     {
+      "id": "unity-procedural-art",
+      "summary": "Procedural artwork, saved material and emitter ownership, generated texture-free surfaces and deterministic Unity motion fidelity",
+      "document": "skills/ai-index/modules/unity-procedural-art.md",
+      "sources": [
+        "unity-procedural-art-skill"
+      ],
+      "dependencies": [
+        {
+          "module": "unity-effects",
+          "reason": "Generated presets reuse the FlowSky2D player and phase functions."
+        },
+        {
+          "module": "game-assets-list",
+          "reason": "The trace shares the saved Unity reference graph and input fingerprint."
+        }
+      ],
+      "code_targets": [
+        {
+          "id": "trace-effect",
+          "file": "unity-procedural-art-skill/scripts/trace_effect.py",
+          "symbol": "trace",
+          "anchor": "def trace(project, paths):",
+          "summary": "Trace saved material inputs, local includes, emitters and texture dependencies even without an image path."
+        },
+        {
+          "id": "generate-surfaces",
+          "file": "unity-procedural-art-skill/scripts/generate_surfaces.py",
+          "symbol": "generate",
+          "anchor": "def generate(recipe, output, shared=None):",
+          "summary": "Generate stable named material and Prefab pairs with a shared procedural runtime."
+        },
+        {
+          "id": "compare-motion",
+          "file": "unity-procedural-art-skill/scripts/compare_motion.py",
+          "symbol": "compare",
+          "anchor": "def compare(original, candidate):",
+          "summary": "Compare original and candidate Unity take contexts, every RGBA sample, steady motion, loop return and retirement."
+        }
+      ]
+    },
+    {
       "id": "unity-effects",
       "summary": "Spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
       "document": "skills/ai-index/modules/unity-effects.md",
