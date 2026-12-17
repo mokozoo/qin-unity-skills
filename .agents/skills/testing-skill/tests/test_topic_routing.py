@@ -56,6 +56,32 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertEqual((PACK / "unity-performance-skill/scripts/webgl_size.py").read_bytes(),
                          (PROJECT / "unity-performance-skill/scripts/webgl_size.py").read_bytes())
 
+    def test_image_questions_start_from_actual_use_without_a_build(self):
+        heading = "#review-and-optimize-textures"
+        target = "../unity-game-assets-list-skill/SKILL.md" + heading
+        entry = read_topic("game-assets-list", heading)
+        self.assertIn(target, run_reader().stdout)
+        for domain in ("assets", "performance", "ui-art-optimization"):
+            self.assertIn(target, read_topic(domain, "#choose-an-operation"))
+            self.assertEqual(entry, read_topic(domain, target))
+        self.assertIn(heading, run_reader("game-assets-list").stdout)
+        self.assertIn("review_usage.py", entry)
+        self.assertIn("read-only", entry)
+        for command in ("--packed", "--live", "--with-player", "review_project.py", "review_package.py"):
+            self.assertNotIn(command, entry)
+        for anchor in ("trace-an-image-through-the-game", "choose-the-smallest-set-that-still-works",
+                       "verify-the-net-effect"):
+            address = "references/image-use.md#" + anchor
+            self.assertIn(address, entry)
+            self.assertIn("Unity", read_topic("game-assets-list", address))
+        topic = "references/game-audit.md#"
+        self.assertNotIn("--with-player", read_topic("ui-art-optimization", topic + "audit-a-whole-game"))
+        self.assertIn("--with-player", read_topic("ui-art-optimization", topic + "run-native-comparisons"))
+        self.assertIn("--live", read_topic("game-assets-list", "#open-asset-review-mode"))
+        for name in ("unity-game-assets-list-skill/scripts/review_usage.py",
+                     "unity-ugui-skill/scripts/saved_controls.py"):
+            self.assertEqual((PACK / name).read_bytes(), (PROJECT / name).read_bytes())
+
     def test_each_asset_size_and_cleanup_routes(self):
         self.assertIn("trace skill IDs", run_reader().stdout)
         menu = run_reader("game-assets-list").stdout

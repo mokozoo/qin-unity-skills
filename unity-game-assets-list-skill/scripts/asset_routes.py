@@ -22,7 +22,7 @@ STYLE_URL = re.compile(r"""url\(\s*['"]?([^'"\r\n)]{1,1024})['"]?\s*\)""", re.I)
 KEY_PREFIX = re.compile(r'"([\w./-]{2,128}[-_./])"\s*\+')
 
 
-def source_graph(project, files, selected):
+def source_graph(project, files, selected, *, sites=None, hint_sites=None):
     """Text matches are vetoes, never a certificate that a binary asset is unused."""
     guids, names, parents, hints = {}, {}, defaultdict(set), defaultdict(set)
     for name in files:
@@ -48,11 +48,19 @@ def source_graph(project, files, selected):
             continue
         owner = name.removesuffix(".meta")
         with path.open("rb") as stream:
-            for line in stream:
-                for token in GUID.findall(line):
-                    dep = names.get(token.decode().lower())
+            for number, line in enumerate(stream, 1):
+                for token in GUID.finditer(line):
+                    dep = names.get(token[0].decode().lower())
                     if dep and dep != owner:
                         parents[dep].add(owner)
+                        if sites is not None and dep in sites:
+                            # Only associate a local ID from the same inline Unity pointer.
+                            prefix = line[:token.start()].decode("utf-8", "replace")
+                            key, brace, pointer = prefix.rpartition("{")
+                            local = re.search(r"\bfileID:\s*(-?\d+)", pointer) if brace and "}" not in pointer else None
+                            field = re.search(r"([\w.]+):\s*$", key if brace else prefix)
+                            sites[dep].append(dict(file=name, line=number, field=field[1] if field else None,
+                                                   localId=local[1] if local else None))
                 if extension in {".uss", ".uxml"} and b"url(" in line.lower():
                     for uri in STYLE_URL.findall(line.decode("utf-8", "replace")):
                         ref = unquote(uri.strip().split("?", 1)[0].split("#", 1)[0])
@@ -62,6 +70,8 @@ def source_graph(project, files, selected):
                         dep = posixpath.normpath(ref)
                         if dep in selected and dep != owner:
                             parents[dep].add(owner)
+                            if sites is not None and dep in sites:
+                                sites[dep].append(dict(file=name, line=number, field="url", localId=None))
                 if b"'" in line or b'"' in line:
                     text = line.decode("utf-8", "replace")
                     if extension == ".cs" and b"+" in line:
@@ -75,6 +85,8 @@ def source_graph(project, files, selected):
                             for dep in aliases.get(alias, ()):
                                 if dep != owner:
                                     hints[dep].add(owner)
+                                    if hint_sites is not None and dep in hint_sites:
+                                        hint_sites[dep].add((name, number))
     # Concatenated Addressables keys are a reason to trace the loader, not scene evidence.
     for dep in selected:
         name = "/" + dep.casefold()

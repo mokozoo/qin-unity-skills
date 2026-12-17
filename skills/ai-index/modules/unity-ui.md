@@ -1,6 +1,6 @@
 # Unity UI
 
-For [game-wide reuse](../../../unity-ui-art-optimization-skill/references/game-audit.md#audit-a-whole-game), pair [Game Assets List](game-assets-list.md) with [UI trials](../../../unity-ui-art-optimization-skill/scripts/audit_ui.py). Check control sizes, state tints, atlas neighbors and independent loads.
+For [game-wide reuse](../../../unity-ui-art-optimization-skill/references/game-audit.md#audit-a-whole-game) start with [Game Assets List](game-assets-list.md) and [saved controls](../../../unity-ugui-skill/scripts/saved_controls.py). Check mounted sizes, state tints, atlas neighbors and independent load costs for [UI trials](../../../unity-ui-art-optimization-skill/scripts/audit_ui.py).
 
 [Unity UI Art Optimization](../../../unity-ui-art-optimization-skill/SKILL.md) owns [frame, tile and portrait reuse](../../../unity-ui-art-optimization-skill/references/reuse.md) across renderers. For [compressed frame comparisons](../../../unity-ui-art-optimization-skill/references/reuse.md#compare-compressed-frames-in-unity), resolve native block dimensions before selecting independent borders. Require the complete render comparison before replacement. Keep [offline extraction](../../../unity-ui-art-optimization-skill/scripts/compact_ui.py), [native replay](../../../unity-ui-art-optimization-skill/scripts/UiArtProbe.cs), [driver](../../../unity-ui-art-optimization-skill/scripts/replay.py) and [regressions](../../../.agents/skills/testing-skill/tests/test_ui_art.py) together.
 

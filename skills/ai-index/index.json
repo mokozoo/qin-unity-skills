@@ -171,7 +171,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "WebGL platform gallery, scene filters, source audits, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
+      "summary": "Image usage, replacement and reuse, WebGL platform gallery, scene filters, build inputs, Addressables and exact archive byte accounting",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill"
@@ -183,6 +183,13 @@
         }
       ],
       "code_targets": [
+        {
+          "id": "image-use",
+          "file": "unity-game-assets-list-skill/scripts/review_usage.py",
+          "symbol": "review",
+          "anchor": "def review(args):",
+          "summary": "Trace selected images through controls, dynamic routes, native imports and alternatives before considering any build or encoding."
+        },
         {
           "id": "review-project",
           "file": "unity-game-assets-list-skill/scripts/review_project.py",
@@ -215,7 +222,7 @@
           "id": "texture-review",
           "file": "unity-game-assets-list-skill/scripts/texture_review.py",
           "symbol": "analyze",
-          "anchor": "def analyze(report, evidence=None):",
+          "anchor": "def analyze(report, evidence=None, *, graph_ready=False):",
           "summary": "Group matching image sources, expose reference hints and bind game-reviewed zoom and replacement evidence to a current scan."
         },
         {
@@ -267,6 +274,13 @@
         }
       ],
       "code_targets": [
+        {
+          "id": "saved-controls",
+          "file": "unity-ugui-skill/scripts/saved_controls.py",
+          "symbol": "annotate_controls",
+          "anchor": "def annotate_controls(project, sites):",
+          "summary": "Resolve saved RectTransform owners and fixed-anchor deltas without inferring drawn pixels."
+        },
         {
           "id": "audit-ui-art",
           "file": "unity-ui-art-optimization-skill/scripts/audit_ui.py",

@@ -19,6 +19,8 @@ Keep the mounted uGUI control and its existing owners. Do not convert to UI Tool
 
 ## Check existing artwork and effects
 
+[Saved controls](../scripts/saved_controls.py) locates a reference on its serialized GameObject. A fixed-anchor `savedSizeDelta` is a layout clue. Measure the mounted RectTransform after layout, scaling, orientation and state overrides. Check SpriteSwap and runtime changes separately. Keep one Image intact when a proposed split has no existing slots.
+
 For a bordered Sprite on an existing Image, inspect [`Image.Type.Sliced` or `Image.Type.Tiled`](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/api/UnityEngine.UI.Image.Type.html) for a stretched or repeated middle. Check the Sprite borders, pixels per unit, Canvas reference pixels per unit and `pixelsPerUnitMultiplier`. Check that atlas rotation is off for Canvas UI. Measure seams and generated geometry at the largest size and a fractional repeat. Preserve the existing layout owner and [audit touched images](../../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
 For an existing CanvasFrame, check its decorative RawImage, white tint, default UI material, mask coverage, draw order and disabled raycast target. Test RectMask2D or stencil clipping, scrolling, camera depth and texture release on disable. Keep the control's hit area unchanged. If there is no suitable slot, report the limitation and leave the hierarchy alone. [Verify the mounted control](#verify-the-mounted-control).

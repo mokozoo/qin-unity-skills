@@ -13,9 +13,9 @@ Treat the Skill's methods as adaptable defaults. Use the approach that best fits
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py).
 
-For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. Folder planning and checks work independently of YoFaAssets. For linked image work use `explain texture-compression`.
+For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. Folder planning and checks work independently of YoFaAssets. For linked compression work use `explain texture-compression`.
 
-For duplicates, obsolete controls, oversized textures or a request to replace art, [trace the real consumers and peak zoom](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before changing a game asset. Use the Game Assets List texture workflow for a measured canvas and check the replacement at peak scale in the owning scene.
+For existing artwork, [trace game consumers and alternatives](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) before importer tuning. For a file-size question [check source sizes](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity).
 
 For every image read, received, generated, edited or reused for Unity, audit its exact scope under the [project's import rules](references/texture-intake.md#select-the-workflow-and-scope). Apply verified improvements within the task's write scope. For a read-only request report the result and eligible changes.
 
@@ -27,6 +27,7 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 | --- | --- |
 | Check dimensions, disk size, dynamic use or safe removal | [Audit individual assets](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before modifying source art. |
 | Add game art or clean unused assets from an existing project | [Establish who uses each asset](#establish-who-uses-each-asset). |
+| Decide if an existing image can be optimized | [Review the image in its game](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) for retirement, reuse, splitting, target format and peak size. |
 | Edit or replace any Unity asset, including AI updates and test assets | [Replace an asset and delete the old version](#replace-an-asset-and-delete-the-old-version). |
 | Plan a project tree, name a folder or review a layout on request | [Choose project folders](references/project-folders.md#choose-project-folders). |
 | Review folder names, root placement or GUIDs when requested or required by the game | Follow the game's checker first. Otherwise [check selected paths](references/project-folders.md#check-selected-paths) read-only. |
@@ -39,7 +40,7 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 | Identify a source, atlas, material or consumer | [Bind source and receiver](references/texture-intake.md#bind-source-and-receiver). |
 | Choose settings for pixel art, UI, normal maps or other texture styles | [Settings by texture role](references/texture-intake.md#settings-by-texture-role). For a size cap or streamed mips use [resolution and mip streaming](references/texture-intake.md#resolution-and-mip-streaming). |
 | Compare platform compression, ASTC, ETC, BC or Crunch | [Target formats and Crunch](references/texture-intake.md#target-formats-and-crunch). |
-| Import or optimize actual artwork | Bind source and consumer, [check world Sprite scale](references/texture-intake.md#world-sprite-scale) when applicable, [choose settings by use and target](references/texture-intake.md#choose-settings-by-use-and-target), then [apply, reimport and verify](references/texture-intake.md#execute-and-verify-the-import). |
+| Import artwork or apply a selected importer change | Bind source and consumer, [check world Sprite scale](references/texture-intake.md#world-sprite-scale) when applicable, [choose settings by use and target](references/texture-intake.md#choose-settings-by-use-and-target), then [apply, reimport and verify](references/texture-intake.md#execute-and-verify-the-import). |
 
 ## Establish who uses each asset
 

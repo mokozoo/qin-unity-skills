@@ -339,7 +339,8 @@ class PublicSkillCatalogTests(unittest.TestCase):
                                          PROJECT / "unity-game-assets-list-skill/SKILL.md"}
                             and resolved == art / "SKILL.md" and target.endswith("#choose-an-operation")
                         ) or (
-                            document == art / "SKILL.md" and resolved == PROJECT / "unity-game-assets-list-skill/SKILL.md"
+                            document in {art / "SKILL.md", PROJECT / "unity-assets-skill/SKILL.md"}
+                            and resolved == PROJECT / "unity-game-assets-list-skill/SKILL.md"
                             and target.endswith("#review-and-optimize-textures")
                         )
                         canvas_route = (

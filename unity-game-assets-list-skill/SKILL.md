@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Use Qin Unity alone to open a whole-platform asset website for any Unity project, defaulting to WebGL with Resources and Addressables. Review real use, maximum zoom, duplicate or obsolete art, near-4K textures and flipbooks. Optimize verified images, measure source savings and check Unity imports. Trace dynamic IDs and inspect Addressables, APK, AAB or IPA contents.
+description: Decide if Unity artwork can be optimized by tracing real game use, required format, peak size, replacement, sharing, splitting and safe removal. Review images, duplicates and flipbooks without a build. For an explicit asset website request, open the full WebGL review including Resources and Addressables. Inspect requested APK, AAB and IPA packages.
 ---
 
 # Game Assets List
@@ -11,13 +11,13 @@ description: Use Qin Unity alone to open a whole-platform asset website for any 
 
 Use the directory containing this `SKILL.md` as `<skill>`. Keep generated inventories and galleries with their authorized owner. Run Unity and test commands from a [tagged workspace](../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations).
 
-For a size discrepancy, identify whether the question concerns source files, potential build inputs or bytes in one shipped archive. Preserve that distinction when an asset appears in more than one scene or bundle.
+For an existing image or an optimization question, [review game use first](#review-and-optimize-textures). For a size discrepancy, identify whether the question concerns source files, potential build inputs or bytes in one shipped archive. Preserve that distinction when an asset appears in more than one scene or bundle.
 
 ## Choose the size evidence
 
 | Question | Evidence |
 | --- | --- |
-| Does each file need these pixels or this much disk space? | [Audit the source and its consumers](references/asset-audit.md#check-sizes-without-launching-unity) and compare with the largest supported gameplay or UI state. |
+| Does each file need these pixels or this much disk space? | [Trace the image through the game](references/image-use.md#trace-an-image-through-the-game) and compare with the largest supported gameplay or UI state. |
 | Which saved Unity source files are inputs to the next build? | Use the Player input inventory for the active target. Count each source path once across all inclusion routes. Scene filters narrow the review. |
 | What can Unity code report during a build? | Read the build's `BuildReport.packedAssets` and each `PackedAssetInfo.packedSize` for Unity's packed data. Use the final mobile archive for delivery bytes. |
 | How large is the actual game package? | Measure the complete WebGL output and its three core files separately, or the selected IPA, AAB or APK. Build only when the user needs a new artifact. Reconcile the file size with compressed ZIP members and archive structure. |
@@ -27,9 +27,10 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Choose an operation
 
+- **Can this artwork be optimized?** [Review and optimize textures](#review-and-optimize-textures) using the [read-only image trace](references/image-use.md#trace-an-image-through-the-game). Start here even when a smaller game is the goal.
 - For a whole-game optimization review or similar buttons, colors, sizes and repeating fills, run [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) alongside the source and consumer check.
-- [Open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Start with the complete WebGL output and capture all input routes and keep the review in that game’s Cache.
-- [Measure and optimize textures](references/texture-optimization.md) across scenes, including zoom, cover crops, UVs, render targets, fallbacks, obsolete UI and flipbooks.
+- For a requested website, [open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Start with the complete WebGL output and capture all input routes and keep the review in that game’s Cache.
+- For an approved resize or requested inventory comparison, [measure and optimize textures](references/texture-optimization.md) across scenes, including zoom, cover crops, UVs, render targets, fallbacks, obsolete UI and flipbooks.
 - [Audit each asset and explain its disk size](references/asset-audit.md#check-sizes-without-launching-unity) for an entire project, a scene or selected files. Start read-only.
 - [Open selected assets in Unity](references/asset-audit.md#open-selected-assets-in-unity) to inspect imported previews, UI, Sprite and material bindings and a camera frame without a Player build.
 - [Resolve dynamic game IDs](references/asset-audit.md#resolve-game-ids) before [removing obsolete assets or excluding test content](references/asset-audit.md#remove-or-disconnect-one-asset). Preserve possible runtime and authoring use, including skills and shared shaders.
@@ -44,13 +45,15 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 
 ## Review and optimize textures
 
-Include the [UI reuse audit](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for a full game optimization request. Check shared Sprite IDs, state graphics, size and tint families, Repeat and sliced candidates before recommending independent texture reductions. Keep the scene inventory separate from the UI comparison report.
+Start with [the image and its game consumers](references/image-use.md#trace-an-image-through-the-game). Run [review_usage.py](scripts/review_usage.py) with the selected `--path` or explicit `--all-images`. Inspect the picture, trace the live control or renderer and its fallback, and compare the imported format and dimensions with peak sampling. Use the [targeted Unity probe](references/asset-audit.md#open-selected-assets-in-unity) as needed. Keep feasibility questions read-only. Skip websites, package searches, builds, packing plans and compression trials by default.
 
-Follow the [complete texture workflow](references/texture-optimization.md) even when the user asks why the remaining cards are large or whether they still appear. Start with every requested image and its real consumers. Use [the planner](scripts/optimize_textures.py) with `plan --packed` to count every Player image once, including unassigned files. For each use, compute demand in screen pixels at the largest supported layout, zoom and animation scale. Include crop, fit, nine-slicing, padding and atlas cells. Keep the largest verified requirements across all consumers. Large file size alone cannot authorize resizing or deletion. Use [native pixel verification](references/texture-optimization.md#verify-native-pixels) for exact RGBA32 claims. Never infer use from a dependency or retirement from an unseen frame.
+[Choose what must remain](references/image-use.md#choose-the-smallest-set-that-still-works). Check retirement, replacement, sharing and splitting before reducing the surviving images. For UI families and game-wide reviews, include [UI reuse discovery](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for size and color variants, state graphics, Repeat and sliced borders. Keep existing renderers and hierarchy.
 
-For authorized fixes, apply eligible reductions, resolve [duplicate and obsolete art](references/asset-audit.md#review-duplicate-and-oversized-images) with the owner, check the native import and replay the affected screens. Compare both inventories by scene and reopen the current page when requested. Explain unresolved cases individually.
+[Report or verify the net effect](references/image-use.md#verify-the-net-effect) across all consumers. For authorized changes, preserve identities, compare rendered results in Unity and retain originals on seams, color shifts or other regressions. Use [the texture workflow](references/texture-optimization.md) for a measured reduction or explicit inventory comparison. Use a package only for requested delivery evidence or necessary final verification of a concrete change.
 
 ## Open asset review mode
+
+Use this for an explicit website or platform inventory request. For an image optimization question, [trace usage](#review-and-optimize-textures) instead.
 
 Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. Default to the complete WebGL build. Follow project release preparation and profile selection in the isolated copy. Keep the platform page `index.html`, `audit.json` and `assets.csv` together in the selected game's ignored `Cache/temp-*/review/`. Check `target`, `playerStatus`, `deliveryBytes` and `coreBytes`. Use the final output for download sizes. Report missing measurements explicitly. When the user wants to see the result, open the returned URL in the built-in browser and verify the full view, a Resources or bundle input and one scene against the inventory. Rebuild after changing inputs.
 

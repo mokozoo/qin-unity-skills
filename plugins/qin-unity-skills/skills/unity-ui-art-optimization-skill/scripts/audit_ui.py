@@ -84,7 +84,7 @@ def signature(image):
     return alpha, structure
 
 
-def near_pairs(rows, thumbnails):
+def near_pairs(rows, thumbnails, *, selected=None):
     """A small normalized difference only nominates a pair for rendering."""
     ordered = sorted(thumbnails, key=lambda name: rows[name]["width"] / rows[name]["height"])
     for i, name in enumerate(ordered):
@@ -93,6 +93,8 @@ def near_pairs(rows, thumbnails):
             b = rows[other]
             if b["width"] * a["height"] > 1.06 * a["width"] * b["height"]:
                 break
+            if selected is not None and name not in selected and other not in selected:
+                continue
             if a["sourceSize"] == b["sourceSize"] and (a["pixels"] == b["pixels"] or
                                                       (a["mask"] == b["mask"] and a["transparent"])):
                 continue

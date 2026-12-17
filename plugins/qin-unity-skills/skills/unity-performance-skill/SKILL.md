@@ -19,7 +19,7 @@ Use the [mobile project installer](references/mobile-frame-pacing.md#integrate-i
 
 ## Review every Unity task
 
-For large or repeated images, [check peak zoom and apply verified replacements](references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources) and [open the review website](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures).
+For large or repeated images, [trace game usage and reuse first](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures). [Check peak zoom and verify replacements](references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources).
 
 For each asset addition or replacement, [establish its production or authoring use](../unity-assets-skill/SKILL.md#establish-who-uses-each-asset). For a full mobile game audit, use the [mobile content review](references/mobile-content-review.md). It covers packed contents, highest-use pixel sizing, independent scene and page loading, Addressables lifetimes, repeatable art, atlases and low-memory playback.
 
@@ -47,6 +47,7 @@ For every new or replaced image that also appears in a catalog, save or shared g
 | Many similar objects, followers or characters | [Choose the simulation owner](references/simulation-and-effects.md#choose-the-simulation-owner) |
 | Objects affect each other, hit a player or need pickup behavior | [Choose a collision model](references/simulation-and-effects.md#choose-a-collision-model) or [simplify a ground pickup](references/simulation-and-effects.md#simplify-a-ground-pickup) |
 | Concurrent explosions, expensive shaders or particle overdraw | [Reuse an impact effect](references/simulation-and-effects.md#reuse-an-impact-effect) or [reduce shader and VFX cost](references/simulation-and-effects.md#reduce-shader-and-vfx-cost) |
+| Decide whether game art can be optimized | [Trace actual use and alternatives](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) before format tuning. |
 | Audit the game for similar buttons or compare shared frames, icons and Repeat tiles | [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) for reusable artwork and a measured comparison. |
 | Repeated world art, resizable UI or a large sprite import | [Replay the image optimization examples](references/performance-cases.md#replay-the-image-optimization-examples). |
 | A frame spike has no known cause, or a proposed improvement needs proof | [Compare the same workload](references/measure-and-verify.md#compare-the-same-workload) |

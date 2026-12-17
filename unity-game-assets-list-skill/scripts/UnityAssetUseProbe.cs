@@ -31,6 +31,7 @@ namespace Qin.UnityAssets
             public string target = EditorUserBuildSettings.activeBuildTarget.ToString();
             public string version = Application.unityVersion, scene, cameraFrame;
             public bool fullGraph;
+            public bool resolvedOverflowAvailable = ResolvedOverflow != null;
             public int sampledFrames;
             public List<Row> rows = new();
         }
@@ -348,6 +349,11 @@ namespace Qin.UnityAssets
                 Visit(root, root.worldBound, w, h, w / root.worldBound.width, h / root.worldBound.height);
         }
 
+        // Some Unity 6 releases expose only inline overflow. Leave unknown stylesheet clips
+        // open in that case, and report this limitation alongside the sampled bounds.
+        private static readonly System.Reflection.PropertyInfo ResolvedOverflow =
+            typeof(IResolvedStyle).GetProperty("overflow");
+
         private static void Visit(VisualElement e, Rect clip, int vw, int vh, float sx, float sy)
         {
             var style = e.resolvedStyle;
@@ -367,7 +373,10 @@ namespace Qin.UnityAssets
                     Add(image.sprite, image.uv.width, image.uv.height);
                 }
             }
-            if (style.overflow == Overflow.Hidden) { if (c.width <= 0 || c.height <= 0) return; clip = c; }
+            bool hidden = ResolvedOverflow?.GetValue(style) is Overflow resolved
+                ? resolved == Overflow.Hidden
+                : e.style.overflow.keyword == StyleKeyword.Undefined && e.style.overflow.value == Overflow.Hidden;
+            if (hidden) { if (c.width <= 0 || c.height <= 0) return; clip = c; }
             for (int i = 0; i < e.hierarchy.childCount; i++) Visit(e.hierarchy[i], clip, vw, vh, sx, sy);
         }
 
