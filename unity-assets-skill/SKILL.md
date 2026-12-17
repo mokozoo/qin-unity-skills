@@ -1,6 +1,6 @@
 ---
 name: unity-assets-skill
-description: Plan Unity project folders, name and place new content, and move, replace or remove assets while preserving references. Tune sprite imports, atlases and texture compression.
+description: 'Open Qin Artstation for UI拆分, UI 拆图, 拆 UI, 切图, 画风, 风格库, 美术风格, Style ID, Panel ID, UI screenshot layers or art style references. Manage Unity folders and asset moves, replacements, imports, atlases and texture compression.'
 ---
 
 # Unity Assets
@@ -12,6 +12,8 @@ Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining h
 Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py).
+
+For UI artwork splitting or art style work, [open Qin Artstation](references/artstation.md#open-a-style-collection-or-split-a-ui) first. Resolve its own Git checkout and show the matching gallery even when the user only says "UI拆分" or "画风".
 
 For an [existing game](../unity-code-skill/references/unity-cli.md#existing-game-architecture), follow its folder Skill, shared engine and current paths. Use the [folder defaults](references/project-folders.md#choose-project-folders) for uncovered decisions. Folder planning and checks work independently of YoFaAssets. For linked compression work use `explain texture-compression`.
 
@@ -27,6 +29,8 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 
 | Operation | Read for this task |
 | --- | --- |
+| Split UI artwork, match a visual style, use a panel or style ID | [Open Qin Artstation](references/artstation.md#open-a-style-collection-or-split-a-ui) for panels, styles or both. |
+| Run the companion tests, debug it or submit a gallery change | [Use the independent checkout](references/artstation.md#debug-and-submit-changes). |
 | Is a moving image really a baked texture, a material or a particle effect? | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for layer ownership and a matched replacement trial. |
 | Check dimensions, disk size, dynamic use or safe removal | [Audit individual assets](../unity-game-assets-list-skill/references/asset-audit.md#check-sizes-without-launching-unity) before modifying source art. |
 | Add game art or clean unused assets from an existing project | [Establish who uses each asset](#establish-who-uses-each-asset). |
@@ -79,6 +83,8 @@ Find the feature that uses the file and follow its existing layout. For a new lo
 Use the same consumer inventory before removing an unused asset, including retained tests.
 
 ## Admit artwork and textures
+
+For "UI拆分", "画风" and related reference work, [open the matching Qin Artstation workspace](references/artstation.md#open-a-style-collection-or-split-a-ui) before intake. Keep code-only UI refactors in the receiving UI workflow.
 
 Select the matching image operation in the [asset menu](#choose-an-operation). For generated or cropped art, [measure against the receiving game before intake](references/texture-intake.md#verify-generated-and-cropped-dimensions). For an import or optimization bind the [source and receiver](references/texture-intake.md#bind-source-and-receiver), apply project and role settings, then [reimport and verify](references/texture-intake.md#execute-and-verify-the-import). Use the receiving project's declared native workflow. In a standalone project this Skill performs the complete import and optimization through Unity CLI.
 

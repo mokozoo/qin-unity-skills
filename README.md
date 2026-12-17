@@ -66,6 +66,17 @@ Ask to [open asset review mode for a game](unity-game-assets-list-skill/referenc
 
 To extend the pack with another operation or domain, follow the [catalog maintenance guide](skills/ai-index/modules/catalog.md#extend-the-task-menu).
 
+## UI splitting and art styles
+
+Ask for "UI拆分" or "画风" to open [Qin Artstation](https://github.com/qinbatista/qin-artstation-skill) through [Unity Assets](unity-assets-skill/references/artstation.md#open-a-style-collection-or-split-a-ui). The gallery and UI panels share one independent checkout and its existing library. The first launch needs Git and Python 3.11+. Run these commands here to see both workspaces or run the companion tests.
+
+~~~sh
+python3 -B unity-assets-skill/scripts/artstation_link.py open both
+python3 -B unity-assets-skill/scripts/artstation_link.py test
+~~~
+
+Use [the same checkout for standalone development and Git delivery](unity-assets-skill/references/artstation.md#debug-and-submit-changes). Updating the Unity pack leaves it in place.
+
 ## Contribute changes
 
 Use this shared Skill library as a starting point and choose the best approach for the task within your project's requirements. Everyone is welcome to improve the shared guidance. The verified repository owner lands changes directly on `master` and removes any temporary work branch after delivery. Contributors submit a fresh branch in a pull request against `master`. Explain what the existing guidance leaves unresolved, why the new approach is worth sharing, and how you verified it. [Contribution workflow](unity-code-skill/references/contributing.md#submit-a-skill-change) · [GitHub Issues](https://github.com/qinbatista/qin-unity-skills/issues)

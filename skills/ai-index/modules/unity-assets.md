@@ -1,5 +1,7 @@
 # Unity Assets
 
+[Qin Artstation](../../../unity-assets-skill/references/artstation.md#open-a-style-collection-or-split-a-ui) handles reference styles and full UI splits. The [launcher](../../../unity-assets-skill/scripts/artstation_link.py) locates its independent Git root and live Skills, verifies the loopback library and opens the requested view. Test and contribute in the [owning checkout](../../../unity-assets-skill/references/artstation.md#debug-and-submit-changes).
+
 [Texture review](../../../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) links source matches to the actual display and verification of game-owned replacements.
 
 [Unity Assets](../../../unity-assets-skill/SKILL.md) owns [project folder defaults](../../../unity-assets-skill/references/project-folders.md#choose-project-folders) and [GUID-preserving moves](../../../unity-assets-skill/SKILL.md#move-with-identity). Use the game's layout Skill and shared engine boundaries first. The weather example separates feature-private data from shared runtime code and instances. Folder review follows the game's own requirements or an explicit request. Where the game has no checker, [check selected paths](../../../unity-assets-skill/references/project-folders.md#check-selected-paths) with the [packaged checker](../../../unity-assets-skill/scripts/check_unity_assets_layout.py). The linked YoFaAssets topic forwards to this guide.

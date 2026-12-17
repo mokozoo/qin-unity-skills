@@ -27,6 +27,7 @@ For a new Toolkit screen follow [Build a screen](#build-a-screen). For an existi
 
 | Problem | Read and verify |
 | --- | --- |
+| Split a UI screenshot or work with a reference art style | [Open Qin Artstation via Unity Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures) for "UI拆分" or "画风". |
 | Download recorded UI examples | [All 15 effects, individual clips and projects](https://qinbatista.github.io/qin-unity-skills/videos/) · [Video ZIP](https://qinbatista.github.io/qin-unity-skills/videos/ui-videos.zip). Use the portrait option in the [frame](references/frame-effects.md#replay-the-frame-gallery) or [control](references/ui-motion.md#replay-the-ui-motion-gallery) replay for new recordings. |
 | Animate clicks, hearts, unlocks, reward flights, card flips, ranks or live meters | [Choose a control effect](references/ui-motion.md#choose-a-control-effect), [bind the tile](references/ui-motion.md#bind-a-motion-tile) and [replay the gallery](references/ui-motion.md#replay-the-ui-motion-gallery). |
 | A button, card or status needs fire, frost, lightning, gleam, cooldown or warning effects | [Choose a UI response](references/frame-effects.md#choose-a-ui-response), [attach the frame](references/frame-effects.md#attach-a-frame-to-a-control) and [replay the frame gallery](references/frame-effects.md#replay-the-frame-gallery). |

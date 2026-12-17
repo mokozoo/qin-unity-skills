@@ -1,4 +1,6 @@
 interface:
   display_name: "Unity Assets"
-  short_description: "Organize Unity folders, manage assets and tune texture imports"
-  default_prompt: "Use $unity-assets-skill to check this sprite’s import settings and verify its size in the scene."
+  short_description: "Split UI art, explore styles and manage Unity assets"
+  default_prompt: "Use $unity-assets-skill to open Qin Artstation for UI layers and style references."
+policy:
+  allow_implicit_invocation: true
