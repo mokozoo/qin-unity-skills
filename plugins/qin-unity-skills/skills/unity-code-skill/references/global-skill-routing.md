@@ -6,12 +6,14 @@ A game with a downloaded asset collection may have only project and artwork Skil
 
 The Skill library offers adaptable defaults. Use the approach that best solves the task and verify it against the receiving project's requirements. When the shared guidance falls short, [improve it and submit the change](contributing.md#submit-a-skill-change).
 
+The four optimization menus and their existing Python paths load [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) on demand under `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`. Run and edit the Git project there. The same location applies to every platform, plugin and grouped installation. Other game data stays with the receiving game.
+
 ## Choose by task
 
 Pick the result below, open its domain menu, then read the linked headings for that operation. Direct Skill calls start at their domain menu. Open [Unity Tech Explain](../../unity-tech-explain-skill/SKILL.md) whenever the user asks for a Unity explanation, including when another domain supplies the technical answer. Before finishing a Unity task, [review the affected runtime costs](../../unity-performance-skill/SKILL.md#review-every-unity-task).
 
 | Requested result | Start here |
-| --- | --- |
+| Unity optimization, 优化网站, 看优化案例 or 优化前后对比 | [Qin Optimization](../../unity-performance-skill/SKILL.md#choose-an-operation). For its example site run `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site`. For a game’s own asset website use [local review](../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode). |
 | Explain how a Unity Skill, concept, code path or Editor workflow works and how to use it | [Unity Tech Explain](../../unity-tech-explain-skill/SKILL.md#write-the-answer) |
 | Implement, fix or review C#, gameplay ownership, Jobs, GC, SDKs or serialization | [Code](../SKILL.md) |
 | Split UI artwork ("UI拆分", "拆图"), review an art style ("画风", "风格库"), Style ID or Panel ID | [Unity Assets](../../unity-assets-skill/SKILL.md#admit-artwork-and-textures) opens the matching Qin Artstation view from its own checkout. |

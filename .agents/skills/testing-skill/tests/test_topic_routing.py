@@ -15,6 +15,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 from hidden_process import hidden_process_options
 from read_topic import markdown_headings, read_topic
+import optimization_link
 
 
 def run_reader(*args):
@@ -145,9 +146,13 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn(guide, run_reader("assets").stdout)
         self.assertIn("--local", read_topic("game-assets-list", guide + "open-asset-review-mode"))
         for name in ("review_project.py", "live_gallery.py", "webgl_delivery.py", "audit_assets.py", "optimize_textures.py",
-                     "texture_review.py", "texture_budget.py", "asset_routes.py", "probe_asset_use.py", "UnityAssetUseProbe.cs"):
+                     "texture_review.py", "texture_budget.py", "asset_routes.py", "probe_asset_use.py"):
             path = Path("unity-game-assets-list-skill/scripts") / name
             self.assertEqual((PACK / path).read_bytes(), (PROJECT / path).read_bytes())
+
+        probe = Path("unity-game-assets-list-skill/scripts/UnityAssetUseProbe.cs")
+        self.assertFalse((PACK / probe).exists())
+        self.assertIn("UnityAssetUseProbe", (optimization_link.resolve() / probe).read_text())
 
     def test_task_and_domain_menus(self):
         entry = run_reader()

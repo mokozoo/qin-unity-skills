@@ -1,0 +1,126 @@
+"""Exercise the installed Qin Unity handoff without a network dependency."""
+
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+PROJECT = Path(__file__).resolve().parents[4]
+PACK = PROJECT / "plugins/qin-unity-skills/skills"
+sys.path.insert(0, str(PACK / "unity-code-skill/scripts"))
+import optimization_link as link
+from read_topic import read_topic
+
+
+class OptimizationLinkTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name).resolve()
+        self.group = self.home / ".agents/skills/qin-unity-skills"
+        self.dest = self.group / "Cache/remote-qin-optimization-skill"
+        change = patch.object(link, "GROUP", self.group)
+        change.start()
+        self.addCleanup(change.stop)
+
+    def fixture(self, origin=link.REMOTE):
+        self.dest.mkdir(parents=True)
+        link.git(self.dest, "init", "-q", "-b", "main")
+        link.git(self.dest, "remote", "add", "origin", origin)
+        for file in ["SKILL.md", "index.html", "site/cases.js", "site/app.js", "requirements.txt",
+                     *(domain + "/GUIDE.md" for domain in link.DOMAINS)]:
+            target = self.dest / file
+            target.parent.mkdir(exist_ok=True, parents=True)
+            target.write_text("# Test\n\n## Choose an operation\n\nFirst handoff.\n")
+        return self.dest
+
+    def test_fixed_location_is_documented_in_all_installed_entries(self):
+        self.assertEqual(link.destination(), self.dest)
+        self.assertEqual(link.REMOTE, "https://github.com/qinbatista/qin-optimization-skill.git")
+        for domain in link.DOMAINS:
+            text = (PACK / domain / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/", text)
+            self.assertIn("read_topic.py", text)
+        self.assertIn("优化网站", read_topic("code", "references/global-skill-routing.md#choose-by-task"))
+        self.assertFalse(self.group.exists())
+
+    def test_first_operation_clones_once_then_reads_current_checkout(self):
+        real = link.git
+        clones = []
+
+        def local(root, *args):
+            if args[0] != "clone":
+                return real(root, *args)
+            self.assertTrue((self.group.parent / ".qin-unity-skills.install-lock").is_dir())
+            self.assertEqual(args[1:], ("--branch", "main", "--", link.REMOTE, str(self.dest)))
+            clones.append(root)
+            self.fixture()
+
+        with patch.object(link, "git", local):
+            self.assertIn("First handoff", read_topic("performance", "#choose-an-operation"))
+            entry = self.dest / "unity-performance-skill/GUIDE.md"
+            entry.write_text(entry.read_text().replace("First handoff", "Local edit"))
+            self.assertIn("Local edit", read_topic("performance", "#choose-an-operation"))
+        self.assertEqual(clones, [self.dest.parent])
+        self.assertFalse((self.group.parent / ".qin-unity-skills.install-lock").exists())
+
+    def test_path_does_not_download_and_failure_releases_installer_lock(self):
+        with self.assertRaises(ValueError):
+            link.resolve(install=False)
+        self.assertFalse(self.group.exists())
+        with patch.object(link, "git", side_effect=subprocess.CalledProcessError(1, "git")):
+            with self.assertRaises(subprocess.CalledProcessError):
+                link.resolve()
+        self.assertFalse((self.group.parent / ".qin-unity-skills.install-lock").exists())
+
+    def test_reject_unrelated_origin_or_partial_checkout(self):
+        self.fixture("https://example.org/qinbatista/qin-optimization-skill")
+        with self.assertRaisesRegex(ValueError, "origin"):
+            link.resolve()
+        link.git(self.dest, "remote", "set-url", "origin", link.REMOTE)
+        (self.dest / "index.html").unlink()
+        with self.assertRaisesRegex(ValueError, "index.html"):
+            link.resolve()
+
+    def test_reject_redirected_cache(self):
+        self.group.mkdir(parents=True)
+        try:
+            (self.group / "Cache").symlink_to(self.home, target_is_directory=True)
+        except OSError as exc:
+            self.skipTest(str(exc))
+        with self.assertRaisesRegex(ValueError, "redirected"):
+            link.resolve()
+
+    def test_update_refuses_edits_without_fetch(self):
+        self.fixture()
+        with self.assertRaisesRegex(ValueError, "clean main"):
+            link.update()
+        self.assertTrue((self.dest / "SKILL.md").is_file())
+
+    def test_legacy_module_reads_its_own_assets_and_arguments(self):
+        root = self.fixture()
+        path = Path("unity-performance-skill/scripts/webgl_size.py")
+        target = root / path
+        target.parent.mkdir()
+        target.write_text("import sys\nfrom pathlib import Path\nresult = (Path(__file__), sys.argv[1:])\n")
+        with patch.object(sys, "path", list(sys.path)), patch.object(sys, "argv", ["old", "--example"]):
+            result = runpy.run_path(str(PACK / path), run_name="__main__")
+        self.assertEqual(result["result"], (target, ["--example"]))
+
+    def test_site_uses_the_verified_local_checkout_without_a_game(self):
+        self.fixture()
+        with patch.object(sys, "argv", ["optimization_link.py", "site"]), patch.object(link.webbrowser, "open") as open_page:
+            link.main()
+        open_page.assert_called_once_with((self.dest / "index.html").as_uri())
+
+    def test_references_stay_inside_the_approved_domain(self):
+        self.fixture()
+        with self.assertRaises(ValueError):
+            read_topic("performance", "../../outside.md")
+        with self.assertRaises(ValueError):
+            read_topic("performance", "scripts/webgl_size.py")
+        with self.assertRaises(ValueError):
+            link.checked_file(self.dest, "..", "outside.md")

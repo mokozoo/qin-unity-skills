@@ -20,6 +20,10 @@ Use the smallest maintained case that can establish the change. Launch tests thr
 - [Storage and lifecycle](references/test-cases.md#storage-and-lifecycle)
 - [Charge Pulse and Job State Batches](references/test-cases.md#charge-pulse-and-job-state-batches)
 
+## Verify Qin Optimization
+
+Use [the integration suite](tests/test_optimization_link.py) for first-use download, the fixed Cache location, unchanged script names, site routing and edit protection. Run domain suites and native replays in [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/verification.md). The installed topic reader uses the live checkout at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`, so also exercise the packaged routing suite there.
+
 ## Run focused checks
 
 Use a Python environment with PyYAML for the [Codex metadata](https://learn.chatgpt.com/docs/build-skills) checks. For a package change, prepare the [plugin mirror](../../../skills/ai-index/rules/repository.md) and run the catalog and routing suites from the tagged workspace. Substitute the absolute checkout path for `<repo>`. On Windows replace `python3` with `py -3`.
@@ -57,7 +61,7 @@ For checker changes, run its CLI on representative source and a tracked diff. Fo
 
 ## Run the texture optimizer
 
-Run `test_asset_audit.py` with Pillow 10.1 or newer. Use the [optimizer](../../../unity-game-assets-list-skill/references/texture-optimization.md) with a disposable Git-backed Unity 6 project and approved art. Include a 2048-square 8 × 8 sheet with independent cells and a non-sprite sRGB importer without mipmaps or NPOT scaling. Check the documented square burst, a second limiting axis and a covered camera slot that becomes visible on departure. Require independent import, exact GUID and metadata readback and the correct per-cell dimensions. Keep private art in the isolated run.
+Run Qin Optimization’s [asset audit tests](https://github.com/qinbatista/qin-optimization-skill/blob/main/tests/test_asset_audit.py) with Pillow 10.1 or newer. Use the [optimizer](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/texture-optimization.md) with a disposable Git-backed Unity 6 project and approved art. Include a 2048-square 8 × 8 sheet with independent cells and a non-sprite sRGB importer without mipmaps or NPOT scaling. Check the documented square burst, a second limiting axis and a covered camera slot that becomes visible on departure. Require independent import, exact GUID and metadata readback and the correct per-cell dimensions. Keep private art in the isolated run.
 
 In the Android import replay on Unity 6000.7.0f1, the two source sheets totaled 6,350,907 bytes. At the 181-pixel peak the two 1536-square RGBA32 imports retained 192 pixels per cell. Using the two-level RGB error limit yielded 2,569,075 source bytes. These measurements describe the isolated inputs. Separately, the two saved game inventories counted 627 and 625 Main paths and a reduction of 4,722,233 source bytes including two retired fallbacks. Keep these comparisons separate.
 

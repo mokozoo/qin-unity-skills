@@ -2,9 +2,13 @@
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import optimization_link
 
 PACK = Path(__file__).resolve().parents[2]
 HUB = "references/global-skill-routing.md"
@@ -67,7 +71,11 @@ def read_topic(domain, address):
     entry = relative[1:] == ("SKILL.md",)
     if not entry and not (len(relative) >= 3 and relative[1] == "references" and path.suffix == ".md"):
         raise ValueError("Select a published Skill entry or Markdown reference.")
-    source = path.read_text(encoding="utf-8")
+    # Resolve only after applying the installed reader's domain and Markdown restrictions.
+    if relative[0] in optimization_link.DOMAINS:
+        source = optimization_link.topic(relative)
+    else:
+        source = path.read_text(encoding="utf-8")
     if entry and not separator:
         return source
     lines = source.splitlines(keepends=True)
@@ -103,7 +111,7 @@ def main():
         domain = "code"
     try:
         result = read_topic(domain, address)
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(2, f"{error}\n")
     sys.stdout.buffer.write(result.encode("utf-8"))
 

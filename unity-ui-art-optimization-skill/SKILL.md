@@ -7,23 +7,10 @@ description: Audit a whole Unity game for similar buttons, repeated artwork, siz
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-Trace the actual image, control, sizes, states and atlas. Check build inclusion when delivery evidence is needed. Keep the current renderer and owners. Existing Canvas controls follow [Unity uGUI](../unity-ugui-skill/SKILL.md#choose-an-operation). Never migrate them to UI Toolkit or change their hierarchy, Prefabs, bindings or hit targets. Demonstrate additional layers in a disposable example when the existing control lacks those slots.
-
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change).
-
 ## Choose an operation
 
-| Request | Procedure |
-| --- | --- |
-| Split a UI screenshot or work with a reference art style | [Open Qin Artstation via Unity Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures) for "UI拆分" or "画风". |
-| Optimize a whole game without a list | [Inspect every image and test each candidate](../unity-procedural-art-skill/SKILL.md#choose-an-operation). Include controls and motion beyond the examples. |
-| Optimize animated buttons, flipbooks or a moving layer without an image | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) to test VFX Graph, shader math or fewer Blender views in the existing host. Preserve static detail and all control structure. |
-| Review a game, find similar buttons or compare size and color variants without a file list | Start with [Game Assets List](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) and [discover reuse](references/game-audit.md#audit-a-whole-game) without a build. | |
-| Decide if repeated art can ship or test a retained original | [Run native comparisons](references/game-audit.md#run-native-comparisons) on a copy. [Evaluate each family](references/game-audit.md#evaluate-each-family) and [replay the public audit](references/game-audit.md#replay-the-public-audit). |
-| Generate icons in several colors, ranks, sizes or portraits | [Design the reusable pieces](references/reuse.md#design-the-reusable-pieces). |
-| Optimize an existing frame, background or baked icon family | [Extract exact candidates](references/reuse.md#extract-exact-candidates) with the [offline tool](scripts/compact_ui.py). |
-| Optimize a compressed border or check its four corners | [Compare compressed frames in Unity](references/reuse.md#compare-compressed-frames-in-unity). Retain the original on any mismatch or incomplete comparison. |
-| Choose between stretching, Repeat and shader tint | [Bind to the existing renderer](references/reuse.md#bind-to-the-existing-renderer). |
-| Show real savings or reject a change | [Measure the tradeoff](references/reuse.md#measure-the-tradeoff) and [replay the Unity example](references/reuse.md#replay-the-unity-example). |
+Trace controls, source, states, sizes and atlas before changing anything. Keep the existing renderer, hierarchy, bindings and hit targets. Verify native edges, scaling, tint, geometry and actual package cost.
 
-For sliced frames require a fresh native comparison before any replacement. For every candidate, [measure the tradeoff](references/reuse.md#measure-the-tradeoff) and [check asset admission](../unity-assets-skill/SKILL.md#admit-artwork-and-textures) before changing game assets.
+Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" ui-art-optimization` before selecting a procedure. Here `<pack>` is the directory containing this Skill folder. The [topic reader](../unity-code-skill/scripts/read_topic.py) and existing script names automatically clone [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) on first use and reuse its Git checkout at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` on every platform. Use `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/unity-ui-art-optimization-skill/` as `<skill>` for its live instructions, scripts, templates and evidence. Maintain the optimization there. Keep using installed Qin Unity for shared Unity guides and the receiving project’s workflow for builds and tests.
+
+Read [the complete operation menu](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-ui-art-optimization-skill/GUIDE.md#choose-an-operation) or pass its selected link as the next reader argument. Finish with the [runtime cost review](../unity-performance-skill/SKILL.md#review-every-unity-task).
