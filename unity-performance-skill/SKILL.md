@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Reduce Unity WebGL initial downloads and build size, compare compressed CI artifacts, optimize textures, allocations, asset lifetimes, physics and rendering, and tune mobile frame pacing.
+description: Package game artwork with Data Saver by default, reduce Unity WebGL initial downloads and build size, compare compressed CI artifacts, optimize textures, allocations, asset lifetimes, physics and rendering, and tune mobile frame pacing.
 ---
 
 # Unity Performance
@@ -17,7 +17,13 @@ Choose a reproducible scene and a cost that would change if the diagnosis were c
 
 Use the [mobile project installer](references/mobile-frame-pacing.md#integrate-into-the-selected-game) with `--create` as the default Qin entry for a new iOS or Android game. For an existing mobile game runtime integration, run it against the selected project. It adds the embedded detector, policy and four FPS tiers when the game lacks a pacing owner. Bind the detector, game policy and single setter to the game's real mode changes. Choose the initial tier and whether persistent pressure steps down one tier at a time.
 
+## Default game delivery
+
+Before building a game, tell the requester that Data Saver is the default, what detail may change and how to opt into another quality. Route every shipped asset through the [Data Saver release checks](references/game-saver.md#default-to-data-saver). Use the cross-platform planner for every target and verify the smallest complete delivery, including deferred content. Keep the source art and project-specific platform requirements intact.
+
 ## Review every Unity task
+
+For a player build, start with [default game delivery](#default-game-delivery) before changing imports or launching the builder.
 
 For large or repeated images, [trace game usage and reuse first](../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures). [Check peak zoom and verify replacements](references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources).
 

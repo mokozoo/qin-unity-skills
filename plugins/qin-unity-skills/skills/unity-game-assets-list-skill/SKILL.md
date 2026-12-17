@@ -54,6 +54,8 @@ Start with [the image and its game consumers](references/image-use.md#trace-an-i
 
 [Report or verify the net effect](references/image-use.md#verify-the-net-effect) across all consumers. For authorized changes, preserve identities, compare rendered results in Unity and retain originals on seams, color shifts or other regressions. Use [the texture workflow](references/texture-optimization.md) for a measured reduction or explicit inventory comparison. Use a package only for requested delivery evidence or necessary final verification of a concrete change.
 
+For builds intended for players, [announce Data Saver and verify the default delivery](../unity-performance-skill/SKILL.md#review-every-unity-task). Reconcile the entire input inventory with the built textures, including local and remote groups. Surface any missing or unsupported content and measure the selected download separately from all hosted alternatives.
+
 For authorized WebGL optimization, continue from the inventory to the WebGL texture compression and quality selection operation in [Unity Performance](../unity-performance-skill/SKILL.md#review-every-unity-task). Measure the final compressed files, compare native browser frames, exercise the real game path, and recheck the chosen build. Preserve the read-only boundary for feasibility and website-only requests.
 
 ## Open asset review mode

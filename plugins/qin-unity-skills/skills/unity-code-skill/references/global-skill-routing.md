@@ -45,6 +45,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Author VFX Graph particles, trails, contact events, nonlinear natural motion, feather drift, gravity-free streamlines or lightning, reproduce an effect from video, or convert a Particle System | [Unity VFX](../../unity-vfx-skill/SKILL.md) |
 | Compose or revise a complete gameplay effect, coordinate multiple layers or compare motion | [Unity Effects](../../unity-effects-skill/SKILL.md) |
 | Reproduce a fault, choose a runner, profile a frame or verify runtime behavior | [Testing](../../unity-testing-skill/SKILL.md) |
+| Build or package a game for players | [Default to Data Saver](../../unity-performance-skill/SKILL.md#default-game-delivery). Tell the requester before building, include all artwork and verify the actual default download. |
 | Reduce WebGL build size, explain a larger first download or compare CI gzip bytes | [WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation). The game's optimization workflow takes precedence. |
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |
 | Compare game builds or a gameplay API change under the same load | [Performance comparisons](../../unity-performance-skill/SKILL.md#choose-an-operation) |

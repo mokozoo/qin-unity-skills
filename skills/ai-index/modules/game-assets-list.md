@@ -8,6 +8,8 @@ Use `plan --packed` to include unassigned Player images in the count. For [nativ
 
 [Texture review](../../../unity-game-assets-list-skill/references/asset-audit.md#review-duplicate-and-oversized-images) groups equal files and PNG samples, exposes GUID edges separately from name hints, and accepts snapshot-bound game findings through `--usage`.
 
+For player delivery, reconcile the complete inventory with [Data Saver](../../../unity-performance-skill/references/game-saver.md#default-to-data-saver) before validating the first download.
+
 When asset optimization is requested, continue the review with [measured WebGL trials](../../../unity-performance-skill/references/webgl-tiers.md#from-resource-review-to-a-measured-change) and inspect the selected browser build again.
 
 [Open asset review mode](../../../unity-game-assets-list-skill/references/asset-audit.md#open-asset-review-mode) with `--project <game> --live`. Default to all WebGL inputs. [WebGL delivery](../../../unity-game-assets-list-skill/scripts/webgl_delivery.py) measures core and final output files and joins the Addressables layout. The [platform view](../../../unity-game-assets-list-skill/assets/platform-review.js) shows images before other files and ranks each group by descending packed bytes in its own column, pairs each measured size with the Unity source size and opens native pixels with a single size footer. The information control reveals scene, Resources and Addressables routes. Qin Unity owns capture, sizing, optimization and the website. Reuse only the same project's matching inputs. Keep the page, JSON and CSV in its ignored `Cache/temp-*/review/`. An external link can open the saved page or copy a prompt. No other project is required.

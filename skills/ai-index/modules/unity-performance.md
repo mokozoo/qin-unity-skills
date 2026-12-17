@@ -2,6 +2,8 @@
 
 [WebGL size](../../../unity-performance-skill/references/webgl-size.md) owns per-change measurement, project overrides and the [gzip comparison tool](../../../unity-performance-skill/scripts/webgl_size.py). Replay the [portable cases](../../../.agents/skills/testing-skill/tests/test_webgl_size.py) against the packaged copy. The game owns its required CI job, compatibility limits and acceptance checks.
 
+[Data Saver](../../../unity-performance-skill/references/game-saver.md#default-to-data-saver) owns the advance notice, default archive, full artwork coverage and cold request validation. Run [native target tests](../../../.agents/skills/testing-skill/tests/test_game_saver.py) and replay the [WebGL planner](../../../unity-performance-skill/scripts/webgl_saver.py) with [its tests](../../../.agents/skills/testing-skill/tests/test_webgl_saver.py).
+
 [WebGL quality tiers](../../../unity-performance-skill/references/webgl-tiers.md) includes a [matched payload and browser frame check](../../../unity-performance-skill/scripts/webgl_tiers.py). Run the packaged tier tests alongside the gzip comparison.
 
 [Image replacement](../../../unity-performance-skill/references/mobile-content-review.md#replace-verified-duplicates-and-oversized-sources) checks maximum zoom and sampling, duplicate ownership and imported pixel parity before a change.
