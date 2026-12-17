@@ -197,14 +197,10 @@ def write_site(report, output, *, project=None, title=None, language="en", testf
 
 
 def write_review(report, output, *, title, language, player=None):
-    """Publish the verified scene gallery. Audit findings stay in the JSON and CSV."""
+    """Keep every admitted platform input, including files without scene attribution."""
     project = Path(report["project"])
     view = player or dict(standalone=True, title=title or project.name, locale=language,
                           scenes=[], issues=[], assets=[])
-    # Preserve the complete legacy input for the renderer's single-scene check.
-    # Modern inventories can exclude unassigned files before any preview work.
-    if "addressableScenes" in view:
-        view = dict(view, assets=[item for item in view["assets"] if item["sceneIndices"]])
     sources = {}
     for row in report["rows"]:
         if row["bytes"] is None:
@@ -220,7 +216,7 @@ def write_review(report, output, *, title, language, player=None):
         previews += int("preview" in item)
     if source_fingerprint(project, direct=True) != report["sourceInputsFingerprint"]:
         raise ValueError("The saved inputs changed while preparing previews. Run the review again.")
-    render_page(output, dict(view, sceneOnly=True))
+    render_page(output, dict(view, platformReview=True) if player else dict(view, sceneOnly=True))
     return previews
 
 
@@ -229,10 +225,12 @@ def page_template(view):
         return (ART / name).read_text(encoding="utf-8")
 
     scripts = ["player-assets.js", "scene-toolbar.js"]
-    if not view.get("sceneOnly"):
+    if view.get("platformReview"):
+        scripts.append("platform-review.js")
+    if not (view.get("sceneOnly") or view.get("platformReview")):
         scripts.extend(["package-members.js", "project-browser.js"])
     # Only complete scene reviews are eligible for a read-only link from a game folder.
-    ready = view.get("sceneOnly") and view.get("assets") and (view.get("scenes") or view.get("addressableScenes"))
+    ready = view.get("platformReview") and view.get("assets") and (view.get("scenes") or view.get("addressableScenes"))
     marker = '<meta name="qin-unity-scene-review" content="1">' if ready else ""
     slots = {
         "/*__GALLERY_CSS__*/": read("gallery.css") + "\n" + read("project-browser.css"),

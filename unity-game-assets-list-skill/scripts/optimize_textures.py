@@ -44,8 +44,9 @@ def scene_files(file, report, scene):
     page = file.with_name("index.html").read_text("utf-8")
     payload = page.partition('<script type="application/json" id="data">')[2]
     view = json.loads(payload.partition("</script>")[0])
-    if not view["sceneOnly"] or any(view[k] != report["player"][k] for k in
-                                   ("capturedAt", "target", "sceneGuids", "scenes", "addressableScenes")):
+    if not (view.get("platformReview") or view.get("sceneOnly")) or any(
+            view[k] != report["player"][k] for k in
+            ("capturedAt", "target", "sceneGuids", "scenes", "addressableScenes")):
         raise ValueError("Gallery and audit are from different captures")
     i, name = scene_index(view, scene)
     sizes = {p: r["bytes"] for p, r in audit.unique(view["assets"]).items() if i in r["sceneIndices"]}

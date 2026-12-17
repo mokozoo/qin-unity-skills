@@ -1,13 +1,13 @@
 ---
 name: unity-game-assets-list-skill
-description: Use Qin Unity alone to open a live, scene-only asset website for any Unity project. Review real use, maximum zoom, duplicate or obsolete art, near-4K textures and flipbooks. Optimize verified images, measure source savings and check Unity imports. Trace dynamic IDs and inspect Addressables, APK, AAB or IPA contents.
+description: Use Qin Unity alone to open a whole-platform asset website for any Unity project, defaulting to WebGL with Resources and Addressables. Review real use, maximum zoom, duplicate or obsolete art, near-4K textures and flipbooks. Optimize verified images, measure source savings and check Unity imports. Trace dynamic IDs and inspect Addressables, APK, AAB or IPA contents.
 ---
 
 # Game Assets List
 
 **Project rules come first.** Follow the game's registered build workflow. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-**Qin Unity owns the review.** This Skill reads the selected game, renders the scene website, checks asset use and peak display sizes, and applies authorized optimizations. No YoFaAssets checkout, registration, network service or website command is required. A separate portal may link to the saved page or copy a request for Codex when it is missing. It never produces a review.
+**Qin Unity owns the review.** This Skill reads the selected game, renders the platform website, checks asset use and peak display sizes, and applies authorized optimizations. No YoFaAssets checkout, registration, network service or website command is required. A separate portal may link to the saved page or copy a request for Codex when it is missing. It never produces a review.
 
 Use the directory containing this `SKILL.md` as `<skill>`. Keep generated inventories and galleries with their authorized owner. Run Unity and test commands from a [tagged workspace](../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations).
 
@@ -18,9 +18,9 @@ For a size discrepancy, identify whether the question concerns source files, pot
 | Question | Evidence |
 | --- | --- |
 | Does each file need these pixels or this much disk space? | [Audit the source and its consumers](references/asset-audit.md#check-sizes-without-launching-unity) and compare with the largest supported gameplay or UI state. |
-| Which saved Unity source files are inputs to the next build? | Use the Player input inventory for the active target. Filter by confirmed scene references and count original file bytes once per source path. |
+| Which saved Unity source files are inputs to the next build? | Use the Player input inventory for the active target. Count each source path once across all inclusion routes. Scene filters narrow the review. |
 | What can Unity code report during a build? | Read the build's `BuildReport.packedAssets` and each `PackedAssetInfo.packedSize` for Unity's packed data. Use the final mobile archive for delivery bytes. |
-| How large is the actual game package? | Measure the selected IPA, AAB or APK. Build only when the user needs a new artifact. Reconcile the file size with compressed ZIP members and archive structure. |
+| How large is the actual game package? | Measure the complete WebGL output and its three core files separately, or the selected IPA, AAB or APK. Build only when the user needs a new artifact. Reconcile the file size with compressed ZIP members and archive structure. |
 | How much does each shipped asset occupy? | Use asset records resolved from that exact package. Measure Unity object and stream ranges for the payload view. Assign compressed bytes to an asset when its ZIP members are independently attributable. |
 
 See [the measurement contract](references/evidence.md#measure-asset-sizes) for shared bundles, multiple physical copies, store delivery and unitemized bytes.
@@ -28,7 +28,7 @@ See [the measurement contract](references/evidence.md#measure-asset-sizes) for s
 ## Choose an operation
 
 - For a whole-game optimization review or similar buttons, colors, sizes and repeating fills, run [Unity UI Art Optimization](../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation) alongside the source and consumer check.
-- [Open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Capture current scene inputs directly and keep the review in that game’s Cache.
+- [Open asset review mode for a local Unity project](references/asset-audit.md#open-asset-review-mode). Start with the complete WebGL output and capture all input routes and keep the review in that game’s Cache.
 - [Measure and optimize textures](references/texture-optimization.md) across scenes, including zoom, cover crops, UVs, render targets, fallbacks, obsolete UI and flipbooks.
 - [Audit each asset and explain its disk size](references/asset-audit.md#check-sizes-without-launching-unity) for an entire project, a scene or selected files. Start read-only.
 - [Open selected assets in Unity](references/asset-audit.md#open-selected-assets-in-unity) to inspect imported previews, UI, Sprite and material bindings and a camera frame without a Player build.
@@ -52,9 +52,9 @@ For authorized fixes, apply eligible reductions, resolve [duplicate and obsolete
 
 ## Open asset review mode
 
-Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. This works across Unity projects without game-specific scripts or a website registration. Keep the scene page `index.html`, `audit.json` and `assets.csv` together in the selected game's ignored `Cache/temp-*/review/`. Check the returned target and `playerStatus`. When the user wants to see the result, open the returned URL in the built-in browser and verify one scene against the inventory. Run the same command again after changes to scene membership.
+Resolve the game directory and run the [local project command](references/asset-audit.md#open-asset-review-mode) with `python3 -B "<skill>/scripts/review_project.py" --project "<game>" --live`. Default to the complete WebGL build. Follow project release preparation and profile selection in the isolated copy. Keep the platform page `index.html`, `audit.json` and `assets.csv` together in the selected game's ignored `Cache/temp-*/review/`. Check `target`, `playerStatus`, `deliveryBytes` and `coreBytes`. Use the final output for download sizes. Report missing measurements explicitly. When the user wants to see the result, open the returned URL in the built-in browser and verify the full view, a Resources or bundle input and one scene against the inventory. Rebuild after changing inputs.
 
-Keep the bundled scene template, one toolbar, compact cards, shared-file borders and detail dialog. Show only verified scenes and their actual references. The live page drops deleted paths and replaced GUIDs and refreshes changed thumbnails. Keep optimization findings in JSON and CSV. For retired screens, [check the old and current entry points](references/asset-audit.md#retire-obsolete-ui-art) before removal.
+Keep the platform total visible while filtering by scene, Resources, Addressables, StreamingAssets or files without a scene. Show all verified inputs, including dynamically loaded art. A scene filter shows only confirmed references. The live page drops deleted paths and replaced GUIDs and refreshes changed thumbnails. Keep optimization findings in JSON and CSV. For retired screens, [check the old and current entry points](references/asset-audit.md#retire-obsolete-ui-art) before removal.
 
 ## Open the standalone asset website
 

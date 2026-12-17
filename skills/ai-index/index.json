@@ -171,7 +171,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Game-local scene gallery, source audits, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
+      "summary": "WebGL platform gallery, scene filters, source audits, build inputs, shipped Unity assets, Addressables and exact archive byte accounting",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill"
@@ -188,7 +188,14 @@
           "file": "unity-game-assets-list-skill/scripts/review_project.py",
           "symbol": "main",
           "anchor": "def main(argv=None):",
-          "summary": "Open a local Unity scene website, reuse a matching game Cache and renew the server lifetime while the page is active."
+          "summary": "Open all WebGL inputs, reuse matching platform measurements and serve the review locally."
+        },
+        {
+          "id": "webgl-delivery",
+          "file": "unity-game-assets-list-skill/scripts/webgl_delivery.py",
+          "symbol": "attach",
+          "anchor": "def attach(inventory, project, release, packed_report, remote=None, layout=None):",
+          "summary": "Count final WebGL output files once and join Unity packed records and matching Addressables bundles to platform inputs."
         },
         {
           "id": "verify-native-pixels",
@@ -201,8 +208,8 @@
           "id": "review-player",
           "file": "unity-game-assets-list-skill/scripts/review_project.py",
           "symbol": "review_player",
-          "anchor": "def review_player(args, report):",
-          "summary": "Bind matching Player scene evidence to the local review while preserving the source inventory."
+          "anchor": "def review_player(args, report, local=None):",
+          "summary": "Bind Player routes, scene references and final delivery evidence to the source inventory."
         },
         {
           "id": "texture-review",
@@ -216,7 +223,7 @@
           "file": "unity-game-assets-list-skill/scripts/player_gallery.py",
           "symbol": "write_review",
           "anchor": "def write_review(report, output, *, title, language, player=None):",
-          "summary": "Bind matching previews to the scene gallery and keep full source findings in the separate audit files."
+          "summary": "Render all platform inputs and keep full source findings in the separate audit files."
         },
         {
           "id": "open-project-website",

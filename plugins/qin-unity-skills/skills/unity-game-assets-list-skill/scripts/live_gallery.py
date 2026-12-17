@@ -1,4 +1,4 @@
-"""Refresh only known local sources in a verified scene-only Unity gallery."""
+"""Refresh known local sources in a verified Unity platform gallery."""
 
 from hashlib import sha256
 import json
@@ -8,6 +8,7 @@ import secrets
 from threading import Lock
 
 from player_gallery import json_script, page_template, project_view, thumbnail
+from webgl_delivery import validate
 
 
 WATCH = """
@@ -21,10 +22,13 @@ const store = (key, value) => {
 };
 const savedScene = store("scene");
 if (picker && savedScene) {
-  const match = Array.from(picker.options).find(o => o.dataset.sceneGuid === savedScene);
+  const match = Array.from(picker.options).find(o => (o.dataset.sceneGuid || o.dataset.scope) === savedScene);
   if (match) { picker.selectedIndex = match.index; picker.dispatchEvent(new Event("change")); }
 }
-picker?.addEventListener("change", () => store("scene", picker.selectedOptions[0]?.dataset.sceneGuid));
+picker?.addEventListener("change", () => {
+  const selected = picker.selectedOptions[0]?.dataset;
+  store("scene", selected?.sceneGuid || selected?.scope || "");
+});
 const previousY = Number(store("scroll"));
 if (previousY > 0) {
   store("scroll", "0");
@@ -58,9 +62,11 @@ def read_review(review, root=None, *, expected=None, verify_snapshot=False):
     if page.count(marker) != 1:
         raise ValueError("Expected one embedded scene inventory.")
     view = json.loads(page.split(marker, 1)[1].split("</script>", 1)[0])
-    if not view.get("sceneOnly") or not view.get("standalone") or not view["assets"]:
-        raise ValueError("Expected the scene-only gallery.")
+    if not view.get("standalone") or not view["assets"]:
+        raise ValueError("Expected a populated Player gallery.")
     if expected or verify_snapshot:
+        if not view.get("platformReview") or view.get("sceneOnly"):
+            raise ValueError("Refresh the old scene-only snapshot to include all platform inputs.")
         fingerprint, target, title, locale = expected or (None, None, None, view["locale"])
         player = report["player"]
         if (report["schema"] != "unity-asset-audit/1" or report.get("scene")
@@ -71,11 +77,18 @@ def read_review(review, root=None, *, expected=None, verify_snapshot=False):
                        ("target", "capturedAt", "scenes", "addressableScenes", "sceneGuids"))):
             raise ValueError("The saved page and current local inputs do not match.")
         project_view(dict(view, schema="unity-player-assets/1"), None, view["title"], locale)
-        sources = {r["path"]: (r["bytes"], r["sceneIndices"]) for r in report["rows"] if r["sceneIndices"]}
-        cards = {a["path"]: (a["bytes"], a["sceneIndices"]) for a in view["assets"]
-                 if a["path"].startswith("Assets/")}
-        if cards != sources or any(not a["sceneIndices"] for a in view["assets"]):
-            raise ValueError("The saved scene cards do not match their audit.")
+        sources = {r["path"]: (r["bytes"], r["sceneIndices"], r["packedBy"])
+                   for r in report["rows"] if r["packedBy"]}
+        sources.update({a["path"]: (a["bytes"], a.get("sceneIndices", []), a["includedBy"])
+                        for a in player["packages"] if a["path"].startswith("Packages/")})
+        cards = {a["path"]: (a["bytes"], a.get("sceneIndices", []), a["includedBy"]) for a in view["assets"]}
+        if cards != sources or sum(a[0] for a in cards.values()) != player["bytes"]:
+            raise ValueError("The saved platform cards do not match their audit.")
+        if view.get("webgl") != player.get("webgl") or (expected and target == "WebGL" and not view.get("webgl")):
+            raise ValueError("Refresh the WebGL build evidence.")
+        if "webgl" in view and validate(view["webgl"], dict(
+                view, sourceInputsFingerprint=report["sourceInputsFingerprint"])) != player["coreBytes"]:
+            raise ValueError("The saved WebGL measurement differs from its audit.")
     return report, view
 
 
@@ -85,6 +98,8 @@ class Gallery:
         report, self.view = read_review(review, root, expected=expected)
         marker = DATA_MARKER
         self.player_bytes = report.get("player", {}).get("bytes")
+        self.core_bytes = report.get("player", {}).get("coreBytes")
+        self.delivery_bytes = report.get("player", {}).get("deliveryBytes")
         # Only data crosses the cache boundary. Serve the installed template and scripts.
         self.top, body = page_template(self.view).split(marker, 1)
         self.bottom = body.split("</script>", 1)[1]
@@ -104,6 +119,7 @@ class Gallery:
         self.assets = {a["path"]: a for a in self.view["assets"]}
         self.root = root
         self.states = {}
+        self.build_changed = False
         self.page = None
         self.refresh()
 
@@ -139,6 +155,7 @@ class Gallery:
                     with source.open("rb") as stream:
                         changed = sha256(stream.read()).hexdigest() != expected
                 if changed:
+                    self.build_changed = True
                     item.pop("preview", None)
                     item.pop("dimensions", None)
                     item.update(thumbnail(source, info.st_size, compact=True) or {})
@@ -146,12 +163,16 @@ class Gallery:
                 self.states[name] = stamp
                 dirty = True
             except (OSError, UnicodeError):
+                self.build_changed = True
                 self.states[name] = None
                 dirty |= self.assets.pop(name, None) is not None
         if dirty:
             self.revision = secrets.token_hex(12)
-            data = json_script(dict(self.view, assets=[self.assets[a["path"]] for a in self.view["assets"]
-                                                        if a["path"] in self.assets]))
+            current = dict(self.view, assets=[self.assets[a["path"]] for a in self.view["assets"]
+                                              if a["path"] in self.assets])
+            if self.build_changed and current.pop("webgl", None):
+                current["buildChanged"] = True
+            data = json_script(current)
             script = WATCH.replace("__REV__", self.revision).replace("__POLL__", str(self.poll_ms))
             self.page = (self.top + '<script type="application/json" id="data">' + data + "</script>"
                          + self.bottom.replace("</body>", script + "</body>")).encode()

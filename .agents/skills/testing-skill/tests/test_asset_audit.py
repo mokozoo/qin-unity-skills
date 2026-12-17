@@ -402,6 +402,69 @@ class AssetAuditTests(unittest.TestCase):
         self.assertFalse(incoming[caption])
         self.assertNotIn(script, hints[LEAF])
 
+    def test_webgl_build_evidence_and_platform_cache(self):
+        import webgl_delivery
+        from live_gallery import Gallery, read_review
+        from review_project import main
+        from player_gallery import render_page
+        (self.project / ".gitignore").write_text("/Cache/\n")
+        (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.0f1")
+        self.inventory.update(target="WebGL")
+        for row, kind in zip(self.inventory["assets"], ("SceneAsset", "Texture2D")):
+            row.update(type=kind)
+        self.refresh()
+        release = self.root / "Release"
+        build = release / "Build"
+        build.mkdir(parents=True)
+        for name in ("app.data.gz", "app.wasm.br", "app.framework.js.unityweb"):
+            (build / name).write_bytes(b"game")
+        (build / "app.loader.js").write_bytes(b"script")
+        remote = release / "ServerData/WebGL"
+        remote.mkdir(parents=True)
+        (remote / "a.bundle").write_bytes(b"remote")
+        packed = self.root / "packed.tsv"
+        packed.write_text(f"resources.assets\t{ART}\tSprite\t7\tid\nresources.assets\t{ART}\tTexture2D\t19\tid\n")
+        refs = [dict(Name="Effects", Bundles=[dict(rid=1)]),
+                dict(Name="a.bundle", FileSize=6, Files=[dict(rid=2)]),
+                dict(Assets=[dict(rid=3)], OtherAssets=[dict(rid=4)]),
+                dict(AssetPath=LEAF, SerializedSize=4, StreamedSize=1),
+                dict(AssetPath=ART, SerializedSize=2, StreamedSize=3)]
+        self.write("layout.json", dict(Groups=[dict(rid=0)], BuiltInBundles=[],
+                   references=dict(RefIds=[dict(rid=i, data=d) for i, d in enumerate(refs)])))
+        webgl_delivery.attach(self.inventory, self.project, release, packed, remote, self.root / "layout.json")
+        measurement = self.inventory["webgl"]
+        self.assertEqual(webgl_delivery.validate(measurement, self.inventory), 12)
+        self.assertEqual(sum(row["bytes"] for row in measurement["files"]), 24)
+        self.assertEqual(measurement["packed"], {ART: 31, LEAF: 5})
+        self.assertEqual(len(self.inventory["assets"]), 3)
+        for change in (dict(target="Android"), dict(sourceInputsFingerprint="stale")):
+            with self.assertRaises(ValueError):
+                webgl_delivery.validate(measurement, dict(self.inventory, **change))
+        self.write("inventory.json", self.inventory)
+        with patch("review_project.WORKFLOW", self.root / "absent"), patch("builtins.print") as output:
+            main(["--project", str(self.project), "--inventory", str(self.root / "inventory.json"), "--language", "zh"])
+            review = Path(json.loads(output.call_args.args[0])["output"])
+        with patch("review_project.saved_gallery", return_value=(review, Gallery(self.project, review))) as saved, \
+                patch("review_project.serve"):
+            main(["--project", str(self.project), "--live"])
+            self.assertEqual(saved.call_args.args[1].build_target, "WebGL")
+        expected = (self.inventory["sourceInputsFingerprint"], "WebGL", None, "zh")
+        _, view = read_review(review, self.project, expected=expected)
+        self.assertEqual(len(view["assets"]), 3)
+        self.assertEqual(audit.unique(view["assets"])[ART]["includedBy"], ["resources", "remote-addressables"])
+        gallery = Gallery(self.project, review, expected=expected)
+        (self.project / ART).write_bytes((self.project / LEAF).read_bytes())
+        gallery.refresh()
+        self.assertIn(b'"buildChanged":true', gallery.page)
+        for invalid in (dict(view, sceneOnly=True), dict(view, assets=view["assets"][:-1]),
+                        dict(view, webgl=dict(measurement, packed={}))):
+            render_page(review / "index.html", invalid)
+            with self.assertRaises(ValueError):
+                read_review(review, self.project, expected=expected)
+        (build / "app.data.gz").unlink()
+        with self.assertRaises(ValueError):
+            webgl_delivery.measure(self.inventory, release, packed)
+
     def test_live_scene_removes_missing_identity_and_refreshes_replacements(self):
         from live_gallery import Gallery
         from player_gallery import render_page
@@ -503,7 +566,7 @@ class AssetAuditTests(unittest.TestCase):
         self.assertFalse((owner / "Cache").exists())
         self.assertEqual(summary["playerBytes"], sum(row["bytes"] for row in self.inventory["assets"]))
         player = audit.unique(view["assets"])
-        self.assertTrue(view["sceneOnly"])
+        self.assertTrue(view["platformReview"])
         self.assertEqual(set(player), {ART, SCENE})
         self.assertEqual(summary["previews"], 1)
         self.assertNotIn("audit", view)
@@ -532,7 +595,7 @@ class AssetAuditTests(unittest.TestCase):
                                       "--audit", str(checked_file))
         self.assertEqual(comparison["changes"], [])
         self.assertEqual(comparison["sourceBytesSaved"], 0)
-        # Shared images belong once in each referencing scene. Unassigned images stay off the page.
+        # Shared inputs occur once. Unassigned Resources survive the whole-platform review.
         other = "Assets/Other.unity"
         multi = dict(self.inventory, addressableScenes=[other], sceneGuids=[self.guid[SCENE], "a" * 32],
                      assets=[self.inventory["assets"][0], dict(self.inventory["assets"][1], sceneIndices=[0, 1]),
@@ -545,11 +608,12 @@ class AssetAuditTests(unittest.TestCase):
         html = Path(shared["index"]).read_text(encoding="utf-8")
         gallery = json.loads(re.search(r'id="data">(.*?)</script>', html)[1])
         self.assertEqual(gallery["scenes"] + gallery["addressableScenes"], [SCENE, other])
-        self.assertEqual(set(audit.unique(gallery["assets"])), {ART, SCENE})
+        self.assertEqual(set(audit.unique(gallery["assets"])), {ART, SCENE, LEAF})
+        self.assertEqual(audit.unique(gallery["assets"])[LEAF]["sceneIndices"], [])
         self.assertEqual(audit.unique(gallery["assets"])[ART]["sceneIndices"], [0, 1])
         self.assertEqual(shared["textures"]["reviewed"], 1)
-        self.assertEqual(shared["previews"], 1)
-        for unwanted in (LEAF, "Scene inspection", "Project review", "All build inputs", "review-tools"):
+        self.assertEqual(shared["previews"], 2)
+        for unwanted in ("Scene inspection", "Project review", "review-tools"):
             self.assertNotIn(unwanted, html)
         changed = dict(self.inventory["assets"][1], bytes=999)
         self.write(receipt, dict(self.inventory, assets=[self.inventory["assets"][0], changed]))

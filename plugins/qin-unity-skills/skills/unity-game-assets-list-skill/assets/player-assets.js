@@ -48,12 +48,17 @@ const reasons = {
   resources: tr("Resources or its runtime dependency", "Resources 及其运行时依赖"),
   "player-settings": tr("Player or graphics settings", "Player 或图形设置"),
   "streaming-assets": "StreamingAssets",
+  "remote-addressables": tr("Remote Addressables bundle", "远程 Addressables 分包"),
+  "build-report": tr("Unity BuildReport", "Unity 打包记录"),
   "local-addressables": data.addressablesEvidence === "packing-plan"
     ? tr("Local Addressables in Unity's packing plan", "Unity 打包清单中的本地 Addressables")
     : tr("Local Addressables content staged by Unity", "Unity 构建并随包的本地 Addressables")
 };
+const delivery = data.platformReview ? data.webgl : null;
+const packedSize = asset => delivery?.packed[asset.path];
 const assets = [...data.assets].sort((a, b) =>
-  Number(Boolean(b.preview)) - Number(Boolean(a.preview)) || b.bytes - a.bytes || a.path.localeCompare(b.path));
+  Number(Boolean(b.preview)) - Number(Boolean(a.preview)) ||
+  (packedSize(b) ?? -1) - (packedSize(a) ?? -1) || b.bytes - a.bytes || a.path.localeCompare(b.path));
 const hasNativeSceneUsage = Array.isArray(data.addressableScenes);
 const legacySingleScene = !hasNativeSceneUsage && data.scenes.length === 1
   && !assets.some(asset => asset.includedBy.includes("local-addressables")
@@ -86,6 +91,7 @@ for (const asset of assets) {
 }
 const projectBytes = unassigned.bytes + singleScene.bytes + shared.bytes;
 const choices = hasSceneUsage ? [...sceneFilters].sort((a, b) => b.bytes - a.bytes) : [];
+if (data.platformReview) choices.unshift(...platformFilters());
 const kindRules = [
   ["images", tr("Images", "图片"), /Texture|Sprite|Cubemap/],
   ["audio", tr("Audio", "音频"), /Audio/],
@@ -96,7 +102,8 @@ const kindRules = [
   ["scenes", tr("Scenes", "场景"), /SceneAsset/],
   ["other", tr("Other", "其他"), /.*/]
 ];
-const kindOf = asset => asset.group ?? (asset.preview ? "images" : kindRules.find(([, , type]) => type.test(asset.type))[0]);
+const kindOf = asset => asset.group ?? (asset.preview ? "images" : ["SpriteAtlas", "TMP_SpriteAsset"].includes(asset.type) ? "other"
+  : kindRules.find(([, , type]) => type.test(asset.type))[0]);
 const iconByExtension = new Map([
   [".vfx", "vfx"], [".vfxblock", "vfx"], [".vfxoperator", "vfx"],
   [".anim", "animation"], [".controller", "animation"], [".overridecontroller", "animation"],
@@ -120,7 +127,13 @@ let tooltipCard, showDelay, hideDelay;
 
 const fileName = asset => asset.path.split("/").at(-1);
 const exactSize = asset => size(asset.bytes) + " (" + number.format(asset.bytes) + " B)";
-const cardBytes = asset => activeScene?.textures ? asset.textureBytes : asset.bytes;
+const cardBytes = asset => activeScene?.textures ? asset.textureBytes : packedSize(asset) ?? asset.bytes;
+const hasAtlas = asset => delivery?.related?.[asset.path]?.some(path => /\.spriteatlas(v2)?$/i.test(path));
+function cardLabel(asset) {
+  if (!data.platformReview || asset.output) return "";
+  if (packedSize(asset) == null) return tr("Src ", "源 ");
+  return hasAtlas(asset) ? tr("Sprite ", "精灵 ") : tr("Pack ", "包内 ");
+}
 const scopeSize = scope => exactSize(scope) + " · " + number.format(scope.count) + tr(" files", " 个文件");
 
 function fullTypeLabel(asset) {
@@ -136,7 +149,12 @@ function openDetails(asset) {
   const fields = node("dl");
   el("detail-name").textContent = fileName(asset);
   addField(fields, tr("Asset type", "素材类型"), fullTypeLabel(asset));
-  if (asset.group) {
+  if (asset.output) {
+    addField(fields, tr("Build file size", "构建文件大小"), exactSize(asset));
+    addField(fields, tr("Build path", "构建路径"), asset.path);
+    if (asset.output.sha256) addField(fields, "SHA-256", asset.output.sha256);
+    if (asset.output.entries?.length) addField(fields, tr("Bundle entries", "分包入口"), asset.output.entries.join("\n"));
+  } else if (asset.group) {
     addField(fields, tr("Compressed", "压缩大小"), exactSize(asset));
     addField(fields, tr("Expanded", "解压大小"), exactSize({bytes:asset.expanded}));
     addField(fields, tr("Archive path", "包内路径"), asset.path);
@@ -168,7 +186,7 @@ function showTooltip(button) {
   const asset = cardAssets.get(button);
   tooltip.replaceChildren(
     node("strong", "asset-tooltip-name", fileName(asset)),
-    node("span", "asset-tooltip-meta", fullTypeLabel(asset) + " · " + exactSize({bytes:cardBytes(asset)})),
+    node("span", "asset-tooltip-meta", fullTypeLabel(asset) + " · " + cardLabel(asset) + exactSize({bytes:cardBytes(asset)})),
     node("span", "asset-tooltip-path", asset.path)
   );
   const indices = sceneIndices(asset);
@@ -293,7 +311,10 @@ function card(asset) {
   const shared = sceneIndices(asset).length > 1;
   const button = node("button", shared ? "card shared-asset" : "card");
   const name = fileName(asset);
-  const cost = node("span", "cost", size(cardBytes(asset)));
+  const amount = cardBytes(asset);
+  const cost = node("span", "cost", cardLabel(asset) + (data.platformReview && amount < 10000
+    ? (amount < 1000 ? amount + " B" : (amount / 1000).toFixed(1) + " KB") : size(amount)));
+  if (packedSize(asset) != null) cost.classList.add("packed");
   const art = node("span", "art");
   button.type = "button";
   const label = [name, assetTypeLabel(asset), cost.textContent];
@@ -325,7 +346,7 @@ function appendBatch() {
     const group = groups[nextGroup];
     if (!group.grid) {
       const section = node("section", "asset-kind-section");
-      const heading = node("h2", "asset-kind-heading", group.name);
+      const heading = node("h2", "asset-kind-heading", group.name + (data.platformReview ? " · " + group.items.length : ""));
       heading.id = "asset-kind-" + group.id;
       section.setAttribute("aria-labelledby", heading.id);
       group.grid = node("div", "grid player-asset-grid");
@@ -351,7 +372,7 @@ function showAssets() {
   const byKind = new Map(kindRules.map(([id, name]) => [id, {id, name, items: [], rendered: 0}]));
   const rows = data.standalone ? projectView.visible(activeScene) : activeScene?.items ?? [];
   for (const asset of rows) byKind.get(kindOf(asset)).items.push(asset);
-  groups = [...byKind.values()].filter(group => group.items.length);
+  groups = data.platformReview ? platformGroups(rows, byKind) : [...byKind.values()].filter(group => group.items.length);
   nextGroup = 0;
   hideTooltip();
   batchObserver.disconnect();
@@ -422,6 +443,8 @@ el("package-info").onclick = () => {
   addField(fields, tr("Included source files", "收录的素材文件"), number.format(assets.length));
   addField(fields, tr("Project source bytes", "源文件大小"), number.format(projectBytes) + " B");
   addField(fields, tr("Measurement", "统计方式"),
+    delivery ? tr("Source sizes include each path once. Output sizes use the final build files.",
+      "素材源文件按路径去重。顶部包体大小取自最终构建文件。") :
     tr("Original source file bytes for the saved build inputs. Packed payload and download sizes use build evidence.",
       "这里统计当前构建输入的源文件字节。Unity 打包后和商店下载的大小需按实际构建计量。"));
   if (hasSceneUsage) {
@@ -461,7 +484,8 @@ el("coverage").hidden = !coverage.length;
 el("coverage").textContent = coverage.join(" ");
 const projectView = data.standalone ? createSceneToolbar() : null;
 if (choices.length) {
-  const initialScene = sceneFilters.find(scene => scene.items.some(asset => asset.preview))
+  const initialScene = (data.platformReview ? choices[0] : null)
+    ?? sceneFilters.find(scene => scene.items.some(asset => asset.preview))
     ?? sceneFilters.find(scene => scene.items.length > 0)
     ?? choices[0];
   showScene(choices.indexOf(initialScene));

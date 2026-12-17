@@ -76,7 +76,7 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn("optimize_textures.py", read_topic("game-assets-list", workflow + "#replace-verified-art"))
         self.assertIn(guide, run_reader("assets").stdout)
         self.assertIn("--local", read_topic("game-assets-list", guide + "open-asset-review-mode"))
-        for name in ("review_project.py", "live_gallery.py", "audit_assets.py", "optimize_textures.py",
+        for name in ("review_project.py", "live_gallery.py", "webgl_delivery.py", "audit_assets.py", "optimize_textures.py",
                      "texture_review.py", "texture_budget.py", "asset_routes.py", "probe_asset_use.py", "UnityAssetUseProbe.cs"):
             path = Path("unity-game-assets-list-skill/scripts") / name
             self.assertEqual((PACK / path).read_bytes(), (PROJECT / path).read_bytes())

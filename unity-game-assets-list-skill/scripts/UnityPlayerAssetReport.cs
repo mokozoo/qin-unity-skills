@@ -145,6 +145,10 @@ namespace Qin.UnityAssets
                     .Select(pair => Describe(pair.Key, pair.Value)).Where(asset => asset != null).ToArray()
             };
             File.WriteAllText(output, JsonUtility.ToJson(inventory), new UTF8Encoding(false));
+#if QIN_WEBGL_REVIEW
+            if (!inProject && target == BuildTarget.WebGL && issues.Count == 0)
+                BuildWebReview(output, profile, scenes);
+#endif
 
             void RecordScene(string scene, int index, bool isPlayerScene)
             {
@@ -170,6 +174,34 @@ namespace Qin.UnityAssets
                 }
             }
         }
+
+#if QIN_WEBGL_REVIEW
+        // Only the isolated platform review enables this code. Ordinary input exports never build a Player.
+        private static void BuildWebReview(string inventoryPath, BuildProfile profile, string[] scenes)
+        {
+            var work = Path.GetDirectoryName(inventoryPath);
+            if (Path.GetRelativePath(Path.Combine(work, "Project", "Assets"), Application.dataPath) != ".")
+                throw new InvalidOperationException("WebGL review requires the isolated project.");
+            var output = Path.Combine(work, "WebGL");
+            var options = BuildOptions.DetailedBuildReport;
+            var report = profile != null
+                ? BuildPipeline.BuildPlayer(new BuildPlayerWithProfileOptions
+                {
+                    buildProfile = profile, locationPathName = output, options = options
+                })
+                : BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    target = BuildTarget.WebGL, scenes = scenes, locationPathName = output, options = options
+                });
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded ||
+                report.summary.platform != BuildTarget.WebGL || report.summary.totalErrors != 0)
+                throw new InvalidOperationException("WebGL review build failed. Check the project build workflow.");
+            using var writer = new StreamWriter(Path.Combine(work, "packed.tsv"), false, new UTF8Encoding(false));
+            foreach (var file in report.packedAssets)
+            foreach (var asset in file.contents)
+                writer.WriteLine($"{file.shortPath}\t{asset.sourceAssetPath}\t{asset.type}\t{asset.packedSize}\t{asset.sourceAssetGUID}");
+        }
+#endif
 
         private static bool IsScene(string path) => path.EndsWith(".unity", StringComparison.OrdinalIgnoreCase);
 

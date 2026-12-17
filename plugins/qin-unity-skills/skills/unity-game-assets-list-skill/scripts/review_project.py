@@ -19,7 +19,8 @@ from texture_review import analyze
 from hidden_process import hidden_process_options
 from player_gallery import project_view, write_review
 from live_gallery import Gallery
-from player_assets import capture, publish_complete_report, source_fingerprint
+from player_assets import EDITOR_SOURCES, capture, publish_complete_report, source_fingerprint
+import webgl_delivery
 from scene_assets import META_GUID, scene_guids
 
 
@@ -170,10 +171,19 @@ def local_inventory(project, task, policy, build_target=None):
         workspace.begin(project, work.parent, task + "-inputs")
         work.mkdir()
         try:
-            receipt = capture(project, work, launcher, build_target=build_target)
+            sources = None
+            if build_target == "WebGL":
+                sources = {name: Path(__file__).with_name(name).read_bytes() for name in EDITOR_SOURCES}
+                sources["UnityPlayerAssetReport.cs"] = b"#define QIN_WEBGL_REVIEW\n" + sources["UnityPlayerAssetReport.cs"]
+            receipt = capture(project, work, launcher, editor_sources=sources, build_target=build_target)
             if build_target and receipt.get("target") != build_target:
                 raise ValueError(f"Requested {build_target}, but Unity reported {receipt.get('target')}.")
             reconcile_serialized_sizes(project, work / "Project", receipt)
+            if build_target == "WebGL" and not receipt["issues"]:
+                remote = work / "Project/ServerData/WebGL"
+                webgl_delivery.attach(receipt, project, work / "WebGL", work / "packed.tsv",
+                                      remote if remote.is_dir() else None,
+                                      work / "Project/Library/com.unity.addressables/buildlayout.json")
         except (OSError, ValueError, RuntimeError) as error:
             details = []
             for log in (work / "launcher.log", work / "unity.log"):
@@ -202,15 +212,26 @@ def review_player(args, report, local=None):
         view["sceneGuids"] = scene_guids(receipt, project)
     report["player"] = {k: view[k] for k in ("projectId", "target", "editorVersion", "capturedAt", "scenes", "sceneGuids")}
     report["player"]["addressableScenes"] = view.get("addressableScenes", [])
-    if local is not None and local.get("isolatedImportBytes"):
-        report["player"]["isolatedImportBytes"] = local["isolatedImportBytes"]
+    if "webgl" in receipt:
+        report["player"]["coreBytes"] = webgl_delivery.validate(receipt["webgl"], receipt)
+        report["player"]["webgl"] = view["webgl"] = receipt["webgl"]
+        report["player"]["deliveryBytes"] = sum(f["bytes"] for f in receipt["webgl"]["files"])
+    if receipt.get("isolatedImportBytes"):
+        report["player"]["isolatedImportBytes"] = receipt["isolatedImportBytes"]
     inputs = {row["path"]: row for row in view["assets"]}
     report["player"]["bytes"] = sum(row["bytes"] for row in inputs.values())
-    report.update(target=view["target"], packedBytes=report["player"]["bytes"])
+    report.update(target=view["target"], packedBytes=report["player"].get("deliveryBytes", report["player"]["bytes"]))
+    report["player"]["packages"] = [a.copy() for a in inputs.values() if a["path"].startswith("Packages/")]
     for row in report["rows"]:
         entry = inputs.get(row["path"])
         if entry and entry["bytes"] == row["bytes"]:
             row.update(packedBy=entry["includedBy"], sceneIndices=entry.get("sceneIndices", []))
+            if "webgl" in view and row["image"]:
+                for owner in row["incoming"]:
+                    if owner.lower().endswith((".spriteatlas", ".spriteatlasv2")) and owner in inputs:
+                        related = view["webgl"].setdefault("related", {}).setdefault(entry["path"], [])
+                        if owner not in related:
+                            related.append(owner)
     return view, "current"
 
 
@@ -250,7 +271,7 @@ def main(argv=None):
     parser.add_argument("--usage", type=Path, help="Snapshot-bound game review of peak display and zoom")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--local", action="store_true", help="Capture fresh scenes and Addressables from this project (default)")
-    source.add_argument("--live", action="store_true", help="Open a local scene review, reusing matching game inputs")
+    source.add_argument("--live", action="store_true", help="Open the whole platform, reusing matching build evidence")
     parser.add_argument("--build-target", help="Unity build target in the isolated copy, for example Android")
     parser.add_argument("--idle-timeout", type=int, default=3600, help="Seconds without a page request or heartbeat")
     parser.add_argument("--unity-policy", type=Path, help="Project Unity CLI launcher for --local")
@@ -269,6 +290,8 @@ def main(argv=None):
     args.language = args.language or ("zh" if args.live else "en")
     # The selected Unity project owns every capture. Never infer an inventory from siblings.
     args.local = not (args.sources_only or args.player_inventory)
+    if args.local and not args.build_target:
+        args.build_target = "WebGL"
     if args.live:
         args.serve = args.keep = True
     if args.sources_only and args.serve:
@@ -294,7 +317,8 @@ def main(argv=None):
             if existing:
                 output, gallery = existing
                 summary = dict(output=str(output), index=str(output / "index.html"), kept=True,
-                               playerStatus="current", playerBytes=gallery.player_bytes, reused=True,
+                               playerStatus="current", playerBytes=gallery.player_bytes, coreBytes=gallery.core_bytes,
+                               deliveryBytes=gallery.delivery_bytes, reused=True,
                                target=gallery.view["target"], previews=sum("preview" in a for a in gallery.assets.values()))
                 serve(b"", summary, gallery, idle_timeout=args.idle_timeout)
                 return 0
@@ -319,7 +343,9 @@ def main(argv=None):
                        if args.serve and player else None)
             page = b"" if gallery else index.read_bytes()
             summary.update(target=report.get("target"), reused=False, textures=findings, index=str(index), previews=previews, kept=keep, playerStatus=state,
-                           playerBytes=report.get("player", {}).get("bytes"))
+                           playerBytes=report.get("player", {}).get("bytes"),
+                           coreBytes=report.get("player", {}).get("coreBytes"),
+                           deliveryBytes=report.get("player", {}).get("deliveryBytes"))
             if not keep:
                 serve(page, summary, gallery, idle_timeout=args.idle_timeout)
         if not args.serve:

@@ -94,7 +94,7 @@ python3 -B "$TOOLS/optimize_textures.py" compare --before "$BEFORE/audit.json" -
 
 Run the server in the background. An empty replacement set has no import receipt to verify. Check actual native size per cell, format, platform overrides, clipping, alpha edges and side-by-side frames at maximum zoom. Replay the same controls, animations and fallback states. Restore the exact prior inputs for a failed candidate without overwriting concurrent work. Recheck the restored consumer. Use fresh evidence for `--usage`. Never relabel the old fingerprint.
 
-Compare all paths including package dependencies and count a shared path only once per scene. Check additions and removals as well as same-path changes. Confirm removed paths are gone and the browser shows the same total. Keep the scene-only interface. Report old and new source bytes, actual replacements and retirements, retained examples with use and scale, unresolved paths and the scope of native testing. A successful import alone cannot verify the final picture or a purchase.
+Compare all paths including package dependencies and count a shared path only once per scene. Check additions and removals as well as same-path changes. Confirm removed paths are gone and the scene filter agrees with the source total in the details. Keep the default platform view and separate WebGL delivery measurements. Report old and new source bytes, actual replacements and retirements, retained examples with use and scale, unresolved paths and the scope of native testing. A successful import alone cannot verify the final picture or a purchase.
 
 ## Verify native pixels
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Game Assets List"
-  short_description: "Review Unity scenes, optimize textures and verify usage"
-  default_prompt: "Use $unity-game-assets-list-skill directly on this Unity project. Open the scene page with --live. Check real draws, peak zoom, duplicates and obsolete artwork. Apply and verify authorized reductions. Keep the reports in the game's Cache/temp-*/review/ folder."
+  short_description: "Inspect WebGL builds, scenes, Resources and bundles"
+  default_prompt: "Use $unity-game-assets-list-skill directly on this Unity project. Open the full WebGL review with --live and verify Resources and Addressables. Show final file sizes and the core download separately. Check real draws, peak zoom, duplicates and obsolete artwork. Apply and verify authorized reductions. Keep the reports in the game's Cache/temp-*/review/ folder."
