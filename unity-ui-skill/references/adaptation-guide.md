@@ -20,6 +20,21 @@ Separate where the bug was seen from what needs to change. A screenshot from one
 
 Update the same record with the trigger, bound, exit, preserved controls, rejected alternatives and evidence. Keep repeatable cases in the receiving game's test map. On later merges, replay the failing case and its clear control before revising the accepted rule. Preserve independent features from the incoming change.
 
+## Diagnose a recurring layout failure
+
+Start with the last accepted frame from the same route, locale and data state. Keep the window fixed while changing pages. Then keep the page open while changing the window. These two comparisons separate a page defect from a host or shared layout defect.
+
+| Symptom | Decisive check | Smallest useful correction |
+| --- | --- | --- |
+| A desktop preview has a camera gap, or a phone browser misses one | Compare identical canvas sizes on [different hosts](#identify-the-running-host). Check the active preview override and where the browser canvas intersects the reported inset. | Clear simulated hardware on ordinary desktop hosts. Convert only the intersecting region into the mobile canvas once. |
+| A clear tablet or unfolded window keeps a gap | Compare cold entry with a live transfer to the same size. Inspect both the safe rectangle and the list of blocked regions after the change. | Expire geometry belonging to the previous display. Preserve real local obstructions, dividers and gesture edges. |
+| A side camera pushes the whole bar down | Trace the available interval before and after each inset, parent padding and local exclusion. Check whether the same lens already bounded the interval. | Apply each exclusion once. Fit the affected row before changing the scale of any neighboring group. |
+| Only a list, popup or reused cell breaks | Open the longest locale, scroll to the last item, switch tabs or pages and come back. Compare painted pixels, glyphs and actual picks with the original frame. | Fix the local viewport, artwork fit or binding. Keep the shared header, dock and unrelated screen unchanged. |
+| A display capture looks cropped or the automation reports a tap with no visible effect | Match the active display, foreground window and image orientation. Reacquire the target after the layout settles and verify the resulting selection or page. | Correct the capture or input mapping before changing layout. A tap receipt alone cannot establish success. |
+| A passing change brings back an old defect | Compare incoming defaults, runtime placement, instructions and test expectations against the accepted record. Run a known failing case through an independent check. | Keep unrelated changes. Restore the affected rule and its regression together. Require the old failure to be rejected and a clear control to pass. |
+
+Record the failing and restored measurements in the [same screen record](screen-adaptation-record.md#acceptance). See the [Gold Panner examples](gold-panner.md#distinguish-shared-and-local-failures) for an identical symptom with different owners.
+
 ## Identify the running host
 
 Decide which platform owns the window before measuring layout. The same 9:16 rectangle can be a desktop Game view, a resizable browser or a phone. Window shape chooses the composition. Only the running host can report a physical obstruction.

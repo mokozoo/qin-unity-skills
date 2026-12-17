@@ -47,4 +47,5 @@ Use “None observed” when the base layout meets the declared limits in every 
 - **Live sequence** — [clear entry → same-size obstruction and restoration when applicable → rotate/fold/resize with the page open → interact → restore → return]
 - **Pass conditions** — [measurable painted gaps, readable glyph bounds, hit size, picked element, action result, retained state]
 - **Evidence** — [build/source revision, runtime and input source, window and raster sizes, geometry units, frame/measurement/receipt IDs, result and missing cases]
+- **Integration check** — [last accepted revision and invariant, incoming change and owner, known failure rejected, unchanged control passed, exact candidate and profile set verified, any cases needing replay]
 - **Regression record** — [before, corrected and restored values for the failed control and an unaffected control, local Unity CLI case IDs, actual action results, separate device evidence and coverage gaps]

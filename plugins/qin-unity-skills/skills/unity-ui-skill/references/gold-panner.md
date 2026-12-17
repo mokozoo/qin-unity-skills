@@ -24,6 +24,12 @@ Run the game's full `shared-header` replay. From this Skill directory run `pytho
 
 On the Duo cover, the camera can consume the upper-right space beside Settings. Compare a clear 1398 × 2034 window, the same window with the reported lens and the same open page after a display transfer. Measure the first-row span, painted trim, touch clearance and five center heights. Fit the group to the clear lane. Lowering the three counters for every page breaks the clear control and both Duo display contracts. Preserve the same anchors on Camp, World Travel and the River within a fixed pane. When only a merchant list overflows, adjust its viewport and scroll range. The camera policy and shared header stay unchanged.
 
+## Distinguish shared and local failures
+
+- **Three counters move below the corners.** First compare a clear desktop, a clear iPad and both Duo displays. If the split appears everywhere, inspect the five shipping defaults and both Duo overrides before tuning a camera margin. A previous change restored two rows and changed its own test expectations. The [independent policy and capture checks](#check-the-five-header-controls) catch that combination. A failure confined to the lens side calls for a [clear interval comparison](#example-of-a-scoped-repair).
+- **The header passes but the page is wrong.** On an empty Bag, switch Minerals → Tools → Minerals and check each tab's own message. In the departure picker, open a full nine-item page, visit a shorter page and return. Check every expected icon, including the last three, and select a restored item. A hidden slot can keep valid bounds while its image is missing. Restore the cell's visibility and image binding locally. Keep the surrounding grid and shared controls fixed.
+- **The header passes but the scene still looks wrong.** Compare the active display capture with the app attachment and the result of a real tap. Verify the background reaches both edges, the painted dock meets its intended support and the merchant can reach the last offer. A matching set of five center heights cannot certify the rest of the page.
+
 ## Clear window and mobile window
 
 Camp and River use the same viewport source. In ordinary Editor Play and on a PC, console or desktop browser, the header starts at the game window’s top edge. The merchant preview uses its whole panel. A mobile build target in the Editor does not enable a phone preview.
