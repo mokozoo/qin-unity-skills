@@ -8,6 +8,8 @@ The [Job State Batches sample](../../../examples/job-state-batches/README.md) ow
 
 The [installed task menu](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) selects the operation owner and routes technical explanations to [Unity Tech Explain](unity-tech-explain.md). The [section reader](../../../unity-code-skill/scripts/read_topic.py) resolves links from the installed group or native plugin. The [public catalog](../../../README.md) links the Charge button example to the native duplicate-request and replay case. Keep the [C# checker's shared helpers](unity-code.md) byte-identical to the Code pack's Git scope and quiet-process helpers. The [YoFaAssets comparison](../../../docs/yofaassets-comparison.md) maps portable guidance to registered workflows and game-owned contracts. The [repository test map](../../../.agents/skills/testing-skill/SKILL.md) checks release membership, project precedence, standalone references and the C# checker.
 
+[WebGL content comparisons](../../../unity-performance-skill/SKILL.md#choose-an-operation) use the [installed launcher](../../../unity-performance-skill/scripts/web_content.py). Qin Optimization owns the fingerprints and compression checks. Match quality, replay and include deferred requests before claiming savings.
+
 The [graphics routes](unity-effects.md) share one case selection and replay workflow. The [Shader menu](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX menu](../../../unity-vfx-skill/SKILL.md#choose-an-operation) own their respective techniques. Keep legacy Effects anchors working through the installed reader.
 
 ## UI guide website

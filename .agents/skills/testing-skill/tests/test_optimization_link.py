@@ -80,6 +80,23 @@ class OptimizationLinkTests(unittest.TestCase):
             setup.assert_called_once_with(root)
             self.assertEqual(call.call_args.args[0], ["managed", "-B", target, "--help"])
 
+    def test_web_content_launches_with_unitypy_and_forwards_the_matching_baseline(self):
+        root = self.fixture()
+        path = Path("unity-performance-skill/scripts/web_content.py")
+        target = root / path
+        target.parent.mkdir()
+        target.write_text("raise AssertionError('wrong interpreter')")
+        self.assertTrue((PACK / path).is_file())
+        args = ["new game.zip", "--before", "current game.zip"]
+        with patch.object(link, "find_spec", side_effect=lambda m: m != "UnityPy" or None), \
+                patch.object(link, "environment", return_value="managed") as setup, \
+                patch.object(link.subprocess, "call", return_value=1) as call, \
+                patch.object(sys, "argv", ["legacy", *args]), self.assertRaises(SystemExit) as result:
+            link.dispatch(dict(__file__=str(PACK / path), __name__="__main__"))
+        self.assertEqual(result.exception.code, 1)
+        setup.assert_called_once_with(root)
+        self.assertEqual(call.call_args.args[0], ["managed", "-B", target, *args])
+
     def test_first_operation_clones_once_then_reads_current_checkout(self):
         real = checkout.git
         clones = []

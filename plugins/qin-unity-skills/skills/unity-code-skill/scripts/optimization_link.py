@@ -70,6 +70,8 @@ def dispatch(namespace):
             needs = ("PIL", "numpy")
         if domain == "unity-performance-skill" and file.name not in ("webgl_tiers.py", "compare_image_replays.py"):
             needs = ()
+        if domain == "unity-performance-skill" and file.name == "web_content.py":
+            needs = ("PIL", "numpy", "UnityPy")
         if any(find_spec(name) is None for name in needs):
             python = environment(root)
             raise SystemExit(subprocess.call([python, "-B", target, *sys.argv[1:]], **hidden_process_options()))

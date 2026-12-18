@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs, tune mobile frame pacing and compare WebGL downloads or CI artifacts. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
+description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs, tune mobile frame pacing and compare WebGL downloads or CI artifacts. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
 ---
 
 # Unity Performance
@@ -12,6 +12,14 @@ For a [performance claim](../unity-code-skill/references/global-skill-routing.md
 ## WebGL release and verification
 
 Use the [Qin Optimization player adapter](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/web-player.md) for build copies, compression, stripping, startup recovery, payload inspection and matched visual comparisons. Keep game events, labels and ledger assertions with the receiver.
+
+For WebGL size work, follow [Preserve game content](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/webgl-size.md#preserve-game-content) before changing anything. Hold the same quality, art, animation, lighting, audio, languages and features. Trace actual use before trimming a shader or library. Compare lossless encodings per file on the target host.
+
+~~~sh
+python3 -B "<pack>/unity-performance-skill/scripts/web_content.py" "$candidate" --before "$current"
+~~~
+
+Use matching Unity 6 build directories or ZIPs. If an older companion lacks this entry, use `optimization_link.py update` on its clean main branch. Without a baseline, omit `--before` and report an inventory only. Investigate changed content and repeat matched visual, interaction, cold network and first-use checks including external assets before accepting savings.
 
 ## Choose an operation
 
