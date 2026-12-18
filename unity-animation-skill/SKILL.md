@@ -1,21 +1,19 @@
 ---
 name: unity-animation-skill
-description: Author or fix Unity character motion, Animator clips, Blend Trees and 2D rigs. Use for sliding feet, gait timing, Spine migration and the playback contract for flipbook optimization.
+description: Author or fix Unity character motion, Animator clips, Blend Trees, 2D rigs and Spine playback. Diagnose gait and contact timing or verify flipbook playback during optimization.
 ---
 
 # Unity Animation
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining how a Unity Skill, feature or code path works.
-
-Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
+Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
 For linked work select `explain unity-animation` for native authoring or `explain skeletal-animation` for rigs and Spine. Bind the actual Prefab or variant, Animator root and playback contract.
 
-When feet slide, compare the planted foot in clip space and in the moving character's world space over the same frames. This separates a contact error in the clip from a mismatch in travel speed.
+When feet slide, compare the planted foot in clip and world space on the same frames. Use stance drift and distance per stride to isolate clip contact errors from travel speed mismatches. [Verify the fix](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change) at the failing and original speeds.
 
 ## Choose an operation
 

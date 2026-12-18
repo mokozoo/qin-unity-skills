@@ -1,6 +1,6 @@
 ---
 name: unity-shader-skill
-description: Author or debug Unity Shader Graph, ShaderLab, HLSL and material bindings. Use for Sprite Lit, mesh shading, masks, emission, dissolve, distortion, lighting, VFX output surfaces and UI frame shaders for fire, frost, lightning and progress.
+description: Author or debug Unity Shader Graph, ShaderLab, HLSL and material bindings. Use for Sprite Lit, mesh shading, UI frames and VFX output surfaces, including masks, emission, lighting, dissolve and distortion.
 ---
 
 # Unity Shader
@@ -12,6 +12,8 @@ Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations.
 Start at the visible draw. Bind the actual renderer, material slot, pipeline and property owner. A static repair needs that draw and its consumers. For a moving effect, take the [subject and clock](../unity-effects-skill/SKILL.md#scope-one-subject) from Unity Effects. Hand particle birth, travel and contacts to [Unity VFX](../unity-vfx-skill/SKILL.md#choose-an-operation).
 
 For linked work use the game's registered library interface to [check cases by visible mechanism](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job). Adapt verified, compatible parts. With no usable case or in a standalone project, [build from the renderer](references/materials.md#build-from-the-renderer) using the game's own inputs. Run the [native draw checks](references/materials.md#verify-the-active-draw) for changes.
+
+When a shared material changes, [check its consumers](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change) at the same camera and property values. Compare the affected draw with an unchanged renderer that shares the material. A graph preview cannot show an override applied at runtime.
 
 ## Choose an operation
 

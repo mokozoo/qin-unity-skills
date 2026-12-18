@@ -22,7 +22,7 @@ The [completed Job batch contract](../../../unity-code-skill/references/unity-ga
 
 The [Job State Batches sample](../../../examples/job-state-batches/README.md#five-scenes) demonstrates the same contract in five independent systems. Each saved scene exercises movement while its presentation Controller is detached and applies the completed state when subscribed.
 
-The [pack task menu](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) handles mixed or unclassified Unity tasks. Its [section reader](../../../unity-code-skill/scripts/read_topic.py) resolves links relative to the selected domain and preserves enclosing instructions.
+The [pack task menu](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) handles mixed work and [review](../../../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change). The [section reader](../../../unity-code-skill/scripts/read_topic.py) resolves menu-relative links. For Qin Optimization keep the local review paragraph in the full entry and operation menu. Other sections come directly from the live guide.
 
 Route new game paths to [Unity Assets](unity-assets.md). The [SODataController setup](../../../unity-code-skill/assets/script/SODataController/Usage.md) distinguishes the portable source at `assets/script/SODataController/` from the game's shared runtime location. Fresh [foundation fixtures](../../../.agents/skills/testing-skill/references/native-replays.md#run-the-foundation-fixture) exercise the default `Assets/Scripts/` destination.
 

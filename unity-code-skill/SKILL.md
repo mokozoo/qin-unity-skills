@@ -1,15 +1,13 @@
 ---
 name: unity-code-skill
-description: Write or review C# and implement Unity gameplay, ScriptableObject saves and SDK integrations. Route mixed Unity requests and pack changes.
+description: Write and review C# or implement Unity gameplay, Jobs, ScriptableObject saves and SDK integrations. Trace incorrect state to its writer and route mixed Unity tasks or Skill pack changes.
 ---
 
 # Unity Code
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](references/unity-cli.md#standalone-cli) for Unity work when permitted and no project or registered shared owner governs Unity CLI.
 
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining how a Unity Skill, feature or code path works.
-
-Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
+Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 For a mixed or unfamiliar Unity task open the [pack task menu](references/global-skill-routing.md#choose-by-task) first. For C# read the selected headings by link or [section reader](scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
@@ -19,7 +17,7 @@ Use the [mobile game setup](references/global-skill-routing.md#choose-by-task) t
 
 For linked gameplay use `explain game-code-logic`, or `explain yofa-plugin` for the provider integration. Bind the owning type, callers and supported C# version. For ordinary C# outside Unity use the style and checker with the project's own runtime.
 
-For a mixed defect, start with the first incorrect state visible to a caller. Trace its writer and the next lifecycle transition before choosing between gameplay, persistence and presentation changes.
+For a [mixed defect or review](references/global-skill-routing.md#scope-and-review-a-change), start at the first incorrect value a caller sees. Trace its writer and the next lifecycle transition. For example, compare the wallet after pickup, after the save receipt and after reload before changing the HUD.
 
 ## Choose an operation
 

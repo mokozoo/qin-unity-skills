@@ -16,13 +16,17 @@ public sealed class SOCurrencyData : SODataController
 }
 ```
 
-In this client-writable example, UI and gameplay interact directly with the SO without waiting for server receipts. On startup the SO loads any encrypted local copy, aligns all fields with remote state and saves the aligned copy locally. When the pickup assigns `wallet.Coins += 3`, memory settles immediately, the pending mutation is recorded locally, and background sync starts immediately. On confirmation the SO saves the server's authoritative value and raises `DataChanged`; on sync failure it rolls back all unconfirmed value changes to the last confirmed baseline and notifies UI. For coin/cash purchase exchanges, run the exchange settlement inside Unity Cloud Code via one request returning the authoritative final settled data. [Wallet source](../../unity-code-skill/assets/script/SODataController/Examples/SOCurrencyData.cs)
+After sign-in, the account owner opens the [wallet](../../unity-code-skill/assets/script/SODataController/Examples/SOCurrencyData.cs) once for the slot. A pickup calls `wallet.Coins += 3`. The getter can return 40 immediately, while the [online mode](../../unity-code-skill/assets/script/SODataController/Modes/SODirectAccessOnlineMode.cs) still has 37 confirmed. It queues the encrypted cache update and sends the new value asynchronously. A final acknowledgement updates the cache and raises `DataChanged`.
+
+Keep purchases separate. Settle the exchange in one idempotent Unity Cloud Code request and display its authoritative result.
 
 ## Detailed explanation and steps
 
 ```text
-Startup: load local encrypted SO -> align all fields with server -> save local copy (37)
-Mutation: wallet.Coins += 3 -> local memory settles immediately (40, zero UI wait) -> record pending mutation -> sync immediately
-  ├─ sync succeeded → apply server authoritative value (40) -> save local copy -> DataChanged("coins")
-  └─ sync failed → roll back all value changes to confirmed baseline (37) -> save local copy -> DataChanged("coins") + StorageFailed
+Confirmed 37 → pick up 3 → visible 40
+  ├─ 40 acknowledged → await a successful FlushAsync() → reopen the same slot → verify 40
+  ├─ write rejected, baseline still 37, no newer edit → restore 37 → DataChanged("coins") and StorageFailed
+  └─ another pickup makes 43 before the failure → preserve 43 as pending → StorageFailed
 ```
+
+On restart the template loads the cached confirmed value when available, then reads the server. A pending record alone does not establish recovery. For a lost acknowledgement, check the same account and slot with a fresh read before interpreting the balance.

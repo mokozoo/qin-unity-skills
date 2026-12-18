@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity VFX"
   short_description: "Build natural motion, VFX Graph systems and layered effects"
-  default_prompt: "Use $unity-vfx-skill to split a water impact into gravity, surface response, spray and light, then verify each layer and the combined motion."
+  default_prompt: "Use $unity-vfx-skill to find why a pooled trail jumps on reuse and replay stop, cancellation and a second spawn at a different anchor."

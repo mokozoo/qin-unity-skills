@@ -1,15 +1,13 @@
 ---
 name: unity-ui-skill
-description: Build and adapt Unity UI Toolkit screens for desktop, console, mobile and WebGL hosts, safe areas, orientation, localized text, artwork, input and control effects. Existing Canvas controls belong to unity-ugui-skill.
+description: Build and adapt Unity UI Toolkit screens, UXML and USS for desktop, console, mobile and WebGL. Check safe areas, localization, artwork, picking and control effects. Existing Canvas controls belong to unity-ugui-skill.
 ---
 
 # Unity UI
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining how a Unity Skill, feature or code path works.
-
-Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
+Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
@@ -17,7 +15,7 @@ Identify the UI owner before choosing a procedure. Follow the production scene, 
 
 Use the following steps for UI Toolkit surfaces and new screens where the project and request leave the framework open. Start with the [adaptation guide](references/adaptation-guide.md) and fill one [screen record](references/screen-adaptation-record.md) for the production UXML tree. For linked work use `unity-ui-build` for construction, `ui-screen-adaptation` for viewport rules and `ui-button-test` for input replay. [Read the illustrated web guide](https://qinbatista.github.io/qin-unity-skills/)
 
-For a control that looks aligned but misses taps, compare the panel coordinates of one real pointer event with the resolved element bounds and the picked target before changing artwork or padding.
+For [missed taps after reflow](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), trace one real pointer event from panel coordinates to the resolved bounds, picked element and resulting page before changing padding or artwork. Replay the same action before and after resizing.
 
 [Identify the running host](references/adaptation-guide.md#identify-the-running-host) before choosing a layout. Ordinary Unity Editor views, PCs, consoles and desktop browsers use the full viewport. A phone or tablet browser follows the mobile rules. Start a clear iPad at the top edge. Only a requested mobile test supplies simulated hardware.
 

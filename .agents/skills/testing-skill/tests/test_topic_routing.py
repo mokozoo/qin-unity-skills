@@ -191,6 +191,23 @@ class InstalledRoutingTests(unittest.TestCase):
                 with self.subTest(name=name):
                     self.assertEqual(read_topic(name, "#choose-an-operation"), expected)
 
+    def test_installed_menus_preserve_domain_review_cases(self):
+        fragment = "#scope-and-review-a-change"
+        review = run_reader(fragment)
+        self.assertEqual(review.returncode, 0, review.stderr)
+        self.assertIn(f"]({fragment})", run_reader().stdout)
+        self.assertNotIn("## Optimize by cost", review.stdout)
+        for owner in json.loads((RELEASE / "skills.json").read_text(encoding="utf-8")):
+            with self.subTest(owner=owner):
+                entry = (PACK / owner / "SKILL.md").read_text(encoding="utf-8")
+                case, = (p for p in entry.split("\n\n") if fragment in p)
+                link, = re.findall(r"\]\(([^)]+#scope-and-review-a-change)\)", case)
+                self.assertEqual(read_topic(owner, link), review.stdout)
+                for address in ("SKILL.md", "#choose-an-operation"):
+                    self.assertEqual(read_topic(owner, address).count(case), 1)
+        self.assertNotIn(fragment, read_topic("performance", "#review-every-unity-task"))
+        self.assertNotIn(fragment, read_topic("game-assets-list", "#open-asset-review-mode"))
+
     def test_project_folders_follow_one_guide_from_code_and_assets(self):
         guide = "references/project-folders.md"
         path = Path("unity-assets-skill") / guide
@@ -242,6 +259,12 @@ class InstalledRoutingTests(unittest.TestCase):
         task = run_reader().stdout
         route = "unity-ugui-skill/SKILL.md"
         self.assertIn(f"../../{route})", task)
+        for request in ("charge gauge", "warning borders"):
+            row, = (line for line in task.splitlines() if line.startswith("|") and request in line)
+            for domain in ("ugui", "ui"):
+                target = f"unity-{domain}-skill/SKILL.md#choose-an-operation"
+                self.assertIn(f"(../../{target})", row)
+                self.assertEqual(read_topic("code", "../" + target), read_topic(domain, "#choose-an-operation"))
         menu = read_topic("ugui", "#choose-an-operation")
         self.assertIn("Do not convert", menu)
         self.assertIn("mixed scene", menu)

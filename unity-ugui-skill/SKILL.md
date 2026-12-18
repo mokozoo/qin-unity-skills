@@ -1,6 +1,6 @@
 ---
 name: unity-ugui-skill
-description: Test, troubleshoot and lightly optimize existing Unity uGUI (UGUI) screens and Prefabs in place. Use for Canvas, RectTransform, CanvasScaler, UnityEngine.UI, TextMeshProUGUI, GraphicRaycaster and EventSystem, including Canvas controls in mixed UI projects.
+description: Test, fix or lightly optimize existing Unity uGUI Canvas screens and Prefabs in place, including RectTransform, CanvasScaler, UnityEngine.UI, TextMeshProUGUI, GraphicRaycaster and EventSystem. Keep Canvas controls with uGUI in mixed scenes.
 ---
 
 # Unity uGUI
@@ -10,6 +10,8 @@ description: Test, troubleshoot and lightly optimize existing Unity uGUI (UGUI) 
 Keep uGUI in place. Do not convert it to UI Toolkit or change the user's hierarchy, Prefab structure or bindings. Testing and review are read-only. Limit requested fixes and optimizations to small, reversible changes on the existing owner.
 
 Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before finishing and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change).
+
+For a [missed or duplicate tap](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), record the first raycast hit and callback count at the same point with the modal open, closed and reopened. A decorative child can be the first hit while the correct parent still handles the event.
 
 ## Choose an operation
 

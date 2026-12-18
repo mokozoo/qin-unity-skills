@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity Shader"
   short_description: "Shade world sprites, 3D meshes and animated UI borders"
-  default_prompt: "Use $unity-shader-skill to keep a lit sprite outline visible as the body fades."
+  default_prompt: "Use $unity-shader-skill to keep the outline of this lit sprite visible as it fades and verify the active draw without changing other sprites sharing the material."

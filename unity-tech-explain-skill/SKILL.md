@@ -1,6 +1,6 @@
 ---
 name: unity-tech-explain-skill
-description: Explain how Unity code, gameplay systems, Editor controls or Skills work and how to use them.
+description: Explain a Unity feature, code path, Editor control or Skill through one concrete user action. Use for walkthroughs and the explanation part of mixed requests.
 ---
 
 # Unity Tech Explain
@@ -9,7 +9,7 @@ description: Explain how Unity code, gameplay systems, Editor controls or Skills
 
 Use this Skill for the explanation part of a Unity request. Honor the user's language, requested format and depth.
 
-For a question about a value, follow one change from the control or call the user recognizes to the next observable result. Point out any later save, callback or reload that can change that result.
+Trace one change from a familiar control or call through any later save, callback or reload. In a [mixed request](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), distinguish what the source predicts from what a replay showed. For an explanation alone, stay read-only and label examples from a template or fixture.
 
 ## Choose an operation
 

@@ -1,21 +1,19 @@
 ---
 name: unity-effects-skill
-description: Choose 2D, 3D or UI space, compare depth and layer order, generate playable spells, test independent builds, compose and verify Unity effects, coordinate particle and material layers, simulate water and compare native motion with a study.
+description: Compose and verify complete Unity effects across materials, particles and gameplay events. Choose 2D, 3D or UI space, compare layer order and native motion, generate playable spells and simulate water.
 ---
 
 # Unity Effects
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining how a Unity Skill, feature or code path works.
-
-Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
+Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
 Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for materials and [Unity VFX](../unity-vfx-skill/SKILL.md#choose-an-operation) for particle simulation. This entry owns their composition. For linked work [check cases through the registered interface](references/effect-cases.md#select-a-case-for-each-job). Bind the effect or material, trigger, camera, scale, renderer and target. For a change [verify the native result](#verify-the-native-result).
 
-When a preview works but gameplay differs, compare the same effect instance at the same elapsed time under the gameplay camera. Check the emitter, material overrides and render layer before retuning the effect.
+When preview and gameplay differ, [review the layers together](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change) on the same instance, camera and elapsed time. Isolate the emitter, material overrides and render layer, then restore the composite and replay the original trigger through teardown.
 
 ## Scope one subject
 

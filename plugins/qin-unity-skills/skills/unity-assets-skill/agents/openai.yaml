@@ -1,6 +1,6 @@
 interface:
   display_name: "Unity Assets"
   short_description: "Split UI art, explore styles and manage Unity assets"
-  default_prompt: "Use $unity-assets-skill to open Qin Artstation for UI layers and style references."
+  default_prompt: "Use $unity-assets-skill to open Qin Artstation for this UI screenshot and identify the layers I can reuse without changing my Unity project."
 policy:
   allow_implicit_invocation: true

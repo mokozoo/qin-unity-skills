@@ -1,11 +1,13 @@
 ---
 name: unity-performance-skill
-description: Open Qin Optimization and its Unity comparisons for 优化网站, 看优化案例 or 优化前后对比. Package game artwork with Data Saver by default, reduce Unity WebGL initial downloads and build size, compare compressed CI artifacts, optimize textures, allocations, asset lifetimes, physics and rendering, and tune mobile frame pacing.
+description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs, tune mobile frame pacing and compare WebGL downloads or CI artifacts. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
 ---
 
 # Unity Performance
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
+
+For a [performance claim](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), match the target, workload, warm-up and frame limits. Report both measurements and any missed budget. If asked only whether existing evidence supports a gain, identify any mismatch and stop at that assessment.
 
 ## Choose an operation
 

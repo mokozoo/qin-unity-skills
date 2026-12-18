@@ -370,7 +370,11 @@ class PublicSkillCatalogTests(unittest.TestCase):
                                 PROJECT / "unity-vfx-skill/references/natural-motion.md",
                             })
                         )
-                        shared_entry = routed_entry or shared_reader or explanation or graphics_route or frame_route
+                        review_route = (
+                            document == entry and resolved == UNITY_ROUTING_GUIDE
+                            and target.partition("#")[2] == "scope-and-review-a-change"
+                        )
+                        shared_entry = routed_entry or shared_reader or explanation or graphics_route or frame_route or review_route
                         explanation_style = document == TECH_EXPLAIN and resolved == PROJECT / "unity-code-skill/references/unity-csharp-rules.md"
                         server_data_ownership = (
                             package == TECH_EXPLAIN.parent and resolved == PROJECT / "unity-code-skill/references/so-data-controller.md"

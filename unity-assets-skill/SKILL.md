@@ -1,15 +1,13 @@
 ---
 name: unity-assets-skill
-description: 'Open Qin Artstation for UI拆分, UI 拆图, 拆 UI, 切图, 画风, 风格库, 美术风格, Style ID, Panel ID, UI screenshot layers or art style references. Manage Unity folders and asset moves, replacements, imports, atlases and texture compression.'
+description: 'Open Qin Artstation for UI拆分, UI 拆图, 拆 UI, 切图, 画风, 风格库, 美术风格, Style ID, Panel ID or screenshot layers. Manage Unity folders, asset moves, replacements, imports, atlases and texture compression while preserving references.'
 ---
 
 # Unity Assets
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining how a Unity Skill, feature or code path works.
-
-Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
+Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py).
 
@@ -23,7 +21,7 @@ For game delivery, [announce and apply Data Saver](../unity-performance-skill/SK
 
 For every image read, received, generated, edited or reused for Unity, audit its exact scope under the [project's import rules](references/texture-intake.md#select-the-workflow-and-scope). Apply verified improvements within the task's write scope. For a read-only request report the result and eligible changes.
 
-For a missing reference, compare the asset GUID and subasset file ID with the serialized consumer before reimporting. A retained GUID can still point to a different sprite after slicing.
+For a missing sprite, compare the serialized GUID and file ID with the sliced subasset before reimporting. For a [replacement review](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), reopen the consuming Prefab and check the sprite in each affected state. A stable GUID alone can hide a changed slice.
 
 ## Choose an operation
 

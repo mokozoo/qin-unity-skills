@@ -93,6 +93,13 @@
           "summary": "Resolve a short domain, grouped Skill name or plugin name to the same menu or reference section with enclosing instructions."
         },
         {
+          "id": "compose-optimization-menu",
+          "file": "unity-code-skill/scripts/read_topic.py",
+          "symbol": "optimization_menu",
+          "anchor": "def optimization_menu(entry, guide):",
+          "summary": "Include the domain review case in the live operation menu without modifying the independent checkout."
+        },
+        {
           "id": "codex-session-pack-update",
           "file": "unity-code-skill/scripts/skill_pack_update.py",
           "symbol": "session_start",
@@ -538,6 +545,13 @@
           "symbol": "PublicSkillCatalogTests.test_package_links_resolve_and_references_are_linked",
           "anchor": "def test_package_links_resolve_and_references_are_linked(self):",
           "summary": "Verify project precedence and the standalone CLI route in every public entry, then resolve package references."
+        },
+        {
+          "id": "verify-domain-review",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "InstalledRoutingTests.test_installed_menus_preserve_domain_review_cases",
+          "anchor": "def test_installed_menus_preserve_domain_review_cases(self):",
+          "summary": "Verify each release entry, including forwarded menus, retains its case and resolves the shared review procedure."
         },
         {
           "id": "verify-ugui-routing",

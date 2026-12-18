@@ -1,11 +1,13 @@
 ---
 name: unity-procedural-art-skill
-description: Optimize all game artwork for 素材优化, 极限优化 and 再优化. Inspect every image first and automatically recheck single image additions, replacements and imports. Create procedural Unity art, reconstruct moving light, auroras, glows and repeating surfaces without baked images, or assess whether a sprite, background or flipbook can use a shader, VFX Graph or fewer Blender views. Review Spine attachments, animated sprites and texture sheets. Trace existing effects with no image path. Compare native motion and appearance before replacement.
+description: Review all Unity artwork for 素材优化, 极限优化, 继续优化 or 再优化. Recheck changed images and importers. Create procedural art or compare shaders, VFX Graph and fewer Blender views with baked sprites, Spine attachments, backgrounds, flipbooks and effects without image paths.
 ---
 
 # Unity Procedural Art
 
 **Project rules come first.** Follow the game's current renderer and launch policy. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
+
+For a [replacement trial](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), match camera, timing and scale across the original and candidate. Compare the full motion including loop seams, then measure cost on that workload. Keep the original when fidelity or savings remain unverified.
 
 ## Choose an operation
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity UI"
   short_description: "Build responsive UI Toolkit screens and animated frames"
-  default_prompt: "Use $unity-ui-skill to adapt this UI Toolkit menu to landscape and verify every button still works."
+  default_prompt: "Use $unity-ui-skill to adapt this UI Toolkit menu to landscape and verify that tapping each visible button still opens its intended page after rotation."

@@ -1,21 +1,19 @@
 ---
 name: unity-testing-skill
-description: Run Unity Editor, Play Mode, Player and device tests. Diagnose crashes, frame spikes or memory growth and verify test builds.
+description: Reproduce Unity failures and run Editor, Play Mode, Player or device tests. Diagnose unexplained crashes, frame spikes or memory growth and verify the exact test build.
 ---
 
 # Unity Testing
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) when explaining how a Unity Skill, feature or code path works.
-
-Treat the Skill's methods as adaptable defaults. Use the approach that best fits the task and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). Before finishing Unity work, [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task).
+Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
 
 For linked work use `explain unity-game-testing` and the project's test map, runner and acceptance boundary. Bind the source, expected result and applicable runtime. Documentation uses saved source and resolved link readback. For an actual run apply [runtime selection](#prepare-and-run) and [evidence delivery](#interpret-and-deliver).
 
-Reproduce the reported failure at the lowest layer that can observe it. If the missing behavior depends on platform callbacks, carry the same case to the Player or device and report the last confirmed step.
+Reproduce the reported failure at the lowest layer that can observe it. For a [regression check](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), replay the same inputs and assertion after the fix. Carry platform callbacks to the Player or device. Report the last confirmed step if the target or callback is unavailable.
 
 ## Choose an operation
 

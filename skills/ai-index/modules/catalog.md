@@ -20,6 +20,8 @@ The [purchase environment cases](../../../unity-testing-skill/references/runtime
 
 ## Extend the task menu
 
+Keep one concrete acceptance case in each entry and link it to [scope and review](../../../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change). Use the picker prompt to exercise a real decision. Verify the [installed menus](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) through a normal request and a near miss such as a Canvas button in a Toolkit scene.
+
 [Unity uGUI](../../../unity-ugui-skill/SKILL.md) owns existing Canvas controls. Keep UI Toolkit construction in [Unity UI](../../../unity-ui-skill/SKILL.md). Check the [installed routes](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) and the [native input cases](../../../.agents/skills/testing-skill/references/test-cases.md#asset-imports-and-ui) when changing either boundary.
 
 [Protected artwork in a changing window](../../../unity-ui-skill/references/screen-adaptation.md#protect-the-subject-when-the-window-changes-shape) covers projected scenic landmarks, actor registration and the painted height, containment, authored inter-slot gaps, pane-edge coverage and input of every toolbar slot. The [display capture check](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md#capture-the-active-display) binds screenshots to the lit panel, checks that the game window has finished activation and verifies the state reached by a physical touch.

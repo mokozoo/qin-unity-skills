@@ -13,6 +13,7 @@ The four optimization menus and their existing Python paths load [Qin Optimizati
 Pick the result below, open its domain menu, then read the linked headings for that operation. Direct Skill calls start at their domain menu. Open [Unity Tech Explain](../../unity-tech-explain-skill/SKILL.md) whenever the user asks for a Unity explanation, including when another domain supplies the technical answer. Before finishing a Unity task, [review the affected runtime costs](../../unity-performance-skill/SKILL.md#review-every-unity-task).
 
 | Requested result | Start here |
+| --- | --- |
 | Unity optimization, 优化网站, 看优化案例 or 优化前后对比 | [Qin Optimization](../../unity-performance-skill/SKILL.md#choose-an-operation). For its example site run `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site`. For a game’s own asset website use [local review](../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode). |
 | Explain how a Unity Skill, concept, code path or Editor workflow works and how to use it | [Unity Tech Explain](../../unity-tech-explain-skill/SKILL.md#write-the-answer) |
 | Implement, fix or review C#, gameplay ownership, Jobs, GC, SDKs or serialization | [Code](../SKILL.md) |
@@ -43,8 +44,8 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Repeat a Shader Graph and VFX Graph brief, compare shader alternatives or isolate playback stutter | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) for repeatability and frame timing |
 | Generate playable spells, verify fresh creation or recover a known cast from video | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Compare 2D layer order, 3D depth and UI composition | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) |
-| Animate a button, reward card, badge, health bar, mana orb or charge gauge | [Unity UI](../../unity-ui-skill/SKILL.md#choose-an-operation) |
-| Add fire, frost, lightning, glints, cooldown or warning borders to a UI control | [Unity UI](../../unity-ui-skill/SKILL.md#choose-an-operation) for the control, [Unity VFX](../../unity-vfx-skill/SKILL.md#choose-an-operation) for motion and [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for coverage |
+| Animate a button, reward card, badge, health bar, mana orb or charge gauge | Follow the mounted control to [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) for Canvas or [Unity UI](../../unity-ui-skill/SKILL.md#choose-an-operation) for Toolkit. |
+| Add fire, frost, lightning, glints, cooldown or warning borders to a UI control | Keep the control with [uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) or [Toolkit](../../unity-ui-skill/SKILL.md#choose-an-operation). Use [Unity VFX](../../unity-vfx-skill/SKILL.md#choose-an-operation) for particles and [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for coverage. |
 | Create or verify 2D water flow, a water spell, a waterfall or fluid collisions | [Effects operations for simulated water](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Preview a star field, aurora or explicitly requested animated material study | [Effects operations for material studies](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Author Shader Graph, HLSL, a Sprite Lit or mesh material, change lighting, masks or emission | [Unity Shader](../../unity-shader-skill/SKILL.md) |
@@ -60,7 +61,19 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Build a Player for testing, or verify a package already produced | [Build](../../unity-testing-skill/SKILL.md#test-packaging) or [inspect an existing package](../../unity-testing-skill/SKILL.md#existing-test-package) |
 | Configure scene lighting, a 2D or 3D system, Player Settings or release distribution | [Project settings and release](#project-settings-and-release) |
 
-Add a second domain for an actual dependency, change or proof. Apply the asset replacement procedure whenever work in any domain supersedes an existing Unity asset. Audit any Unity image touched through Assets. Launch CLI, tests and capture tools from a [tagged project Cache workspace](unity-cli.md#unity-cli-and-recording-output-locations). [Remove task-owned files and review earlier runs](unity-cli.md#close-a-unity-task-and-recover-interrupted-runs) when finishing or recovering work. A lookup ends at the rule. A change includes prerequisites and verification at the real consumer. Follow the headings or pass a menu fragment such as `"#optimize-by-cost"` to the [section reader](#read-one-section).
+A lookup ends at the rule. For mixed work, handoffs or disputed findings, [scope and review the change](#scope-and-review-a-change). Audit touched images through Assets and apply its replacement procedure when superseding a Unity asset. Launch CLI, tests and capture tools from a [tagged project Cache workspace](unity-cli.md#unity-cli-and-recording-output-locations). [Remove task-owned files and review earlier runs](unity-cli.md#close-a-unity-task-and-recover-interrupted-runs) when finishing or recovering work. Use the [section reader](#read-one-section) for a focused lookup.
+
+## Scope and review a change
+
+Start with the user's action and the result they can observe. Resolve the project, target and production entry point. Keep explanations, feasibility checks and reviews read-only unless a change is requested. For a local fix, reproduce the symptom, change its owner and replay the same case. Add a regression case when the failure can recur.
+
+For mixed work, resolve design choices from the request and project before splitting implementation. Keep one owner for the integrated result. If delegation is authorized and useful, split only independent work. Give each worker the exact project and paths, starting state, permitted edits, exclusions, test command or replay steps, expected result and stopping point. Ask for affected files, observations and gaps. Keep shared scenes, Prefabs and serialized bindings under one writer.
+
+For example, if a generated border swallows taps, follow one tap to the mounted control first. The control owner checks picking and callbacks. The material owner can inspect coverage separately. Replay the combined change with the border visible, with the modal blocking input and after reopening. A screenshot alone cannot establish which control received the tap.
+
+For an independent review, supply the request, target and constraints. Keep the review read-only and let the reviewer trace the failure. Verify findings against the actual caller before acting. Give the impact, location and reproducing evidence for each material issue. Prioritize plausible regressions and serious risks such as lost saves or duplicate grants. Recheck the affected path after a fix. Report what was exercised and what remains unverified.
+
+If a check fails, keep its original threshold and inputs. Investigate and retry after a relevant correction. If still blocked, report the expected and observed results, the last verified step and the missing prerequisite. Continue independent work. A skipped check or incomplete review cannot establish a pass.
 
 ## Optimize by cost
 

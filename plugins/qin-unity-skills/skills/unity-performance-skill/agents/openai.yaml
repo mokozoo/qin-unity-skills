@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity Performance"
   short_description: "Reduce WebGL downloads, runtime costs and frame spikes"
-  default_prompt: "Use $unity-performance-skill to measure recurring allocations in this update loop and verify a fix."
+  default_prompt: "Use $unity-performance-skill to measure allocations in this update loop before and after a fix under the same load and report bytes per frame alongside behavior checks."

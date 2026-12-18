@@ -1,11 +1,13 @@
 ---
 name: unity-ui-art-optimization-skill
-description: Audit a whole Unity game for similar buttons, repeated artwork, size or color variants, tiled backgrounds and shared frames. Use for material reuse, Repeat, shader tint, swappable icons, block-aligned 9-slice and Unity seam, color and bundle checks in uGUI and UI Toolkit.
+description: Audit repeated Unity UI artwork across uGUI and UI Toolkit. Compare similar buttons, shared frames, icons, Repeat tiles, shader tints and block-aligned 9-slice for visual fidelity, reuse and bundle cost.
 ---
 
 # Unity UI Art Optimization
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
+
+For a [shared frame trial](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), compare the same control at its smallest and largest mounted sizes, including pressed and disabled states. Reject variants that change seams, tint or hit targets even if the bundle shrinks.
 
 ## Choose an operation
 

@@ -1,6 +1,6 @@
 ---
 name: unity-vfx-skill
-description: Separate 2D, 3D and UI motion. Create and verify animated UI frames, Unity VFX Graph particles, trails, GPU events, impacts and looping emitters. Rebuild motion from reference video, choose fluid, gravity or gravity-free motion, shape nonlinear feather, streamline and lightning effects, test layers and convert editable Particle Systems.
+description: Build and verify Unity VFX Graph particle motion, trails, GPU events, impacts and animated UI frames. Reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
 ---
 
 # Unity VFX
@@ -14,6 +14,8 @@ Start with the [subject](../unity-effects-skill/SKILL.md#scope-one-subject), rea
 For linked work use the game's registered library interface to [check cases by visible mechanism](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job). Reuse verified parts that fit. With no usable case or in a standalone project, [build the simulation from the event](references/particles.md#build-from-a-gameplay-event). For changes [exercise stop, cancellation and reuse](references/particles.md#verify-stop-and-reuse).
 
 For every moving effect, [resolve the receiving space](references/particles.md#choose-simulation-space), [choose the physical driver for each part](references/natural-motion.md#choose-the-driver-before-building) and [plan separate jobs](references/natural-motion.md#build-and-merge-in-stages) before authoring. Give every moving channel [nonlinear motion](references/natural-motion.md#enforce-nonlinear-motion-throughout), including expansion and contraction. Test each job alone, remove it from the composite and verify the full motion in native replay.
+
+For a [pooled emitter review](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), trigger, cancel and respawn at a new anchor. Check for particles or trails left at the old anchor and duplicate events on the next trigger. Follow the event count before changing output shading.
 
 ## Choose an operation
 
