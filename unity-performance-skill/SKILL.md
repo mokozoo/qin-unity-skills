@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs, tune mobile frame pacing and compare WebGL downloads or CI artifacts. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
+description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs, tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
 ---
 
 # Unity Performance
@@ -8,6 +8,21 @@ description: Measure and reduce Unity CPU, GC, memory, physics and rendering cos
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
 For a [performance claim](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), match the target, workload, warm-up and frame limits. Report both measurements and any missed budget. If asked only whether existing evidence supports a gain, identify any mismatch and stop at that assessment.
+
+## Select a platform
+
+Choose the [platform procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/platform-delivery.md) before configuring a package. Follow the matching build and [Unity Testing](../unity-testing-skill/SKILL.md#test-packaging) path. Keep unrelated targets untouched.
+
+For WebGL read [release and network checks](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/webgl-validation.md). Use one verified ZIP for strong and weak links crossed with host and throttled CPU. Record first visible draw, action, frame intervals, return visit, optional requests and fallback. Report separate totals for the archive, compressed runtime, initial page and first use. Keep simulated slowdown separate from physical hardware results.
+
+~~~sh
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/platform-delivery.md#choose-the-platform-before-packaging"
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/webgl-validation.md#match-network-and-cpu-independently"
+python3 -B "<pack>/unity-performance-skill/scripts/webgl_checks.py" --suite full
+python3 -B "<pack>/unity-performance-skill/scripts/webgl_checks.py" "$ZIP" --sha256 "$EXPECTED" --suite full --stress "$EVIDENCE/stress"
+~~~
+
+The first launcher command lists the plan. Run the project's registered browser adapter before reconciling stress receipts with the last command. Verify each fault group and the actual game result separately. Keep shared profiles and probes in Qin Optimization. If the checkout predates these entries, update the clean companion through `optimization_link.py update`.
 
 ## WebGL release and verification
 
@@ -22,6 +37,8 @@ python3 -B "<pack>/unity-performance-skill/scripts/web_content.py" "$candidate" 
 Use matching Unity 6 build directories or ZIPs. If an older companion lacks this entry, use `optimization_link.py update` on its clean main branch. Without a baseline, omit `--before` and report an inventory only. Investigate changed content and repeat matched visual, interaction, cold network and first-use checks including external assets before accepting savings.
 
 ## Choose an operation
+
+For platform packaging, WebGL network or CPU classes, [select a platform](#select-a-platform) first.
 
 Default to full review for artwork optimization and follow-ups. Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" procedural-art "references/image-review.md#work-through-the-whole-game"`. Open all sheets before individual trials. On any image or importer addition or edit, automatically compare against the full library and recheck that asset and its consumers with `--asset` or `--changed`. Verify all eight methods and finish with `--check`. Respect explicit scope and preserve the code framework.
 

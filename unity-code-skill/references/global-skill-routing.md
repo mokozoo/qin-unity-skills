@@ -56,6 +56,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Compose or revise a complete gameplay effect, coordinate multiple layers or compare motion | [Unity Effects](../../unity-effects-skill/SKILL.md) |
 | Reproduce a fault, choose a runner, profile a frame or verify runtime behavior | [Testing](../../unity-testing-skill/SKILL.md) |
 | Build or package a game for players | [Default to Data Saver](../../unity-performance-skill/SKILL.md#default-game-delivery). Tell the requester before building, include all artwork and verify the actual default download. |
+| Platform build settings and tests, 包体, WebGL 弱网 or 强网, 弱CPU or 强CPU, cache and first-use traffic | [Unity Performance](../../unity-performance-skill/SKILL.md#choose-an-operation) selects the platform procedure. [Unity Testing](../../unity-testing-skill/SKILL.md#test-packaging) verifies the matching artifact. |
 | Shrink WebGL without changing content, 极限压缩 or 无损瘦身 | [Compare player content and delivery](../../unity-performance-skill/SKILL.md#choose-an-operation) at fixed quality, then replay the same game paths. |
 | Reduce WebGL build size, explain a larger first download or compare CI gzip bytes | [WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation). The game's optimization workflow takes precedence. |
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |

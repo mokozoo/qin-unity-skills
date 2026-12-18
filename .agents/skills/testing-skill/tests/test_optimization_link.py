@@ -80,6 +80,21 @@ class OptimizationLinkTests(unittest.TestCase):
             setup.assert_called_once_with(root)
             self.assertEqual(call.call_args.args[0], ["managed", "-B", target, "--help"])
 
+    def test_webgl_network_checks_use_the_live_companion_and_installed_routes(self):
+        root = self.fixture()
+        path = Path("unity-performance-skill/scripts/webgl_checks.py")
+        target = root / path
+        target.parent.mkdir()
+        target.write_text("import sys\nfrom pathlib import Path\nseen = (Path(__file__), sys.argv[1:])\n")
+        with patch.object(sys, "path", list(sys.path)), patch.object(sys, "argv", ["checks", "--suite", "matrix"]):
+            result = runpy.run_path(str(PACK / path), run_name="__main__")
+        self.assertEqual(result["seen"], (target, ["--suite", "matrix"]))
+        performance = (PACK / "unity-performance-skill/SKILL.md").read_text()
+        for guide in ("references/webgl-validation.md", "references/platform-delivery.md", path.name):
+            self.assertIn(guide, performance)
+        self.assertIn("references/webgl-validation.md#match-network-and-cpu-independently",
+                      (PACK / "unity-testing-skill/SKILL.md").read_text())
+
     def test_web_content_launches_with_unitypy_and_forwards_the_matching_baseline(self):
         root = self.fixture()
         path = Path("unity-performance-skill/scripts/web_content.py")

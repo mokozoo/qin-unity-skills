@@ -19,6 +19,7 @@ Reproduce the reported failure at the lowest layer that can observe it. For a [r
 
 | Requested proof | Route |
 | --- | --- |
+| Platform package, WebGL download, weak or strong link, CPU or cache | [Platform and WebGL checks](#test-packaging). Use the target runner and the game’s settlement assertions. |
 | Editor compile, Edit Mode logic, Play Mode interaction or teardown | [Inputs and runner](references/runtime-and-artifact-evidence.md#verify-the-actual-inputs-and-runner). Select the smallest native case that reaches the actual consumer. |
 | Replace an asset in a test fixture or verify a permanent asset replacement | [Replace an asset and delete the old version](../unity-assets-skill/SKILL.md#replace-an-asset-and-delete-the-old-version). |
 | Runtime manager behavior and cleanup | [Verify a runtime manager](references/runtime-and-artifact-evidence.md#verify-a-runtime-manager) in the game's own fixture. |
@@ -43,7 +44,14 @@ Keep automation with its Editor-only or external owner. Follow the tester’s or
 
 ## Test packaging
 
-Resolve the requested artifact before allocating a build workspace.
+Resolve the requested artifact before allocating a build workspace. Select the matching Unity Performance procedure using the [section reader](../unity-code-skill/scripts/read_topic.py). Record target, build settings, digest and real device or simulated conditions. Keep a separate acceptance decision for each requested target.
+
+~~~sh
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/platform-delivery.md#choose-the-platform-before-packaging"
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/webgl-validation.md#match-network-and-cpu-independently"
+~~~
+
+For WebGL verify the extracted archive, cold and return visits, four network and CPU combinations and actual game results. After packaging, boot, delivery or fallback changes run the full registered suite including failure and recovery. Check browser input, rendering and late-loaded assets. A profile listing or an archive inventory alone cannot establish a playable result.
 
 ### Existing test package
 
