@@ -1,5 +1,7 @@
 # Graph and shader production
 
+These graph instructions apply to the supported graph branch. Select the paired renderer in Unity VFX first. Verify each branch independently. Exclude the graph and unsupported shader dependencies from the WebGL player.
+
 ## Choose the input
 
 For a design-led effect, locate the exact ability, form and version in the game design. Mark who causes the event, where it lands, and when the gameplay owner can finish or interrupt it. Freeze a timed target GIF with its editable source. Then [select a case for each visible mechanism](effect-cases.md#select-a-case-for-each-job) or author it from the study. For a source conversion, open the selected original prefab and its dependencies first. Inspect its active systems and preview, then freeze the target at the receiving camera. In both cases retain the original identity, relevant source members, orientation, scale and event times.

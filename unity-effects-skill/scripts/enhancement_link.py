@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "unity-code-skill/s
 from companion_checkout import Companion, checked_file
 
 GUIDES = {"read": "SKILL.md", "lit": "references/lit.md", "unlit": "references/unlit.md",
-          "image": "references/one-image.md"}
+          "image": "references/one-image.md", "vfx": "references/portable-vfx.md"}
 REPOSITORY = Companion("qin-game-enhancement-skill", tuple(GUIDES[k] for k in ("read", "lit", "unlit")))
 
 

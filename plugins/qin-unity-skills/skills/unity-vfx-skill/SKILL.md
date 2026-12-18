@@ -1,6 +1,6 @@
 ---
 name: unity-vfx-skill
-description: Build and verify Unity VFX Graph particle motion, trails, GPU events, impacts and animated UI frames. Reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
+description: Pair WebGL and non-WebGL effects with local Addressables. Build and verify Unity VFX Graph particle motion, trails, GPU events, impacts and animated UI frames. Reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
 ---
 
 # Unity VFX
@@ -17,10 +17,17 @@ For every moving effect, [resolve the receiving space](references/particles.md#c
 
 For a [pooled emitter review](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), trigger, cancel and respawn at a new anchor. Check for particles or trails left at the old anchor and duplicate events on the next trigger. Follow the event count before changing output shading.
 
+## Prepare both renderers
+
+Read the [paired VFX guide](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/portable-vfx.md) through [the Unity Effects launcher](../unity-effects-skill/SKILL.md#enhance-gameplay-feedback) with the `vfx` action. Plan a supported renderer and an immediate portable response for every new or revised cue, including an effect that starts on desktop. One event owns the anchor, seed, phase, impact time, cancellation and teardown. Confirm the receiver's pipelines and target support before graph work. Preserve a graph when supported. On WebGL 2 choose a tested shader with a bounded CPU Particle System, mesh or sprite implementation. Use the portable branch on unsupported devices too.
+
+Use local Addressables for deferred assets. Keep unsupported dependencies in inactive groups and out of WebGL scenes, assemblies and Resources. Test first use and late, missing or failed loads without losing the impact or duplicating the game event. Check matching event traces and visible output. Use [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/web-player.md#local-addressables) for archive, initial and first-use bytes.
+
 ## Choose an operation
 
 | Intent | Procedure |
 | --- | --- |
+| Prepare WebGL and non-WebGL VFX or defer assets with Addressables | [Prepare both renderers](#prepare-both-renderers) and verify the first use, missing content and reset. |
 | Assess VFX Graph for a baked frame sequence, procedural shading or preserved art | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for the layer decision and matched playback. Verify target support first. A Particle System replay cannot establish VFX Graph parity. |
 | Find a VFX case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives). |

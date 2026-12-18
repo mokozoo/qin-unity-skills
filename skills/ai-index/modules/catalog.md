@@ -40,7 +40,7 @@ Use [Procedural Art](unity-procedural-art.md) for non-image effects, generated s
 
 The [Game Assets List domain](game-assets-list.md) owns package-backed inventory, archive reconciliation, the offline gallery and the Gold Panner example.
 
-[Unity Effects](../../../unity-effects-skill/SKILL.md#enhance-gameplay-feedback) routes whole-image motion via `enhancement_link.py image` and gameplay feedback to the independent Qin Game Enhancement Skill. [Test the launcher](../../../.agents/skills/testing-skill/tests/test_enhancement_link.py) on the packaged files.
+[Unity Effects](../../../unity-effects-skill/SKILL.md#enhance-gameplay-feedback) routes whole-image motion via `enhancement_link.py image`, [paired VFX and local Addressables](../../../unity-vfx-skill/SKILL.md#prepare-both-renderers) via `enhancement_link.py vfx` and gameplay feedback to the independent Qin Game Enhancement Skill. [Test the launcher](../../../.agents/skills/testing-skill/tests/test_enhancement_link.py) on the packaged files.
 
 ## Distribution
 

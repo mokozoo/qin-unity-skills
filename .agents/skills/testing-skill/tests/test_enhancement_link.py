@@ -35,6 +35,10 @@ class EnhancementLinkTests(unittest.TestCase):
         section = read_topic("$qin-unity-skills:unity-effects-skill", address)
         self.assertIn("scripts/enhancement_link.py read", section)
         self.assertIn("qinbatista/qin-game-enhancement-skill", section)
+        self.assertIn("enhancement_link.py vfx", section)
+        self.assertIn("Addressables", read_topic("vfx", "#prepare-both-renderers"))
+        self.assertIn("prepare-both-renderers", read_topic("shader", "#choose-an-operation"))
+        self.assertIn("prepare-both-renderers", read_topic("code", "references/global-skill-routing.md#choose-by-task"))
         self.invoke("path", 2)
         self.assertFalse(self.root.exists())
 
@@ -46,7 +50,10 @@ class EnhancementLinkTests(unittest.TestCase):
         documents = {"read": "SKILL.md", "lit": "references/lit.md", "unlit": "references/unlit.md"}
         for action, name in documents.items():
             (self.root / name).write_text(f"# {action} — local\n", encoding="utf-8")
+        self.assertIn("portable-vfx.md", self.invoke("vfx", 2))
         self.assertIn("one-image.md", self.invoke("image", 2))
+        documents["vfx"] = "references/portable-vfx.md"
+        (self.root / documents["vfx"]).write_text("# Dual path", encoding="utf-8")
         self.assertEqual(Path(self.invoke("setup").strip()), self.root)
         documents["image"] = "references/one-image.md"
         (self.root / documents["image"]).write_text("# motion map", encoding="utf-8")
