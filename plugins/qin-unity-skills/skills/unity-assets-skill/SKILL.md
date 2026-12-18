@@ -27,6 +27,8 @@ For a missing reference, compare the asset GUID and subasset file ID with the se
 
 ## Choose an operation
 
+On every texture or importer addition, edit, replacement or import, [automatically recheck the changed art](references/texture-intake.md#select-the-workflow-and-scope) with `--asset` or `--changed`. For active game art optimization use the [full per-image procedure](../unity-procedural-art-skill/SKILL.md#choose-an-operation) by default.
+
 | Operation | Read for this task |
 | --- | --- |
 | Split UI artwork, match a visual style, use a panel or style ID | [Open Qin Artstation](references/artstation.md#open-a-style-collection-or-split-a-ui) for panels, styles or both. |

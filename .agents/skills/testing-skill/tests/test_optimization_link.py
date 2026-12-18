@@ -47,6 +47,38 @@ class OptimizationLinkTests(unittest.TestCase):
         self.assertIn("优化网站", read_topic("code", "references/global-skill-routing.md#choose-by-task"))
         self.assertFalse(self.group.exists())
 
+    def test_single_image_intake_and_whole_review_share_the_same_owner(self):
+        for domain in link.DOMAINS:
+            entry = (PACK / domain / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("references/image-review.md#work-through-the-whole-game", entry)
+            for flag in ("--asset", "--changed", "--check"):
+                self.assertIn(flag, entry)
+        intake = read_topic("assets", "references/texture-intake.md#select-the-workflow-and-scope")
+        menu = read_topic("code", "references/global-skill-routing.md#choose-by-task")
+        for flag in ("--asset", "--changed"):
+            self.assertIn(flag, intake)
+            self.assertIn(flag, menu)
+        self.assertIn("极限优化", menu)
+        self.assertFalse(self.dest.exists())
+
+    def test_reviews_with_pillow_but_no_numpy_use_the_companion_environment(self):
+        root = self.fixture()
+        for domain, name in [("procedural-art", "image_review.py"), ("procedural-art", "sweep_effects.py"),
+                             ("ui-art-optimization", "compact_ui.py"), ("ui-art-optimization", "audit_ui.py"),
+                             ("ui-art-optimization", "replay.py")]:
+            path = Path(f"unity-{domain}-skill/scripts") / name
+            target = root / path
+            target.parent.mkdir(exist_ok=True)
+            target.write_text("raise AssertionError('wrong interpreter')")
+            with self.subTest(name=name), patch.object(link, "find_spec", side_effect=lambda m: m != "numpy" or None), \
+                    patch.object(link, "environment", return_value="managed") as setup, \
+                    patch.object(link.subprocess, "call", return_value=0) as call, \
+                    patch.object(sys, "argv", ["legacy", "--help"]), self.assertRaises(SystemExit) as result:
+                link.dispatch(dict(__file__=str(PACK / path), __name__="__main__"))
+            self.assertEqual(result.exception.code, 0)
+            setup.assert_called_once_with(root)
+            self.assertEqual(call.call_args.args[0], ["managed", "-B", target, "--help"])
+
     def test_first_operation_clones_once_then_reads_current_checkout(self):
         real = link.git
         clones = []

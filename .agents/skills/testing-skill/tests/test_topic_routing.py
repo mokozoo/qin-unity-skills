@@ -32,7 +32,7 @@ class InstalledRoutingTests(unittest.TestCase):
         procedure = read_topic(owner, "#choose-an-operation")
         self.assertIn(address, procedure)
         section = read_topic(owner, address)
-        for cue in ["image_review.py", "--check", "--before", "decisions.json", "every numbered sheet"]:
+        for cue in ["image_review.py", "--check", "--before", "--asset", "--changed", "decisions.json", "every numbered sheet"]:
             self.assertIn(cue, section)
         for domain, entry in [("game-assets-list", "#review-and-optimize-textures"),
                               ("ui-art-optimization", "#choose-an-operation")]:
@@ -40,7 +40,11 @@ class InstalledRoutingTests(unittest.TestCase):
             self.assertIn(link, read_topic(domain, entry))
             self.assertEqual(procedure, read_topic(domain, link))
         direct = "../" + owner + "/" + address
-        self.assertIn(direct, read_topic("performance", "#choose-an-operation"))
+        for domain in ("performance", "ui-art-optimization", "game-assets-list"):
+            self.assertIn(direct, read_topic(domain, "#choose-an-operation"))
+        methods = read_topic(owner, "references/image-review.md#record-each-method")
+        for name in ("repeat", "compression", "nineSlice", "reuse", "split", "shader", "animation", "delivery"):
+            self.assertIn(f"`{name}`", methods)
         self.assertEqual(section, read_topic("performance", direct))
         self.assertNotIn("image_review.py", read_topic("game-assets-list", "#open-asset-review-mode"))
 

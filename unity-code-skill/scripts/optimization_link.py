@@ -151,7 +151,9 @@ def dispatch(namespace):
     target = checked_file(root, domain, "scripts", file.name)
     if namespace["__name__"] == "__main__":
         needs = ("PIL", "numpy", "UnityPy") if domain == "unity-game-assets-list-skill" else ("PIL",)
-        if file.name == "webgl_tiers.py":
+        if domain != "unity-game-assets-list-skill" and file.name in (
+            "webgl_tiers.py", "image_review.py", "sweep_effects.py", "compact_ui.py", "audit_ui.py", "replay.py"
+        ):
             needs = ("PIL", "numpy")
         if domain == "unity-performance-skill" and file.name not in ("webgl_tiers.py", "compare_image_replays.py"):
             needs = ()
