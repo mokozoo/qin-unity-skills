@@ -1,6 +1,6 @@
 ---
 name: unity-effects-skill
-description: Improve Unity game feel, visual quality and action readability through Qin Game Enhancement for lit and unlit scenes. Compose materials, particles and gameplay events in 2D, 3D or UI, verify native motion, generate playable spells and simulate water.
+description: Decide what to animate, light, shade or hold still in one image before a Unity art split. Improve Unity game feel, visual quality and action readability through Qin Game Enhancement for lit and unlit scenes. Compose materials, particles and gameplay events in 2D, 3D or UI, verify native motion, generate playable spells and simulate water.
 ---
 
 # Unity Effects
@@ -27,6 +27,7 @@ Keep the full requested subject list and its order. The single-subject requireme
 
 | Operation | Read for this task |
 | --- | --- |
+| Choose what moves across a complete illustration or game screen | [Enhance gameplay feedback](#enhance-gameplay-feedback) with the one-image route. |
 | Improve an unclear gameplay moment or weak visual feedback across systems | [Enhance gameplay feedback](#enhance-gameplay-feedback) with Qin Game Enhancement. |
 | Create a procedural replacement or audit an effect with no named texture | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for renderer tracing, generated presets and a matched visual comparison. |
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](references/spell-lab.md#compare-player-load-and-shader-alternatives). |
@@ -63,6 +64,8 @@ For a visual or game feel pass, start with [Qin Game Enhancement](https://github
 ~~~text
 python3 -B scripts/enhancement_link.py read
 ~~~
+
+For one original, run `python3 -B scripts/enhancement_link.py image` before the art handoff. [One-image direction](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/one-image.md) owns the landmark map, editable Canvas kit, material and VFX choices, and live, reduced and resumed checks. Keep a hanging lamp's pivot attached and the caption stationary. Use [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/web-player.md) for stripping, compression, cache, recovery and actual player bytes. The receiving project supplies its events, anchors, profile and tests.
 
 Follow the returned Skill. Replace `read` with `lit` for a surface affected by lights or `unlit` for authored color without scene lights. For a lit actor and unlit HUD, use both guides with one target frame. Map the differences to real animation, shader, VFX and lighting owners. For example, a shield block should be distinguishable from a miss without hiding the next attack. Verify motion in the receiving game.
 

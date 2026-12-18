@@ -9,6 +9,10 @@ description: Measure and reduce Unity CPU, GC, memory, physics and rendering cos
 
 For a [performance claim](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), match the target, workload, warm-up and frame limits. Report both measurements and any missed budget. If asked only whether existing evidence supports a gain, identify any mismatch and stop at that assessment.
 
+## WebGL release and verification
+
+Use the [Qin Optimization player adapter](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/web-player.md) for build copies, compression, stripping, startup recovery, payload inspection and matched visual comparisons. Keep game events, labels and ledger assertions with the receiver.
+
 ## Choose an operation
 
 Default to full review for artwork optimization and follow-ups. Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" procedural-art "references/image-review.md#work-through-the-whole-game"`. Open all sheets before individual trials. On any image or importer addition or edit, automatically compare against the full library and recheck that asset and its consumers with `--asset` or `--changed`. Verify all eight methods and finish with `--check`. Respect explicit scope and preserve the code framework.

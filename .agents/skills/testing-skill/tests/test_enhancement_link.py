@@ -46,7 +46,10 @@ class EnhancementLinkTests(unittest.TestCase):
         documents = {"read": "SKILL.md", "lit": "references/lit.md", "unlit": "references/unlit.md"}
         for action, name in documents.items():
             (self.root / name).write_text(f"# {action} — local\n", encoding="utf-8")
+        self.assertIn("one-image.md", self.invoke("image", 2))
         self.assertEqual(Path(self.invoke("setup").strip()), self.root)
+        documents["image"] = "references/one-image.md"
+        (self.root / documents["image"]).write_text("# motion map", encoding="utf-8")
         for action, name in documents.items():
             self.assertEqual(self.invoke(action), (self.root / name).read_text(encoding="utf-8"))
         self.assertIn("clean main", self.invoke("update", 2))

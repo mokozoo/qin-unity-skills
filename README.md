@@ -87,6 +87,8 @@ For automatic selection across projects, use the [installed Unity routing guide]
 
 ## Game enhancement
 
+From one illustration use `python3 -B unity-effects-skill/scripts/enhancement_link.py image`. [Qin Game Enhancement](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/one-image.md) owns the motion map, Canvas kit, lighting, shader and VFX handoff and independent player probes. [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/web-player.md) owns package policy, verified transfer, startup and recovery. Each game owns its layout, events, behavior and delivery evidence.
+
 For a weak hit, an unreadable warning or a scene that looks flat, ask [Unity Effects](unity-effects-skill/SKILL.md#enhance-gameplay-feedback) to improve the gameplay moment. [Qin Game Enhancement](https://github.com/qinbatista/qin-game-enhancement-skill) uses one real frame to generate a target image. It then traces the visual changes to animation, shader, VFX and lighting work. Compare the same shield block [with lights](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/lit.md) and [without lights](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/unlit.md).
 
 From the installed pack run `python3 -B unity-effects-skill/scripts/enhancement_link.py read`. The first read clones the independent repository into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-game-enhancement-skill/`. Use `lit` or `unlit` to read a guide, `path` for an offline check and `update` to fast-forward a clean checkout. Normal reads preserve local edits.
