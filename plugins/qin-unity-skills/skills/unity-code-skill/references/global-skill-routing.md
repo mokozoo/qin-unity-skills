@@ -14,6 +14,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 
 | Requested result | Start here |
 | --- | --- |
+| Improve game feel, playability or visual quality ("可玩性", "画质"), or make a gameplay action easier to read | [Qin Game Enhancement](../../unity-effects-skill/SKILL.md#enhance-gameplay-feedback) for one target frame and a lit or unlit implementation plan. Use the specific domain below for a known technical fix. |
 | Unity optimization, 优化网站, 看优化案例 or 优化前后对比 | [Qin Optimization](../../unity-performance-skill/SKILL.md#choose-an-operation). For its example site run `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site`. For a game’s own asset website use [local review](../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode). |
 | Explain how a Unity Skill, concept, code path or Editor workflow works and how to use it | [Unity Tech Explain](../../unity-tech-explain-skill/SKILL.md#write-the-answer) |
 | Implement, fix or review C#, gameplay ownership, Jobs, GC, SDKs or serialization | [Code](../SKILL.md) |

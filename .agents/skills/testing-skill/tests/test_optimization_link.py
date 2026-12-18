@@ -11,6 +11,7 @@ from unittest.mock import patch
 PROJECT = Path(__file__).resolve().parents[4]
 PACK = PROJECT / "plugins/qin-unity-skills/skills"
 sys.path.insert(0, str(PACK / "unity-code-skill/scripts"))
+import companion_checkout as checkout
 import optimization_link as link
 from read_topic import read_topic
 
@@ -22,14 +23,14 @@ class OptimizationLinkTests(unittest.TestCase):
         self.home = Path(temp.name).resolve()
         self.group = self.home / ".agents/skills/qin-unity-skills"
         self.dest = self.group / "Cache/remote-qin-optimization-skill"
-        change = patch.object(link, "GROUP", self.group)
+        change = patch.object(checkout, "GROUP", self.group)
         change.start()
         self.addCleanup(change.stop)
 
-    def fixture(self, origin=link.REMOTE):
+    def fixture(self, origin=link.REPOSITORY.remote):
         self.dest.mkdir(parents=True)
-        link.git(self.dest, "init", "-q", "-b", "main")
-        link.git(self.dest, "remote", "add", "origin", origin)
+        checkout.git(self.dest, "init", "-q", "-b", "main")
+        checkout.git(self.dest, "remote", "add", "origin", origin)
         for file in ["SKILL.md", "index.html", "site/cases.js", "site/app.js", "requirements.txt",
                      *(domain + "/GUIDE.md" for domain in link.DOMAINS)]:
             target = self.dest / file
@@ -38,8 +39,8 @@ class OptimizationLinkTests(unittest.TestCase):
         return self.dest
 
     def test_fixed_location_is_documented_in_all_installed_entries(self):
-        self.assertEqual(link.destination(), self.dest)
-        self.assertEqual(link.REMOTE, "https://github.com/qinbatista/qin-optimization-skill.git")
+        self.assertEqual(link.REPOSITORY.destination(), self.dest)
+        self.assertEqual(link.REPOSITORY.remote, "https://github.com/qinbatista/qin-optimization-skill.git")
         for domain in link.DOMAINS:
             text = (PACK / domain / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/", text)
@@ -80,18 +81,18 @@ class OptimizationLinkTests(unittest.TestCase):
             self.assertEqual(call.call_args.args[0], ["managed", "-B", target, "--help"])
 
     def test_first_operation_clones_once_then_reads_current_checkout(self):
-        real = link.git
+        real = checkout.git
         clones = []
 
         def local(root, *args):
             if args[0] != "clone":
                 return real(root, *args)
             self.assertTrue((self.group.parent / ".qin-unity-skills.install-lock").is_dir())
-            self.assertEqual(args[1:], ("--branch", "main", "--", link.REMOTE, str(self.dest)))
+            self.assertEqual(args[1:], ("--branch", "main", "--", link.REPOSITORY.remote, str(self.dest)))
             clones.append(root)
             self.fixture()
 
-        with patch.object(link, "git", local):
+        with patch.object(checkout, "git", local):
             self.assertIn("First handoff", read_topic("performance", "#choose-an-operation"))
             entry = self.dest / "unity-performance-skill/GUIDE.md"
             entry.write_text(entry.read_text().replace("First handoff", "Local edit"))
@@ -103,7 +104,7 @@ class OptimizationLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             link.resolve(install=False)
         self.assertFalse(self.group.exists())
-        with patch.object(link, "git", side_effect=subprocess.CalledProcessError(1, "git")):
+        with patch.object(checkout, "git", side_effect=subprocess.CalledProcessError(1, "git")):
             with self.assertRaises(subprocess.CalledProcessError):
                 link.resolve()
         self.assertFalse((self.group.parent / ".qin-unity-skills.install-lock").exists())
@@ -112,7 +113,7 @@ class OptimizationLinkTests(unittest.TestCase):
         self.fixture("https://example.org/qinbatista/qin-optimization-skill")
         with self.assertRaisesRegex(ValueError, "origin"):
             link.resolve()
-        link.git(self.dest, "remote", "set-url", "origin", link.REMOTE)
+        checkout.git(self.dest, "remote", "set-url", "origin", link.REPOSITORY.remote)
         (self.dest / "index.html").unlink()
         with self.assertRaisesRegex(ValueError, "index.html"):
             link.resolve()

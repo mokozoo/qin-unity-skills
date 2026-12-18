@@ -1,6 +1,6 @@
 ---
 name: unity-effects-skill
-description: Compose and verify complete Unity effects across materials, particles and gameplay events. Choose 2D, 3D or UI space, compare layer order and native motion, generate playable spells and simulate water.
+description: Improve Unity game feel, visual quality and action readability through Qin Game Enhancement for lit and unlit scenes. Compose materials, particles and gameplay events in 2D, 3D or UI, verify native motion, generate playable spells and simulate water.
 ---
 
 # Unity Effects
@@ -27,6 +27,7 @@ Keep the full requested subject list and its order. The single-subject requireme
 
 | Operation | Read for this task |
 | --- | --- |
+| Improve an unclear gameplay moment or weak visual feedback across systems | [Enhance gameplay feedback](#enhance-gameplay-feedback) with Qin Game Enhancement. |
 | Create a procedural replacement or audit an effect with no named texture | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for renderer tracing, generated presets and a matched visual comparison. |
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](references/spell-lab.md#compare-player-load-and-shader-alternatives). |
 | Reproduce the same Shader Graph and VFX Graph brief or diagnose frame hitches | [Compare clocks, particles, pixels and measured frame times](references/spell-lab.md#verify-timing-and-repeatability). |
@@ -54,6 +55,18 @@ Keep the full requested subject list and its order. The single-subject requireme
 | An organic effect has a flat end, notch or visible image seam | [Trace the edge in the original and native frames](references/rendering-and-verification.md#trace-an-unexplained-straight-edge) and [rebuild the free surface](references/staged-effects.md#continue-a-free-surface-through-occlusion). |
 | Fix material lighting, transparent emission, VFX binding or sorting | [Renderer and source](references/rendering-and-verification.md#bind-the-renderer-and-source). For common HLSL and Shader Graph math use [shared calculations](../unity-shader-skill/references/materials.md#share-a-calculation-across-passes). |
 | Reduce overdraw or verify appearance, lifetime or GPU cost | [Actual render path and lifetime](references/rendering-and-verification.md#observe-the-actual-render-path-and-lifetime). Recheck at the same trigger, camera and simultaneous load. |
+
+## Enhance gameplay feedback
+
+For a visual or game feel pass, start with [Qin Game Enhancement](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/SKILL.md). Run the [launcher](scripts/enhancement_link.py) from this Skill with Python 3.11+ and Git.
+
+~~~text
+python3 -B scripts/enhancement_link.py read
+~~~
+
+Follow the returned Skill. Replace `read` with `lit` for a surface affected by lights or `unlit` for authored color without scene lights. For a lit actor and unlit HUD, use both guides with one target frame. Map the differences to real animation, shader, VFX and lighting owners. For example, a shield block should be distinguishable from a miss without hiding the next attack. Verify motion in the receiving game.
+
+First use clones `main` into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-game-enhancement-skill/`. Later reads use the local files, including edits. Use `path` to check offline, `setup` to prepare the checkout or `update` for an explicit fast-forward on clean `main`. Keep gameplay captures with the game. For a specific known effect, use the corresponding operation directly.
 
 ## Use an existing effect or reference
 

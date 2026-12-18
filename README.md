@@ -85,6 +85,12 @@ Check `~/.agents/skills/qin-unity-skills/<skill>/SKILL.md` and select `$unity-co
 
 For automatic selection across projects, use the [installed Unity routing guide](unity-code-skill/references/global-skill-routing.md#require-routing-across-projects).
 
+## Game enhancement
+
+For a weak hit, an unreadable warning or a scene that looks flat, ask [Unity Effects](unity-effects-skill/SKILL.md#enhance-gameplay-feedback) to improve the gameplay moment. [Qin Game Enhancement](https://github.com/qinbatista/qin-game-enhancement-skill) uses one real frame to generate a target image. It then traces the visual changes to animation, shader, VFX and lighting work. Compare the same shield block [with lights](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/lit.md) and [without lights](https://github.com/qinbatista/qin-game-enhancement-skill/blob/main/references/unlit.md).
+
+From the installed pack run `python3 -B unity-effects-skill/scripts/enhancement_link.py read`. The first read clones the independent repository into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-game-enhancement-skill/`. Use `lit` or `unlit` to read a guide, `path` for an offline check and `update` to fast-forward a clean checkout. Normal reads preserve local edits.
+
 ## Unity optimization
 
 The existing Performance, Game Assets List, UI Art Optimization and Procedural Art names, topic links and Python commands continue to work. With only Qin Unity installed, the first optimization request clones [qin-optimization-skill](https://github.com/qinbatista/qin-optimization-skill) from public `main` into **`~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`**. Every host uses that path for execution and maintenance. Local edits remain in place. Normal use never pulls over them. Installing or updating the Unity pack with the current installer preserves this checkout.

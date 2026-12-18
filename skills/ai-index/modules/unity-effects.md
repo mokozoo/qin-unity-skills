@@ -1,5 +1,7 @@
 # Unity Effects
 
+The [enhancement launcher](../../../unity-effects-skill/scripts/enhancement_link.py) reads the independent Skill and its lit and unlit guides. The game owns captures and replay.
+
 The [Effects entry](../../../unity-effects-skill/SKILL.md) owns composition, lifecycle and common native comparison. [Case selection](../../../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) uses the registered YoFaAssets checkout or authorized client. Standalone projects use the brief. [Extend the right casebook](../../../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook) after a verified replay. Use [Unity Shader](../../../unity-shader-skill/SKILL.md) for the actual draw and [Unity VFX](../../../unity-vfx-skill/SKILL.md) for particle behavior.
 
 [Spell Lab](../../../unity-effects-skill/references/spell-lab.md#generate-three-playable-spells) tests three URP casts, isolated layers, cancellation and reuse. See [inputs and limits](../../../unity-effects-skill/references/spell-lab.md#verify-independent-creation-and-recovery) and [native captures](../../../examples/spell-lab/README.md). [Test frame timing](../../../unity-effects-skill/references/spell-lab.md#verify-timing-and-repeatability) and [test mixed casts, GPU cost and Android playback](../../../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives).

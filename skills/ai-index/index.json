@@ -157,10 +157,10 @@
         },
         {
           "id": "optimization-repository",
-          "file": "unity-code-skill/scripts/optimization_link.py",
-          "symbol": "resolve",
-          "anchor": "def resolve(install=True):",
-          "summary": "Locate and validate the fixed companion checkout and bootstrap it on first use."
+          "file": "unity-code-skill/scripts/companion_checkout.py",
+          "symbol": "Companion.resolve",
+          "anchor": "def resolve(self, install=True):",
+          "summary": "Verify and reuse the selected Optimization or Game Enhancement repository, cloning it on first use."
         },
         {
           "id": "optimization-entry",
@@ -330,7 +330,7 @@
     },
     {
       "id": "unity-effects",
-      "summary": "Spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
+      "summary": "Lit and unlit gameplay enhancement, spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
       "document": "skills/ai-index/modules/unity-effects.md",
       "sources": [
         "unity-effects-skill",
@@ -346,10 +346,17 @@
       "dependencies": [
         {
           "module": "unity-code",
-          "reason": "The fluid replay uses the installed Unity CLI launcher for both blank receivers."
+          "reason": "Enhancement uses the shared Git checkout helper. Fluid replay uses the Unity CLI launcher."
         }
       ],
       "code_targets": [
+        {
+          "id": "game-enhancement",
+          "file": "unity-effects-skill/scripts/enhancement_link.py",
+          "symbol": "main",
+          "anchor": "def main():",
+          "summary": "Read the independent Skill or the selected lighting guide from its verified checkout."
+        },
         {
           "id": "verify-spell-reproduction",
           "file": "unity-effects-skill/scripts/verify_spells.py",

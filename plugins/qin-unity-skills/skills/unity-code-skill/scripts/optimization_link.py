@@ -2,111 +2,24 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
 from importlib.util import find_spec
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
-import time
 import webbrowser
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from companion_checkout import Companion, checked_file, installation_lock
 from hidden_process import hidden_process_options
 
-NAME = "qin-optimization-skill"
-REMOTE = f"https://github.com/qinbatista/{NAME}.git"
-GROUP = Path.home().resolve() / ".agents" / "skills" / "qin-unity-skills"
 DOMAINS = frozenset(("unity-performance-skill", "unity-game-assets-list-skill",
                      "unity-ui-art-optimization-skill", "unity-procedural-art-skill"))
 HOST_LINK = "https://github.com/qinbatista/qin-unity-skills/blob/master/"
-
-
-def destination():
-    return GROUP / "Cache" / f"remote-{NAME}"
-
-
-def git(root, *args):
-    return subprocess.run(["git", *args], cwd=root, check=True, timeout=300,
-                          stdout=subprocess.PIPE, encoding="utf-8", **hidden_process_options()).stdout.strip()
-
-
-def checked_file(root, *parts):
-    file = root.joinpath(*parts)
-    if not file.is_file() or file.resolve() != file or root not in file.parents:
-        raise ValueError(f"Missing or redirected Qin Optimization file: {file}")
-    return file
-
-
-def checkout(root):
-    """Reject incomplete, redirected, unrelated and parent repositories before execution."""
-    if root.resolve() != root or not (root / ".git").is_dir() or (root / ".git").is_symlink():
-        raise ValueError(f"Expected an independent Qin Optimization Git checkout at {root}")
-    if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root:
-        raise ValueError(f"Unexpected Git root for {root}")
-    origin = git(root, "remote", "get-url", "origin")
-    if not re.fullmatch(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
-                        r"qinbatista/qin-optimization-skill(?:\.git)?/?", origin, re.I):
-        raise ValueError(f"Expected the Qin Optimization origin {REMOTE} at {root}")
-    for entry in ("SKILL.md", "index.html", "requirements.txt", "site/app.js", "site/cases.js"):
-        checked_file(root, entry)
-    for domain in DOMAINS:
-        checked_file(root, domain, "GUIDE.md")
-    return root
-
-
-@contextmanager
-def installation_lock():
-    """Share the pack installer's lock during a clone, dependency setup or update."""
-    if GROUP.resolve() != GROUP:
-        raise ValueError(f"Expected a direct Skill group at {GROUP}")
-    GROUP.parent.mkdir(parents=True, exist_ok=True)
-    lock = GROUP.parent / f".{GROUP.name}.install-lock"
-    deadline = time.monotonic() + 360
-    while True:
-        try:
-            lock.mkdir()
-            break
-        except FileExistsError:
-            if time.monotonic() >= deadline:
-                raise RuntimeError(f"Another operation owns {lock}")
-            time.sleep(.25)
-    try:
-        yield
-    finally:
-        lock.rmdir()
-
-
-def resolve(install=True):
-    """Ordinary work reuses the checkout, including any local edits, without fetching."""
-    root = destination()
-    if root.resolve() != root or root.is_symlink():
-        raise ValueError(f"Refusing a redirected checkout at {root}")
-    if not root.exists() and install:
-        with installation_lock():
-            if root.resolve() != root:
-                raise ValueError(f"Refusing a redirected checkout at {root}")
-            if not root.exists():
-                root.parent.mkdir(parents=True, exist_ok=True)
-                git(root.parent, "clone", "--branch", "main", "--", REMOTE, str(root))
-    return checkout(root)
-
-
-def update():
-    """Explicit, clean, linear updates only. Never reset, stash or change branches."""
-    root = resolve()
-    with installation_lock():
-        checkout(root)
-        if git(root, "branch", "--show-current") != "main" or git(root, "status", "--porcelain"):
-            raise ValueError(f"Keep the current branch and edits at {root}. Update requires a clean main.")
-        git(root, "fetch", "--no-tags", "origin", "refs/heads/main")
-        tip = git(root, "rev-parse", "FETCH_HEAD")
-        git(root, "merge-base", "--is-ancestor", "HEAD", tip)
-        if git(root, "rev-list", "--min-parents=2", f"HEAD..{tip}"):
-            raise ValueError("The incoming range contains a merge commit.")
-        git(root, "merge", "--ff-only", tip)
-        return checkout(root)
+SITE_FILES = ("SKILL.md", "index.html", "requirements.txt", "site/app.js", "site/cases.js")
+REPOSITORY = Companion("qin-optimization-skill", SITE_FILES + tuple(f"{domain}/GUIDE.md" for domain in sorted(DOMAINS)))
+resolve = REPOSITORY.resolve
+update = REPOSITORY.update
 
 
 def topic(parts):

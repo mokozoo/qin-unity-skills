@@ -40,6 +40,8 @@ Use [Procedural Art](unity-procedural-art.md) for non-image effects, generated s
 
 The [Game Assets List domain](game-assets-list.md) owns package-backed inventory, archive reconciliation, the offline gallery and the Gold Panner example.
 
+[Unity Effects](../../../unity-effects-skill/SKILL.md#enhance-gameplay-feedback) routes gameplay feedback to the independent Qin Game Enhancement Skill. [Test the launcher](../../../.agents/skills/testing-skill/tests/test_enhancement_link.py) on the packaged files.
+
 ## Distribution
 
 The [Codex session updater](../../../unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex) serves both installations. The [manifest](../../../plugins/qin-unity-skills/plugin.json) supplies the native hook. Grouped setup registers its user hook once and uses the shared installer. [Distribution tests](../../../.agents/skills/testing-skill/tests/test_skill_pack_update.py) cover daily admission, replacement and source selection.
