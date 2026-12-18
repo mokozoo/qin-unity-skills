@@ -7,6 +7,8 @@ description: Measure and reduce Unity CPU, GC, memory, physics and rendering cos
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
+For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+
 For a [performance claim](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), match the target, workload, warm-up and frame limits. Report both measurements and any missed budget. If asked only whether existing evidence supports a gain, identify any mismatch and stop at that assessment.
 
 ## Select a platform

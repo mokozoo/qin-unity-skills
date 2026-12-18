@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -36,6 +37,27 @@ class PackUpdateTests(unittest.TestCase):
         paths = patch.multiple(updater, GROUP=self.group, DATA=self.data)
         paths.start()
         self.addCleanup(paths.stop)
+
+    def test_grouped_first_use_shares_one_date_without_hooks(self):
+        for skill in json.loads((RELEASE / "skills.json").read_bytes()):
+            content = (RELEASE / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn('skill_pack_update.py" use', content)
+        self.data.mkdir(parents=True)
+        shutil.copyfile(self.installer, self.data / updater.INSTALLER)
+        with patch.object(updater, "update_group", return_value=("updated", "new")) as update, patch("builtins.print") as output:
+            updater.on_use()
+            update.assert_not_called()
+            with patch.object(updater, "__file__", str(self.group / updater.SCRIPT)):
+                with patch.dict(os.environ, QIN_SKILLS_OFFLINE="1"):
+                    updater.on_use()
+                update.assert_not_called()
+                with patch.dict(os.environ, QIN_SKILLS_OFFLINE="0"):
+                    updater.on_use()
+                    updater.on_use()
+                    updater.session_start({"hook_event_name": "SessionStart", "source": "resume"}, False)
+            update.assert_called_once_with(self.group, self.data, None)
+            output.assert_called_once_with("updated")
+        self.assertFalse(self.hooks.exists())
 
     def test_distributed_hooks_match_startup_and_resume(self):
         self.assertEqual((PROJECT / updater.SCRIPT).read_bytes(), (RELEASE / "skills" / updater.SCRIPT).read_bytes())
@@ -152,7 +174,8 @@ class PackUpdateTests(unittest.TestCase):
         expected = {**current, updater.SCRIPT: updater.git_blob(b"new")}
         package = {PurePosixPath(path): ((self.group / path).read_bytes(), 0) for path in current}
 
-        def install(root, name, files):
+        def install(root, name, files, *, before_replace):
+            before_replace(root / name)
             for relative, entry in files.items():
                 (root / name / relative).write_bytes(entry[0])
 

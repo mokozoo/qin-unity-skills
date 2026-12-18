@@ -7,6 +7,8 @@ description: Diagnose Unity launch, rotation, window size and touch on iPhone Du
 
 **Project rules come first.** Follow the game's registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
+For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+
 For a linked game, start at its registered YoFaAssets task entry. Use `ui-screen-adaptation` for layout, `ui-button-test` for navigation and touch, and `unity-game-testing` for device acceptance as applicable. Open [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for technical explanations.
 
 Resolve the game's layout owner through [Unity uGUI](../unity-ugui-skill/SKILL.md#choose-an-operation) for Canvas controls or [Unity UI](../unity-ui-skill/SKILL.md#adapt-an-existing-screen) for Toolkit elements. Follow its [packaging owner](../unity-testing-skill/SKILL.md#test-packaging). For registered local iOS tests, follow the project's selected destination and Duo default when it has one. Preserve the approved package identity, assets, saved profile and user data.

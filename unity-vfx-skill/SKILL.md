@@ -7,6 +7,8 @@ description: Pair WebGL and non-WebGL effects with local Addressables. Build and
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
+For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+
 Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Before delivery [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change).
 
 Start with the [subject](../unity-effects-skill/SKILL.md#scope-one-subject), real event, anchor, camera and last visible response. Use [Unity Effects](../unity-effects-skill/SKILL.md#create-or-revise-an-effect) for the full gesture, study and shared lifecycle. Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for the surface sampled at Output.

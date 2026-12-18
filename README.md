@@ -38,7 +38,7 @@ Choose one installation method to avoid duplicate entries. The grouped installer
 
 ### Automatic updates in Codex
 
-After setup, review and trust the Qin Unity `SessionStart` hook in **Settings → Hooks** or CLI `/hooks`. The first new or resumed local Codex session each day checks for changes and installs them in the background. No session means no check. A failed attempt counts for that local date. A fresh session picks up any changed Skill metadata. See [setup, status and removal](unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex).
+The first grouped Skill use per local day checks the published pack. Each independent Game Enhancement, Optimization or Artstation checkout checks its own `main` when used. Unchanged versions stay in place. A clean, behind checkout advances automatically. Local work stays intact. See [daily checks and offline use](unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex).
 
 ### Native plugin
 
@@ -59,10 +59,9 @@ Paste this into an AI assistant with a local terminal.
 ```text
 Install qin-unity-skills on this computer using the Python 3 installer at
 https://raw.githubusercontent.com/qinbatista/qin-codex-skills/master/management-skill/scripts/install_skill_pack.py
-Run its install qin-unity-skills action. In the installed pack run
-unity-code-skill/scripts/skill_pack_update.py enable --installer <path-to-install_skill_pack.py>
-with Python 3. Verify the installed SKILL.md files and the Codex SessionStart hook.
-Report the installed Skill names and where I can review the hook.
+Run its install qin-unity-skills action. Verify the installed SKILL.md files
+and run unity-code-skill/scripts/skill_pack_update.py status with Python 3.
+Report the installed Skill names and the daily check result.
 ```
 
 For manual setup, save [install_skill_pack.py](https://raw.githubusercontent.com/qinbatista/qin-codex-skills/master/management-skill/scripts/install_skill_pack.py) and run it from the download directory.
@@ -72,14 +71,7 @@ For manual setup, save [install_skill_pack.py](https://raw.githubusercontent.com
 | macOS or Linux | `python3 -B install_skill_pack.py install qin-unity-skills` |
 | Windows PowerShell | `py -3 -B install_skill_pack.py install qin-unity-skills` |
 
-Register the update hook once from the same directory. For an older installation, run the current installer's `update qin-unity-skills` action once first.
-
-| Host | Enable automatic updates |
-| --- | --- |
-| macOS or Linux | `python3 -IB "$HOME/.agents/skills/qin-unity-skills/unity-code-skill/scripts/skill_pack_update.py" enable --installer ./install_skill_pack.py` |
-| Windows PowerShell | `py -3 -IB "$HOME/.agents/skills/qin-unity-skills/unity-code-skill/scripts/skill_pack_update.py" enable --installer ./install_skill_pack.py` |
-
-Review the hook in Codex as described under [automatic updates](#automatic-updates-in-codex). To remove it, run the same script with `disable` before uninstalling.
+For older installs, preserve any local Skill edits and run the current installer's `update qin-unity-skills` action once. This also prepares the updater on machines without Qin Codex.
 
 Check `~/.agents/skills/qin-unity-skills/<skill>/SKILL.md` and select `$unity-code-skill` in Codex. Use the current installer linked above. `install_skill_pack.py update qin-unity-skills` replaces the published Skills. `install_skill_pack.py uninstall qin-unity-skills` removes them. Both preserve the group's local `Cache/`. Older installers can delete that directory. [Shared installer guide](https://github.com/qinbatista/qin-codex-skills/blob/master/management-skill/SKILL.md#install) · [Codex Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

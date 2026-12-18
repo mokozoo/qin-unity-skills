@@ -100,6 +100,20 @@
           "summary": "Include the domain review case in the live operation menu without modifying the independent checkout."
         },
         {
+          "id": "first-use-pack-update",
+          "file": "unity-code-skill/scripts/skill_pack_update.py",
+          "symbol": "on_use",
+          "anchor": "def on_use():",
+          "summary": "Share the grouped daily check with other callers without requiring a hook."
+        },
+        {
+          "id": "companion-daily-update",
+          "file": "unity-code-skill/scripts/companion_update.py",
+          "symbol": "check_daily",
+          "anchor": "def check_daily(root, name, *, cloned=False):",
+          "summary": "Claim each checkout once per local date and reuse it on failure or repeated use."
+        },
+        {
           "id": "codex-session-pack-update",
           "file": "unity-code-skill/scripts/skill_pack_update.py",
           "symbol": "session_start",
@@ -159,8 +173,8 @@
           "id": "optimization-repository",
           "file": "unity-code-skill/scripts/companion_checkout.py",
           "symbol": "Companion.resolve",
-          "anchor": "def resolve(self, install=True):",
-          "summary": "Verify and reuse the selected Optimization or Game Enhancement repository, cloning it on first use."
+          "anchor": "def resolve(self, install=True, *, automatic=True):",
+          "summary": "Clone on demand or check the selected Optimization or Game Enhancement repository daily. Path probes remain offline."
         },
         {
           "id": "optimization-entry",

@@ -17,6 +17,7 @@ import webbrowser
 
 PACK = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PACK / "unity-code-skill/scripts"))
+from companion_update import check_daily
 from hidden_process import hidden_process_options
 
 NAME = "qin-artstation-skill"
@@ -86,12 +87,16 @@ def resolve(install):
     if dest.resolve() != dest or dest.is_symlink():
         raise ValueError(f"Expected a direct Artstation checkout without redirected folders: {dest}")
     if dest.exists():
-        return checkout(dest)
-    if not install:
+        verified = checkout(dest)
+        if install and check_daily(dest, NAME) == "updated":
+            return checkout(dest)
+        return verified
+    if not install or os.environ.get("QIN_SKILLS_OFFLINE") == "1":
         raise ValueError(f"No Artstation checkout at {dest}. Run setup first.")
     dest.parent.mkdir(parents=True, exist_ok=True)
     run(["git", "clone", "--branch", "main", "--", REMOTE, dest], dest.parent,
         capture=False, timeout=300)
+    check_daily(dest, NAME, cloned=True)
     return checkout(dest)
 
 

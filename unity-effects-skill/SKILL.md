@@ -7,6 +7,8 @@ description: Decide what to animate, light, shade or hold still in one image bef
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
+For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+
 Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
 Read the selected headings by link or [section reader](../unity-code-skill/scripts/read_topic.py). Audit any Unity image touched via [Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures).
@@ -71,7 +73,7 @@ For one original, run `python3 -B scripts/enhancement_link.py image` before the 
 
 Follow the returned Skill. Replace `read` with `lit` for a surface affected by lights or `unlit` for authored color without scene lights. For a lit actor and unlit HUD, use both guides with one target frame. Map the differences to real animation, shader, VFX and lighting owners. For example, a shield block should be distinguishable from a miss without hiding the next attack. Verify motion in the receiving game.
 
-First use clones `main` into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-game-enhancement-skill/`. Later reads use the local files, including edits. Use `path` to check offline, `setup` to prepare the checkout or `update` for an explicit fast-forward on clean `main`. Keep gameplay captures with the game. For a specific known effect, use the corresponding operation directly.
+First use clones `main` into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-game-enhancement-skill/`. The first read on each later day checks for a fast-forward and preserves local edits. Use `path` to check offline, `setup` to prepare the checkout or `update` for an explicit fast-forward on clean `main`. Keep gameplay captures with the game. For a specific known effect, use the corresponding operation directly.
 
 ## Use an existing effect or reference
 

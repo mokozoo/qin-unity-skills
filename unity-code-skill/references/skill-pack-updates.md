@@ -2,13 +2,21 @@
 
 ## Automatic updates in Codex
 
+Every grouped Skill calls the [updater](../scripts/skill_pack_update.py) with `use` before work. The first use each local calendar day compares the installed files with the published package on `master`. A match requires no archive. Changed files install only over the verified baseline. Reopen the selected Skill on `updated`. Installation counts for that date. Other calls, including any optional session checks, share the same record.
+
+Game Enhancement, Optimization and Artstation each have an independent [daily check](../scripts/companion_update.py). A clone counts as the first check. The launcher and direct Skill use share `Cache/skill-updates/daily.sqlite3` within that checkout. Only a different remote tip triggers a fetch. Advance a clean `main` by fast-forward only. A failed attempt or protected working tree leaves local content available until a new day.
+
+For read-only, offline or no-update work skip `use` and set `QIN_SKILLS_OFFLINE=1` for companion commands. The `path` and `route` probes perform no updates.
+
+### Optional session checks
+
 The [session hook](../scripts/skill_pack_update.py) runs in the background on local Codex `SessionStart` events for `startup` and `resume`. Review it in **Settings → Hooks** or CLI `/hooks`. [Codex hook trust](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) requires user review before the first run and may require another review after a hook changes. Leave trust decisions to the user.
 
-The first qualifying session per installation and local calendar date records its attempt before contacting the source. Concurrent windows share that record. Opening the application without starting or resuming a session, leaving a chat open past midnight, compacting context and starting a subagent do not schedule checks. There is no timer or background service. [Unity CLI updates](unity-cli.md#standalone-cli) have a separate trigger and record.
+A first-use check and an optional grouped session check claim the same local date before network access. Concurrent windows share that record.
 
-On a change the hook installs the pack immediately. Already loaded instructions may remain in the current chat. Open a fresh chat for the new Skill list. An offline or interrupted check waits for the first eligible session on another day. A manual update remains available.
+Reopen changed instructions after an update. A fresh session may be needed for a new Skill list. A failed or interrupted attempt waits until another day.
 
-### Grouped installation
+### Optional grouped session setup
 
 Use the current [Qin installer](https://raw.githubusercontent.com/qinbatista/qin-codex-skills/master/management-skill/scripts/install_skill_pack.py) and a clean grouped installation. For older packs run its `update qin-unity-skills` action once first. Resolve `<updater>` to `~/.agents/skills/qin-unity-skills/unity-code-skill/scripts/skill_pack_update.py`. Use `py -3` on Windows.
 

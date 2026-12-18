@@ -1,4 +1,4 @@
-"""Update an installed Qin Unity pack on the first Codex session of the local day."""
+"""Update the grouped Qin Unity pack on first use or an optional session event."""
 
 import argparse
 import hashlib
@@ -99,9 +99,11 @@ def update_group(group, data, baseline):
     downloaded = {path.as_posix(): git_blob(entry[0]) for path, entry in package.items()}
     if downloaded != expected:
         raise ValueError("The archive does not match the checked release")
-    if inventory(group) != current:
-        raise ValueError("The installed Skills changed during download")
-    installer["apply_pack"](group.parent, PACK, package)
+    def check_original(destination):
+        if inventory(destination) != current:
+            raise ValueError("The installed Skills changed during download")
+
+    installer["apply_pack"](group.parent, PACK, package, before_replace=check_original)
     if inventory(group) != expected:
         raise ValueError("Installed Skill verification failed")
     return "updated", target
@@ -170,6 +172,20 @@ def check_daily(data, update):
         with db:
             db.execute("UPDATE checks SET result=?, baseline=? WHERE day=?", (result, baseline, today))
         return result
+
+
+def on_use():
+    """Share the daily claim with optional hooks and any machine-wide task launcher."""
+    if os.environ.get("QIN_SKILLS_OFFLINE") == "1" or Path(__file__).resolve() != GROUP / SCRIPT:
+        return
+    check_group_paths()
+    if not (GROUP / "plugin.json").is_file():
+        return
+    installer = DATA / INSTALLER if (DATA / INSTALLER).is_file() else DEFAULT_INSTALLER
+    if not installer.is_file() or installer.resolve() != installer:
+        raise ValueError("Install the current grouped Qin Unity pack to prepare its updater")
+    if check_daily(DATA, lambda baseline: update_group(GROUP, installer.parent, baseline)) == "updated":
+        print("updated")
 
 
 def session_start(event, plugin):
@@ -263,11 +279,13 @@ def configure(home, enable, installer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("enable", "disable", "status", "session", "plugin"))
+    parser.add_argument("action", choices=("use", "enable", "disable", "status", "session", "plugin"))
     parser.add_argument("--installer", type=Path, default=DEFAULT_INSTALLER)
     args = parser.parse_args()
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
     try:
+        if args.action == "use":
+            return on_use()
         if args.action in ("session", "plugin"):
             session_start(json.load(sys.stdin), args.action == "plugin")
         elif args.action == "status":
@@ -282,6 +300,9 @@ def main():
             configure(home, args.action == "enable", args.installer)
             print(f"Qin Unity session hook {args.action}d in {home / 'hooks.json'}")
     except ERRORS as error:
+        if args.action == "use":
+            print(f"Qin Unity update skipped: {error}", file=sys.stderr)
+            return
         if args.action in ("session", "plugin"):
             print(json.dumps({"systemMessage": "Qin Unity update failed. The next automatic check is on a new day."}))
             print(error, file=sys.stderr)

@@ -7,6 +7,8 @@ description: Explain a Unity feature, code path, Editor control or Skill through
 
 **Project rules come first.** Read the applicable project and registered domain sources for technical facts. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when a Unity command is needed and no project or registered shared owner governs Unity CLI.
 
+For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+
 Use this Skill for the explanation part of a Unity request. Honor the user's language, requested format and depth.
 
 Trace one change from a familiar control or call through any later save, callback or reload. In a [mixed request](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), distinguish what the source predicts from what a replay showed. For an explanation alone, stay read-only and label examples from a template or fixture.

@@ -46,7 +46,7 @@ The [Game Assets List domain](game-assets-list.md) owns package-backed inventory
 
 ## Distribution
 
-The [Codex session updater](../../../unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex) serves both installations. The [manifest](../../../plugins/qin-unity-skills/plugin.json) supplies the native hook. Grouped setup registers its user hook once and uses the shared installer. [Distribution tests](../../../.agents/skills/testing-skill/tests/test_skill_pack_update.py) cover daily admission, replacement and source selection.
+The [grouped updater](../../../unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex) runs on first use. Optional session checks use the same daily record. Every companion has its own [daily check](../../../unity-code-skill/scripts/companion_update.py). Keep that portable file identical in the three standalone repositories. Run [the pack suite](../../../.agents/skills/testing-skill/tests/test_skill_pack_update.py) and [local Git replay](../../../.agents/skills/testing-skill/tests/test_companion_update.py).
 
 Each public Skill owns its discovery description in `SKILL.md` and its picker label, summary and starter prompt in `agents/openai.yaml`. Use [the catalog and routing cases](../../../.agents/skills/testing-skill/references/test-cases.md#catalog-and-routing) to check the published metadata and both installed name formats. The repository [test menu](../../../.agents/skills/testing-skill/SKILL.md) links to the case tables and [native fixture procedures](../../../.agents/skills/testing-skill/references/native-replays.md).
 

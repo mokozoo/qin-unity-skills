@@ -7,6 +7,8 @@ description: Review all Unity artwork for 素材优化, 极限优化, 继续优�
 
 **Project rules come first.** Follow the game's current renderer and launch policy. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
+For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+
 For a [replacement trial](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), match camera, timing and scale across the original and candidate. Compare the full motion including loop seams, then measure cost on that workload. Keep the original when fidelity or savings remain unverified.
 
 ## Choose an operation

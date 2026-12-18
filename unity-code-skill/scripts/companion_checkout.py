@@ -3,11 +3,13 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import re
 import subprocess
 import time
 
+from companion_update import check_daily
 from hidden_process import hidden_process_options
 
 GROUP = Path.home().resolve() / ".agents" / "skills" / "qin-unity-skills"
@@ -73,23 +75,30 @@ class Companion:
             checked_file(root, entry)
         return root
 
-    def resolve(self, install=True):
-        """Ordinary work reuses the checkout, including any local edits, without fetching."""
+    def resolve(self, install=True, *, automatic=True):
+        """Use the local checkout after its daily check. Path probes stay read-only."""
         root = self.destination()
         if root.resolve() != root or root.is_symlink():
             raise ValueError(f"Refusing a redirected checkout at {root}")
-        if not root.exists() and install:
+        cloned = False
+        if not root.exists() and install and os.environ.get("QIN_SKILLS_OFFLINE") != "1":
             with installation_lock():
                 if root.resolve() != root:
                     raise ValueError(f"Refusing a redirected checkout at {root}")
                 if not root.exists():
                     root.parent.mkdir(parents=True, exist_ok=True)
                     git(root.parent, "clone", "--branch", "main", "--", self.remote, str(root))
-        return self.checkout(root)
+                    cloned = True
+        verified = self.checkout(root)
+        if install and automatic and check_daily(root, self.name, cloned=cloned) == "updated":
+            return self.checkout(root)
+        return verified
 
     def update(self):
         """Explicit, clean, linear updates only. Never reset, stash or change branches."""
-        root = self.resolve()
+        if os.environ.get("QIN_SKILLS_OFFLINE") == "1":
+            raise ValueError("Updates are disabled in offline mode.")
+        root = self.resolve(automatic=False)
         with installation_lock():
             self.checkout(root)
             if git(root, "branch", "--show-current") != "main" or git(root, "status", "--porcelain"):
