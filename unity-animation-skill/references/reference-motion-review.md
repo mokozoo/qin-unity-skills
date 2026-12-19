@@ -11,7 +11,7 @@
 
 When the user requests a GIF review first, show the timed study with the whole silhouette in a fixed view. Keep production clips, controllers and events unchanged until the requested review. Carry the selected revision, timing and contact constraints into fitting. A change of action retires the previous target. Preserve compatible corrections in the receiving game's motion notes.
 
-For a hand-led gesture, follow the shoulder, bent elbow, wrist, palm edge and fingertips through gathering, release and recovery. Inspect the other hand separately. Compare adjacent screen positions at the real cadence. A fast release needs increasing spacing near the release and a short, controlled follow-through. Check the gesture with cues hidden, then compare the first detached effect frame against the releasing hand. Keep support points quiet for a stationary gesture and check hair settling after the torso.
+Follow each hand from shoulder through bent elbow, wrist, palm and fingers. Check the pose without effects. At playback speed, look for widening spacing into a fast release and a short follow-through. Project fingertips through the scaled rig and camera. Compare the first visible response to its trigger, such as fingers closing on a target, palms separating or a projectile leaving the hand. Keep planted feet quiet and let hair settle after the torso.
 
 ## Fit the actual source
 
