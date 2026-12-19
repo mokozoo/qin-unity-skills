@@ -290,6 +290,14 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn("mounted UXML/USS", toolkit)
         self.assertNotIn("Use Unity UI Toolkit for screen adaptation.", toolkit)
 
+    def test_generation_guide_is_separate_from_art_style_and_input(self):
+        address = "references/art-target.md#bind-art-to-a-mounted-canvas"
+        self.assertIn("Generate artwork to match an existing Canvas layout | [Unity uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation)", run_reader().stdout)
+        self.assertIn(address, read_topic("ugui", "#choose-an-operation"))
+        section = read_topic("ugui", address)
+        for token in ("guide.svg", "overlay.svg", "artstation.md", "canvas.md#work-within"):
+            self.assertIn(token, section)
+
     def test_focused_ugui_operations_retain_preservation_and_native_checks(self):
         menu = read_topic("qin-unity-skills:unity-ugui-skill", "#choose-an-operation")
         for anchor, token in (

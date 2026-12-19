@@ -1,6 +1,6 @@
 ---
 name: unity-ugui-skill
-description: Test, fix or lightly optimize existing Unity uGUI Canvas screens and Prefabs in place, including RectTransform, CanvasScaler, UnityEngine.UI, TextMeshProUGUI, GraphicRaycaster and EventSystem. Keep Canvas controls with uGUI in mixed scenes.
+description: Test, fix or lightly optimize existing Unity uGUI Canvas screens and Prefabs in place, including RectTransform, CanvasScaler, UnityEngine.UI, TextMeshProUGUI, GraphicRaycaster and EventSystem. Prepare measured Canvas layout guides for UI image generation. Keep Canvas controls with uGUI in mixed scenes.
 ---
 
 # Unity uGUI
@@ -21,6 +21,7 @@ Trace the requested screen or control from its production opener. A `UnityEngine
 
 | Request | Procedure |
 | --- | --- |
+| Use the mounted UI as a generation target, including portrait and modal states | [Bind art to a mounted Canvas](references/art-target.md#bind-art-to-a-mounted-canvas). Keep the visual brief and screen definitions in the game. |
 | Split a UI screenshot or work with a reference art style | [Open Qin Artstation via Unity Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures) for "UI拆分" or "画风". |
 | An existing button misses taps, a label clips or a panel needs a small optimization | [Work within the existing Canvas](references/canvas.md#work-within-the-existing-canvas), then [verify the result](references/canvas.md#verify-the-mounted-control). |
 | Test a screen, modal, scroll view or mixed input route | [Verify the mounted control](references/canvas.md#verify-the-mounted-control). |

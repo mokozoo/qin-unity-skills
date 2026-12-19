@@ -353,7 +353,13 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             and resolved == PROJECT / "unity-game-assets-list-skill/SKILL.md"
                             and target.endswith("#review-and-optimize-textures")
                         )
+                        guide = ugui / "references/art-target.md"
+                        styles = PROJECT / "unity-assets-skill/references/artstation.md"
                         canvas_route = (
+                            document == styles and resolved == guide and target.endswith("#bind-art-to-a-mounted-canvas")
+                        ) or (
+                            document == guide and resolved == styles and target.endswith("#open-a-style-collection-or-split-a-ui")
+                        ) or (
                             package in {ui_owner, art, procedural, DUO_ENTRY.parent, PROJECT / "unity-testing-skill"}
                             and resolved == ugui / "SKILL.md" and target.endswith("#choose-an-operation")
                         ) or (

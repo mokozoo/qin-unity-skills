@@ -4,6 +4,8 @@
 
 Start here on the first request about a game's visual style, reference gallery or splitting UI artwork, even if the user never names Unity or a Skill. Honor requests for an explanation only, no download, no browser or a different tool. Leave component refactors, sprite-sheet slicing and routine compression in their existing workflows.
 
+When a mounted Canvas constrains new artwork, keep its [layout guide](../../unity-ugui-skill/references/art-target.md#bind-art-to-a-mounted-canvas) separate from style examples and split inputs. Follow the receiving game’s composition and art direction.
+
 | User intent | View | Read at the returned root |
 | --- | --- | --- |
 | "UI拆分", "拆 UI", "把截图拆成素材", "UI 切图", "拆图", panel ID, UI layers or PSD handoff | panels | skills/ui-split/SKILL.md |

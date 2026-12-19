@@ -4,6 +4,8 @@ Maintain [UI art optimization](https://github.com/qinbatista/qin-optimization-sk
 
 [Inspect every game image](unity-procedural-art.md) with [Game Assets List](game-assets-list.md). Check mounted sizes, tints and atlas neighbors for [UI reuse](../../../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation). Require [native block and render checks](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-ui-art-optimization-skill/references/reuse.md#compare-compressed-frames-in-unity) and net savings.
 
+For a measured [Canvas generation target](../../../unity-ugui-skill/references/art-target.md#bind-art-to-a-mounted-canvas), keep only geometry validation, comparison and neutral vector output here. Each receiving game owns its traces, prompts, style and review.
+
 Route each control by its mounted renderer. Preserve Canvas in [Unity uGUI](../../../unity-ugui-skill/SKILL.md) with [in-place changes](../../../unity-ugui-skill/references/canvas.md#work-within-the-existing-canvas) and [the standalone raycast test](../../../unity-ugui-skill/references/canvas.md#replay-the-canvas-test). Compare Toolkit and Canvas with the [Charge Pulse pointer](../../../examples/charge-pulse/Assets/Editor/Tests/CanvasPointer.cs).
 
 [Download the 15 UI effects](https://qinbatista.github.io/qin-unity-skills/videos/) individually or in groups. Both replays use `--portrait` at matching ticks. [Publish the recordings](catalog.md#ui-guide-website) with the site.

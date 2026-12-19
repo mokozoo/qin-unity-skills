@@ -265,6 +265,13 @@
       ],
       "code_targets": [
         {
+          "id": "canvas-art-guide",
+          "file": "unity-ugui-skill/scripts/art_target.py",
+          "symbol": "svg",
+          "anchor": "def svg(layout, *, overlay=False):",
+          "summary": "Validate the active design canvas and render a neutral generation guide or inspection layer."
+        },
+        {
           "id": "saved-controls",
           "file": "unity-ugui-skill/scripts/saved_controls.py",
           "symbol": "annotate_controls",
