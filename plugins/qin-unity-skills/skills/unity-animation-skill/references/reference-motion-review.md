@@ -7,6 +7,12 @@
 3. Set movement tolerances from the registered scale and cadence before fitting. Include head, pelvis and the toes of support feet, and wrists or other landmarks when they determine the gesture. Inspect the ordered pose sheet and actual movement for body size, root drift, anatomical swaps, weight transfer, sliding, landing and the approach to the seam. Apply the same review to supplied or generated key poses, retaining the untouched inputs and their provenance.
 4. For an editable drawing handoff, preserve the complete original poses, registered frame images, per-frame durations, loop or one-shot rule and moving preview. Record any intentional whole-figure travel separately from the pose art. Continue to bone fitting at the appropriate authoring stage.
 
+### Review the gesture before fitting
+
+When the user requests a GIF review first, show the timed study with the whole silhouette in a fixed view. Keep production clips, controllers and events unchanged until the requested review. Carry the selected revision, timing and contact constraints into fitting. A change of action retires the previous target. Preserve compatible corrections in the receiving game's motion notes.
+
+For a hand-led gesture, follow the shoulder, bent elbow, wrist, palm edge and fingertips through gathering, release and recovery. Inspect the other hand separately. Compare adjacent screen positions at the real cadence. A fast release needs increasing spacing near the release and a short, controlled follow-through. Check the gesture with cues hidden, then compare the first detached effect frame against the releasing hand. Keep support points quiet for a stationary gesture and check hair settling after the torso.
+
 ## Fit the actual source
 
 Bind one exact source revision for an action and record its hash or stable identity. Decode the original GIF frames and dwell times when a GIF is the authority. Select the time mapping, required observations and tolerances before assessing the Unity candidate.
