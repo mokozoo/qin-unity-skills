@@ -1,8 +1,8 @@
 # Unity Code
 
-[Companion.resolve](../../../unity-code-skill/scripts/companion_checkout.py) shares the installer lock, first clone, origin and file checks between the [optimization](../../../unity-code-skill/scripts/optimization_link.py) and [enhancement](../../../unity-effects-skill/scripts/enhancement_link.py) launchers. Keep each required file list with its launcher. Only explicit updates fast-forward a clean main.
+[Companion.resolve](../../../unity-code-skill/scripts/companion_checkout.py) shares the installer lock, first clone, origin and file checks between the [optimization](../../../unity-code-skill/scripts/optimization_link.py) and [enhancement](../../../unity-effects-skill/scripts/enhancement_link.py) launchers. Keep each required file list with its launcher. Each checkout's [daily check](../../../unity-code-skill/scripts/companion_update.py) can fast-forward a clean `main` on first use. Path probes stay offline.
 
-The [Skill pack updater](../../../unity-code-skill/scripts/skill_pack_update.py) records the first Codex startup or resume attempt of each local date. Keep this separate from the Unity CLI launcher's successful check record. See [distribution](catalog.md#distribution) for both installation paths.
+The [grouped pack updater](../../../unity-code-skill/scripts/skill_pack_update.py) checks on first Skill use each local day. Installation counts for that day. Optional startup and resume hooks share the same record. Keep the Unity CLI launcher's successful check record separate. See [distribution](catalog.md#distribution) for both installation paths.
 
 The [section reader](../../../unity-code-skill/references/global-skill-routing.md#read-one-section) accepts short domains and both grouped and plugin Skill names. The [installed routing cases](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) compare their menus and check invalid paths and foreign plugin names.
 
