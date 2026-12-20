@@ -10,36 +10,28 @@ const notice = byId("notice");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const examples = {
   normal: {
-    title: "Point light", intro: "Move the light across the wood grain.",
+    title: "Point light",
     map: "Normal", position: "50%", toggle: "Normal map",
     label: "Light position", ticks: ["Left", "Center", "Right"], max: 8,
     value: n => (236 + n * 150) + " pixels from the left",
     action: "Play sweep", icon: "play", staticAction: "Next position",
-    steps: Array.from(byId("steps").children, li => [li.firstChild.textContent, li.lastChild.textContent])
+    request: "Add a moving 2D point light. Derive missing normal maps and show the relief."
   },
   mask: {
-    title: "Lightning", intro: "Keep the flash off the tea counter.",
+    title: "Lightning",
     map: "Mask", position: "18%", toggle: "Mask map",
     label: "Flash intensity", ticks: ["Off", "0.6", "2.4"], max: 4,
     value: n => String(15 * n * n / 100),
     action: "Flash once", icon: "mask", staticAction: "Toggle peak",
-    steps: [
-      ["Paint the mask", "Use white for the fork, gray for reflected light and black for the shop. Import as linear data."],
-      ["Separate the light", "Keep ambient light on Multiply. Give a second Global Light 2D its own Additive with Mask style on red."],
-      ["Trigger the storm", "Start at zero. Call StormLight.Trigger() once. Compare the same peak with the mask on and off."]
-    ]
+    request: "Use a 2D light mask for one 0.8 s lightning flash on the sky and ground only."
   },
   hdr: {
-    title: "Night glow", intro: "Separate bright glass from its halo.",
+    title: "Night glow",
     map: "Emission", position: "19%", toggle: "Bloom",
     label: "HDR emission", ticks: ["Off", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
     action: "Light lamps", icon: "hdr", staticAction: "Toggle emission",
-    steps: [
-      ["Isolate the glass", "Put color only on the lamps and panes. Keep fur and pottery black. Disable sRGB on the emission map."],
-      ["Enable HDR", "Use HDR on the pipeline and camera. Set emission strength to 3.5 on the shop and 5 on the courier."],
-      ["Tune the halo", "In a global Volume, set Bloom threshold to 1.05, intensity to 0.56 and scatter to 0.75. Check the edge of the mint bell."]
-    ]
+    request: "Give only the lamps HDR emission in my 2D scene. Show Bloom on and off."
   }
 };
 let mode = "normal";
@@ -119,7 +111,6 @@ function activate(key) {
   }
   byId("panel").setAttribute("aria-labelledby", "tab-" + key);
   byId("title").textContent = spec.title;
-  byId("intro").textContent = spec.intro;
   byId("map").src = "maps/TeaHouse" + spec.map + ".png";
   byId("map").style.objectPosition = "50% " + spec.position;
   byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
@@ -128,11 +119,7 @@ function activate(key) {
   byId("label").textContent = spec.label;
   level.max = spec.max;
   spec.ticks.forEach((text, i) => byId("scale").children[i].textContent = text);
-  spec.steps.forEach(([title, body], i) => {
-    const step = byId("steps").children[i];
-    step.firstChild.textContent = title;
-    step.lastChild.textContent = body;
-  });
+  updatePrompt();
   select(4);
 }
 
@@ -210,9 +197,36 @@ for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 }
-for (const link of document.querySelectorAll('nav a[href^="#"]')) {
-  link.addEventListener("click", () => { byId(link.hash.slice(1)).open = true; });
+const copy = byId("copy");
+const promptText = byId("prompt");
+const edition = byId("edition");
+const feedback = copy.querySelector("span");
+let copiedTimer;
+
+function updatePrompt() {
+  clearTimeout(copiedTimer);
+  feedback.textContent = "Copy prompt";
+  const plugin = edition.value === "plugin";
+  byId("skill").textContent = plugin ? "$qin-unity-skills:unity-shader-skill" : "$unity-shader-skill";
+  byId("request").textContent = examples[mode].request;
+  byId("install").hash = plugin ? "native-plugin" : "grouped-installation";
 }
+
+edition.addEventListener("change", updatePrompt);
+copy.addEventListener("click", async () => {
+  const text = promptText.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text !== promptText.textContent) return;
+    feedback.textContent = "Copied";
+  } catch {
+    if (text !== promptText.textContent) return;
+    window.getSelection().selectAllChildren(promptText);
+    feedback.textContent = "Copy selected text";
+  }
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => { feedback.textContent = "Copy prompt"; }, 2500);
+});
+
 const key = new URLSearchParams(location.search).get("case");
 activate(Object.hasOwn(examples, key) ? key : "normal");
-if (["#guide", "#tests"].includes(location.hash)) byId(location.hash.slice(1)).open = true;

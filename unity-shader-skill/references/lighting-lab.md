@@ -12,6 +12,12 @@
 
 Use this example for 2D world sprites. Each new game starts with Base Map only. Respect its scale, renderers and existing material controls. A lighting request includes ambient light, motivated local lights, HDR, Bloom and a final in-game comparison. Keep 3D and UI with their own pipelines.
 
+### Use the Skill in Codex
+
+1. Open the [lab](https://qinbatista.github.io/qin-unity-skills/lighting/), choose Normal, Mask or HDR, then match the selector to your installation. Use **Install** if needed. Choose [Local Skill](https://github.com/qinbatista/qin-unity-skills#grouped-installation) for `$unity-shader-skill` or [Codex plugin](https://github.com/qinbatista/qin-unity-skills#native-plugin) for `$qin-unity-skills:unity-shader-skill`.
+2. Click **Copy prompt**. Open the receiving Unity project in Codex, paste the prompt, name the scene or sprites if needed, and send. The prompt requests the selected effect. Add any exact slider values you want to keep.
+3. Check the same camera before and after. Look for changing relief, a dark interior during the flash or a halo limited to the lamps.
+
 ## Concrete code
 
 For a lightning strike, attach the kit’s [StormLight.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/examples/common-shader-2d/StormLight.cs) to the dedicated storm light. Drag its **Trigger** method into the event that announces a strike or call `storm.Trigger()` once from game code. The component drives the same intensity function sampled in the lab.
@@ -84,4 +90,4 @@ The [native replay](https://github.com/qinbatista/qin-unity-skills/blob/master/.
 | HDR | Before tonemapping, lamp red at (664, 694) rose from 0.065 to 4.984 while muzzle red at (573, 625) stayed at 0.062. After tonemapping, Bloom raised green at (278, 427) from 0.013 to 0.067. |
 | Playback | A Play Mode trigger raised the storm intensity and restored zero on completion and on disable. |
 
-A second blend style, accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the actual target before adopting these reference settings. The downloadable kit excludes the Editor test harness. The live page provides the saved camera frames and [test results](https://qinbatista.github.io/qin-unity-skills/lighting/#tests).
+A second blend style, accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the actual target before adopting these reference settings. The downloadable kit excludes the Editor test harness. The live page replays the saved frames and links back to these checks.

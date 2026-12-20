@@ -21,29 +21,21 @@
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M10 7v6m-3-3h6"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="cube" viewBox="0 0 24 24"><path d="M2.7 6.5 12 1l9.3 5.5v11L12 23l-9.3-5.5Zm0 0L12 12l9.3-5.5M12 12v11"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l14-9Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
-    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.26.8-.57v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.19A11.4 11.4 0 0 1 12 6.24c.99 0 1.97.13 2.9.39 2.22-1.5 3.2-1.19 3.2-1.19.62 1.6.23 2.79.11 3.08.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.23c0 .31.21.68.8.57A11.6 11.6 0 0 0 12 .7Z"/></symbol>
   </svg>
-  <header>
-    <a class="brand" href="https://github.com/qinbatista/qin-unity-skills"><svg><use href="#lantern"/></svg>Qin Unity</a>
-    <span class="line"></span>
-    <nav><a href="#guide">Guide</a><a href="#tests">Test results</a>
-      <a aria-label="View source on GitHub" href="https://github.com/qinbatista/qin-unity-skills/tree/master/examples/common-shader-2d"><svg><use href="#github"/></svg></a>
-    </nav>
-  </header>
   <main>
-    <div class="mast">
-      <h1>2D Lighting <span>Lab</span></h1>
+    <header>
+      <h1><a href="https://github.com/qinbatista/qin-unity-skills" aria-label="Qin Unity"><svg><use href="#lantern"/></svg></a>2D Lighting <span>Lab</span></h1>
       <div role="tablist" aria-label="Lighting example">
         <button role="tab" id="tab-normal" aria-selected="true" aria-controls="panel"><svg><use href="#normal"/></svg>Normal</button>
         <button role="tab" id="tab-mask" tabindex="-1" aria-selected="false" aria-controls="panel"><svg><use href="#mask"/></svg>Mask</button>
         <button role="tab" id="tab-hdr" tabindex="-1" aria-selected="false" aria-controls="panel"><svg><use href="#hdr"/></svg>HDR</button>
       </div>
-    </div>
+    </header>
     <section id="panel" role="tabpanel" aria-labelledby="tab-normal">
       <div class="stage">
         <img src="normal-1-4.jpg" alt="A lantern courier walks past a woodland tea house under a warm point light." id="scene" width="1672" height="941" fetchpriority="high">
@@ -51,9 +43,9 @@
         <span id="notice" role="status" hidden></span>
       </div>
       <aside>
-        <div>
+        <div class="heading">
           <h2 id="title">Point light</h2>
-          <p id="intro">Move the light across the wood grain.</p>
+          <button id="reset" aria-label="Reset" title="Reset"><svg><use href="#reset-icon"/></svg></button>
         </div>
         <button id="preview" aria-label="Inspect the tea house normal map">
           <img id="map" src="maps/TeaHouseNormal.png" alt="">
@@ -66,41 +58,32 @@
           <div id="scale" aria-hidden="true"><span>Left</span><span>Center</span><span>Right</span></div>
         </div>
         <button class="primary" id="action"><svg><use href="#play"/></svg><span>Play sweep</span></button>
-        <button id="reset">Reset</button>
       </aside>
-      <div class="meta">
-        <span><svg><use href="#cube"/></svg>Unity 6 · URP 2D</span>
-        <button class="link" id="maps"><svg><use href="#download"/></svg>Source maps <span>(Normal, Mask, HDR)</span></button>
+    </section>
+    <noscript>Enable JavaScript to switch examples and copy prompts.</noscript>
+    <section id="guide" aria-labelledby="usage">
+      <div class="heading">
+        <h2 id="usage">Use in Codex</h2>
+        <div class="install">
+          <a id="install" href="https://github.com/qinbatista/qin-unity-skills#grouped-installation">Install ↗</a>
+          <select id="edition" aria-label="Installation type">
+            <option value="grouped">Local Skill</option>
+            <option value="plugin">Codex plugin</option>
+          </select>
+        </div>
+      </div>
+      <p>Open your Unity project. Paste the prompt and send.</p>
+      <div class="command">
+        <code id="prompt"><strong id="skill"></strong> <span id="request"></span></code>
+        <button id="copy" aria-label="Copy prompt"><svg><use href="#copy-icon"/></svg><span role="status">Copy prompt</span></button>
       </div>
     </section>
-    <noscript>Enable JavaScript to switch between rendered frames and inspect the maps.</noscript>
-    <details open id="guide">
-      <summary><svg><use href="#chevron"/></svg>Build it in Unity</summary>
-      <ol id="steps">
-        <li><h3>Import maps</h3><p>Import each tangent texture as Normal map. Match its sprite’s size and UVs.</p></li>
-        <li><h3>Set up 2D lighting</h3><p>Enable Receive 2D Lights. Set the Point Light to Accurate with a normal distance of 0.144.</p></li>
-        <li><h3>Compare the relief</h3><p>Move the light to the counter. Toggle Normal map and watch the edges of the planks.</p></li>
-      </ol>
-      <div class="resources">
-        <a href="https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/references/lighting-lab.md">Full setup and map recipes ↗</a>
-        <a href="https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip" download>Download Unity starter kit ↓</a>
-      </div>
-    </details>
-    <details id="tests">
-      <summary><svg><use href="#chevron"/></svg>Test results</summary>
-      <p>Unity 6000.7.0f1 · URP 17.7 · Renderer 2D · Linear · Edit Mode</p>
-      <p>These are Unity camera frames. The controls replay saved settings. Measurements come from the 1672 × 941 half-float render target before JPEG encoding. Coordinates start at the top left.</p>
-      <dl>
-        <dt>Point light</dt>
-        <dd>At x = 1136, toggling normals changed the red channel by 0.027 on average across 33,800 wood pixels. Moving the light away reduced path red from 0.575 to 0.294.</dd>
-        <dt>Lightning</dt>
-        <dd>At the fork (476, 224), blue rose from 0.130 to 0.917 and returned to baseline. The shelf stayed at 0.105 with the mask. Without it, the shelf reached 0.956.</dd>
-        <dt>Night glow</dt>
-        <dd>Before tonemapping, lamp red rose from 0.065 to 4.984. Muzzle red stayed at 0.062. With Bloom, green just outside the bell rose from 0.013 to 0.067.</dd>
-      </dl>
-      <p>These checks cover the Editor camera. Measure performance and color on your target devices separately.</p>
-      <a href="https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs">Read the Unity test and map generator ↗</a>
-    </details>
+    <nav aria-label="Resources">
+      <button id="maps"><svg><use href="#download"/></svg>Source maps</button>
+      <a href="https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip" download><svg><use href="#download"/></svg>Unity kit</a>
+      <a href="https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/references/lighting-lab.md">Guide ↗</a>
+      <a id="tests" href="https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/references/lighting-lab.md#verify-the-result">Tests ↗</a>
+    </nav>
   </main>
   <dialog id="viewer" aria-label="Enlarged image">
     <button class="icon" aria-label="Close image"><svg><use href="#close"/></svg></button>
@@ -110,7 +93,6 @@
   <dialog id="sources" aria-labelledby="source-title">
     <button class="icon" aria-label="Close source maps"><svg><use href="#close"/></svg></button>
     <h2 id="source-title">Source maps</h2>
-    <p>Download the exact PNGs used for each sprite. Keep Normal map import enabled for normals. Disable sRGB for both the mask and emission.</p>
     <div class="links">
       <h3>Tea house · 1672 × 941</h3>
       <a download href="maps/TeaHouseNormal.png">Normal</a>
@@ -121,8 +103,6 @@
       <a download href="maps/CourierMask.png">Mask</a>
       <a download href="maps/CourierEmission.png">Emission</a>
     </div>
-    <p>The starter kit includes both base sprites, six maps, the Common Shader, a storm component and the setup guide.</p>
-    <a class="primary" download href="https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip"><svg><use href="#download"/></svg>Download Unity starter kit</a>
   </dialog>
 </body>
 </html>

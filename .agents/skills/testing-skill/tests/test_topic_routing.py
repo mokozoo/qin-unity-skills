@@ -691,6 +691,9 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn("unity-shader-skill/SKILL.md#choose-an-operation", demo)
         for domain in ("shader", "effects"):
             self.assertIn(lab, read_topic(domain, "#choose-an-operation"))
+        usage = read_topic("shader", "references/lighting-lab.md#use-the-skill-in-codex")
+        for cue in ("$unity-shader-skill", "$qin-unity-skills:unity-shader-skill", "Copy prompt", "receiving Unity project"):
+            self.assertIn(cue, usage)
         lesson = read_topic("shader", lab)
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
                     "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result"):
