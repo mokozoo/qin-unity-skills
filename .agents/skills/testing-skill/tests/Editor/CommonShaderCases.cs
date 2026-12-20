@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
-public sealed class CommonShaderCases
+public sealed partial class CommonShaderCases
 {
     private string _folder;
     private Shader _shader;
@@ -38,6 +38,12 @@ public sealed class CommonShaderCases
             _pipeline.msaaSampleCount = 1;
             AssetDatabase.CreateAsset(_pipeline, _folder + "/Pipeline.asset");
         }
+        Renderer2DData _renderer = AssetDatabase.LoadAssetAtPath<Renderer2DData>(_folder + "/Renderer.asset");
+        SerializedObject _settings = new SerializedObject(_renderer);
+        _settings.FindProperty("m_PostProcessData").objectReferenceValue = AssetDatabase.LoadAssetAtPath<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+        Assert.That(_settings.FindProperty("m_PostProcessData").objectReferenceValue, Is.Not.Null);
+        _settings.FindProperty("m_LightRenderTextureScale").floatValue = 1;
+        if (_settings.ApplyModifiedPropertiesWithoutUndo()) _renderer.SetDirty();
         GraphicsSettings.defaultRenderPipeline = _pipeline;
         QualitySettings.renderPipeline = _pipeline;
         AssetDatabase.SaveAssets();

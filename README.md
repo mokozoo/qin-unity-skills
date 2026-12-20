@@ -18,7 +18,7 @@ For side-view rain over a riverbed, [replay the five-metre cloudburst](unity-eff
 
 For phase-animated material studies, the [2D water, sky and spell catalog](unity-effects-skill/references/flow-sky-2d.md) pairs 24 editable surfaces with an XY prefab, an optional URP Shader Graph and a per-subject graphics replay. Watch the [chaptered film](unity-effects-skill/assets/flow-sky-2d.mp4) or use the [numbered frame index](examples/flow-sky-2d/Subjects.jpg) and [native results](examples/flow-sky-2d/Replay.json).
 
-Every new 2D game starts with its own [Common Shader](unity-shader-skill/references/common-shader-2d.md#set-up-a-2d-game). World sprites and tiles need only a Base Map. Enable normals, light masks and HDR emission independently. Supply artwork for any channel or let the shader derive it.
+Every new 2D game starts with its own [Common Shader](unity-shader-skill/references/common-shader-2d.md#set-up-a-2d-game). World sprites and tiles need only a Base Map. Enable normals, light masks and HDR emission independently. Supply artwork for any channel or let the shader derive it. [Compare the woodland tea house](examples/common-shader-2d/README.md) from flat artwork through global and local lighting to the final Bloom pass.
 
 Start a material with [Unity Shader](unity-shader-skill/SKILL.md) and a particle system with [Unity VFX](unity-vfx-skill/SKILL.md). [Unity Effects](unity-effects-skill/SKILL.md) combines them on one gameplay timeline. In a linked project [check the available cases](unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job), use compatible source parts and author the rest from the brief. Both specialists work independently of a catalog in standalone projects.
 

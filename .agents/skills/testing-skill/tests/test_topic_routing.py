@@ -679,8 +679,15 @@ class InstalledRoutingTests(unittest.TestCase):
         for domain in ("shader", "effects"):
             self.assertIn(section, read_topic(domain, "#choose-an-operation"))
         for cue in ("Base Map only", "CommonShaderSetup.Install", "QIN_COMMON_2D_ROOTS", "_UseNormalMap",
-                    "_UseMaskMap", "_UseHDR", "CommonShader2D.BindNew", "Shadow Caster 2D", "half-alpha"):
+                    "_UseMaskMap", "_UseHDR", "CommonShader2D.BindNew", "Shadow Caster 2D", "half-alpha",
+                    "one Global Light 2D", "Point Lights", "Tune Bloom by default", "Post Process Data",
+                    "lit with Bloom off", "Show the final Unity image first", "woodland tea house"):
             self.assertIn(cue, guide)
+        lighting = "references/common-shader-2d.md#add-2d-lighting"
+        for domain in ("shader", "effects"):
+            self.assertIn(lighting, read_topic(domain, "#choose-an-operation"))
+        self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
+        self.assertNotIn("only when requested", read_topic("shader", lighting))
         self.assertIn("3D light baking", run_reader("#project-settings-and-release").stdout)
         self.assertIn("custom 2D world shader", guide)
         self.assertIn("Canvas, UI Toolkit", guide)

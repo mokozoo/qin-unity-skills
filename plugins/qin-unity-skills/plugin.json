@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qin-unity-skills",
-  "version": "3.43.0",
+  "version": "3.44.0",
   "description": "Unity code, technical explanations, Qin Game Enhancement for lit and unlit gameplay feedback, Qin Optimization analysis and comparisons, Qin Artstation UI splitting and art styles, asset import and shipped-package inventories, uGUI, reusable UI art, UI Toolkit, animation, procedural artwork, 2D Common Shader and lighting, Shader Graph, VFX Graph, composed effects, testing and test builds, with a performance review for runtime costs and simulation choices.",
   "repository": "https://github.com/qinbatista/qin-unity-skills",
   "author": { "name": "Qin" },

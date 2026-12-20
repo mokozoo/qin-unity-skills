@@ -8,7 +8,7 @@ The [enhancement launcher](../../../unity-effects-skill/scripts/enhancement_link
 
 [Spell Lab](../../../unity-effects-skill/references/spell-lab.md#generate-three-playable-spells) covers three URP casts, isolation, cancellation and reuse. Check [inputs and limits](../../../unity-effects-skill/references/spell-lab.md#verify-independent-creation-and-recovery), [captures](../../../examples/spell-lab/README.md), [timing](../../../unity-effects-skill/references/spell-lab.md#verify-timing-and-repeatability), [mixed casts, GPU cost and Android](../../../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives).
 
-Start 2D sprite and tile games with [Common Shader](../../../unity-shader-skill/references/common-shader-2d.md#set-up-a-2d-game). [Replay](../../../.agents/skills/testing-skill/tests/replay_common_shader.py) covers saved bindings, lights and optional maps.
+Start 2D sprite and tile games with [Common Shader](../../../unity-shader-skill/references/common-shader-2d.md#set-up-a-2d-game). [Replay](unity-testing.md) checks saved maps, light and Bloom on two sprites.
 
 For [Sprite Lit variants](../../../unity-effects-skill/references/sprite-lit-graphs.md), [check three generations](../../../unity-effects-skill/references/sprite-lit-graphs.md#generate-the-same-shader-three-times) of the [template](../../../unity-effects-skill/scripts/create_sprite_lit_tint.py) against saved graphs and pixels. Route [3D materials](../../../unity-shader-skill/references/materials.md#author-a-3d-mesh-material) separately.
 

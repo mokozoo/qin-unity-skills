@@ -27,7 +27,10 @@ def prepare(project, tag):
     runtime = install(project, destination)
     if install(project, destination) != runtime:
         raise RuntimeError("The second install must reuse the game copy.")
-    shutil.copyfile(TESTS / "Editor/CommonShaderCases.cs", assets / "CommonShaderCases.cs")
+    for script in ("CommonShaderCases.cs", "CommonShaderShowcase.cs"):
+        shutil.copyfile(TESTS / "Editor" / script, assets / script)
+    for name in ("TeaHouse.png", "Courier.png"):
+        shutil.copyfile(TESTS.parents[3] / "examples/common-shader-2d" / name, assets / name)
     (runtime / "CommonShader.Runtime.asmdef").write_text(json.dumps({"name": "CommonShader.Runtime"}), encoding="utf-8")
     editor = {
         "name": "CommonShader.Editor", "includePlatforms": ["Editor"],
@@ -70,7 +73,7 @@ def main():
         environment["CFFIXED_USER_HOME"] = str(profile)
     subprocess.run(command, env=environment, check=True, timeout=1260, **hidden_process_options())
     cases = list(ElementTree.parse(output).iter("test-case"))
-    if {case.get("methodname") for case in cases} != {"LightAndMapControls", "MigrateAndReopen"} or any(case.get("result") != "Passed" for case in cases):
+    if {case.get("methodname") for case in cases} != {"LightAndMapControls", "MigrateAndReopen", "LightTheTeaHouse"} or any(case.get("result") != "Passed" for case in cases):
         raise RuntimeError(f"Expected passing Common Shader cases in {output}")
     print([case.get("fullname") for case in cases])
 

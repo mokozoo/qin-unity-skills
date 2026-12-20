@@ -1,5 +1,7 @@
 # Unity Testing
 
+For a lit 2D world, [LightTheTeaHouse](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) uses [two sprites](../../../examples/common-shader-2d/README.md) and the packaged Common Shader. Check the reopened camera, emitted and reflected light and Bloom response with the [native replay](../../../.agents/skills/testing-skill/tests/replay_common_shader.py).
+
 [Platform acceptance](../../../unity-testing-skill/SKILL.md#test-packaging) uses the [shared WebGL profiles](../../../unity-performance-skill/SKILL.md#select-a-platform) and verifies the receiver’s artifact, browser results and actions.
 
 [Unity Testing](../../../unity-testing-skill/SKILL.md) chooses the smallest claim-bound case and cleans consumed task output. [Runtime and artifact evidence](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md) owns package readback, native replay, [runtime manager fixtures](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md#verify-a-runtime-manager), [playable scene review](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md#playable-scene-review), performance and [macOS batch recovery](../../../unity-testing-skill/references/runtime-and-artifact-evidence.md#macos-batch-startup). Verify this package through the [repository test map](../../../.agents/skills/testing-skill/SKILL.md).
