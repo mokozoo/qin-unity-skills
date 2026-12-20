@@ -1,0 +1,79 @@
+"""Run the packaged Common Shader in a disposable Unity 6.7 Renderer 2D project."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from xml.etree import ElementTree
+
+TESTS = Path(__file__).resolve().parent
+PACK = TESTS.parents[3] / "plugins/qin-unity-skills/skills"
+TOOLS = PACK / "unity-code-skill/scripts"
+sys.path.insert(0, str(TOOLS))
+sys.path.insert(0, str(PACK / "unity-shader-skill/scripts"))
+from hidden_process import hidden_process_options
+from common_shader import install
+
+
+def prepare(project, tag):
+    assets = project / "Assets" / tag
+    assets.mkdir(parents=True)
+    settings = project / "ProjectSettings"
+    settings.mkdir()
+    (settings / "ProjectVersion.txt").write_text("m_EditorVersion: 6000.7.0f1\n", encoding="utf-8")
+    destination = assets.relative_to(project) / "CommonShader"
+    runtime = install(project, destination)
+    if install(project, destination) != runtime:
+        raise RuntimeError("The second install must reuse the game copy.")
+    shutil.copyfile(TESTS / "Editor/CommonShaderCases.cs", assets / "CommonShaderCases.cs")
+    (runtime / "CommonShader.Runtime.asmdef").write_text(json.dumps({"name": "CommonShader.Runtime"}), encoding="utf-8")
+    editor = {
+        "name": "CommonShader.Editor", "includePlatforms": ["Editor"],
+        "references": ["CommonShader.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    }
+    (runtime / "Editor/CommonShader.Editor.asmdef").write_text(json.dumps(editor), encoding="utf-8")
+    assembly = {
+        "name": "CommonShader.Tests", "includePlatforms": ["Editor"], "optionalUnityReferences": ["TestAssemblies"],
+        "references": ["CommonShader.Runtime", "CommonShader.Editor", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime",
+                       "Unity.RenderPipelines.Universal.2D.Runtime"],
+    }
+    (assets / "CommonShader.Tests.asmdef").write_text(json.dumps(assembly), encoding="utf-8")
+    packages = {
+        "com.unity.render-pipelines.universal": "17.7.0", "com.unity.test-framework": "1.9.0",
+        "com.unity.modules.tilemap": "1.0.0", "com.unity.modules.ui": "1.0.0",
+    }
+    (project / "Packages").mkdir()
+    (project / "Packages/manifest.json").write_text(json.dumps({"dependencies": packages}), encoding="utf-8")
+    (settings / "ProjectSettings.asset").write_text(
+        "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\n"
+        "PlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 30\n  m_ActiveColorSpace: 1\n", encoding="utf-8")
+
+
+def main():
+    run = Path(os.environ["UNITY_TASK_RUN"]).resolve()
+    tag = os.environ["UNITY_TEST_ASSET_TAG"]
+    if Path.cwd().resolve() != run or tag != json.loads((run / "unity-task.json").read_text(encoding="utf-8"))["asset_tag"]:
+        raise ValueError("Use unity_task_workspace.py exec from a newly tagged run.")
+    project = run / "receiver"
+    prepare(project, tag)
+    output = run / "common.xml"
+    command = [sys.executable, "-B", str(TOOLS / "unity_cli_daily.py"), "test", str(project), "--mode", "EditMode",
+               "--no-accelerator", "--timeout", "1200", "--non-interactive", "--no-pager", "--filter", "CommonShaderCases",
+               "--output", str(output), "--", "-logFile", str(run / "common.log"), "-job-worker-count", "2"]
+    environment = os.environ.copy()
+    if sys.platform == "darwin":
+        profile = run / "profile"
+        (profile / "Library/Preferences").mkdir(parents=True)
+        (profile / "Library/Caches").mkdir()
+        environment["CFFIXED_USER_HOME"] = str(profile)
+    subprocess.run(command, env=environment, check=True, timeout=1260, **hidden_process_options())
+    cases = list(ElementTree.parse(output).iter("test-case"))
+    if {case.get("methodname") for case in cases} != {"LightAndMapControls", "MigrateAndReopen"} or any(case.get("result") != "Passed" for case in cases):
+        raise RuntimeError(f"Expected passing Common Shader cases in {output}")
+    print([case.get("fullname") for case in cases])
+
+
+if __name__ == "__main__":
+    main()

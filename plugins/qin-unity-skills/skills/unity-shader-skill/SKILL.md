@@ -1,6 +1,6 @@
 ---
 name: unity-shader-skill
-description: Author or debug Unity Shader Graph, ShaderLab, HLSL and material bindings. Use for Sprite Lit, mesh shading, UI frames and VFX output surfaces, including masks, emission, lighting, dissolve and distortion.
+description: Install each new 2D Unity game’s Common Shader and add Light 2D with optional normal, mask and HDR emission maps. Author or debug Shader Graph, ShaderLab, HLSL, Sprite Lit, mesh shading, UI frames, VFX surfaces, dissolve and distortion.
 ---
 
 # Unity Shader
@@ -27,7 +27,8 @@ When a shared material changes, [check its consumers](../unity-code-skill/refere
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives). |
 | Reproduce the same Shader Graph and VFX Graph brief or diagnose frame hitches | [Compare clocks, particles, pixels and measured frame times](../unity-effects-skill/references/spell-lab.md#verify-timing-and-repeatability). |
 | Find a shader case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |
-| Light or tint a world sprite | [Use the receiving Sprite Lit target](../unity-effects-skill/references/sprite-lit-graphs.md#start-with-the-renderer), [wire the editable tint](../unity-effects-skill/references/sprite-lit-graphs.md#wire-a-minimal-lit-tint) and [test Light 2D response](../unity-effects-skill/references/sprite-lit-graphs.md#verify-the-rendered-shader). |
+| Create a 2D game, add 2D lighting or change a world sprite or tile | [Install the game’s Common Shader](references/common-shader-2d.md#set-up-a-2d-game). Start with Base Map only. Verify generated, supplied and cleared maps on the live renderer. |
+| Author a custom Sprite Lit graph within the Common Shader contract | [Use the receiving Sprite Lit target](../unity-effects-skill/references/sprite-lit-graphs.md#start-with-the-renderer), [wire the editable tint](../unity-effects-skill/references/sprite-lit-graphs.md#wire-a-minimal-lit-tint) and [test Light 2D response](../unity-effects-skill/references/sprite-lit-graphs.md#verify-the-rendered-shader). |
 | Separate sprite, mesh and UI coverage, including visibility behind a surface | [Choose the effect space](../unity-effects-skill/references/effect-space.md#choose-the-effect-space) and [verify the mesh pass](references/materials.md#author-a-3d-mesh-material). |
 | Shade a fire, frost, lightning, gleam, countdown or warning frame | [Shade a UI frame](references/materials.md#shade-a-ui-frame) and [bind to the control](../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control). |
 | Shade a mesh, particle output or fullscreen pass | [Select the executing pass](references/materials.md#build-from-the-renderer) and check the [VFX output binding](../unity-effects-skill/references/graph-and-shader.md#author-the-live-graphs) when applicable. |

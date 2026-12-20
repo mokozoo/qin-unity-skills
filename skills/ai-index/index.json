@@ -400,7 +400,7 @@
     },
     {
       "id": "unity-effects",
-      "summary": "Lit and unlit gameplay enhancement, spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
+      "summary": "Lit and unlit gameplay enhancement, spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 2D Common Shader installation, light layers and optional maps, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
       "document": "skills/ai-index/modules/unity-effects.md",
       "sources": [
         "unity-effects-skill",
@@ -447,6 +447,48 @@
           "symbol": "compare",
           "anchor": "def compare(roots):",
           "summary": "Verify the gesture, live input response, population, independent identities and shader bindings across all five recreated graphs."
+        },
+        {
+          "id": "install-common-shader",
+          "file": "unity-shader-skill/scripts/common_shader.py",
+          "symbol": "install",
+          "anchor": "def install(project, destination=DEFAULT):",
+          "summary": "Install the editable shader and binding sources in one game without replacing local changes."
+        },
+        {
+          "id": "bind-common-shader",
+          "file": "unity-shader-skill/assets/CommonShader/Editor/CommonShaderSetup.cs",
+          "symbol": "CommonShaderSetup.Install",
+          "anchor": "public static void Install()",
+          "summary": "Migrate world Prefabs, scenes and selected materials. Keep custom slots visible for review."
+        },
+        {
+          "id": "common-shader-surface",
+          "file": "unity-shader-skill/assets/CommonShader/CommonShader.shader",
+          "symbol": "SurfaceFragment",
+          "anchor": "half4 SurfaceFragment(Varyings input) : SV_Target",
+          "summary": "Apply the light mask before independent HDR emission and preserve sprite coverage."
+        },
+        {
+          "id": "common-shader-relief",
+          "file": "unity-shader-skill/assets/CommonShader/CommonShader.shader",
+          "symbol": "Relief",
+          "anchor": "half3 Relief(float2 uv)",
+          "summary": "Resolve flat, authored and generated tangent normals using the bound artwork dimensions."
+        },
+        {
+          "id": "spawn-common-shader",
+          "file": "unity-shader-skill/assets/CommonShader/CommonShader2D.cs",
+          "symbol": "CommonShader2D.BindNew",
+          "anchor": "public static void BindNew(Renderer renderer, Material shared, bool animatedSecondaryMaps = false)",
+          "summary": "Bind a shared world material in a spawn factory and track optional sprite inputs."
+        },
+        {
+          "id": "common-sprite-maps",
+          "file": "unity-shader-skill/assets/CommonShader/CommonSpriteMaps.cs",
+          "symbol": "CommonSpriteMaps.OnSpriteChanged",
+          "anchor": "private void OnSpriteChanged(SpriteRenderer renderer)",
+          "summary": "Refresh per-sprite map presence on frame changes without modifying the shared material."
         },
         {
           "id": "generate-sprite-lit-tint",

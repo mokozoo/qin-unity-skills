@@ -14,6 +14,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 
 | Requested result | Start here |
 | --- | --- |
+| Create a 2D Unity game, introduce world sprites or tiles, or add 2D lighting | [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) installs the game-owned Common Shader. Start with Base Map only. Apply the same contract to custom world variants. |
 | Configure a checkpoint on pause, focus, resume or quit | [Unity Code application events](so-data-controller.md#configure-application-events) for the existing SO binding. Check that a resumed save cannot refresh a replacement account. |
 | Decide a daily grant, event, ad cadence, unlock, subscription benefit or reminder time | [Game publishing strategy](game-publishing-strategy.md#choose-the-owner). For example, route the decision to suppress an ad here and the actual purchase to the [service adapter](unity-service-integration.md#stable-boundary). |
 | Prepare WebGL and non-WebGL VFX, recover unsupported effects or use local Addressables for deferred cues | [Unity VFX](../../unity-vfx-skill/SKILL.md#prepare-both-renderers) and [Qin Game Enhancement](../../unity-effects-skill/SKILL.md#enhance-gameplay-feedback) own cue parity. [Unity Performance](../../unity-performance-skill/SKILL.md) owns the archive, initial transfer and first-use cost. |
@@ -104,7 +105,7 @@ Use [Unity Performance](../../unity-performance-skill/SKILL.md#choose-an-operati
 
 ## Project settings and release
 
-Select the owner of the setting in the receiving project. For scene lights, Light2D or 3D light baking, use its lighting and render-pipeline workflow. For model import, physics or 2D/3D system configuration, resolve the project's importer, system or settings owner. For Player Settings, signing, store submission and release distribution, use the declared configuration or publishing workflow. A test build has its own [packaging route](../../unity-testing-skill/SKILL.md#test-packaging).
+Select the owner of the setting in the receiving project. For Light2D follow the game’s pipeline workflow and [Common Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for world materials and light response. Keep 3D light baking and scene lights in the receiving 3D workflow. For model import, physics or 2D/3D system configuration, resolve the project's importer, system or settings owner. For Player Settings, signing, store submission and release distribution, use the declared configuration or publishing workflow. A test build has its own [packaging route](../../unity-testing-skill/SKILL.md#test-packaging).
 
 Use the installed Unity or package version's official guidance for uncovered engine behavior. A material shading change, Sprite import or rig task can start at its existing Shader, Assets or Animation operation.
 

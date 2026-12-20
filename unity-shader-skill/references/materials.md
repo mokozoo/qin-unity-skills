@@ -8,7 +8,7 @@ Start with the nearest working material on that draw type. Record Editor and pac
 
 | Draw | First implementation and discriminating check |
 | --- | --- |
-| World sprite or tile | Use the [Sprite Lit graph](../../unity-effects-skill/references/sprite-lit-graphs.md#start-with-the-renderer). Switch Light 2D, flip the sprite and sample its border in the active atlas. Compare skinning and pivot in a non-origin pose where applicable. |
+| World sprite or tile | Use the game’s [Common Shader](common-shader-2d.md#set-up-a-2d-game). For an explicit graph variant use the [Sprite Lit graph](../../unity-effects-skill/references/sprite-lit-graphs.md#start-with-the-renderer). Switch Light 2D, flip the sprite and sample its border in the active atlas. Compare skinning and pivot in a non-origin pose where applicable. |
 | Mesh | [Choose and verify the lit passes](#author-a-3d-mesh-material), including depth and shadow variants when the silhouette changes. |
 | Particles | Trace the [live Shader Graph](../../unity-effects-skill/references/graph-and-shader.md#author-the-live-graphs) from the actual VFX Output Context through its UVs, color and age attributes. Neutralize one input at fixed age. Confirm the output changes on the intended particles. |
 | UI or fullscreen | Inspect the actual host's supported draw path. Preserve clipping, masking, draw order and source color/alpha. For a screen pass, name the sampled target, injection point and destination. Test the edge of the viewport and a resized camera. |

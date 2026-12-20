@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity Shader"
-  short_description: "Shade world sprites, 3D meshes and animated UI borders"
-  default_prompt: "Use $unity-shader-skill to keep the outline of this lit sprite visible as it fades and verify the active draw without changing other sprites sharing the material."
+  short_description: "Set up 2D Common Shader, mesh shading and UI effects"
+  default_prompt: "Use $unity-shader-skill to add 2D lighting to this game. Switch world sprites and tiles to Common Shader, test a missing normal and a painted normal under the same point light, and keep the HUD unchanged."

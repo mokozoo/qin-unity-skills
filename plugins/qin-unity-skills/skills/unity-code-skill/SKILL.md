@@ -15,6 +15,8 @@ For a mixed or unfamiliar Unity task open the [pack task menu](references/global
 
 Before packaging any player, [announce Data Saver and measure the smallest compatible package](../unity-performance-skill/SKILL.md#review-every-unity-task). Apply this to all targets, game assets, content bundles and release jobs.
 
+For every new 2D game and any 2D lighting integration, follow the [Common Shader route](references/global-skill-routing.md#choose-by-task) from the first scene through runtime spawns.
+
 Use the [mobile game setup](references/global-skill-routing.md#choose-by-task) to create a new iOS or Android game with frame pacing enabled, or to check and install it during existing mobile game runtime work.
 
 For linked gameplay use `explain game-code-logic`, or `explain yofa-plugin` for the provider integration. Bind the owning type, callers and supported C# version. For ordinary C# outside Unity use the style and checker with the project's own runtime.

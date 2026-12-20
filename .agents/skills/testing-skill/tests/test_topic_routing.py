@@ -669,6 +669,28 @@ class InstalledRoutingTests(unittest.TestCase):
         lines = ["# Guide", "## C# checks", "````text", "## Example", "```", "## Still fenced", "````", "### C# checks", "~~~", "## Other example", "~~~"]
         self.assertEqual([heading.anchor for heading in markdown_headings(lines)], ["guide", "c-checks", "c-checks-1"])
 
+    def test_2d_games_and_lighting_reach_the_packaged_common_shader(self):
+        hub = run_reader().stdout
+        route = next(line for line in hub.splitlines() if "Create a 2D Unity game" in line)
+        self.assertIn("unity-shader-skill/SKILL.md#choose-an-operation", route)
+        self.assertIn("Common Shader", read_topic("code", "SKILL.md"))
+        section = "references/common-shader-2d.md#set-up-a-2d-game"
+        guide = read_topic("shader", section)
+        for domain in ("shader", "effects"):
+            self.assertIn(section, read_topic(domain, "#choose-an-operation"))
+        for cue in ("Base Map only", "CommonShaderSetup.Install", "QIN_COMMON_2D_ROOTS", "_UseNormalMap",
+                    "_UseMaskMap", "_UseHDR", "CommonShader2D.BindNew", "Shadow Caster 2D", "half-alpha"):
+            self.assertIn(cue, guide)
+        self.assertIn("3D light baking", run_reader("#project-settings-and-release").stdout)
+        self.assertIn("custom 2D world shader", guide)
+        self.assertIn("Canvas, UI Toolkit", guide)
+        self.assertIn("3D mesh", read_topic("shader", "references/materials.md#author-a-3d-mesh-material"))
+        for filename in ("scripts/common_shader.py", "assets/CommonShader/CommonShader.shader",
+                         "assets/CommonShader/CommonShader2D.cs", "assets/CommonShader/CommonSpriteMaps.cs",
+                         "assets/CommonShader/Editor/CommonShaderSetup.cs", "assets/CommonShader/Editor/CommonShaderGUI.cs"):
+            relative = Path("unity-shader-skill") / filename
+            self.assertEqual((PACK / relative).read_bytes(), (PROJECT / relative).read_bytes())
+
     def test_specialist_menus_reach_one_case_decision_and_their_own_native_work(self):
         hub = read_topic("code", "references/global-skill-routing.md#choose-by-task")
         selection = read_topic("effects", "references/effect-cases.md#select-a-case-for-each-job")
