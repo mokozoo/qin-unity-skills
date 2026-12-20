@@ -48,6 +48,9 @@ public abstract class SODataController : ScriptableObject
     internal string PreviousFileName => LegacyFileName;
     internal string SnapshotFileName => LegacyFileName ?? (string.IsNullOrEmpty(_fileName) ? GetType().Name : _fileName);
     internal IEnumerable<SOStoredField> Fields => _fields.Values;
+    // A receiver can route app events for this domain without changing the storage mode or slot.
+    internal object ApplicationOwner { get; set; }
+    internal SOStorageMode ApplicationBinding => _closing ? null : _active;
 
     protected T Read<T>(ref T field)
     {

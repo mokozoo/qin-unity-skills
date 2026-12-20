@@ -1,5 +1,13 @@
 # Unity Code
 
+## Application events
+
+The [SO application event guide](../../../unity-code-skill/references/so-data-controller.md#configure-application-events) and [SODataLifecycle](../../../unity-code-skill/assets/script/SODataController/SODataLifecycle.cs) own configurable pause, resume, focus and quit handling for bound domains. Copy the base, the two local file modes and the optional component together. Keep one persistent owner per assigned SO. A returned focus is a signal to check data readiness. Never infer a login, a completed write, an award or a purchase from focus.
+
+Route eligibility decisions to [Game publishing strategy](game-publishing-strategy.md). The receiving game selects the rules, trusts the right data owner and commits the result once.
+
+## Other Unity Code routes
+
 [Companion.resolve](../../../unity-code-skill/scripts/companion_checkout.py) shares the installer lock, first clone, origin and file checks between the [optimization](../../../unity-code-skill/scripts/optimization_link.py) and [enhancement](../../../unity-effects-skill/scripts/enhancement_link.py) launchers. Keep each required file list with its launcher. Each checkout's [daily check](../../../unity-code-skill/scripts/companion_update.py) can fast-forward a clean `main` on first use. Path probes stay offline.
 
 The [pack updater](../../../unity-code-skill/scripts/skill_pack_update.py) checks on first Skill use each local day. Grouped installation counts for that day. The native plugin keeps its own record. Legacy startup and resume commands exit without claiming the date. Keep the Unity CLI launcher's successful check record separate. See [distribution](catalog.md#distribution) for both installation paths.

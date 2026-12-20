@@ -9,6 +9,7 @@ Install `com.unity.nuget.newtonsoft-json` (tested with 3.2.2). If the project us
 ```text
 Assets/Scripts/SODataController/
   SODataController.cs
+  SODataLifecycle.cs         optional scene component for per-domain app event settings
   Modes/                    one implementation for each of the six modes
   Proviers/UnityCloudSaveKeyStore.cs   persistent account data
   Proviers/UnityCloudSaveFileStore.cs  remote file backup
@@ -83,6 +84,10 @@ same value again -> no new dirty value, file upload or DataChanged event
 `RefreshAsync` queries the remote revision. When it is unchanged, the file payload stays cached. A clean local copy can restore an updated remote snapshot. Edits made after that refresh began are retained. An offline backup remains pending in the local file and its acknowledgement record, so reopening can resume it. A genuine competing snapshot revision raises `SODataConflictException` and retains the local file. The lifecycle owner can select `KeepLocal` or `UseRemote` through `ResolveFileConflictAsync`; both paths retain edits arriving during the resolution.
 
 Implement `ISODataFileStore` in one `Proviers/<Provider>FileStore.cs` for another service. Its methods return the current revision, download the acknowledged bytes and conditionally upload a complete file. Pass that adapter through `OpenAsync(playerSlot, fileProvider: provider)`. Keep project identifiers, environments and credentials in the receiving project's configuration.
+
+## Per-domain application events
+
+Attach [SODataLifecycle](SODataLifecycle.cs) to the persistent data host if the game needs configurable pause, focus, resume and quit behavior. Add a Domains entry for each SO. Choose its Save On and Refresh On flags. Assign each SO to a single active host. Keep ownership of login, opening and closing slots in the game. [Event order, defaults and failure handling](../../../references/so-data-controller.md#configure-application-events).
 
 ## Asynchronous lifecycle
 

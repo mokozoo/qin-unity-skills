@@ -202,7 +202,7 @@ sealed class SOLocalFileOnlineMode : SOLocalFileMode
 
     private void OnFocus(bool focused)
     {
-        if (!focused || !Owner.IsCurrent(this)) return;
+        if (!focused || !Owner.IsCurrent(this) || Owner.ApplicationOwner != null) return;
         Task work = StartSync(true);
         work.GetAwaiter().OnCompleted(() => { if (work.IsFaulted) work.Exception.Handle(error => true); });
     }

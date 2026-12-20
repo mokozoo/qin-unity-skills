@@ -263,6 +263,7 @@ internal class SOLocalFileMode : SOStorageMode
     {
         foreach (SOLocalFileMode mode in Pending.ToArray())
         {
+            if (mode.Owner.ApplicationOwner != null) continue;
             Task checkpoint = CheckpointAsync(mode);
             checkpoint.GetAwaiter().OnCompleted(() => { if (checkpoint.IsFaulted) checkpoint.Exception.Handle(error => true); });
         }

@@ -82,6 +82,20 @@ When two assets of the same type hold independent data in one slot, give each a 
 
 Equal property assignments return before storage work or change notifications. The online mode also suppresses notifications for an identical incoming payload while accepting its new revision, so the next changed value uses the current write lock. A pending write still receives its original confirmation. Count that acknowledgement separately from extra events caused by repeated assignments. The foundation cases check equal integer assignments in all six modes, a held cloud acknowledgement and a same-payload update over real Netcode peers.
 
+## Configure application events
+
+Use [SODataLifecycle](../assets/script/SODataController/SODataLifecycle.cs) only if the receiving game needs app-level checkpoints. Attach it to the existing persistent data host in the same runtime assembly as SODataController. Assign each domain once in the Inspector. Update the base and both local-file modes together. Unassigned domains keep the original focus and quit handling. The five-minute dirty snapshot timer remains active. Avoid a second game listener saving the same domain for the same event.
+
+| Inspector flags per domain | Behavior |
+| --- | --- |
+| Save On → Pause, Lost Focus, Quit | Enabled by default. Invoke `BeforeCheckpoint` before scheduling `FlushAsync` for a bound persistent domain. Choose Pause without Lost Focus to avoid keyboard or sign-in sheet checkpoints. Each enabled signal may include later edits. |
+| Refresh On → Resume, Gained Focus | Enabled by default. Wait for the foreground and focus, then join the domain's save and initialization before refreshing DirectAccessOnline or LocalFileOnline. A paired resume and focus gain trigger one refresh. Realtime keeps its subscription. Local domains keep their memory state. |
+| None | Disable the selected automatic actions for this bound domain. Explicit calls and mode-owned persistence still work. |
+
+`Foregrounded` reports returning to play, not completion of I/O. Use `DataChanged`, `StorageFailed`, `SnapshotCommitted` and awaited operation receipts for actual data outcomes. A pause never opens a slot. A return never changes account or resolves a file conflict. An explicit account change still uses `CloseAsync` and a new scoped `OpenAsync`. The optional host releases ownership on disable. A late refresh must stay bound to its original slot.
+
+For a later integration review, trace focus loss followed by pause, then resume before focus gain and the reverse ordering. Check backgrounding during an outstanding save, a slot change before return, conflict handling and a process killed without quit. OS suspension can interrupt asynchronous work. Await critical writes before relying on their durability. Never block the Unity thread waiting for quit.
+
 ## Batch whole-file saves
 
 LocalFile and LocalFileOnline share the five-minute snapshot window. The first dirty SO starts one shared timer. Assignments replace pending field values in memory. Reverting all edits to the last committed values cancels pending work. At the checkpoint a worker serializes, encrypts and atomically replaces each dirty domain once. Edits arriving during a write stay pending. Idle domains perform no file reads, writes or uploads.

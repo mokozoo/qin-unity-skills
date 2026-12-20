@@ -189,6 +189,34 @@
           "symbol": "topic",
           "anchor": "def topic(parts):",
           "summary": "Read current optimization guides and translate host links back into the installed menu."
+        },
+        {
+          "id": "so-application-pause",
+          "file": "unity-code-skill/assets/script/SODataController/SODataLifecycle.cs",
+          "symbol": "SODataLifecycle.OnApplicationPause",
+          "anchor": "private void OnApplicationPause(bool paused)",
+          "summary": "Apply per-domain pause and resume actions on the persistent data host."
+        },
+        {
+          "id": "so-application-focus",
+          "file": "unity-code-skill/assets/script/SODataController/SODataLifecycle.cs",
+          "symbol": "SODataLifecycle.OnApplicationFocus",
+          "anchor": "private void OnApplicationFocus(bool focused)",
+          "summary": "Capture focus changes independently from pause and wait for both conditions on return."
+        },
+        {
+          "id": "so-application-quit",
+          "file": "unity-code-skill/assets/script/SODataController/SODataLifecycle.cs",
+          "symbol": "SODataLifecycle.OnApplicationQuit",
+          "anchor": "private void OnApplicationQuit()",
+          "summary": "Request the last enabled checkpoint without relying on quit to finish a write."
+        },
+        {
+          "id": "so-return-refresh",
+          "file": "unity-code-skill/assets/script/SODataController/SODataLifecycle.cs",
+          "symbol": "SODataLifecycle.RefreshBoundDomain",
+          "anchor": "private async void RefreshBoundDomain(Binding entry, SOStorageMode slot, int transition)",
+          "summary": "Join pending saves and initialization before refreshing the same live online binding."
         }
       ]
     },
@@ -636,6 +664,109 @@
           "symbol": "build",
           "anchor": "def build(output, revision):",
           "summary": "Render the packaged UI guide, casebook, screen record and public video downloads. Bind repository links to the revision."
+        }
+      ]
+    },
+    {
+      "id": "game-publishing-strategy",
+      "summary": "Per-game method contracts for daily rewards, streaks, offline progress, events, offers, ad rules, content access, subscription benefits and reminders",
+      "document": "skills/ai-index/modules/game-publishing-strategy.md",
+      "sources": [
+        "unity-code-skill/assets/script/GamePublishingStrategy",
+        "unity-code-skill/references/game-publishing-strategy.md"
+      ],
+      "dependencies": [],
+      "code_targets": [
+        {
+          "id": "daily-reward",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/DailyRewardStrategy.cs",
+          "symbol": "DailyRewardStrategy.PlanClaim",
+          "anchor": "public abstract TDecision PlanClaim(string playerId, DateTimeOffset nowUtc, string dayId, string lastClaimedDayId, string scheduleId);",
+          "summary": "Decide the period in game time. Reject a second claim for the same player and period."
+        },
+        {
+          "id": "login-streak",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/LoginStreakStrategy.cs",
+          "symbol": "LoginStreakStrategy.PlanStreak",
+          "anchor": "public abstract TDecision PlanStreak(string playerId, DateTimeOffset nowUtc, string priorDayId, string currentDayId, int priorCount);",
+          "summary": "Decide whether to keep, advance or reset. Reopening on the same day must not advance it twice."
+        },
+        {
+          "id": "offline-income",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/OfflineIncomeStrategy.cs",
+          "symbol": "OfflineIncomeStrategy.PlanIncome",
+          "anchor": "public abstract TDecision PlanIncome(string playerId, DateTimeOffset nowUtc, DateTimeOffset departedUtc, string checkpointId, string productionRevision);",
+          "summary": "Check time direction, elapsed cap and the earning rate at departure. Consume the checkpoint once."
+        },
+        {
+          "id": "limited-event",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/LimitedEventStrategy.cs",
+          "symbol": "LimitedEventStrategy.EvaluateWindow",
+          "anchor": "public abstract TDecision EvaluateWindow(string playerId, DateTimeOffset nowUtc, string eventId, DateTimeOffset opensUtc, DateTimeOffset closesUtc);",
+          "summary": "Define boundary instants and overlapping bonuses. Reject claims after the close."
+        },
+        {
+          "id": "timed-offer",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/TimedOfferStrategy.cs",
+          "symbol": "TimedOfferStrategy.SelectOffer",
+          "anchor": "public abstract TDecision SelectOffer(string playerId, DateTimeOffset nowUtc, string offerId, string trigger, DateTimeOffset? lastShownUtc);",
+          "summary": "Decide eligibility and exposure limits. A suggestion must never open a payment sheet."
+        },
+        {
+          "id": "ad-frequency",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/AdFrequencyStrategy.cs",
+          "symbol": "AdFrequencyStrategy.CanPresent",
+          "anchor": "public abstract TDecision CanPresent(string playerId, DateTimeOffset nowUtc, string placementId, string sceneMoment, DateTimeOffset? lastShownUtc, int sessionImpressions);",
+          "summary": "Apply first exposure and cooldown rules at an allowed gameplay moment. Do not initialize or show the ad here."
+        },
+        {
+          "id": "rewarded-ad-grant",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/RewardedAdGrantStrategy.cs",
+          "symbol": "RewardedAdGrantStrategy.PlanGrant",
+          "anchor": "public abstract TDecision PlanGrant(string playerId, DateTimeOffset nowUtc, string verifiedImpressionId, string placementId);",
+          "summary": "Use an independently verified impression. The reward owner commits once per event even across restarts."
+        },
+        {
+          "id": "remove-ads",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/RemoveAdsStrategy.cs",
+          "symbol": "RemoveAdsStrategy.ShouldSuppress",
+          "anchor": "public abstract TDecision ShouldSuppress(string playerId, DateTimeOffset nowUtc, string placementId, string format, bool? ownsProduct);",
+          "summary": "Map a verified product to suppressed formats. Keep unknown ownership distinct and decide opt-in availability separately."
+        },
+        {
+          "id": "content-unlock",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/ContentUnlockStrategy.cs",
+          "symbol": "ContentUnlockStrategy.CanAccess",
+          "anchor": "public abstract TDecision CanAccess(string playerId, DateTimeOffset nowUtc, string contentId, bool includedInTrial, bool? ownsProduct);",
+          "summary": "Separate free content from paid access. A pending transaction cannot authorize an unlock."
+        },
+        {
+          "id": "subscription-benefit",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/SubscriptionBenefitStrategy.cs",
+          "symbol": "SubscriptionBenefitStrategy.PlanBenefit",
+          "anchor": "public abstract TDecision PlanBenefit(string playerId, DateTimeOffset nowUtc, string productId, string verifiedPeriodId, DateTimeOffset accessUntilUtc);",
+          "summary": "Use the verified period and access window. Renewals must not repeat the previous period’s grant."
+        },
+        {
+          "id": "notification-timing",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/NotificationTimingStrategy.cs",
+          "symbol": "NotificationTimingStrategy.PlanReminder",
+          "anchor": "public abstract TDecision PlanReminder(string playerId, DateTimeOffset nowUtc, string milestoneId, DateTimeOffset readyUtc, DateTimeOffset? lastReminderUtc);",
+          "summary": "Select relevance, quiet hours, locale and expiry. The notification adapter alone schedules or cancels."
+        },
+        {
+          "id": "progression",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/ProgressionStrategy.cs",
+          "symbol": "ProgressionStrategy.PlanUpgrade",
+          "anchor": "public abstract TDecision PlanUpgrade(string playerId, DateTimeOffset nowUtc, string upgradeId, int currentTier, long availableBalance);",
+          "summary": "Read the current tier and trusted cost. The economy owner commits cost and unlock together."
+        },
+        {
+          "id": "gameplay-reward",
+          "file": "unity-code-skill/assets/script/GamePublishingStrategy/GameplayRewardStrategy.cs",
+          "symbol": "GameplayRewardStrategy.PlanActionReward",
+          "anchor": "public abstract TDecision PlanActionReward(string playerId, DateTimeOffset nowUtc, string actionId, string completionId);",
+          "summary": "Require a valid completion for this player. The game decides the reward and owns deduplication."
         }
       ]
     }
