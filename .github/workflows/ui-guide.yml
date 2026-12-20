@@ -8,6 +8,9 @@ on:
       - 'unity-ui-skill/references/gold-panner.md'
       - 'unity-ui-skill/references/screen-adaptation-record.md'
       - 'docs/ui-guide/**'
+      - 'examples/common-shader-2d/**'
+      - 'unity-shader-skill/assets/CommonShader/**'
+      - 'unity-shader-skill/references/lighting-lab.md'
       - '.github/workflows/ui-guide.yml'
   workflow_dispatch:
 

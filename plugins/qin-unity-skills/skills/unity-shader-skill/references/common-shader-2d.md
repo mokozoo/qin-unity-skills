@@ -56,6 +56,8 @@ A lighting request includes Common Shader tuning, one Global Light 2D, local Poi
 
 See the [woodland tea house](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/common-shader-2d) for a renderer-tested starting point. Its cool ambient intensity of 0.42 and Bloom threshold 1.05, intensity 0.56 and scatter 0.75 fit that night scene. Tune each game independently.
 
+For a hands-on walkthrough, [open the 2D Lighting Lab](https://qinbatista.github.io/qin-unity-skills/lighting/) and [make the six maps](lighting-lab.md#2d-lighting-lab). Move the point light to read normals. Put the lightning pulse on a dedicated masked style, keeping ordinary lamps on an independent channel. Check HDR with and without Bloom. Use the artwork-specific mask for a recognizable bolt and emission for isolated glass.
+
 ### Verify the game
 
 Reopen a scene and Prefab and instantiate a runtime actor. Compare Base Map only against the original at the same camera, then dim and restore a light. For each map test off, generated, painted and cleared. Compare normal direction after a flip, a masked light with zero and full response, a highlight above 1 in linear HDR and a half-alpha edge over two backgrounds. Swap between frames with and without secondary maps. Check a tile, an untouched UI control and a second shared-material consumer. Repeat migration and require stable GUIDs, saved values and no new assignments.

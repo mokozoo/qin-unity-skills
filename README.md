@@ -127,6 +127,8 @@ Use this shared Skill library as a starting point and choose the best approach f
 
 ## Examples
 
+In the [2D Lighting Lab](https://qinbatista.github.io/qin-unity-skills/lighting/), move a point light across the wood grain, mask a lightning strike and tune a lantern’s night glow. [Recreate the scene](unity-shader-skill/references/lighting-lab.md) using the [two sprites, six maps and editable Unity sources](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip).
+
 The [illustrated image optimization replay](https://github.com/qinbatista/qin-optimization-skill/blob/main/examples/image-optimization/README.md) shows one ground tile across two platforms, oak trees with adjustable trunks, compact UI artwork at several sizes, a real target import and a packed Sprite Atlas. Open the Unity captures beside the source pieces, or [reproduce every image case from the installed pack](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/performance-cases.md#replay-the-image-optimization-examples).
 
 The [Charge Pulse sample](examples/charge-pulse/README.md) follows one button press through gameplay code, UI, animation and an effect. Start with the [project structure](examples/charge-pulse/CASEBOOK.md#project-structure) or open any of the 52 cases.

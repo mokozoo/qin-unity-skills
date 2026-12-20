@@ -4,6 +4,10 @@
 
 Run under the [tagged Unity workspace](../../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations). Set REPO to the absolute source checkout and PACK to the installed Skill pack. The two Play Mode replays use Python 3.11+, NumPy, Pillow and Unity with graphics. Use the Markdown version pinned in the [Pages workflow](../../.github/workflows/ui-guide.yml). For encoding install imageio-ffmpeg 0.6.0 alongside FFmpeg with libx264. The download checks need FFmpeg and ffprobe.
 
+## Publish the lighting example
+
+The [Pages builder](build.py) also publishes the [lighting lab](../../examples/common-shader-2d/lab/index.html) at /lighting/. Reproduce the images with the [Common Shader test](../../.agents/skills/testing-skill/references/test-cases.md#shaders-particles-and-water). Keep the six original data maps and the distinct Unity frames beside the page. The two zero controls share the enabled frame. Build the downloadable kit from the shader, original sprites, lab maps, storm component and [installed lesson](../../unity-shader-skill/references/lighting-lab.md). Check the live revision and archive contents after deployment.
+
 ## Refresh the source clips
 
 ```sh

@@ -10,6 +10,17 @@ The reopened Unity scene uses two independent sprites and one contact shadow. Th
 | [Point lights and HDR, Bloom off](Light2D.jpg) | [Final, Bloom on](Final.jpg) |
 | ![Direct light with neutral tonemapping](Light2D.jpg) | ![Bloom around the lamps and window](Final.jpg) |
 
+## 2D Lighting Lab
+
+[Open the interactive lab](https://qinbatista.github.io/qin-unity-skills/lighting/) · [Download the Unity starter kit](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip) · [Build the scene and maps](../../unity-shader-skill/references/lighting-lab.md)
+
+| [Normal · point light](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | [Mask · lightning](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | [HDR · night glow](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) |
+| --- | --- | --- |
+| ![A local light reveals wood detail](lab/normal-1-6.jpg) | ![A fork lights the valley behind the fox](lab/mask-1-4.jpg) | ![Glass glows without any local lights](lab/hdr-1-4.jpg) |
+| [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Shop](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) | [Shop](lab/maps/TeaHouseEmission.png) · [Courier](lab/maps/CourierEmission.png) |
+
+Open [lab/index.html](lab/index.html) locally for the same frame controls. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) starts from the reopened scene below. It paints and imports the six maps, samples 38 settings and checks pixels before compression. Both switches share the same image at zero flash and zero emission, leaving 36 distinct frames. [StormLight](StormLight.cs) drives the single flash in Play Mode. The lightning view combines all three maps while the HDR view isolates emission and Bloom.
+
 ## Reproduce the lighting
 
 Use the [packaged Common Shader](../../unity-shader-skill/references/common-shader-2d.md#add-2d-lighting) and [native replay](../../.agents/skills/testing-skill/tests/replay_common_shader.py) in a fresh tagged graphics-enabled workspace. The [scene case](../../.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) imports the two original PNGs as separate sRGB sprites. It creates the contact shadow, materials, lights, Volume and camera in the disposable Unity project. Run through the [test map](../../.agents/skills/testing-skill/references/test-cases.md) and inspect all four images before replacing these figures. The game owns its settings and assets.

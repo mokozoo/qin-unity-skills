@@ -14,7 +14,7 @@ The [graphics routes](unity-effects.md) share one case selection and replay work
 
 ## UI guide website
 
-The [Pages builder](../../../docs/ui-guide/build.py) renders the three Unity UI Skill documents into the guide, Gold Panner casebook and downloadable record. The [publication workflow](../../../.github/workflows/ui-guide.yml) deploys only this static output. Change rules and examples in the Skill, and visual presentation in `docs/ui-guide/`. Verify the live source revision, navigation, narrow layout and downloaded record under the [test map](../../../.agents/skills/testing-skill/SKILL.md).
+The [Pages builder](../../../docs/ui-guide/build.py) renders the UI guide, Gold Panner cases and record from the UI Skill. The [2D Lighting Lab](../../../examples/common-shader-2d/lab/index.html) ships with its [lesson](../../../unity-shader-skill/references/lighting-lab.md), maps and Unity kit. [Deploy](../../../.github/workflows/ui-guide.yml) the static site and [check](../../../.agents/skills/testing-skill/SKILL.md) the live revision, navigation, narrow layout and downloads.
 
 [Encode](../../../docs/ui-guide/encode.py) only verified UI replays. The [video builder](../../../docs/ui-guide/videos.py) derives the close-ups, combined films and downloadable bundle from eleven group and comparison clips. Pages reads the published archive by digest. [Run the publication checks](../../../docs/ui-guide/README.md) before changing the public URLs or sources.
 

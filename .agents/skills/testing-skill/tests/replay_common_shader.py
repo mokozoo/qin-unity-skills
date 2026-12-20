@@ -27,11 +27,14 @@ def prepare(project, tag):
     runtime = install(project, destination)
     if install(project, destination) != runtime:
         raise RuntimeError("The second install must reuse the game copy.")
-    for script in ("CommonShaderCases.cs", "CommonShaderShowcase.cs"):
+    for script in ("CommonShaderCases.cs", "CommonShaderShowcase.cs", "CommonShaderLab.cs"):
         shutil.copyfile(TESTS / "Editor" / script, assets / script)
     for name in ("TeaHouse.png", "Courier.png"):
         shutil.copyfile(TESTS.parents[3] / "examples/common-shader-2d" / name, assets / name)
-    (runtime / "CommonShader.Runtime.asmdef").write_text(json.dumps({"name": "CommonShader.Runtime"}), encoding="utf-8")
+    shutil.copyfile(TESTS.parents[3] / "examples/common-shader-2d/StormLight.cs", runtime / "StormLight.cs")
+    runtime_assembly = {"name": "CommonShader.Runtime", "references": ["Unity.RenderPipelines.Universal.Runtime",
+                                                                     "Unity.RenderPipelines.Universal.2D.Runtime"]}
+    (runtime / "CommonShader.Runtime.asmdef").write_text(json.dumps(runtime_assembly), encoding="utf-8")
     editor = {
         "name": "CommonShader.Editor", "includePlatforms": ["Editor"],
         "references": ["CommonShader.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
@@ -73,8 +76,20 @@ def main():
         environment["CFFIXED_USER_HOME"] = str(profile)
     subprocess.run(command, env=environment, check=True, timeout=1260, **hidden_process_options())
     cases = list(ElementTree.parse(output).iter("test-case"))
-    if {case.get("methodname") for case in cases} != {"LightAndMapControls", "MigrateAndReopen", "LightTheTeaHouse"} or any(case.get("result") != "Passed" for case in cases):
+    if {case.get("methodname") for case in cases} != {"LightAndMapControls", "MigrateAndReopen", "LightTheTeaHouse", "StormPlayback"} or any(case.get("result") != "Passed" for case in cases):
         raise RuntimeError(f"Expected passing Common Shader cases in {output}")
+    lab = run / "lab"
+    for sprite in ("TeaHouse", "Courier"):
+        for channel in ("Normal", "Mask", "Emission"):
+            name = sprite + channel + ".png"
+            if (lab / "maps" / name).read_bytes() != (project / "Assets" / tag / name).read_bytes():
+                raise RuntimeError(f"Published and imported bytes differ for {name}")
+    for key, count in (("normal", 9), ("mask", 5), ("hdr", 5)):
+        for step in range(count):
+            off, on = ((lab / f"{key}-{enabled}-{step}.jpg").read_bytes() for enabled in (0, 1))
+            shared = step == 0 and key != "normal"
+            if not off or not on or (off == on) != shared:
+                raise RuntimeError(f"Unexpected {key} pair at step {step}")
     print([case.get("fullname") for case in cases])
 
 

@@ -686,6 +686,15 @@ class InstalledRoutingTests(unittest.TestCase):
         lighting = "references/common-shader-2d.md#add-2d-lighting"
         for domain in ("shader", "effects"):
             self.assertIn(lighting, read_topic(domain, "#choose-an-operation"))
+        lab = "references/lighting-lab.md#2d-lighting-lab"
+        demo = next(line for line in hub.splitlines() if "2D Lighting Lab" in line)
+        self.assertIn("unity-shader-skill/SKILL.md#choose-an-operation", demo)
+        for domain in ("shader", "effects"):
+            self.assertIn(lab, read_topic(domain, "#choose-an-operation"))
+        lesson = read_topic("shader", lab)
+        for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
+                    "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result"):
+            self.assertIn(cue, lesson)
         self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
         self.assertNotIn("only when requested", read_topic("shader", lighting))
         self.assertIn("3D light baking", run_reader("#project-settings-and-release").stdout)

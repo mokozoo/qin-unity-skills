@@ -8,6 +8,7 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote, urlsplit, urlunsplit
 from xml.etree import ElementTree
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from videos import build_videos
 from markdown import Markdown
@@ -57,6 +58,39 @@ class GuideMarkup(Treeprocessor):
             root.insert(list(root).index(introduction) + 1, ElementTree.parse(THEME / "duo-poses.html").getroot())
 
 
+def build_lighting(destination, revision):
+    example = ROOT / "examples/common-shader-2d"
+    shader = ROOT / "unity-shader-skill"
+    lab = example / "lab"
+    destination.mkdir(parents=True, exist_ok=True)
+    # Only ship frames that the controls can request. Off at zero reuses the on frame.
+    for key, last in (("normal", 8), ("mask", 4), ("hdr", 4)):
+        for enabled in (0, 1):
+            first = 1 if not enabled and key != "normal" else 0
+            for step in range(first, last + 1):
+                shutil.copyfile(lab / f"{key}-{enabled}-{step}.jpg", destination / f"{key}-{enabled}-{step}.jpg")
+    for name in ("lab.js", "lab.css"):
+        shutil.copyfile(lab / name, destination / name)
+    html = (lab / "index.html").read_text(encoding="utf-8")
+    html = html.replace("https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip", "LanternLab.zip")
+    html = html.replace("/blob/master/", f"/blob/{quote(revision, safe='')}/")
+    html = html.replace("<head>", f'<head>\n  <meta name="source-revision" content="{escape(revision)}">')
+    (destination / "index.html").write_text(html, encoding="utf-8")
+    (destination / "maps").mkdir(exist_ok=True)
+    with ZipFile(destination / "LanternLab.zip", "w", compression=ZIP_DEFLATED) as kit:
+        kit.write(shader / "references/lighting-lab.md", "README.md")
+        kit.write(example / "StormLight.cs", "LanternLab/StormLight.cs")
+        for path in sorted((shader / "assets/CommonShader").rglob("*")):
+            if path.suffix in (".shader", ".cs"):
+                kit.write(path, "LanternLab/" + path.relative_to(shader / "assets").as_posix())
+        for sprite in ("TeaHouse", "Courier"):
+            kit.write(example / (sprite + ".png"), f"LanternLab/Art/{sprite}.png")
+            for channel in ("Normal", "Mask", "Emission"):
+                name = sprite + channel + ".png"
+                shutil.copyfile(lab / "maps" / name, destination / "maps" / name)
+                kit.write(lab / "maps" / name, "LanternLab/Art/" + name)
+
+
 def build(output, revision):
     output.mkdir(parents=True, exist_ok=True)
     theme = Template((THEME / "page.html").read_text(encoding="utf-8"))
@@ -72,9 +106,11 @@ def build(output, revision):
             current = ' aria-current="page"' if destination == filename else ""
             nav.append(f'<a href="{destination}"{current}>{label}</a>')
         nav.append('<a href="videos/">Videos</a>')
+        nav.append('<a href="lighting/">2D Lighting</a>')
         download = '<a class="download" href="screen-adaptation-record.md" download>Download Markdown</a>' if source == RECORD else ""
         page = theme.substitute(title=title, nav="".join(nav), toc=renderer.toc, body=body, download=download, revision=escape(revision))
         (output / filename).write_text(page, encoding="utf-8")
+    build_lighting(output / "lighting", revision)
     build_videos(output / "videos", revision)
     shutil.copyfile(RECORD, output / "screen-adaptation-record.md")
     shutil.copyfile(THEME / "guide.css", output / "guide.css")

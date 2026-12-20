@@ -560,6 +560,13 @@
       "dependencies": [],
       "code_targets": [
         {
+          "id": "lighting-lab",
+          "file": ".agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs",
+          "symbol": "CommonShaderCases.LightingLab",
+          "anchor": "private IEnumerator LightingLab(Camera camera)",
+          "summary": "Render and measure the normal, masked lightning and HDR controls from the published map inputs."
+        },
+        {
           "id": "light-tea-house",
           "file": ".agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs",
           "symbol": "CommonShaderCases.LightTheTeaHouse",

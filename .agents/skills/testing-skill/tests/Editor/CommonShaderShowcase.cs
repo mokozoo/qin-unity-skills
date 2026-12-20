@@ -88,14 +88,16 @@ public sealed partial class CommonShaderCases
             Color32 _pixel = _pixels[_i];
             bool _mint = draw.sortingOrder == 0 && _x > 185 && _x < 277 && _y > 390 && _y < 455;
             bool _gold = draw.sortingOrder == 0
-                ? (new Vector2(_x - 1283, _y - 256).sqrMagnitude < 9900 || (_x > 1468 && _x < 1573 && _y > 350 && _y < 441))
+                ? (new Vector2(_x - 1283, _y - 256).sqrMagnitude < 9900 || new Vector2((_x - 1519) / 46f, (_y - 396) / 43f).sqrMagnitude < 1)
                 : _x > 1040 && _x < 1180 && _y > 635 && _y < 737;
             float _coverage = _mint ? Mathf.InverseLerp(145, 225, _pixel.g) : _gold ? Mathf.InverseLerp(112, 205, _pixel.g) : 0;
             Color _light = _mint ? new Color(0.035f, 0.92f, 0.67f) : new Color(1f, 0.39f, 0.046f);
             _pixels[_i] = _light * (_coverage * _pixel.a / 255f);
+            _pixels[_i].a = 255;
         }
         Texture2D _map = new Texture2D(_width, _height, TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Clamp };
         _map.SetPixels32(_pixels);
+        WriteLabMap(draw, "Emission", _map);
         _map.Apply(false, true);
         AssetDatabase.CreateAsset(_map, _folder + "/" + draw.name + "Glass.asset");
         return _map;
@@ -124,7 +126,7 @@ public sealed partial class CommonShaderCases
         CommonShader2D.BindNew(_draw, _material);
     }
 
-    private static (float PathRed, float BellGreen, float GlowGreen, float LampRed, float FurRed) Frame(Camera camera, string name, bool export = false)
+    private static (float PathRed, float BellGreen, float GlowGreen, float LampRed, float FurRed) Frame(Camera camera, string name, bool export = false, Action<Texture2D> probe = null)
     {
         RenderTexture _frame = camera.targetTexture;
         Assert.That(_frame && _frame.IsCreated(), Is.True);
@@ -137,6 +139,7 @@ public sealed partial class CommonShaderCases
             RenderTexture.active = _frame;
             _raw.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
             Color Pixel(int x, int y) => _raw.GetPixel(x, Height - 1 - y);
+            probe?.Invoke(_raw);
             if (export)
             {
                 Color[] _pixels = _raw.GetPixels();
@@ -145,7 +148,7 @@ public sealed partial class CommonShaderCases
                 _display.SetPixels32(_encoded);
                 _display.Apply();
                 string _out = Environment.GetEnvironmentVariable("UNITY_TASK_RUN");
-                File.WriteAllBytes(Path.Combine(_out, name + ".jpg"), _display.EncodeToJPG(96));
+                File.WriteAllBytes(Path.Combine(_out, name + ".jpg"), _display.EncodeToJPG(name.StartsWith("lab/", StringComparison.Ordinal) ? 83 : 96));
             }
             Debug.Log($"Tea House {name} path={Pixel(674, 808).r:F4} bell={Pixel(231, 420).g:F4} halo={Pixel(278, 427).g:F4} lamp={Pixel(664, 694).r:F4} fur={Pixel(573, 625).r:F4}");
             return (Pixel(674, 808).r, Pixel(231, 420).g, Pixel(278, 427).g, Pixel(664, 694).r, Pixel(573, 625).r);
@@ -275,6 +278,7 @@ public sealed partial class CommonShaderCases
             Assert.That(_reopened.GlowGreen, Is.EqualTo(_final.GlowGreen).Within(0.01f));
             Assert.That(_reopened.PathRed, Is.EqualTo(_final.PathRed).Within(0.01f));
             Assert.That(_reopened.LampRed, Is.EqualTo(_final.LampRed).Within(0.01f));
+            yield return LightingLab(_camera);
         }
         finally
         {
