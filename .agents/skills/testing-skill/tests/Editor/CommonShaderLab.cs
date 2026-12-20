@@ -31,6 +31,7 @@ public sealed partial class CommonShaderCases
         TextureImporter _import = (TextureImporter)AssetImporter.GetAtPath(_path);
         _import.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
         _import.convertToNormalmap = false;
+        _import.isReadable = channel == "Mask" && draw.sortingOrder == 0;
         _import.sRGBTexture = false;
         _import.textureCompression = TextureImporterCompression.Uncompressed;
         _import.mipmapEnabled = draw.sortingOrder != 0;
@@ -89,7 +90,7 @@ public sealed partial class CommonShaderCases
         return Color.Lerp(new Color(0.012f, 0.36f, 1), new Color(0.095f, 1, 0.52f), _patches) * _weight;
     }
 
-    private static void PaintLabMaps(SpriteRenderer draw)
+    private static Sprite PaintLabMaps(SpriteRenderer draw)
     {
         Texture2D _source = new Texture2D(2, 2);
         Assert.That(_source.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(draw.sprite))));
@@ -134,16 +135,24 @@ public sealed partial class CommonShaderCases
         }
         if (_shop)
         {
-            Fork(_mask, 2.15f, new(520, 150), new(516, 165), new(517, 171), new(510, 178), new(517, 190), new(503, 199), new(499, 209), new(493, 209),
+            Color32[] _strike = new Color32[_mask.Length];
+            Fork(_strike, 2.15f, new(520, 150), new(516, 165), new(517, 171), new(510, 178), new(517, 190), new(503, 199), new(499, 209), new(493, 209),
                 new(476, 224), new(482, 232), new(480, 245), new(466, 262), new(468, 265), new(459, 280),
                 new(477, 267), new(475, 284), new(469, 288), new(471, 297), new(477, 310), new(452, 337), new(454, 340),
                 new(444, 352), new(457, 345), new(443, 362), new(444, 370), new(431, 392), new(433, 404), new(419, 411), new(410, 426));
-            Fork(_mask, 0.9f, new(476, 224), new(453, 231), new(434, 257), new(416, 260), new(393, 284), new(377, 289), new(367, 316));
-            Fork(_mask, 1.1f, new(471, 297), new(503, 310), new(518, 335), new(539, 344), new(542, 368), new(567, 392));
-            Fork(_mask, 0.65f, new(518, 335), new(514, 355), new(501, 373), new(504, 396));
-            Fork(_mask, 0.62f, new(503, 199), new(525, 205), new(526, 212), new(542, 215), new(560, 237), new(579, 239));
-            Fork(_mask, 0.55f, new(416, 260), new(391, 257), new(384, 262), new(365, 261), new(334, 278));
-            Fork(_mask, 0.52f, new(452, 337), new(442, 338), new(428, 353), new(414, 359), new(403, 384));
+            Fork(_strike, 0.9f, new(476, 224), new(453, 231), new(434, 257), new(416, 260), new(393, 284), new(377, 289), new(367, 316));
+            Fork(_strike, 1.1f, new(471, 297), new(503, 310), new(518, 335), new(539, 344), new(542, 368), new(567, 392));
+            Fork(_strike, 0.65f, new(518, 335), new(514, 355), new(501, 373), new(504, 396));
+            Fork(_strike, 0.62f, new(503, 199), new(525, 205), new(526, 212), new(542, 215), new(560, 237), new(579, 239));
+            Fork(_strike, 0.55f, new(416, 260), new(391, 257), new(384, 262), new(365, 261), new(334, 278));
+            Fork(_strike, 0.52f, new(452, 337), new(442, 338), new(428, 353), new(414, 359), new(403, 384));
+            // Red combines both contributions for the game. Green isolates the bolt, blue the environment.
+            for (int _p = 0; _p < _mask.Length; ++_p)
+            {
+                byte _scene = _mask[_p].r;
+                byte _bolt = _strike[_p].r;
+                _mask[_p] = new Color32(Math.Max(_scene, _bolt), _bolt, _scene, 255);
+            }
         }
         Texture2D _map = new Texture2D(_w, _h, TextureFormat.RGB24, false, true);
         _map.SetPixels32(_normals);
@@ -159,6 +168,15 @@ public sealed partial class CommonShaderCases
             WriteLabMap(draw, "Ground", _map);
         }
         Object.DestroyImmediate(_map);
+
+        // Keep only coverage and UVs. A neutral receiver reveals normals without painted colors.
+        for (int _i = 0; _i < _art.Length; ++_i)
+            _art[_i] = new Color32(60, 60, 60, _art[_i].a);
+        Texture2D _coverage = new Texture2D(_w, _h, TextureFormat.RGBA32, !_shop, true);
+        _coverage.wrapMode = TextureWrapMode.Clamp;
+        _coverage.SetPixels32(_art);
+        _coverage.Apply();
+        return Sprite.Create(_coverage, new Rect(0, 0, _w, _h), Vector2.one * 0.5f, Ppu, 0, SpriteMeshType.FullRect);
     }
 
     [UnityTest, Timeout(180000)]
@@ -205,16 +223,17 @@ public sealed partial class CommonShaderCases
         UniversalAdditionalCameraData _data = camera.GetUniversalAdditionalCameraData();
         Light2D _ambient = GameObject.Find("Dusk").GetComponent<Light2D>();
         Light2D[] _lamps = Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None);
-        Texture2D _plate = null;
-        Sprite _image = null;
-        SpriteRenderer _reference = null;
-        Material _unlit = null;
+        SpriteRenderer _contact = GameObject.Find("Contact").GetComponent<SpriteRenderer>();
+        SpriteRenderer[] _draws = Array.ConvertAll(_names, name => GameObject.Find(name).GetComponent<SpriteRenderer>());
+        Sprite[] _art = Array.ConvertAll(_draws, draw => draw.sprite);
+        Sprite[] _receivers = new Sprite[_draws.Length];
+        Texture2D _strikeOnly = null;
         try
         {
             for (int _i = 0; _i < _names.Length; ++_i)
             {
-                SpriteRenderer _draw = GameObject.Find(_names[_i]).GetComponent<SpriteRenderer>();
-                PaintLabMaps(_draw);
+                SpriteRenderer _draw = _draws[_i];
+                _receivers[_i] = PaintLabMaps(_draw);
                 Material _mat = Object.Instantiate(_draw.sharedMaterial);
                 _surfaces[_i] = _mat;
                 _mat.SetTexture("_NormalMap", ImportLabMap(_draw, "Normal", true));
@@ -229,35 +248,36 @@ public sealed partial class CommonShaderCases
             {
                 foreach (Material _mat in _surfaces) _mat.SetFloat(key, value);
             }
-            // Turn the whole rig off, including Dusk. Keep a fixed, unlit copy of the art
-            // visible where the single test light contributes nothing.
-            foreach (Light2D _lamp in _lamps)
-            {
-                _lamp.enabled = false;
-            }
+            foreach (Light2D _lamp in _lamps) _lamp.enabled = false;
+            _contact.enabled = false;
             _bloom.intensity.Override(0);
             _data.renderPostProcessing = false;
-            SetBoth("_UseHDR", 0);
             SetBoth("_UseNormalMap", 0);
             SetBoth("_ReceiveLights", 0);
-            const float BaseWeight = 0.2f;
+            SetBoth("_UseHDR", 0);
             yield return null;
-            _plate = new Texture2D(Width, Height, TextureFormat.RGBAHalf, false, true);
-            var _base = Frame(camera, "Unlit reference", false, raw => _plate.SetPixels(raw.GetPixels()));
-            _plate.Apply(false, true);
-            _image = Sprite.Create(_plate, new Rect(0, 0, Width, Height), Vector2.one * 0.5f, Ppu, 0, SpriteMeshType.FullRect);
-            _reference = new GameObject("Unlit reference").AddComponent<SpriteRenderer>();
-            _reference.sprite = _image;
-            _reference.sortingOrder = 3;
-            _unlit = new Material(_shader);
-            _unlit.SetVector("_Color", new Vector4(1, 1, 1, BaseWeight));
-            CommonShader2D.BindNew(_reference, _unlit);
+            var _dark = Frame(camera, "Glass off");
+            SetBoth("_UseHDR", 1);
+            var _hdr = Frame(camera, "Glass on");
+            Assert.That(_hdr.LampRed, Is.GreaterThan(1));
+            Assert.That(_hdr.FurRed, Is.EqualTo(_dark.FurRed).Within(0.01f));
+            SetBoth("_UseHDR", 0);
+            _surfaces[0].SetTexture("_EmissionMap", ImportLabMap(_draws[0], "Ground"));
+            CommonShader2D.RefreshMaps(_surfaces[0]);
+            for (int _i = 0; _i < _draws.Length; ++_i) _draws[_i].sprite = _receivers[_i];
             SetBoth("_ReceiveLights", 1);
             void CheckSolo(bool normal, bool mask, bool ground, Light2D source)
             {
                 Assert.That(_data.renderPostProcessing, Is.False);
                 Assert.That(_bloom.intensity.value, Is.Zero);
-                if (source) Assert.That(source.isActiveAndEnabled, Is.True);
+                Assert.That(_contact.enabled, Is.False);
+                for (int _i = 0; _i < _draws.Length; ++_i)
+                    Assert.That(_draws[_i].sprite, Is.SameAs(_receivers[_i]));
+                if (source)
+                {
+                    Assert.That(source.isActiveAndEnabled, Is.True);
+                    Assert.That(source.lightType, Is.EqualTo(Light2D.LightType.Point));
+                }
                 foreach (Light2D _lamp in Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None))
                     if (_lamp.isActiveAndEnabled) Assert.That(_lamp, Is.SameAs(source));
                 foreach (Material _mat in _surfaces)
@@ -267,10 +287,8 @@ public sealed partial class CommonShaderCases
                     Assert.That(_mat.GetFloat("_UseHDR") > 0, Is.EqualTo(ground && _mat == _surfaces[0]));
                 }
             }
-            // Exaggerate relief for the isolated comparison only. All keeps the game's settings.
-            float[] _relief = Array.ConvertAll(_surfaces, material => material.GetFloat("_NormalStrength"));
-            SetBoth("_NormalStrength", 4);
-            Light2D _probe = Point("Sweep", Vector3.zero, new Color(1, 0.64f, 0.3f), 4.1f, 492, 144, 0);
+            // The flat pass is a test control. Both published views keep the normal map active.
+            Light2D _probe = Point("Sweep", Vector3.zero, new Color(1, 0.64f, 0.3f), 2.6f, 492, 144, 0);
             yield return null;
             yield return null;
             float[] _path = new float[9];
@@ -285,8 +303,10 @@ public sealed partial class CommonShaderCases
                 {
                     SetBoth("_UseNormalMap", _on);
                     CheckSolo(_on == 1, false, false, _probe);
-                    var _view = Frame(camera, $"lab/normal-{_on}-{_x}", true, raw =>
+                    var _view = Frame(camera, $"lab/normal-0-{_x}", _on == 1, raw =>
                     {
+                        // The far corner lies outside the point light at every sweep position.
+                        Assert.That(raw.GetPixel(12, Height - 12).grayscale, Is.LessThan(0.001f));
                         if (_x != 6) return;
                         for (int _v = 0; _v < 130; ++_v)
                         for (int _u = 0; _u < 260; ++_u)
@@ -306,13 +326,39 @@ public sealed partial class CommonShaderCases
             Assert.That(_path[3], Is.GreaterThan(_path[8] + 0.03f));
             _probe.enabled = false;
             SetBoth("_UseNormalMap", 0);
-            for (int _i = 0; _i < _surfaces.Length; ++_i) _surfaces[_i].SetFloat("_NormalStrength", _relief[_i]);
 
+            // Mask is additive and HDR emits directly. Both need a black receiver even with no lights.
+            foreach (Sprite _receiver in _receivers)
+            {
+                Color32[] _pixels = _receiver.texture.GetPixels32();
+                for (int _i = 0; _i < _pixels.Length; ++_i)
+                    _pixels[_i] = new Color32(0, 0, 0, _pixels[_i].a);
+                _receiver.texture.SetPixels32(_pixels);
+                _receiver.texture.Apply(true, true);
+            }
+
+            // Style 3 reads red. Route just the imported green channel into that slot for Off.
+            Texture2D _combined = (Texture2D)_surfaces[0].GetTexture("_MaskTex");
+            Color32[] _weights = _combined.GetPixels32();
+            for (int _i = 0; _i < _weights.Length; ++_i)
+            {
+                byte _boltWeight = _weights[_i].g;
+                _weights[_i] = new Color32(_boltWeight, _boltWeight, _boltWeight, 255);
+            }
+            _strikeOnly = new Texture2D(Width, Height, TextureFormat.RGB24, false, true);
+            _strikeOnly.wrapMode = TextureWrapMode.Clamp;
+            _strikeOnly.SetPixels32(_weights);
+            _strikeOnly.Apply(false, true);
+            _surfaces[0].SetTexture("_MaskTex", _strikeOnly);
+            _draws[1].enabled = false;
             GameObject _sky = new GameObject("Storm");
             _sky.SetActive(false);
             Light2D _flash = _sky.AddComponent<Light2D>();
             _flash.blendStyleIndex = 3;
-            _flash.lightType = Light2D.LightType.Global;
+            // Use a constant local light across the mask. No global light may run in effect-only mode.
+            _flash.lightType = Light2D.LightType.Point;
+            _flash.pointLightOuterRadius = 3;
+            _flash.pointLightInnerRadius = 2;
             _flash.color = new Color(0.48f, 0.68f, 1);
             _flash.intensity = 0;
             StormLight _storm = _sky.AddComponent<StormLight>();
@@ -329,15 +375,22 @@ public sealed partial class CommonShaderCases
                     _storm.Sample(0.08f + 0.18f * (4 - _i));
                     SetBoth("_UseMaskMap", _i == 0 ? 0 : _on);
                     CheckSolo(false, _on == 1 && _i > 0, false, _flash);
-                    // An unmasked flash is a negative control only. Off in the demo means no strike.
-                    Frame(camera, $"lab/mask-{_on}-{_i}", _on == 1, raw =>
+                    // Keep the unmasked flash as a negative control only.
+                    Frame(camera, $"lab/mask-0-{_i}", _on == 1, raw =>
                     {
                         _bolt[_on, _i] = raw.GetPixel(476, Height - 1 - 224).b;
                         _shelf[_on, _i] = raw.GetPixel(1030, Height - 1 - 570).b;
+                        if (_on == 1)
+                        {
+                            Assert.That(raw.GetPixel(674, Height - 1 - 808).b, Is.Zero.Within(0.001f));
+                            Assert.That(raw.GetPixel(330, Height - 1 - 362).b, Is.Zero.Within(0.001f));
+                        }
                     });
                 }
             }
             Debug.Log($"Lab bolt B rest={_bolt[1,0]:F5} peak={_bolt[1,4]:F5} shelf B rest={_shelf[1,0]:F5} open={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
+            Assert.That(_bolt[1, 0], Is.Zero.Within(0.001f));
+            Assert.That(_shelf[1, 4], Is.Zero.Within(0.001f));
             Assert.That(_bolt[1, 4], Is.GreaterThan(_bolt[1, 0] + 0.3f));
             Assert.That(_shelf[1, 4], Is.EqualTo(_shelf[1, 0]).Within(0.02f));
             Assert.That(_shelf[0, 4], Is.GreaterThan(_shelf[1, 4] + 0.3f));
@@ -345,24 +398,10 @@ public sealed partial class CommonShaderCases
             Assert.That(_flash.intensity, Is.Zero);
             Frame(camera, "After flash", false, raw => Assert.That(raw.GetPixel(476, Height - 1 - 224).b, Is.EqualTo(_bolt[1, 0]).Within(0.01f)));
             _sky.SetActive(false);
-            _reference.enabled = false;
+            _flash.lightType = Light2D.LightType.Global;
+            _surfaces[0].SetTexture("_MaskTex", _combined);
             SetBoth("_UseMaskMap", 0);
             SetBoth("_ReceiveLights", 0);
-            yield return null;
-            // Preserve the glass regression without showing any lamp emission in the ground case.
-            foreach (Material _mat in _surfaces)
-            {
-                // The standard Color property is authored in sRGB. Its HDR counterpart is linear.
-                _mat.SetColor("_Color", new Color(BaseWeight, BaseWeight, BaseWeight, 1).gamma);
-                _mat.SetVector("_EmissionColor", Vector4.one / BaseWeight);
-            }
-            var _dark = Frame(camera, "Glass off");
-            SetBoth("_UseHDR", 1);
-            var _hdr = Frame(camera, "Glass on");
-            SetBoth("_UseHDR", 0);
-            SpriteRenderer _shop = GameObject.Find("TeaHouse").GetComponent<SpriteRenderer>();
-            _surfaces[0].SetTexture("_EmissionMap", ImportLabMap(_shop, "Ground"));
-            CommonShader2D.RefreshMaps(_surfaces[0]);
             yield return null;
             const float GroundStrength = 6;
             const float GroundBloom = 0.75f;
@@ -373,27 +412,24 @@ public sealed partial class CommonShaderCases
                 _surfaces[0].SetFloat("_UseHDR", _i == 0 ? 0 : 1);
                 _surfaces[0].SetFloat("_EmissionStrength", GroundStrength * _i / 4);
                 CheckSolo(false, false, _i > 0, null);
-                var _road = Frame(camera, $"lab/hdr-1-{_i}", true, raw =>
+                var _road = Frame(camera, $"lab/hdr-0-{_i}", true, raw =>
                 {
                     _stone[_i] = raw.GetPixel(750, Height - 1 - 825).g;
                     _seam[_i] = raw.GetPixel(947, Height - 1 - 846).g;
                 });
-                Assert.That(_road.LampRed, Is.EqualTo(_dark.LampRed).Within(0.001f));
-                Assert.That(_road.LampRed, Is.EqualTo(_base.LampRed * BaseWeight).Within(0.004f));
-                Assert.That(_stone[_i], Is.EqualTo(_stone[0]).Within(0.001f));
+                Assert.That(_road.LampRed, Is.Zero.Within(0.001f));
+                Assert.That(_road.FurRed, Is.Zero.Within(0.001f));
+                Assert.That(_stone[_i], Is.Zero.Within(0.001f));
                 if (_i > 0) Assert.That(_seam[_i], Is.GreaterThan(_seam[_i - 1] + 0.1f));
             }
-            Debug.Log($"Lab ground G off={_seam[0]:F5} on={_seam[4]:F5} stone G off={_stone[0]:F5} on={_stone[4]:F5} lamp R fixed={_dark.LampRed:F5}");
+            Debug.Log($"Lab ground G off={_seam[0]:F5} on={_seam[4]:F5} stone G off={_stone[0]:F5} on={_stone[4]:F5}");
+            Assert.That(_seam[0], Is.Zero.Within(0.001f));
             Assert.That(_seam[4], Is.GreaterThan(1));
-            Assert.That(_hdr.LampRed, Is.GreaterThan(1));
-            Assert.That(_hdr.FurRed, Is.EqualTo(_dark.FurRed).Within(0.01f));
 
-            // Render each switch combination through the same HDR camera and Volume.
-            foreach (Material _mat in _surfaces)
-            {
-                _mat.SetVector("_Color", Vector4.one);
-                _mat.SetVector("_EmissionColor", Vector4.one);
-            }
+            // Restore the full rig before exporting the matching On views and the All combinations.
+            for (int _i = 0; _i < _draws.Length; ++_i) _draws[_i].sprite = _art[_i];
+            _contact.enabled = true;
+            _draws[1].enabled = true;
             SetBoth("_ReceiveLights", 1);
             _surfaces[1].SetFloat("_UseHDR", 1);
             foreach (Light2D _lamp in _lamps)
@@ -407,6 +443,42 @@ public sealed partial class CommonShaderCases
             _sky.SetActive(true);
             _probe.enabled = true;
             _probe.transform.position = Position(1010, 621);
+            _ambient.intensity = 0.42f;
+            _bloom.intensity.Override(GroundBloom);
+            SetBoth("_UseNormalMap", 1);
+            SetBoth("_UseMaskMap", 1);
+            _storm.Sample(0.08f);
+            EditorApplication.QueuePlayerLoopUpdate();
+            yield return null;
+            yield return null;
+            void FullScene(string key, int step)
+            {
+                Assert.That(_ambient.isActiveAndEnabled && _contact.enabled && _data.renderPostProcessing);
+                Assert.That(_bloom.intensity.value, Is.EqualTo(GroundBloom));
+                for (int _i = 0; _i < _draws.Length; ++_i)
+                    Assert.That(_draws[_i].sprite, Is.SameAs(_art[_i]));
+                var _full = Frame(camera, $"lab/{key}-1-{step}", true);
+                Assert.That(_full.LampRed, Is.GreaterThan(0.1f));
+                Assert.That(_full.BellGreen, Is.GreaterThan(0.1f));
+            }
+            for (int _x = 0; _x <= 8; ++_x)
+            {
+                _probe.transform.position = Position(236 + 150 * _x, 621);
+                yield return null;
+                FullScene("normal", _x);
+            }
+            _probe.transform.position = Position(1010, 621);
+            yield return null;
+            for (int _i = 0; _i <= 4; ++_i)
+            {
+                _storm.Sample(0.08f + 0.18f * (4 - _i));
+                FullScene("mask", _i);
+            }
+            for (int _i = 0; _i <= 4; ++_i)
+            {
+                _surfaces[0].SetFloat("_EmissionStrength", GroundStrength * _i / 4);
+                FullScene("hdr", _i);
+            }
             float[,] _spread = new float[2, 32];
             for (int _on = 0; _on <= 1; ++_on)
             {
@@ -432,10 +504,15 @@ public sealed partial class CommonShaderCases
         }
         finally
         {
-            if (_reference) Object.DestroyImmediate(_reference.gameObject);
-            if (_unlit) Object.DestroyImmediate(_unlit);
-            if (_image) Object.DestroyImmediate(_image);
-            if (_plate) Object.DestroyImmediate(_plate);
+            for (int _i = 0; _i < _draws.Length; ++_i)
+            {
+                _draws[_i].sprite = _art[_i];
+                if (!_receivers[_i]) continue;
+                Texture2D _texture = _receivers[_i].texture;
+                Object.DestroyImmediate(_receivers[_i]);
+                Object.DestroyImmediate(_texture);
+            }
+            if (_strikeOnly) Object.DestroyImmediate(_strikeOnly);
             foreach (Material _mat in _surfaces) if (_mat) Object.DestroyImmediate(_mat);
         }
     }

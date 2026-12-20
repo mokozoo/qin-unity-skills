@@ -18,7 +18,7 @@ const checked = button => button.getAttribute("aria-checked") === "true";
 const examples = {
   all: {title: "Lighting"},
   normal: {
-    title: "Point light", map: "Normal", position: "50%", toggle: "Normal map",
+    title: "Point light", map: "Normal", position: "50%",
     // Each pair follows one lit detail as the light moves across the illustration.
     focus: n => [[225, 797], [424, 787], [637, 693], [709, 801], [816, 783],
       [1111, 586], [1040, 546], [1354, 742], [1557, 540]][n],
@@ -27,14 +27,14 @@ const examples = {
     action: "Play sweep", icon: "play", staticAction: "Next position"
   },
   mask: {
-    title: "Lightning", map: "Mask", position: "30%", toggle: "Mask map", focus: () => [473, 276],
-    label: "Flash intensity", ticks: ["Off", "0.6", "2.4"], max: 4,
+    title: "Lightning", map: "Mask", position: "30%", focus: () => [473, 276],
+    label: "Flash intensity", ticks: ["0", "0.6", "2.4"], max: 4,
     value: n => String(15 * n * n / 100),
     action: "Flash once", icon: "mask", staticAction: "Toggle peak"
   },
   hdr: {
-    title: "Ground glow", map: "Ground", position: "100%", toggle: "HDR ground", focus: () => [960, 838],
-    label: "Emission", ticks: ["Off", "50%", "100%"], max: 4,
+    title: "Ground glow", map: "Ground", position: "100%", focus: () => [960, 838],
+    label: "Emission", ticks: ["0", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
     action: "Light the path", icon: "play", staticAction: "Toggle emission"
   }
@@ -42,13 +42,10 @@ const examples = {
 let mode = "all";
 let playing = false;
 let revision = 0;
-let lastIntensity = 4;
 
-function soloFrame(n, enabled) {
-  const normal = mode === "normal";
-  const variant = normal ? Number(enabled) : 1;
-  const step = normal ? n : enabled ? n || lastIntensity : 0;
-  return [mode, variant, step].join("-") + ".jpg" + version;
+// Full scene changes only the receiver and the surrounding rig, never the sample.
+function comparisonFrame(n, fullScene) {
+  return [mode, Number(fullScene), n].join("-") + ".jpg" + version;
 }
 
 function frame(n) {
@@ -58,7 +55,7 @@ function frame(n) {
     const state = switches.reduce((id, item) => checked(item) ? id | Number(item.dataset.bit) : id, Number(ambient.value));
     return "all-" + state + ".jpg" + version;
   }
-  return soloFrame(n, mode === "normal" ? checked(toggle) : n > 0);
+  return comparisonFrame(n, checked(toggle));
 }
 
 function readImage(src) {
@@ -90,10 +87,6 @@ function updateLevel(n) {
   if (mode === "all") return;
   level.value = n;
   level.setAttribute("aria-valuetext", examples[mode].value(n));
-  if (mode !== "normal") {
-    toggle.setAttribute("aria-checked", n > 0);
-    if (n > 0 && !playing) lastIntensity = n;
-  }
   previews.forEach((item, index) => item.setAttribute("aria-pressed", checked(toggle) === Boolean(index)));
 }
 
@@ -104,7 +97,7 @@ function compare(n) {
   detail.style.setProperty("--y", (100 * y / 941) + "%");
   previews.forEach((item, index) => {
     const image = item.querySelector("img");
-    const src = soloFrame(n, Boolean(index));
+    const src = comparisonFrame(n, Boolean(index));
     if (image.getAttribute("src") !== src) image.src = src;
   });
 }
@@ -115,8 +108,9 @@ function showImage(n) {
   const original = base.getAttribute("aria-pressed") === "true";
   const effects = mode === "all" ?
     [ambient.selectedOptions[0].text, ...switches.filter(checked).map(item => item.textContent)].join(", ") :
-    spec.title + ", " + spec.value(n) + ", " + spec.toggle + (checked(toggle) ? " on" : " off");
-  scene.alt = "Tea house and lantern courier. " + (original ? "Base map" : effects) + ".";
+    spec.title + ", " + spec.value(n);
+  const context = mode === "all" || checked(toggle) ? "Full tea house scene" : "Effect alone on black";
+  scene.alt = context + ". " + (original ? "Base map" : effects) + ".";
   const src = frame(n);
   if (scene.getAttribute("src") !== src) scene.src = src;
   if (mode !== "all") compare(n);
@@ -170,9 +164,7 @@ function activate(key, reset = false) {
     byId("map").src = "maps/TeaHouse" + spec.map + ".png" + version;
     byId("map").style.objectPosition = "50% " + spec.position;
     byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
-    byId("switch-label").textContent = spec.toggle;
-    toggle.setAttribute("aria-checked", "true");
-    lastIntensity = 4;
+    if (reset) toggle.setAttribute("aria-checked", "true");
     byId("label").textContent = spec.label;
     level.max = spec.max;
     spec.ticks.forEach((text, i) => byId("scale").children[i].textContent = text);
@@ -232,12 +224,16 @@ for (const item of switches) {
   });
 }
 ambient.addEventListener("change", () => select());
-function setSolo(enabled) {
+function setFullScene(enabled) {
+  if (enabled !== checked(toggle)) {
+    scene.removeAttribute("src");
+    scene.alt = "";
+  }
   toggle.setAttribute("aria-checked", enabled);
-  select(mode === "normal" ? Number(level.value) : enabled ? lastIntensity : 0);
+  select();
 }
-toggle.addEventListener("click", () => setSolo(!checked(toggle)));
-previews.forEach((item, index) => item.addEventListener("click", () => setSolo(Boolean(index))));
+toggle.addEventListener("click", () => setFullScene(!checked(toggle)));
+previews.forEach((item, index) => item.addEventListener("click", () => setFullScene(Boolean(index))));
 level.addEventListener("input", () => select());
 base.addEventListener("click", () => select(Number(level.value), base.getAttribute("aria-pressed") !== "true"));
 byId("reset").addEventListener("click", () => activate(mode, true));
@@ -253,7 +249,7 @@ function inspect(image, label) {
   byId("save").textContent = "Download " + new URL(image.src).pathname.split("/").pop();
   byId("viewer").showModal();
 }
-byId("enlarge").addEventListener("click", () => inspect(scene, scene.alt));
+byId("enlarge").addEventListener("click", () => { if (scene.naturalWidth) inspect(scene, scene.alt); });
 byId("preview").addEventListener("click", () => inspect(byId("map"), "Tea house " + examples[mode].map + " map"));
 byId("maps").addEventListener("click", () => {
   if (playing) stop();

@@ -701,6 +701,9 @@ class InstalledRoutingTests(unittest.TestCase):
         single = page.split('id="solo"', 1)[1].split("</aside>", 1)[0]
         self.assertEqual(single.count('role="switch"'), 1)
         self.assertNotIn("Bloom", single)
+        self.assertIn("Full scene", single)
+        self.assertIn("Off · Effect only", single)
+        self.assertIn("On · Full scene", single)
         for comparison in ("off", "on"):
             self.assertIn(f'id="{comparison}"', single)
         self.assertNotIn("prompt", page.lower())

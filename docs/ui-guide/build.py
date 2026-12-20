@@ -63,13 +63,13 @@ def build_lighting(destination, revision):
     shader = ROOT / "unity-shader-skill"
     lab = example / "lab"
     destination.mkdir(parents=True, exist_ok=True)
-    # Solo Mask and HDR use their own zero-strength frames when switched off.
+    # Each position or intensity has both an effect-only and a full-scene capture.
     for state in range(64):
         shutil.copyfile(lab / f"all-{state}.jpg", destination / f"all-{state}.jpg")
     for key, last in (("normal", 8), ("mask", 4), ("hdr", 4)):
-        for enabled in ((0, 1) if key == "normal" else (1,)):
+        for full_scene in (0, 1):
             for step in range(last + 1):
-                shutil.copyfile(lab / f"{key}-{enabled}-{step}.jpg", destination / f"{key}-{enabled}-{step}.jpg")
+                shutil.copyfile(lab / f"{key}-{full_scene}-{step}.jpg", destination / f"{key}-{full_scene}-{step}.jpg")
     for name in ("lab.js", "lab.css"):
         shutil.copyfile(lab / name, destination / name)
     html = (lab / "index.html").read_text(encoding="utf-8")

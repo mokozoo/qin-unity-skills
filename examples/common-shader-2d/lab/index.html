@@ -68,11 +68,11 @@
           <button class="toggle" role="switch" data-bit="1" aria-checked="true"><svg><use href="#bloom"/></svg>Bloom<span class="track"></span></button>
         </div>
         <div id="solo" hidden>
-          <div id="detail" role="group" aria-label="Detail comparison">
-            <button id="off" aria-pressed="false"><img alt=""><span>Off</span></button>
-            <button id="on" aria-pressed="true"><img alt=""><span>On</span></button>
+          <div id="detail" role="group" aria-label="Full scene comparison">
+            <button id="off" aria-label="Off · Effect only" aria-pressed="false"><img alt=""><span>Off</span></button>
+            <button id="on" aria-label="On · Full scene" aria-pressed="true"><img alt=""><span>On</span></button>
           </div>
-          <button class="toggle" id="toggle" role="switch" aria-checked="true"><span id="switch-label">Normal map</span><span class="track"></span></button>
+          <button class="toggle" id="toggle" role="switch" aria-checked="true"><span>Full scene</span><span class="track"></span></button>
           <div class="slider">
             <label for="level" id="label">Light position</label>
             <input type="range" id="level" min="0" max="8" step="1" value="4">
