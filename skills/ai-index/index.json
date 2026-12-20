@@ -741,7 +741,7 @@
           "file": "docs/ui-guide/build.py",
           "symbol": "build",
           "anchor": "def build(output, revision):",
-          "summary": "Render the packaged UI guide, casebook, screen record and public video downloads. Bind repository links to the revision."
+          "summary": "Publish UI guides, downloads and the lighting lab. Version the lab script, stylesheet and kit with the source revision."
         }
       ]
     },

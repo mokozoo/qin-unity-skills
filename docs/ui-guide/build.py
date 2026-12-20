@@ -73,7 +73,13 @@ def build_lighting(destination, revision):
         shutil.copyfile(lab / name, destination / name)
     html = (lab / "index.html").read_text(encoding="utf-8")
     html = html.replace("https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip", "LanternLab.zip")
-    html = html.replace("/blob/master/", f"/blob/{quote(revision, safe='')}/")
+    # An existing tab can otherwise run the previous script against the new controls.
+    version = quote(revision, safe="")
+    for name in ("lab.js", "lab.css", "LanternLab.zip"):
+        if html.count(f'"{name}"') != 1:
+            raise ValueError(f"Expected one lab reference to {name}")
+        html = html.replace(f'"{name}"', f'"{name}?v={version}"')
+    html = html.replace("/blob/master/", f"/blob/{version}/")
     html = html.replace("<head>", f'<head>\n  <meta name="source-revision" content="{escape(revision)}">')
     (destination / "index.html").write_text(html, encoding="utf-8")
     (destination / "maps").mkdir(exist_ok=True)
