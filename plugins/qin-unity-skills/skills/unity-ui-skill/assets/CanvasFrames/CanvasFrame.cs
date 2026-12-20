@@ -17,6 +17,8 @@ namespace Qin.ElementFrames
         public bool scrub;
         public float seconds;
         public bool driverEnabled = true;
+        public HaloGlyph glyph;
+        public HaloMotion motion = HaloMotion.Both;
 
         FrameSurface surface;
         RawImage view;
@@ -51,6 +53,8 @@ namespace Qin.ElementFrames
             surface.Seed = seed;
             surface.Layers = layers;
             surface.DriverEnabled = driverEnabled;
+            surface.Glyph = glyph;
+            surface.Motion = motion;
             RenderTexture pixels = surface.Render(parent.rect.size, elapsed, visibility, fraction);
             view.enabled = pixels != null;
             if (!pixels || view.texture == pixels) return;

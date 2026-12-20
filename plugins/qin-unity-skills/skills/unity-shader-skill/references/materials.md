@@ -17,6 +17,8 @@ Build the smallest observable signal first. Display a UV ramp or a single channe
 
 ## Shade a UI frame
 
+For an [icon halo](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon), evaluate radius and angle in icon-local units. Keep the glyph phase independent of the advected material. Compare the same symbol, crest and inner strand across the angular seam. A uniform ring has no observable rotation.
+
 Identify the active host and [control binding](../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control). A Sprite Lit material belongs to a world sprite. A Canvas mask follows the Canvas renderer. UI Toolkit uses its own draw path. A reusable option is to shade an isolated transparent texture and let the active UI renderer display and clip it. Keep world-space lighting and postprocessing out of the assumptions for overlay glow.
 
 1. Measure layout width, height, corner radius and permitted halo in the same local units. Let `p` be the point relative to center, `h` the half extents, and `r` clamped to the smaller half extent. Compute `q = abs(p) - h + r` and `d = length(max(q, 0)) + min(max(q.x, q.y), 0) - r`. A negative distance is inside. Use a signed field for custom outlines when rounded rectangles do not describe the sprite.

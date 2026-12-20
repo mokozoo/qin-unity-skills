@@ -133,6 +133,60 @@ def controls(root):
     return filled
 
 
+def halo_phases(frames, x):
+    # Read position from the mounted image. Five evenly spaced symbols share a fifth harmonic.
+    y, column = np.mgrid[:320, :640]
+    point = column + .5 - x + 1j * (159.5 - y)
+    radius = np.abs(point)
+    angle = np.angle(point)
+    phases = []
+    for harmonic, low, high in ((5, 104, 135), (1, 98, 104), (1, 94, 98)):
+        band = (radius > low) & (radius < high)
+        rgb = frames[:, band].astype(np.float32)
+        if harmonic == 5:
+            weight = rgb[:, :, 0] - rgb[:, :, 2]
+        elif low == 98:
+            weight = rgb[:, :, 1] - 29
+        else:
+            weight = rgb[:, :, 1] - rgb[:, :, 2]
+        moment = np.maximum(weight, 0) @ np.exp(1j * harmonic * angle[band])
+        check(np.min(np.abs(moment)) > 150, "Missing glyph, crest or inner stream")
+        phases.append(np.angle(moment) / harmonic)
+    return np.array(phases)
+
+
+def verify_halos(root):
+    folder = root / "Halo"
+    frames = np.memmap(folder / "loop.rgb", "u1", mode="r").reshape(181, 320, 640, 3)[:, ::-1]
+    idle = read(folder / "off.png")
+    check(np.array_equal(frames[0], frames[-1]), "Halo loop does not close")
+    check(np.array_equal(frames[36], read(folder / "again.png")), "Halo state survived recycle")
+    controls = np.stack([read(folder / f"{name}.png") for name in ("None", "Orbit", "Flow")])
+    check(np.array_equal(controls[0], frames[0]), "Disabled halo driver advanced")
+    for name in ("Edge", "Detail", "Light"):
+        check(delta(read(folder / f"only{name}.png"), idle) > .1, f"Invisible halo {name}")
+        check(delta(read(folder / f"omit{name}.png"), frames[36]) > .1, f"Missing halo {name}")
+    check(0 < delta(idle, read(folder / "half.png")) < delta(idle, frames[36]), "Abrupt halo visibility")
+    t = np.arange(181) * (2 * np.pi / 180)
+    drive = t + .28 * np.sin(t)
+    reference = np.array([t + .28 * (np.sin(t) - .4 * np.cos(t)) / 1.16, 2 * drive, 3 * drive])
+    harmonics = np.array([[5], [1], [1]])
+    errors = {}
+    for x, kind in ((160, "notes"), (480, "runes")):
+        center = np.s_[98:222, x-62:x+62]
+        check(np.all(frames[:, center[0], center[1]] == idle[center]), "Halo moved or obscured the icon")
+        angles = np.unwrap(halo_phases(frames, x) * harmonics, axis=1) / harmonics
+        error = np.max(np.abs(angles - reference), axis=1)
+        check(np.all(error < [.05, .14, .45]) and np.all(np.diff(angles) > 0), f"Wrong {kind} path or drag {error}")
+        errors[kind] = error.round(4).tolist()
+        orbit, flow, inner = halo_phases(controls, x)
+        check(abs(orbit[0] - orbit[2]) < .012 and abs(flow[0] - flow[1]) < .012 and abs(inner[0] - inner[1]) < .012, "Frozen halo channel moved")
+        check(abs(orbit[1] - orbit[0]) > .12 and abs(flow[2] - flow[0]) > 1 and abs(inner[2] - inner[0]) > 1, "Live halo channel stalled")
+    check(delta(read(root / "canvas6.png"), read(root / "canvasRune.png")) > .1, "Canvas glyph ignored")
+    check(delta(read(root / "smallHalo.png"), read(root / "clippedHalo.png")) > .08, "Canvas halo clip missing")
+    return dict(fps=30, samples=181, max_error_radians=errors, device=(folder / "device.txt").read_text())
+
+
 def compare(root):
     first, second = (root / key / "output" for key in ("first", "second"))
     def inventory(d):
@@ -143,6 +197,7 @@ def compare(root):
     return dict(device=(first / "device.txt").read_text(), trials=2, fps=60, frames_per_clip=240,
                 sequence_sha256={k: v for k, v in a.items() if k.endswith(".rgb")},
                 cooldown_quadrants=filled, clicks_per_run=10, alpha_safe_center_px=[166, 166],
+                halo=verify_halos(first),
                 elements=measure_panel(first / "Elements", ("Fire", "Frost", "Lightning")),
                 feedback=measure_panel(first / "Feedback", ("Gleam", "Cooldown", "Warning")),
                 orbit_2d_and_3d=depth(first / "World"))

@@ -21,6 +21,7 @@ Trace the requested screen or control from its production opener. A `UnityEngine
 
 | Request | Procedure |
 | --- | --- |
+| A flowing icon halo with orbiting notes or runes | [Check the existing Canvas slot](references/canvas.md#check-existing-artwork-and-effects), then [bind the halo](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) on its decorative RawImage. Preserve the hierarchy and input. |
 | Use the mounted UI as a generation target, including portrait and modal states | [Bind art to a mounted Canvas](references/art-target.md#bind-art-to-a-mounted-canvas). Keep the visual brief and screen definitions in the game. |
 | Split a UI screenshot or work with a reference art style | [Open Qin Artstation via Unity Assets](../unity-assets-skill/SKILL.md#admit-artwork-and-textures) for "UI拆分" or "画风". |
 | An existing button misses taps, a label clips or a panel needs a small optimization | [Work within the existing Canvas](references/canvas.md#work-within-the-existing-canvas), then [verify the result](references/canvas.md#verify-the-mounted-control). |

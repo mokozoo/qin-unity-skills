@@ -1,7 +1,15 @@
-# Six UI frame effects and a depth comparison
+# Icon halos, six UI borders and a depth comparison
 
 [Download the six frames in landscape](https://qinbatista.github.io/qin-unity-skills/videos/frames.mp4) · [Portrait](https://qinbatista.github.io/qin-unity-skills/videos/frames-portrait.mp4) · [Individual effects and editable projects](https://qinbatista.github.io/qin-unity-skills/videos/) · [Fire close-up](https://qinbatista.github.io/qin-unity-skills/videos/fire.mp4)
 [Download the Unity examples](ElementFrames.zip) · [Optional adapter for existing uGUI projects](CanvasAdapter.zip) · [Read the 2D, 3D and UI guide](../../unity-effects-skill/references/effect-space.md)
+
+## Orbiting notes and runes
+
+![Six-second Unity loop with orbiting notes on the left and runes on the right. Two currents move around each stationary gem.](IconHalos.webp)
+
+Five symbols make one turn in six seconds. The bright crest makes two turns and the thin inner strand makes three. Watch the crest pass the symbols and the inner strand pass the crest. Each symbol stays upright as its speed responds to the current.
+
+Extract [ElementFrames.zip](ElementFrames.zip) at the root of a blank Unity Built-in project, or copy the [ElementFrames source](../../unity-ui-skill/assets/ElementFrames) into Assets, including Resources. In an empty scene choose **Tools → Qin → Preview icon halos** and enter Play Mode. Click either gem to pause or resume. Try Orbit and Flow separately in the Inspector. For an existing Canvas also extract [CanvasAdapter.zip](CanvasAdapter.zip) and follow the [binding and verification steps](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon).
 
 ## UI effects
 

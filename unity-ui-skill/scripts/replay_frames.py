@@ -36,6 +36,7 @@ def run(folder, tag, version, portrait=False):
     shutil.copyfile(HERE / "WorldTest.cs", tests / "WorldTest.cs")
     shutil.copyfile(HERE / "FrameTest.cs", tests / "FrameTest.cs")
     shutil.copyfile(HERE / "CanvasFrameTest.cs", tests / "CanvasFrameTest.cs")
+    shutil.copyfile(HERE / "IconHaloTest.cs", tests / "IconHaloTest.cs")
     (runtime / "Frames.asmdef").write_text(json.dumps({"name": "Frames", "references": ["UnityEngine.UI"]}))
     (tests / "FrameTests.asmdef").write_text(json.dumps(dict(
         name="FrameTests", references=["Frames", "UnityEngine.UI"], optionalUnityReferences=["TestAssemblies"])))
@@ -53,7 +54,7 @@ def run(folder, tag, version, portrait=False):
         raise RuntimeError(f"Check shader or script compilation in {folder}")
     report = ET.parse(folder / "tests.xml").getroot()
     passed = {item.get("name") for item in report.iter("test-case") if item.get("result") == "Passed"}
-    expected = {"MaskAndPick", "HitAndResize", "LayersAndReplay", "OrbitOcclusion"}
+    expected = {"MaskAndPick", "HitAndResize", "LayersAndReplay", "OrbitOcclusion", "IconHalos"}
     if report.get("result") != "Passed" or passed != expected:
         raise ValueError(f"Check {folder / 'tests.xml'}")
     print("Passed", folder.name, report.get("passed"), flush=True)

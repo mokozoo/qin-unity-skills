@@ -53,7 +53,7 @@ public sealed class CanvasFrameTest
         EventSystem events = root.AddComponent<EventSystem>();
         try
         {
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i <= (int)FrameStyle.Halo; i++)
             {
                 fx.style = (FrameStyle)i;
                 yield return null;
@@ -72,13 +72,27 @@ public sealed class CanvasFrameTest
                 yield return null;
                 Capture(camera, Path.Combine(output, "fraction" + step));
             }
+            fx.style = FrameStyle.Halo;
+            fx.glyph = HaloGlyph.Rune;
+            yield return null;
+            yield return null;
+            Capture(camera, Path.Combine(output, "canvasRune"));
             Vector2 pos = RectTransformUtility.WorldToScreenPoint(camera, box.position);
             List<RaycastResult> hits = new List<RaycastResult>();
             surface.GetComponent<GraphicRaycaster>().Raycast(new PointerEventData(events) { position = pos }, hits);
             Assert.AreEqual(1, hits.Count);
             Assert.AreEqual(button, hits[0].gameObject);
-            fx.style = FrameStyle.Fire;
+            box.sizeDelta = new Vector2(72, 72);
+            fx.glyph = HaloGlyph.Note;
+            yield return null;
+            yield return null;
+            Capture(camera, Path.Combine(output, "smallHalo"));
             RectMask2D clip = button.AddComponent<RectMask2D>();
+            yield return null;
+            yield return null;
+            Capture(camera, Path.Combine(output, "clippedHalo"));
+            box.sizeDelta = new Vector2(224, 180);
+            fx.style = FrameStyle.Fire;
             yield return null;
             yield return null;
             Capture(camera, Path.Combine(output, "rectMask"));

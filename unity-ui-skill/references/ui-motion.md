@@ -4,7 +4,7 @@ The gallery and binding recipe target UI Toolkit. For an existing Canvas follow 
 
 ## Choose a control effect
 
-Use the [interactive project and native recordings](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/ui-motion) to compare three groups. Use [frame effects](frame-effects.md#attach-a-frame-to-a-control) for a decoration around existing artwork. These nine motifs draw their own subject in a square. Keep the control's label, focus, authoritative state and input in the receiving UI.
+Use the [interactive project and native recordings](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/ui-motion) to compare three groups. Use [frame effects](frame-effects.md#attach-a-frame-to-a-control) for a decoration around existing artwork. For rotating notes or runes with an independent current, [bind an icon halo](frame-effects.md#orbit-symbols-around-an-icon). These nine motifs draw their own subject in a square. Keep the control's label, focus, authoritative state and input in the receiving UI.
 
 | Motif | Trigger and cue | Input or control |
 | --- | --- | --- |

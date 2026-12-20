@@ -26,7 +26,7 @@ Start a material with [Unity Shader](unity-shader-skill/SKILL.md) and a particle
 
 [Try nine live UI effects](examples/ui-motion/README.md) for clicks, rewards and meters, or [bind one to a control](unity-ui-skill/references/ui-motion.md#bind-a-motion-tile).
 
-[Compare a 2D orbit with true 3D occlusion and try six animated UI borders](examples/element-frames/README.md). Use the [space guide](unity-effects-skill/references/effect-space.md) to decide which depth cues a flat view can represent. [Bind a frame](unity-ui-skill/references/frame-effects.md) to the existing button and test masks, resizing and input.
+[Watch notes or runes orbit a stationary icon](examples/element-frames/README.md#orbiting-notes-and-runes) and [bind a flowing halo](unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) to an existing button. [Try six other UI borders and compare 2D and 3D occlusion](examples/element-frames/README.md). [Classify the motion](unity-effects-skill/references/effect-space.md#classify-an-effect-by-motion) to choose a driver and test each visible part.
 
 [Watch five natural motion examples](examples/natural-motion/README.md) or [choose a physical driver for each layer](unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building). The editable Unity studies show a water impact, a falling feather, gravity-free flow, branched lightning and a pulsed fountain reconstructed from video. Each has a driver control and a repeatable native capture.
 

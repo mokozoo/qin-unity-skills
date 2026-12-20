@@ -16,6 +16,8 @@ namespace Qin.ElementFrames
         public FrameLayers Layers { get => surface.Layers; set => surface.Layers = value; }
         public int Seed { get => surface.Seed; set => surface.Seed = value; }
         public bool DriverEnabled { get => surface.DriverEnabled; set => surface.DriverEnabled = value; }
+        public HaloGlyph Glyph { get => surface.Glyph; set => surface.Glyph = value; }
+        public HaloMotion Motion { get => surface.Motion; set => surface.Motion = value; }
         public RenderTexture Texture => surface.Texture;
         public float Padding => surface.Padding;
 

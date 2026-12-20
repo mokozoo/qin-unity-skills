@@ -1,5 +1,7 @@
 # Unity UI
 
+[Icon halo](../../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) · [Native loop](../../../examples/element-frames/README.md#orbiting-notes-and-runes) · `icon-halo-phases`, `icon-halo-pass`, `icon-halo-check`.
+
 Maintain [UI art optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-ui-art-optimization-skill/GUIDE.md) in [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`. This pack owns the entry, [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [topic reader](../../../unity-code-skill/scripts/read_topic.py). Use [the companion index](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json) for implementation and tests.
 
 [Inspect every game image](unity-procedural-art.md) with [Game Assets List](game-assets-list.md). Check mounted sizes, tints and atlas neighbors for [UI reuse](../../../unity-ui-art-optimization-skill/SKILL.md#choose-an-operation). Require [native block and render checks](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-ui-art-optimization-skill/references/reuse.md#compare-compressed-frames-in-unity) and net savings.
@@ -12,7 +14,7 @@ Route each control by its mounted renderer. Preserve Canvas in [Unity uGUI](../.
 
 For [clicks, rewards and animated gauges](../../../unity-ui-skill/references/ui-motion.md#choose-a-control-effect), [replay input, state and visibility](../../../unity-ui-skill/references/ui-motion.md#replay-the-ui-motion-gallery) and compare the [interactive examples](../../../examples/ui-motion/README.md).
 
-For frames, [bind the actual control](../../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control) and [test UI Toolkit and uGUI](../../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery). See [six animated examples and depth control](../../../examples/element-frames/README.md) for FrameSurface and WorldComparison.
+[Bind frames](../../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control) and [test both hosts](../../../unity-ui-skill/references/frame-effects.md#replay-the-frame-gallery). See [gallery and depth tests](../../../examples/element-frames/README.md) for FrameSurface and WorldComparison.
 
 [Host selection](../../../unity-ui-skill/references/adaptation-guide.md#identify-the-running-host) precedes aspect selection. Check [ScreenViewport](../../../unity-ui-skill/assets/ScreenViewport.cs), [CSS insets](../../../unity-ui-skill/assets/ScreenViewport.jslib) and [iPad top edges](../../../unity-ui-skill/assets/ScreenViewport.mm) in portrait and both landscape directions. Preserve obstacles and dividers when `QinPadHiddenBar` rejects a rotated strip. Replay the [same-size regression](../../../unity-ui-skill/references/screen-profiles.md#screen-adaptation-regression) and [Gold Panner case](../../../unity-ui-skill/references/gold-panner.md#clear-window-and-mobile-window).
 

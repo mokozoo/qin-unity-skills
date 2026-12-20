@@ -1,6 +1,6 @@
 ---
 name: unity-vfx-skill
-description: Pair WebGL and non-WebGL effects with local Addressables. Build and verify Unity VFX Graph particle motion, trails, GPU events, impacts and animated UI frames. Reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
+description: Pair WebGL and non-WebGL effects with local Addressables. Build and verify Unity VFX Graph particle motion, trails, GPU events and impacts. Route icon halos with orbiting glyphs and flowing light to their UI host. Reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
 ---
 
 # Unity VFX
@@ -11,7 +11,7 @@ For a grouped or native plugin install, first run `python3 -IB "../unity-code-sk
 
 Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Before delivery [review the affected runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change).
 
-Start with the [subject](../unity-effects-skill/SKILL.md#scope-one-subject), real event, anchor, camera and last visible response. Use [Unity Effects](../unity-effects-skill/SKILL.md#create-or-revise-an-effect) for the full gesture, study and shared lifecycle. Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for the surface sampled at Output.
+Start with the [subject](../unity-effects-skill/SKILL.md#scope-one-subject), real event, anchor, camera and last visible response. [Classify the motion](../unity-effects-skill/references/effect-space.md#classify-an-effect-by-motion) before choosing particles. Use [Unity Effects](../unity-effects-skill/SKILL.md#create-or-revise-an-effect) for the full gesture, study and shared lifecycle. Use [Unity Shader](../unity-shader-skill/SKILL.md#choose-an-operation) for the surface sampled at Output.
 
 For linked work use the game's registered library interface to [check cases by visible mechanism](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job). Reuse verified parts that fit. With no usable case or in a standalone project, [build the simulation from the event](references/particles.md#build-from-a-gameplay-event). For changes [exercise stop, cancellation and reuse](references/particles.md#verify-stop-and-reuse).
 
@@ -29,6 +29,7 @@ Use local Addressables for deferred assets. Keep unsupported dependencies in ina
 
 | Intent | Procedure |
 | --- | --- |
+| Orbiting musical notes, runes or flowing light around an icon | [Use the icon halo](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Keep persistent glyphs on the path. Simulate detached particles only when requested. |
 | Prepare WebGL and non-WebGL VFX or defer assets with Addressables | [Prepare both renderers](#prepare-both-renderers) and verify the first use, missing content and reset. |
 | Assess VFX Graph for a baked frame sequence, procedural shading or preserved art | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for the layer decision and matched playback. Verify target support first. A Particle System replay cannot establish VFX Graph parity. |
 | Find a VFX case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |

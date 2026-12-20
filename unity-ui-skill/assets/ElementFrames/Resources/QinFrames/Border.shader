@@ -232,5 +232,14 @@ Shader "Hidden/QinFrames/Border"
             #pragma fragment warning
             ENDCG
         }
+        Pass
+        {
+            CGPROGRAM
+            #pragma target 3.5
+            #pragma vertex vert_img
+            #pragma fragment halo
+            #include "Halo.cginc"
+            ENDCG
+        }
     }
 }

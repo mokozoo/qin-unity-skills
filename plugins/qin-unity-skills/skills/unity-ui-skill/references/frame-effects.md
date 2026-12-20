@@ -6,7 +6,7 @@ For existing Canvas controls, start with [Unity uGUI](../../unity-ugui-skill/SKI
 
 Locate the existing button, card or list row. Establish the [effect space](../../unity-effects-skill/references/effect-space.md#choose-the-effect-space), input owner, clipping ancestors, content bounds, theme, state event, reset condition and whether the animation should advance during pause. Use the [UI motion recipes](../../unity-vfx-skill/references/natural-motion.md#drive-a-ui-border) and [frame shader checks](../../unity-shader-skill/references/materials.md#shade-a-ui-frame) for the active host. For linked work [check cases](../../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) by mechanism. Adapt an eligible case or build the missing job.
 
-The [six animated examples](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/element-frames) share a [FrameSurface](../assets/ElementFrames/FrameSurface.cs). Its [edge math](../assets/ElementFrames/Resources/QinFrames/Field.cginc) uses local units and rounded perimeter distance. The [border shader](../assets/ElementFrames/Resources/QinFrames/Border.shader) has independent edge, detail and glow contributions. Fire also evolves a [heat and fuel field](../assets/ElementFrames/Resources/QinFrames/Heat.shader) in two alternating textures. Each visible instance owns its material parameters and history. The test fixture supplies a decorative backing and button labels separately.
+The [six gallery frames and icon halo](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/element-frames) share a [FrameSurface](../assets/ElementFrames/FrameSurface.cs). Its [edge math](../assets/ElementFrames/Resources/QinFrames/Field.cginc) uses local units and rounded perimeter distance. The [border shader](../assets/ElementFrames/Resources/QinFrames/Border.shader) has independent edge, detail and glow contributions. Fire also evolves a [heat and fuel field](../assets/ElementFrames/Resources/QinFrames/Heat.shader) in two alternating textures. Each visible instance owns its material parameters and history. The test fixture supplies a decorative backing and button labels separately.
 
 ### UI Toolkit
 
@@ -27,6 +27,40 @@ Use a dedicated wrapper for internal Unity controls, a clipped viewport or multi
 
 Use the [uGUI artwork and input checks](../../unity-ugui-skill/references/canvas.md#check-existing-artwork-and-effects) for the receiving control. The [CanvasFrame adapter](../assets/CanvasFrames/CanvasFrame.cs) in the [gallery fixture](../scripts/CanvasFrameTest.cs) uses a decorative RawImage. The fixture supplies its own objects and exercises Style, Fraction and the external clock through Scrub and Seconds.
 
+## Orbit symbols around an icon
+
+For a flowing ring with musical notes, runes or other persistent symbols, keep the mounted icon fixed. Use a square icon slot with a circular safe area, local diameter `D` and room for the existing 29% overhang on each side. The template uses the shorter side. A wide button needs a separate icon slot to keep the ring away from its label. For a plain glint, a cooldown or a world orbit [choose the corresponding motion](../../unity-effects-skill/references/effect-space.md#classify-an-effect-by-motion).
+
+**Try it.** Copy the entire `ElementFrames` folder including Resources into a blank compatible project. Choose **Tools → Qin → Preview icon halos** in an empty scene and enter Play Mode. Click either gem to pause or resume. With Scrub on, compare 0 and 1.2 seconds. The [preview](../assets/ElementFrames/IconHaloPreview.cs) is Editor-only. The real icon, label and selection state belong to the host.
+
+| Requested result | Layers | Motion | What to check |
+| --- | --- | --- | --- |
+| Quiet outline | Edge | None | The rim stays outside the icon. |
+| Flowing ring without symbols | Edge and Light | Flow | The inner strand overtakes the bright crest. |
+| Symbols on a quiet ring | Edge and Detail | Orbit | Five persistent glyphs travel without turning upside down. |
+| Orbit and flow | All | Both | Hold either driver still and observe the other. |
+
+For **UI Toolkit**, bind the existing [ElementFrame](../assets/ElementFrames/ElementFrame.cs) once to the mounted icon slot. The screen owns elapsed seconds and visibility. For example, use the following calls at their indicated lifecycle points.
+
+```csharp
+// On bind, store the instance in the screen's field.
+_halo = new Qin.ElementFrames.ElementFrame(icon, Qin.ElementFrames.FrameStyle.Halo);
+_halo.Glyph = Qin.ElementFrames.HaloGlyph.Note; // or Rune
+_halo.Motion = Qin.ElementFrames.HaloMotion.Both;
+// During visible updates.
+_halo.Draw(elapsedSeconds, visibility);
+// On final unbind.
+_halo.Dispose();
+```
+
+For an **existing uGUI Canvas**, follow [the Canvas owner](../../unity-ugui-skill/references/canvas.md#check-existing-artwork-and-effects). Copy the `CanvasFrames` folder alongside `ElementFrames`. On the dedicated decorative RawImage under the icon, use [CanvasFrame](../assets/CanvasFrames/CanvasFrame.cs) with Style set to Halo, Glyph to Note or Rune, and Motion to Both. Its clock uses unscaled time unless Scrub supplies Seconds. Preserve the existing button and mask hierarchy. Without a suitable slot, report the constraint. Keep decorative graphics outside input handling.
+
+[FrameSurface.HaloPhases](../assets/ElementFrames/FrameSurface.cs) evaluates a six-second periodic solution. The guide constrains the radius. With `a = 2πt/6`, the main crest phase is `2(a + 0.28 sin a)`. Equal linear drag against the current and a stationary guide gives `τ θ″ + θ′ = crest′ / 2` with `τ = 0.4 × 6 / (2π)` seconds. The symbols follow with inertia. [Halo.cginc](../assets/ElementFrames/Resources/QinFrames/Halo.cginc) draws the independent inner strand at 1.5 times the crest phase. This is stylized transport along a prescribed circular path. For splashes or pressure-driven deformation use [a surface simulation](../../unity-effects-skill/references/fluid-mixer.md#choose-the-water-simulation).
+
+Fade the current visibility smoothly on selection and cancellation. At zero hide the effect and stop ticking. Use Motion None with the desired layers for reduced motion. For a requested symbol outside the two supplied shapes, replace the glyph distance function or sample the approved mask in glyph-local coordinates. Verify its silhouette before calling it a match.
+
+[Replay the frame gallery](#replay-the-frame-gallery) to compare both hosts. The [halo check](../scripts/IconHaloTest.cs) records a 30 Hz loop including the repeated endpoint. [Measure the rendered paths](../scripts/verify_frames.py) for one symbol revolution, two crest revolutions and three inner revolutions. Inspect the immutable center, visibility, seam, independent freezes, remount, picking and clipping. Confirm the receiving control at its smallest size and intended peak count. Keep the UI shader outside the particle authoring route unless the brief also calls for detached particles.
+
 ## Choose a UI response
 
 For interactive icons, reward reveals and state gauges, [choose a control effect](ui-motion.md#choose-a-control-effect).
@@ -39,6 +73,7 @@ For interactive icons, reward reveals and state gauges, [choose a control effect
 | Gleam | Selected, rare or newly acquired | Sweep opposed glints around the perimeter. Let a focus change fade the old item before reuse. |
 | Cooldown | Reload, charge or progress | Supply the real remaining fraction from 1 to 0. Reverse the input for a filling bar. At completion clear the state and its tip. |
 | Warning | Low resource or urgent status | Pair unequal rim pulses with an explicit symbol. Recover to the resting control once the gameplay threshold clears. |
+| Halo | Persistent icon state | [Separate glyph orbit and ring flow](#orbit-symbols-around-an-icon). A fixed icon remains legible throughout. |
 
 Provide a static state with a clear icon or label for reduced motion. Suppress animated detail and pulses, preserve the actual cooldown value and avoid fast full-panel flashes. The Driver Enabled switch in the gallery is a diagnostic. Use a fixed presentation time plus appropriate layers for a static variant. The gallery uses a local up axis, a four-second demonstration clock and English fixture captions. A receiving game supplies its own [text keys](layout-and-input.md#bind-player-facing-text-by-key), timing, pause policy, state transitions and accessibility settings.
 

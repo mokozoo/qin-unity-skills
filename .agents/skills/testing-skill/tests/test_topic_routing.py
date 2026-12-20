@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 PROJECT = Path(__file__).resolve().parents[4]
 RELEASE = PROJECT / "plugins/qin-unity-skills"
@@ -24,6 +25,42 @@ def run_reader(*args):
 
 
 class InstalledRoutingTests(unittest.TestCase):
+    def test_icon_halo_downloads_match_the_packaged_preview_and_adapters(self):
+        for archive, folders in (("ElementFrames.zip", ("ElementFrames", "WorldSpace")),
+                                 ("CanvasAdapter.zip", ("CanvasFrames",))):
+            expected = {}
+            for folder in folders:
+                owner = "unity-effects-skill" if folder == "WorldSpace" else "unity-ui-skill"
+                source = PACK / owner / "assets" / folder
+                for path in source.rglob("*"):
+                    if path.is_file():
+                        expected["Assets/" + path.relative_to(source.parent).as_posix()] = path.read_bytes()
+            with ZipFile(PROJECT / "examples/element-frames" / archive) as bundle:
+                self.assertCountEqual(bundle.namelist(), expected.keys())
+                for path, content in expected.items():
+                    self.assertEqual(bundle.read(path), content, path)
+
+    def test_flowing_icon_halo_reaches_both_hosts_from_each_effect_menu(self):
+        address = "references/frame-effects.md#orbit-symbols-around-an-icon"
+        self.assertIn("../../unity-ui-skill/" + address, run_reader().stdout)
+        recipe = read_topic("ui", address)
+        for cue in ("FrameStyle.Halo", "HaloGlyph.Note", "HaloMotion.Both", "CanvasFrame", "Preview icon halos"):
+            self.assertIn(cue, recipe)
+        for domain in ("ui", "ugui", "vfx", "shader", "effects"):
+            with self.subTest(domain=domain):
+                menu = read_topic(domain, "#choose-an-operation")
+                links = [s for s in re.findall(r"\]\(([^)]+)\)", menu) if s.endswith(address)]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(read_topic(domain, links[0]), recipe)
+        choices = read_topic("effects", "references/effect-space.md#classify-an-effect-by-motion")
+        rows = [line for line in choices.splitlines() if line.startswith("| ")][2:]
+        self.assertEqual(len(rows), 8)
+        for subject in ("Persistent symbols", "filament", "Sparks", "pressure"):
+            self.assertIn(subject, choices)
+        simple = read_topic("ui", "references/frame-effects.md#choose-a-ui-response")
+        for cue in ("Gleam", "Cooldown"):
+            self.assertIn(cue, simple)
+
     def test_whole_game_optimization_opens_the_same_per_image_review(self):
         owner = "unity-procedural-art-skill"
         address = "references/image-review.md#work-through-the-whole-game"

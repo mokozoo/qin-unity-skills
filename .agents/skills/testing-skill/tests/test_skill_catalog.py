@@ -367,8 +367,16 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             and resolved == ugui / "references/canvas.md" and target.endswith("#check-existing-artwork-and-effects")
                         )
                         frame_guide = ui_owner / "references/frame-effects.md"
+                        space = PROJECT / "unity-effects-skill/references/effect-space.md"
+                        motion_link = (document, resolved, target.partition("#")[2]) in {
+                            (UNITY_ROUTING_GUIDE, space, "classify-an-effect-by-motion"),
+                            (UNITY_ROUTING_GUIDE, frame_guide, "orbit-symbols-around-an-icon"),
+                            (ugui / "SKILL.md", frame_guide, "orbit-symbols-around-an-icon"),
+                            (space, PROJECT / "unity-animation-skill/references/motion-curves.md", "design-and-inspect-each-channel"),
+                            (frame_guide, PROJECT / "unity-effects-skill/references/fluid-mixer.md", "choose-the-water-simulation"),
+                        }
                         frame_route = bool(target.partition("#")[2]) and (
-                            (package in graphics and resolved == frame_guide)
+                            motion_link or (package in graphics and resolved == frame_guide)
                             or (document in (frame_guide, ui_owner / "SKILL.md") and resolved in {
                                 PROJECT / "unity-effects-skill/references/effect-space.md",
                                 PROJECT / "unity-effects-skill/references/effect-cases.md",

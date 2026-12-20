@@ -38,6 +38,8 @@ For a droplet, first verify its descending center. Inject a single pressure impu
 
 ## Drive a UI border
 
+When marks need to stay visible and orbit a fixed icon, use [the icon halo](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Track each glyph center and the travelling crest separately. Use a particle lifetime only for marks actually released from the path.
+
 Start with the [actual UI control](../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control). Use local shape coordinates, a stable per-instance seed and a clock supplied by the UI state owner. Keep the center clear and layer all motion behind the icon and caption. Separate shape, moving detail and light. Toggle each contribution, resize, inspect the corners and test with the driving signal removed.
 
 | Intent | Motion and independent control |

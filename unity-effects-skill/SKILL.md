@@ -29,6 +29,8 @@ Keep the full requested subject list and its order. The single-subject requireme
 
 | Operation | Read for this task |
 | --- | --- |
+| Decide which kind of effect to build, including a mixed request | [Classify by visible motion](references/effect-space.md#classify-an-effect-by-motion) and name the stationary reference. |
+| A flowing icon halo with orbiting notes or runes | [Orbit symbols around an icon](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Keep the icon and its input fixed. |
 | Choose what moves across a complete illustration or game screen | [Enhance gameplay feedback](#enhance-gameplay-feedback) with the one-image route. |
 | Improve an unclear gameplay moment or weak visual feedback across systems | [Enhance gameplay feedback](#enhance-gameplay-feedback) with Qin Game Enhancement. |
 | Create a procedural replacement or audit an effect with no named texture | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for renderer tracing, generated presets and a matched visual comparison. |
@@ -83,6 +85,8 @@ For a static material use [Unity Shader](../unity-shader-skill/SKILL.md#choose-a
 
 ## Create or revise an effect
 
+[Classify the requested motion](references/effect-space.md#classify-an-effect-by-motion) first. Fixed UI decorations and guided paths can use the mounted UI renderer and a material. Use the particle steps below for independently born and retiring particles. Keep static anchors, intentional rests and the original input geometry intact.
+
 Resolve [2D, 3D and UI requirements](references/effect-space.md#choose-the-effect-space) separately. Explain which cues require depth, how a fixed view can approximate them and which camera changes would expose the difference.
 
 For motion, [choose the driver per job](../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building) before implementation and [verify nonlinear movement, scale and shape](../unity-vfx-skill/references/natural-motion.md#enforce-nonlinear-motion-throughout) after composition.
@@ -95,7 +99,7 @@ For water flow, [select the simulation](references/fluid-mixer.md#choose-the-wat
 
 ## Verify the native result
 
-**HARD REQUIREMENT.** Every visible effect object must exhibit its own physically motivated motion throughout its active interval, including a sustained hold. Verify this [per object in the final rendering](references/rendering-and-verification.md#verify-local-motion-per-object).
+**HARD REQUIREMENT.** Each requested motion needs a visible cause and response throughout its specified interval, including any sustained flow. Declare stationary references and deliberate holds. [Verify each moving part](references/rendering-and-verification.md#verify-local-motion-per-object) relative to its anchor, then check that fixed parts stayed fixed.
 
 **HARD REQUIREMENT.** Apply [continuous visible envelopes](references/staged-effects.md#continuous-visible-envelopes) to every visible contribution and confirm the [adjacent frames in both native replays](references/rendering-and-verification.md#verify-visible-envelopes).
 

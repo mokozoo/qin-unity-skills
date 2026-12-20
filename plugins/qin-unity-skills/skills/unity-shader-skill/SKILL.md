@@ -21,6 +21,7 @@ When a shared material changes, [check its consumers](../unity-code-skill/refere
 
 | Intent | Procedure |
 | --- | --- |
+| Shade a flowing icon halo with orbiting notes or runes | [Bind the halo pass](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Verify flow with the symbols stopped. |
 | Ship a gameplay material with a WebGL fallback | [Plan both renderers](../unity-vfx-skill/SKILL.md#prepare-both-renderers). Pair the material and mask with a supported pass. Verify depth, clipping, alpha, keywords and shader stripping in the actual WebGL build. |
 | Generate procedural artwork from a reference or verify a texture-free alternative | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for material presets and full motion comparison. |
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives). |

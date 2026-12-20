@@ -14,6 +14,23 @@ Start with the receiving renderer, its camera and what must occlude the effect. 
 
 For linked work [look up the mechanism](effect-cases.md#select-a-case-for-each-job) within the selected space. Reuse compatible geometry, timing or controls independently. If there is no suitable case, build with the appropriate domain Skill. Report which cues are exact, which are approximations and what additional information a missing cue requires.
 
+## Classify an effect by motion
+
+Name the player cue, what stays fixed and what changes relative to it. Match each requested behavior below, even when the request calls the whole thing “VFX”. Use only the rows the brief needs. Assign the mounted host first, then one clock and one visible test per moving part. Start with the smallest legible result and add a secondary response only when it conveys information or is part of the requested look.
+
+| What the viewer follows | Owner and method | Acceptance at play size |
+| --- | --- | --- |
+| A fixed silhouette with changing tint, glow or reveal | [Shader surface](../../unity-shader-skill/references/materials.md#build-from-the-renderer) | Hold the surface still. Check coverage and preserve the subject. |
+| An object changing pose, orientation or scale about its own pivot | [Animation curves](../../unity-animation-skill/references/motion-curves.md#design-and-inspect-each-channel) | Follow the pivot and a second landmark through anticipation and recovery. |
+| A glint, warning or progress front on a control boundary | [UI frame](../../unity-ui-skill/references/frame-effects.md#choose-a-ui-response) | A sweep follows the perimeter. Progress follows the real state, including a pause. |
+| Persistent symbols orbiting a fixed icon | [Icon halo](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) | Track each glyph center around the icon. Keep count, spacing and orientation legible. |
+| A crest or filament travelling through a band | [Halo flow](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) or [material transport](../../unity-shader-skill/references/materials.md#reveal-a-surface-from-a-contact) | Lock the geometry. Track a crest past two marks and an inner current past the crest. |
+| Sparks, fragments or trails that leave a source | [VFX simulation](../../unity-vfx-skill/references/particles.md#build-from-a-gameplay-event) | Stop the source. Released pieces coast and retire. Verify a clean second trigger. |
+| A body responding to pressure, gravity or contact | [Physical drivers](../../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building) and [water simulation](fluid-mixer.md#choose-the-water-simulation) | Remove the cause, change the contact point and measure the delayed response. |
+| A composite event with several stages or depth changes | [Effects lifecycle](staged-effects.md#native-lifecycle) and [space comparison](#compare-one-orbit-in-both-spaces) | Observe the true release, occlusion, interruption and tail on one instance. |
+
+For example, musical notes circling a button with a flowing halo combine orbit and material transport. Preserve the original button, input bounds and icon. A rotating image locks the currents to the notes. A perimeter gleam has no persistent glyphs. A uniform ring spinning about its center has no visible landmark. Reject those substitutions by freezing each driver independently. For an orbit behind a world object, check depth or explicit front and rear pieces in its own space.
+
 ## Translate the same request across spaces
 
 | Request | 2D world | 3D world | UI control |
@@ -43,6 +60,8 @@ If the request requires a changing viewpoint, a strand threading through a mesh,
 For a wrapping aura, place points on a spatial curve. Give it radius, depth, tangent, width and a moving head. Use depth-tested geometry against opaque receivers. Verify occlusion on both sides and check transparent sorting separately. For a shell, check thickness and normals from grazing angles. A camera-facing glow can support a spark. It cannot establish a solid rear surface or a different silhouette at every view. For floating smoke, distinguish advected tracers from an evolving volume that can respond to obstacles.
 
 ## Compose UI effects
+
+[Classify the visible motion](#classify-an-effect-by-motion). Use the [icon halo](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) when persistent marks circle a fixed control and the material flows separately.
 
 Start with [the mounted control](../../unity-ui-skill/references/frame-effects.md#attach-a-frame-to-a-control). Route [the motion](../../unity-vfx-skill/references/natural-motion.md#drive-a-ui-border) separately from [material coverage](../../unity-shader-skill/references/materials.md#shade-a-ui-frame). A floating world label can be projected into UI. Update its anchor, off-screen handling and occlusion explicitly. For a rotatable model inside a shop card, render the 3D model and its depth effects with a dedicated camera, then composite that texture within the UI clip. Keep the button's frame and input in UI space.
 

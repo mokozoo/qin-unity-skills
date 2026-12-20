@@ -4,7 +4,11 @@ using Object = UnityEngine.Object;
 
 namespace Qin.ElementFrames
 {
-    public enum FrameStyle { Fire, Frost, Lightning, Gleam, Cooldown, Warning }
+    public enum FrameStyle { Fire, Frost, Lightning, Gleam, Cooldown, Warning, Halo }
+    public enum HaloGlyph { Note, Rune }
+
+    [Flags]
+    public enum HaloMotion { None = 0, Orbit = 1, Flow = 2, Both = Orbit | Flow }
 
     [Flags]
     public enum FrameLayers { None = 0, Edge = 1, Detail = 2, Light = 4, All = 7 }
@@ -28,6 +32,8 @@ namespace Qin.ElementFrames
         public FrameLayers Layers { get; set; } = FrameLayers.All;
         public int Seed { get; set; } = 37;
         public bool DriverEnabled { get; set; } = true;
+        public HaloGlyph Glyph { get; set; }
+        public HaloMotion Motion { get; set; } = HaloMotion.Both;
         public RenderTexture Texture => output;
         public float Padding { get; private set; }
 
@@ -112,6 +118,19 @@ namespace Qin.ElementFrames
             border.SetTexture("_Field", heat);
         }
 
+        // Periodic steady state of drag against a circulating band and a stationary guide.
+        // tau * orbit'' + orbit' = flow' / 2. Evaluate once per draw, including random seeks.
+        private Vector4 HaloPhases(float seconds)
+        {
+            const float lag = .4f; // tau times the fundamental angular frequency
+            float phase = (seconds % 6f) * (2f * Mathf.PI / 6f);
+            float orbit = DriverEnabled && (Motion & HaloMotion.Orbit) != 0 ? phase : 0f;
+            float flow = DriverEnabled && (Motion & HaloMotion.Flow) != 0 ? phase : 0f;
+            float angle = orbit + .28f * (Mathf.Sin(orbit) - lag * Mathf.Cos(orbit)) / (1f + lag * lag);
+            float crest = 2f * (flow + .28f * Mathf.Sin(flow));
+            return new Vector4(angle, crest, (float)Glyph, 1f / Mathf.Min(output.width, output.height));
+        }
+
         public RenderTexture Render(Vector2 bounds, float seconds, float visibility = 1, float fraction = 1)
         {
             if (disposed) throw new ObjectDisposedException(nameof(FrameSurface));
@@ -123,6 +142,7 @@ namespace Qin.ElementFrames
             {
                 if (!output || !output.IsCreated() || bounds != size) Resize(bounds);
                 if (transport && DriverEnabled) Transport(clock);
+                if (Style == FrameStyle.Halo) border.SetVector("_Halo", HaloPhases(clock));
                 border.SetFloat("_Clock", clock);
                 border.SetFloat("_Seed", Seed);
                 border.SetFloat("_Driver", DriverEnabled ? 1 : 0);

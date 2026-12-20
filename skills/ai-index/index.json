@@ -293,6 +293,27 @@
       ],
       "code_targets": [
         {
+          "id": "icon-halo-phases",
+          "file": "unity-ui-skill/assets/ElementFrames/FrameSurface.cs",
+          "symbol": "FrameSurface.HaloPhases",
+          "anchor": "private Vector4 HaloPhases(float seconds)",
+          "summary": "Evaluate independent symbol and current phases for a six-second loop shared by Toolkit and Canvas."
+        },
+        {
+          "id": "icon-halo-pass",
+          "file": "unity-ui-skill/assets/ElementFrames/Resources/QinFrames/Halo.cginc",
+          "symbol": "halo",
+          "anchor": "float4 halo(v2f_img i) : SV_Target",
+          "summary": "Render the ring, notes or runes and two inner currents in local icon coordinates."
+        },
+        {
+          "id": "icon-halo-check",
+          "file": "unity-ui-skill/scripts/verify_frames.py",
+          "symbol": "verify_halos",
+          "anchor": "def verify_halos(root):",
+          "summary": "Check the fixed center, moving channels, repeat frame, clipping and reset on actual Play Mode output."
+        },
+        {
           "id": "canvas-art-guide",
           "file": "unity-ugui-skill/scripts/art_target.py",
           "symbol": "svg",
