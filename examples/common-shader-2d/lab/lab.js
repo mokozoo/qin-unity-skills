@@ -7,7 +7,8 @@ const version = new URL(document.currentScript.src).search;
 const ambient = byId("ambient");
 const level = byId("level");
 const toggle = byId("toggle");
-const glow = byId("glow");
+const detail = byId("detail");
+const previews = [byId("off"), byId("on")];
 const base = byId("base");
 const scene = byId("scene");
 const action = byId("action");
@@ -18,18 +19,21 @@ const examples = {
   all: {title: "Lighting"},
   normal: {
     title: "Point light", map: "Normal", position: "50%", toggle: "Normal map",
+    // Each pair follows one lit detail as the light moves across the illustration.
+    focus: n => [[225, 797], [424, 787], [637, 693], [709, 801], [816, 783],
+      [1111, 586], [1040, 546], [1354, 742], [1557, 540]][n],
     label: "Light position", ticks: ["Left", "Center", "Right"], max: 8,
     value: n => (236 + n * 150) + " pixels from the left",
     action: "Play sweep", icon: "play", staticAction: "Next position"
   },
   mask: {
-    title: "Lightning", map: "Mask", position: "30%", toggle: "Mask map",
+    title: "Lightning", map: "Mask", position: "30%", toggle: "Mask map", focus: () => [473, 276],
     label: "Flash intensity", ticks: ["Off", "0.6", "2.4"], max: 4,
     value: n => String(15 * n * n / 100),
     action: "Flash once", icon: "mask", staticAction: "Toggle peak"
   },
   hdr: {
-    title: "Ground glow", map: "Ground", position: "100%", toggle: "Bloom",
+    title: "Ground glow", map: "Ground", position: "100%", toggle: "HDR ground", focus: () => [960, 838],
     label: "Emission", ticks: ["Off", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
     action: "Light the path", icon: "play", staticAction: "Toggle emission"
@@ -38,7 +42,14 @@ const examples = {
 let mode = "all";
 let playing = false;
 let revision = 0;
-let lastGlow = 4;
+let lastIntensity = 4;
+
+function soloFrame(n, enabled) {
+  const normal = mode === "normal";
+  const variant = normal ? Number(enabled) : 1;
+  const step = normal ? n : enabled ? n || lastIntensity : 0;
+  return [mode, variant, step].join("-") + ".jpg" + version;
+}
 
 function frame(n) {
   if (base.getAttribute("aria-pressed") === "true") return base.dataset.image + version;
@@ -47,8 +58,7 @@ function frame(n) {
     const state = switches.reduce((id, item) => checked(item) ? id | Number(item.dataset.bit) : id, Number(ambient.value));
     return "all-" + state + ".jpg" + version;
   }
-  const on = checked(toggle) || (mode === "mask" && n === 0);
-  return [mode, Number(on), n].join("-") + ".jpg" + version;
+  return soloFrame(n, mode === "normal" ? checked(toggle) : n > 0);
 }
 
 function readImage(src) {
@@ -80,13 +90,27 @@ function updateLevel(n) {
   if (mode === "all") return;
   level.value = n;
   level.setAttribute("aria-valuetext", examples[mode].value(n));
-  if (mode === "hdr") {
-    glow.setAttribute("aria-checked", n > 0);
-    if (n > 0) lastGlow = n;
+  if (mode !== "normal") {
+    toggle.setAttribute("aria-checked", n > 0);
+    if (n > 0 && !playing) lastIntensity = n;
   }
+  previews.forEach((item, index) => item.setAttribute("aria-pressed", checked(toggle) === Boolean(index)));
+}
+
+function compare(n) {
+  const [x, y] = examples[mode].focus(n);
+  // Both crops are the same size, centered on the same source pixel in each 1672 × 941 capture.
+  detail.style.setProperty("--x", (100 * x / 1672) + "%");
+  detail.style.setProperty("--y", (100 * y / 941) + "%");
+  previews.forEach((item, index) => {
+    const image = item.querySelector("img");
+    const src = soloFrame(n, Boolean(index));
+    if (image.getAttribute("src") !== src) image.src = src;
+  });
 }
 
 function showImage(n) {
+  updateLevel(n);
   const spec = examples[mode];
   const original = base.getAttribute("aria-pressed") === "true";
   const effects = mode === "all" ?
@@ -95,7 +119,7 @@ function showImage(n) {
   scene.alt = "Tea house and lantern courier. " + (original ? "Base map" : effects) + ".";
   const src = frame(n);
   if (scene.getAttribute("src") !== src) scene.src = src;
-  updateLevel(n);
+  if (mode !== "all") compare(n);
 }
 
 async function select(n = Number(level.value), original = false) {
@@ -117,6 +141,13 @@ async function select(n = Number(level.value), original = false) {
 }
 
 function activate(key, reset = false) {
+  if (mode !== key) {
+    // Never show the previous effect behind a newly selected tab, even on a slow connection.
+    scene.removeAttribute("src");
+    scene.alt = "";
+    for (const item of previews) item.querySelector("img").removeAttribute("src");
+    byId("map").removeAttribute("src");
+  }
   mode = key;
   const spec = examples[key];
   for (const tab of tabs) {
@@ -128,6 +159,8 @@ function activate(key, reset = false) {
   byId("title").textContent = spec.title;
   byId("mix").hidden = key !== "all";
   byId("solo").hidden = key === "all";
+  byId("preview").hidden = key === "all";
+  base.hidden = key !== "all";
   if (key === "all") {
     if (reset) {
       ambient.value = "32";
@@ -139,12 +172,12 @@ function activate(key, reset = false) {
     byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
     byId("switch-label").textContent = spec.toggle;
     toggle.setAttribute("aria-checked", "true");
-    glow.hidden = key !== "hdr";
+    lastIntensity = 4;
     byId("label").textContent = spec.label;
     level.max = spec.max;
     spec.ticks.forEach((text, i) => byId("scale").children[i].textContent = text);
   }
-  select(4);
+  select(key === "normal" ? 6 : 4);
 }
 
 async function play() {
@@ -192,14 +225,19 @@ tabs.forEach((tab, index) => {
   });
 });
 
-for (const item of [...switches, toggle]) {
+for (const item of switches) {
   item.addEventListener("click", () => {
     item.setAttribute("aria-checked", !checked(item));
     select();
   });
 }
 ambient.addEventListener("change", () => select());
-glow.addEventListener("click", () => select(checked(glow) ? 0 : lastGlow));
+function setSolo(enabled) {
+  toggle.setAttribute("aria-checked", enabled);
+  select(mode === "normal" ? Number(level.value) : enabled ? lastIntensity : 0);
+}
+toggle.addEventListener("click", () => setSolo(!checked(toggle)));
+previews.forEach((item, index) => item.addEventListener("click", () => setSolo(Boolean(index))));
 level.addEventListener("input", () => select());
 base.addEventListener("click", () => select(Number(level.value), base.getAttribute("aria-pressed") !== "true"));
 byId("reset").addEventListener("click", () => activate(mode, true));

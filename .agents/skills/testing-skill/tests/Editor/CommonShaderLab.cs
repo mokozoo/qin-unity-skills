@@ -205,6 +205,10 @@ public sealed partial class CommonShaderCases
         UniversalAdditionalCameraData _data = camera.GetUniversalAdditionalCameraData();
         Light2D _ambient = GameObject.Find("Dusk").GetComponent<Light2D>();
         Light2D[] _lamps = Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None);
+        Texture2D _plate = null;
+        Sprite _image = null;
+        SpriteRenderer _reference = null;
+        Material _unlit = null;
         try
         {
             for (int _i = 0; _i < _names.Length; ++_i)
@@ -225,13 +229,47 @@ public sealed partial class CommonShaderCases
             {
                 foreach (Material _mat in _surfaces) _mat.SetFloat(key, value);
             }
-            // Warm supporting lights never use the storm channel.
+            // Turn the whole rig off, including Dusk. Keep a fixed, unlit copy of the art
+            // visible where the single test light contributes nothing.
             foreach (Light2D _lamp in _lamps)
             {
-                if (_lamp == _ambient) continue;
-                _lamp.blendStyleIndex = 0;
-                _lamp.intensity *= 0.28f;
+                _lamp.enabled = false;
             }
+            _bloom.intensity.Override(0);
+            _data.renderPostProcessing = false;
+            SetBoth("_UseHDR", 0);
+            SetBoth("_UseNormalMap", 0);
+            SetBoth("_ReceiveLights", 0);
+            const float BaseWeight = 0.2f;
+            yield return null;
+            _plate = new Texture2D(Width, Height, TextureFormat.RGBAHalf, false, true);
+            var _base = Frame(camera, "Unlit reference", false, raw => _plate.SetPixels(raw.GetPixels()));
+            _plate.Apply(false, true);
+            _image = Sprite.Create(_plate, new Rect(0, 0, Width, Height), Vector2.one * 0.5f, Ppu, 0, SpriteMeshType.FullRect);
+            _reference = new GameObject("Unlit reference").AddComponent<SpriteRenderer>();
+            _reference.sprite = _image;
+            _reference.sortingOrder = 3;
+            _unlit = new Material(_shader);
+            _unlit.SetVector("_Color", new Vector4(1, 1, 1, BaseWeight));
+            CommonShader2D.BindNew(_reference, _unlit);
+            SetBoth("_ReceiveLights", 1);
+            void CheckSolo(bool normal, bool mask, bool ground, Light2D source)
+            {
+                Assert.That(_data.renderPostProcessing, Is.False);
+                Assert.That(_bloom.intensity.value, Is.Zero);
+                if (source) Assert.That(source.isActiveAndEnabled, Is.True);
+                foreach (Light2D _lamp in Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None))
+                    if (_lamp.isActiveAndEnabled) Assert.That(_lamp, Is.SameAs(source));
+                foreach (Material _mat in _surfaces)
+                {
+                    Assert.That(_mat.GetFloat("_UseNormalMap") > 0, Is.EqualTo(normal));
+                    Assert.That(_mat.GetFloat("_UseMaskMap") > 0, Is.EqualTo(mask));
+                    Assert.That(_mat.GetFloat("_UseHDR") > 0, Is.EqualTo(ground && _mat == _surfaces[0]));
+                }
+            }
+            // Exaggerate relief for the isolated comparison only. All keeps the game's settings.
+            float[] _relief = Array.ConvertAll(_surfaces, material => material.GetFloat("_NormalStrength"));
+            SetBoth("_NormalStrength", 4);
             Light2D _probe = Point("Sweep", Vector3.zero, new Color(1, 0.64f, 0.3f), 4.1f, 492, 144, 0);
             yield return null;
             yield return null;
@@ -246,6 +284,7 @@ public sealed partial class CommonShaderCases
                 for (int _on = 0; _on <= 1; ++_on)
                 {
                     SetBoth("_UseNormalMap", _on);
+                    CheckSolo(_on == 1, false, false, _probe);
                     var _view = Frame(camera, $"lab/normal-{_on}-{_x}", true, raw =>
                     {
                         if (_x != 6) return;
@@ -266,6 +305,8 @@ public sealed partial class CommonShaderCases
             Assert.That(_difference, Is.GreaterThan(0.005f));
             Assert.That(_path[3], Is.GreaterThan(_path[8] + 0.03f));
             _probe.enabled = false;
+            SetBoth("_UseNormalMap", 0);
+            for (int _i = 0; _i < _surfaces.Length; ++_i) _surfaces[_i].SetFloat("_NormalStrength", _relief[_i]);
 
             GameObject _sky = new GameObject("Storm");
             _sky.SetActive(false);
@@ -281,13 +322,15 @@ public sealed partial class CommonShaderCases
             float[,] _shelf = new float[2, 5];
             for (int _on = 0; _on <= 1; ++_on)
             {
-                SetBoth("_UseMaskMap", _on);
                 _storm.Trigger();
                 Assert.That(_flash.intensity, Is.Zero);
                 for (int _i = 0; _i <= 4; ++_i)
                 {
                     _storm.Sample(0.08f + 0.18f * (4 - _i));
-                    Frame(camera, $"lab/mask-{_on}-{_i}", true, raw =>
+                    SetBoth("_UseMaskMap", _i == 0 ? 0 : _on);
+                    CheckSolo(false, _on == 1 && _i > 0, false, _flash);
+                    // An unmasked flash is a negative control only. Off in the demo means no strike.
+                    Frame(camera, $"lab/mask-{_on}-{_i}", _on == 1, raw =>
                     {
                         _bolt[_on, _i] = raw.GetPixel(476, Height - 1 - 224).b;
                         _shelf[_on, _i] = raw.GetPixel(1030, Height - 1 - 570).b;
@@ -302,60 +345,65 @@ public sealed partial class CommonShaderCases
             Assert.That(_flash.intensity, Is.Zero);
             Frame(camera, "After flash", false, raw => Assert.That(raw.GetPixel(476, Height - 1 - 224).b, Is.EqualTo(_bolt[1, 0]).Within(0.01f)));
             _sky.SetActive(false);
-
-            foreach (Light2D _lamp in _lamps) _lamp.enabled = _lamp == _ambient;
-            _ambient.intensity = 0.24f;
+            _reference.enabled = false;
+            SetBoth("_UseMaskMap", 0);
+            SetBoth("_ReceiveLights", 0);
             yield return null;
-            _data.renderPostProcessing = false;
-            SetBoth("_UseHDR", 0);
+            // Preserve the glass regression without showing any lamp emission in the ground case.
+            foreach (Material _mat in _surfaces)
+            {
+                // The standard Color property is authored in sRGB. Its HDR counterpart is linear.
+                _mat.SetColor("_Color", new Color(BaseWeight, BaseWeight, BaseWeight, 1).gamma);
+                _mat.SetVector("_EmissionColor", Vector4.one / BaseWeight);
+            }
             var _dark = Frame(camera, "Glass off");
             SetBoth("_UseHDR", 1);
             var _hdr = Frame(camera, "Glass on");
-            // Isolate the road. The same lit courier and lamp positions remain in every exposure.
+            SetBoth("_UseHDR", 0);
             SpriteRenderer _shop = GameObject.Find("TeaHouse").GetComponent<SpriteRenderer>();
             _surfaces[0].SetTexture("_EmissionMap", ImportLabMap(_shop, "Ground"));
             CommonShader2D.RefreshMaps(_surfaces[0]);
-            foreach (Light2D _lamp in _lamps)
-            {
-                if (_lamp == _ambient) continue;
-                _lamp.intensity *= 2.3f;
-                _lamp.enabled = true;
-            }
             yield return null;
             const float GroundStrength = 6;
             const float GroundBloom = 0.75f;
-            _surfaces[0].SetFloat("_EmissionStrength", GroundStrength);
-            float[] _stone = new float[2];
-            float[] _seam = new float[2];
-            for (int _on = 0; _on <= 1; ++_on)
+            float[] _stone = new float[5];
+            float[] _seam = new float[5];
+            for (int _i = 0; _i <= 4; ++_i)
             {
-                _surfaces[0].SetFloat("_UseHDR", _on);
-                Frame(camera, $"Road {_on}", false, raw =>
+                _surfaces[0].SetFloat("_UseHDR", _i == 0 ? 0 : 1);
+                _surfaces[0].SetFloat("_EmissionStrength", GroundStrength * _i / 4);
+                CheckSolo(false, false, _i > 0, null);
+                var _road = Frame(camera, $"lab/hdr-1-{_i}", true, raw =>
                 {
-                    _stone[_on] = raw.GetPixel(750, Height - 1 - 825).g;
-                    _seam[_on] = raw.GetPixel(947, Height - 1 - 846).g;
+                    _stone[_i] = raw.GetPixel(750, Height - 1 - 825).g;
+                    _seam[_i] = raw.GetPixel(947, Height - 1 - 846).g;
                 });
+                Assert.That(_road.LampRed, Is.EqualTo(_dark.LampRed).Within(0.001f));
+                Assert.That(_road.LampRed, Is.EqualTo(_base.LampRed * BaseWeight).Within(0.004f));
+                Assert.That(_stone[_i], Is.EqualTo(_stone[0]).Within(0.001f));
+                if (_i > 0) Assert.That(_seam[_i], Is.GreaterThan(_seam[_i - 1] + 0.1f));
             }
-            Debug.Log($"Lab ground G off={_seam[0]:F5} on={_seam[1]:F5} stone G off={_stone[0]:F5} on={_stone[1]:F5}");
-            _data.renderPostProcessing = true;
-            float[,] _halo = new float[2, 5];
-            for (int _on = 0; _on <= 1; ++_on)
-            {
-                _bloom.intensity.Override(_on * GroundBloom);
-                yield return null;
-                for (int _i = 0; _i <= 4; ++_i)
-                {
-                    _surfaces[0].SetFloat("_UseHDR", _i == 0 ? 0 : 1);
-                    _surfaces[0].SetFloat("_EmissionStrength", GroundStrength * _i / 4);
-                    Frame(camera, $"lab/hdr-{_on}-{_i}", true, raw =>
-                        _halo[_on, _i] = raw.GetPixel(1000, Height - 1 - 873).g);
-                }
-            }
-            Debug.Log($"Lab raw lamp R off={_dark.LampRed:F5} on={_hdr.LampRed:F5} fur R off={_dark.FurRed:F5} on={_hdr.FurRed:F5} halo G off={_halo[0,4]:F5} on={_halo[1,4]:F5}");
+            Debug.Log($"Lab ground G off={_seam[0]:F5} on={_seam[4]:F5} stone G off={_stone[0]:F5} on={_stone[4]:F5} lamp R fixed={_dark.LampRed:F5}");
+            Assert.That(_seam[4], Is.GreaterThan(1));
             Assert.That(_hdr.LampRed, Is.GreaterThan(1));
             Assert.That(_hdr.FurRed, Is.EqualTo(_dark.FurRed).Within(0.01f));
 
             // Render each switch combination through the same HDR camera and Volume.
+            foreach (Material _mat in _surfaces)
+            {
+                _mat.SetVector("_Color", Vector4.one);
+                _mat.SetVector("_EmissionColor", Vector4.one);
+            }
+            SetBoth("_ReceiveLights", 1);
+            _surfaces[1].SetFloat("_UseHDR", 1);
+            foreach (Light2D _lamp in _lamps)
+            {
+                _lamp.enabled = true;
+                if (_lamp == _ambient) continue;
+                _lamp.blendStyleIndex = 0;
+                _lamp.intensity *= 0.644f;
+            }
+            _data.renderPostProcessing = true;
             _sky.SetActive(true);
             _probe.enabled = true;
             _probe.transform.position = Position(1010, 621);
@@ -381,12 +429,13 @@ public sealed partial class CommonShaderCases
             for (int _i = 0; _i < 32; ++_i)
                 Assert.That(_spread[1, _i], Is.GreaterThan(_spread[0, _i] + 0.005f), $"Bloom pair {_i}");
             Debug.Log($"Lab combined cases=64 Bloom pairs=32, bell halo G off={_spread[0,31]:F5} on={_spread[1,31]:F5}");
-            Assert.That(_seam[1], Is.GreaterThan(1));
-            Assert.That(_stone[1], Is.EqualTo(_stone[0]).Within(0.001f));
-            Assert.That(_halo[1, 4], Is.GreaterThan(_halo[0, 4] + 0.01f));
         }
         finally
         {
+            if (_reference) Object.DestroyImmediate(_reference.gameObject);
+            if (_unlit) Object.DestroyImmediate(_unlit);
+            if (_image) Object.DestroyImmediate(_image);
+            if (_plate) Object.DestroyImmediate(_plate);
             foreach (Material _mat in _surfaces) if (_mat) Object.DestroyImmediate(_mat);
         }
     }

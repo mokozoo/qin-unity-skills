@@ -698,11 +698,17 @@ class InstalledRoutingTests(unittest.TestCase):
         for key in ("all", "normal", "mask", "hdr"):
             self.assertIn(f'id="tab-{key}"', page)
         self.assertIn("TeaHouseGround.png", page)
+        single = page.split('id="solo"', 1)[1].split("</aside>", 1)[0]
+        self.assertEqual(single.count('role="switch"'), 1)
+        self.assertNotIn("Bloom", single)
+        for comparison in ("off", "on"):
+            self.assertIn(f'id="{comparison}"', single)
         self.assertNotIn("prompt", page.lower())
         self.assertNotIn("Install", page)
         lesson = read_topic("shader", lab)
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
-                    "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result"):
+                    "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result",
+                    "Isolate one effect", "Off", "On"):
             self.assertIn(cue, lesson)
         self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
         self.assertNotIn("only when requested", read_topic("shader", lighting))

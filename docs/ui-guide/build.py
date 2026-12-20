@@ -63,13 +63,12 @@ def build_lighting(destination, revision):
     shader = ROOT / "unity-shader-skill"
     lab = example / "lab"
     destination.mkdir(parents=True, exist_ok=True)
-    # Only the masked and unmasked storm share a frame at rest.
+    # Solo Mask and HDR use their own zero-strength frames when switched off.
     for state in range(64):
         shutil.copyfile(lab / f"all-{state}.jpg", destination / f"all-{state}.jpg")
     for key, last in (("normal", 8), ("mask", 4), ("hdr", 4)):
-        for enabled in (0, 1):
-            first = 1 if not enabled and key == "mask" else 0
-            for step in range(first, last + 1):
+        for enabled in ((0, 1) if key == "normal" else (1,)):
+            for step in range(last + 1):
                 shutil.copyfile(lab / f"{key}-{enabled}-{step}.jpg", destination / f"{key}-{enabled}-{step}.jpg")
     for name in ("lab.js", "lab.css"):
         shutil.copyfile(lab / name, destination / name)
@@ -79,7 +78,7 @@ def build_lighting(destination, revision):
     html = html.replace("https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip", "LanternLab.zip")
     # An existing tab can otherwise run the previous script against the new controls.
     version = quote(revision, safe="")
-    for name in ("lab.js", "lab.css", "LanternLab.zip", "all-63.jpg"):
+    for name in ("lab.js", "lab.css", "LanternLab.zip"):
         if html.count(f'"{name}"') != 1:
             raise ValueError(f"Expected one lab reference to {name}")
         html = html.replace(f'"{name}"', f'"{name}?v={version}"')

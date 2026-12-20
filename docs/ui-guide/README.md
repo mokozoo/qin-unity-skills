@@ -6,7 +6,7 @@ Run under the [tagged Unity workspace](../../unity-code-skill/references/unity-c
 
 ## Publish the lighting example
 
-The [Pages builder](build.py) also publishes the [lighting lab](../../examples/common-shader-2d/lab/index.html) at /lighting/. Reproduce the images with the [Common Shader test](../../.agents/skills/testing-skill/references/test-cases.md#shaders-particles-and-water). Keep the seven data maps, 64 combined frames and 37 single-case frames beside the demo. Only the resting storm shares a frame. Pin the script, stylesheet, kit and frame URLs to the source revision. Keep Skill instructions in the guide. Build the downloadable kit from the shader, original sprites, lab maps, storm component and [installed lesson](../../unity-shader-skill/references/lighting-lab.md). Check the live revision and archive contents after deployment.
+The [Pages builder](build.py) also publishes the [lighting lab](../../examples/common-shader-2d/lab/index.html) at /lighting/. Reproduce the images with the [Common Shader test](../../.agents/skills/testing-skill/references/test-cases.md#shaders-particles-and-water). Keep the seven data maps, 64 combined frames and 28 isolated frames beside the demo. Normal pairs flat and mapped captures at each position. Mask and HDR use their own zero frame as Off. Pin the script, stylesheet, kit and frame URLs to the source revision. Keep Skill instructions in the guide. Build the downloadable kit from the shader, original sprites, lab maps, storm component and [installed lesson](../../unity-shader-skill/references/lighting-lab.md). Check the live revision and archive contents after deployment.
 
 ## Refresh the source clips
 

@@ -2,7 +2,7 @@
 
 For a lit 2D world, [LightTheTeaHouse](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) uses [two sprites](../../../examples/common-shader-2d/README.md) and the packaged Common Shader. Check the reopened camera, emitted and reflected light and Bloom response with the [native replay](../../../.agents/skills/testing-skill/tests/replay_common_shader.py).
 
-The [2D Lighting Lab replay](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) reimports seven maps, compares 64 combinations, checks point-light movement and isolates masked lightning. Measure HDR on the stone joints against unlit paving and check all 32 Bloom pairs. StormPlayback drives [StormLight](../../../examples/common-shader-2d/StormLight.cs) through a Play Mode trigger and cleanup. [Rebuild the page](../../../docs/ui-guide/README.md#publish-the-lighting-example) from the verified frames.
+The [2D Lighting Lab replay](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) reimports seven maps, compares 64 combinations and checks 28 individual captures. CheckSolo rejects unrelated lights, maps and post-processing. Measure HDR on the stone joints against unlit paving and check all 32 Bloom pairs. StormPlayback drives [StormLight](../../../examples/common-shader-2d/StormLight.cs) through a Play Mode trigger and cleanup. [Rebuild the page](../../../docs/ui-guide/README.md#publish-the-lighting-example) from the verified frames.
 
 [Platform acceptance](../../../unity-testing-skill/SKILL.md#test-packaging) uses the [shared WebGL profiles](../../../unity-performance-skill/SKILL.md#select-a-platform) and verifies the receiver’s artifact, browser results and actions.
 

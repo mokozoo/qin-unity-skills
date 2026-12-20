@@ -89,11 +89,14 @@ def main():
             if (lab / "maps" / name).read_bytes() != (project / "Assets" / tag / name).read_bytes():
                 raise RuntimeError(f"Published and imported bytes differ for {name}")
     for key, count in (("normal", 9), ("mask", 5), ("hdr", 5)):
-        for step in range(count):
-            off, on = ((lab / f"{key}-{enabled}-{step}.jpg").read_bytes() for enabled in (0, 1))
-            shared = step == 0 and key == "mask"
-            if not off or not on or (off == on) != shared:
-                raise RuntimeError(f"Unexpected {key} pair at step {step}")
+        # Only normals need an off frame at every position. The other switches return to zero.
+        states = (0, 1) if key == "normal" else (1,)
+        images = {(lab / f"{key}-{state}-{step}.jpg").read_bytes()
+                  for state in states for step in range(count)}
+        if b"" in images or len(images) != count * len(states):
+            raise RuntimeError(f"Missing or duplicate solo frame in {key}")
+        if key != "normal" and any(lab.glob(f"{key}-0-*.jpg")):
+            raise RuntimeError(f"Unexpected auxiliary effect in {key}")
     frames = set()
     for state in range(64):
         data = (lab / f"all-{state}.jpg").read_bytes()

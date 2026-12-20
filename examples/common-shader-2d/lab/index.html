@@ -43,7 +43,7 @@
     </header>
     <section id="panel" role="tabpanel" aria-labelledby="tab-all">
       <div class="stage">
-        <img src="all-63.jpg" alt="A lantern courier on a glowing stone path outside a woodland tea house." id="scene" width="1672" height="941" fetchpriority="high">
+        <img alt="" id="scene" width="1672" height="941" fetchpriority="high">
         <button class="tool" id="base" data-image="../BaseMap.jpg" aria-pressed="false" aria-label="Base Map" title="Base Map"><svg><use href="#before"/></svg><span>Base Map</span></button>
         <button class="tool" id="enlarge" aria-label="Enlarge Unity frame"><svg><use href="#expand"/></svg></button>
         <span id="notice" role="status" hidden></span>
@@ -51,6 +51,10 @@
       <aside>
         <div class="heading">
           <h2 id="title">Lighting</h2>
+          <button id="preview" aria-label="Inspect the tea house normal map" title="View map" hidden>
+            <img id="map" alt="">
+            <svg><use href="#zoom"/></svg>
+          </button>
           <button class="tool" id="reset" aria-label="Reset" title="Reset"><svg><use href="#reset-icon"/></svg></button>
         </div>
         <div id="mix">
@@ -64,11 +68,10 @@
           <button class="toggle" role="switch" data-bit="1" aria-checked="true"><svg><use href="#bloom"/></svg>Bloom<span class="track"></span></button>
         </div>
         <div id="solo" hidden>
-          <button id="preview" aria-label="Inspect the tea house normal map">
-            <img id="map" alt="">
-            <span class="icon"><svg><use href="#zoom"/></svg></span>
-          </button>
-          <button class="toggle" id="glow" role="switch" aria-checked="true" hidden>HDR ground<span class="track"></span></button>
+          <div id="detail" role="group" aria-label="Detail comparison">
+            <button id="off" aria-pressed="false"><img alt=""><span>Off</span></button>
+            <button id="on" aria-pressed="true"><img alt=""><span>On</span></button>
+          </div>
           <button class="toggle" id="toggle" role="switch" aria-checked="true"><span id="switch-label">Normal map</span><span class="track"></span></button>
           <div class="slider">
             <label for="level" id="label">Light position</label>
