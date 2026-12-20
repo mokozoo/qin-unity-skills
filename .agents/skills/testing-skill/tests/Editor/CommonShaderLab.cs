@@ -66,6 +66,29 @@ public sealed partial class CommonShaderCases
         }
     }
 
+    // Only the moss and recessed joints in the foreground emit. Coordinates use the source's top left.
+    private static Color GroundLight(int x, int y, Color32 art)
+    {
+        if (y < 734) return Color.black;
+        float Patch(float u, float v, float w, float h)
+        {
+            float _t = Mathf.Clamp01(1 - new Vector2((x - u) / w, (y - v) / h).sqrMagnitude);
+            return _t * _t * (3 - 2 * _t);
+        }
+        float _area = Patch(312, 799, 204, 60) + Patch(515, 845, 140, 43)
+            + Patch(709, 823, 205, 61) + Patch(930, 868, 262, 67)
+            + Patch(1205, 825, 236, 57) + Patch(1382, 786, 104, 25);
+        if (_area <= 0) return Color.black;
+        // Exclude the two foreground fern silhouettes in front of the path.
+        _area *= Mathf.InverseLerp(172, 224, x) * Mathf.InverseLerp(0, 36, 1315 - x + (836 - y) * 3.6f);
+        float _moss = Mathf.InverseLerp(21, 57, art.g - art.b) * Mathf.InverseLerp(-16, -2, art.g - art.r);
+        float _crack = Mathf.InverseLerp(78, 42, art.g);
+        float _light = Mathf.Max(_moss, _crack * 0.76f) * Mathf.Clamp01(_area);
+        float _patches = Mathf.PerlinNoise(x * 0.021f, y * 0.044f);
+        float _weight = _light * Mathf.Lerp(0.12f, 1, Mathf.InverseLerp(0.24f, 0.67f, _patches));
+        return Color.Lerp(new Color(0.012f, 0.36f, 1), new Color(0.095f, 1, 0.52f), _patches) * _weight;
+    }
+
     private static void PaintLabMaps(SpriteRenderer draw)
     {
         Texture2D _source = new Texture2D(2, 2);
@@ -127,6 +150,14 @@ public sealed partial class CommonShaderCases
         WriteLabMap(draw, "Normal", _map);
         _map.SetPixels32(_mask);
         WriteLabMap(draw, "Mask", _map);
+        if (_shop)
+        {
+            Color32[] _ground = new Color32[_art.Length];
+            for (int _p = 0; _p < _ground.Length; ++_p)
+                _ground[_p] = GroundLight(_p % _w, _h - 1 - _p / _w, _art[_p]);
+            _map.SetPixels32(_ground);
+            WriteLabMap(draw, "Ground", _map);
+        }
         Object.DestroyImmediate(_map);
     }
 
@@ -280,25 +311,79 @@ public sealed partial class CommonShaderCases
             var _dark = Frame(camera, "Glass off");
             SetBoth("_UseHDR", 1);
             var _hdr = Frame(camera, "Glass on");
+            // Isolate the road. The same lit courier and lamp positions remain in every exposure.
+            SpriteRenderer _shop = GameObject.Find("TeaHouse").GetComponent<SpriteRenderer>();
+            _surfaces[0].SetTexture("_EmissionMap", ImportLabMap(_shop, "Ground"));
+            CommonShader2D.RefreshMaps(_surfaces[0]);
+            foreach (Light2D _lamp in _lamps)
+            {
+                if (_lamp == _ambient) continue;
+                _lamp.intensity *= 2.3f;
+                _lamp.enabled = true;
+            }
+            yield return null;
+            const float GroundStrength = 6;
+            const float GroundBloom = 0.75f;
+            _surfaces[0].SetFloat("_EmissionStrength", GroundStrength);
+            float[] _stone = new float[2];
+            float[] _seam = new float[2];
+            for (int _on = 0; _on <= 1; ++_on)
+            {
+                _surfaces[0].SetFloat("_UseHDR", _on);
+                Frame(camera, $"Road {_on}", false, raw =>
+                {
+                    _stone[_on] = raw.GetPixel(750, Height - 1 - 825).g;
+                    _seam[_on] = raw.GetPixel(947, Height - 1 - 846).g;
+                });
+            }
+            Debug.Log($"Lab ground G off={_seam[0]:F5} on={_seam[1]:F5} stone G off={_stone[0]:F5} on={_stone[1]:F5}");
             _data.renderPostProcessing = true;
             float[,] _halo = new float[2, 5];
             for (int _on = 0; _on <= 1; ++_on)
             {
-                _bloom.intensity.Override(_on * 0.56f);
+                _bloom.intensity.Override(_on * GroundBloom);
                 yield return null;
                 for (int _i = 0; _i <= 4; ++_i)
                 {
-                    SetBoth("_UseHDR", _i == 0 ? 0 : 1);
-                    _surfaces[0].SetFloat("_EmissionStrength", 3.5f * _i / 4);
-                    _surfaces[1].SetFloat("_EmissionStrength", 5f * _i / 4);
-                    _halo[_on, _i] = Frame(camera, $"lab/hdr-{_on}-{_i}", true).GlowGreen;
+                    _surfaces[0].SetFloat("_UseHDR", _i == 0 ? 0 : 1);
+                    _surfaces[0].SetFloat("_EmissionStrength", GroundStrength * _i / 4);
+                    Frame(camera, $"lab/hdr-{_on}-{_i}", true, raw =>
+                        _halo[_on, _i] = raw.GetPixel(1000, Height - 1 - 873).g);
                 }
             }
             Debug.Log($"Lab raw lamp R off={_dark.LampRed:F5} on={_hdr.LampRed:F5} fur R off={_dark.FurRed:F5} on={_hdr.FurRed:F5} halo G off={_halo[0,4]:F5} on={_halo[1,4]:F5}");
             Assert.That(_hdr.LampRed, Is.GreaterThan(1));
             Assert.That(_hdr.FurRed, Is.EqualTo(_dark.FurRed).Within(0.01f));
-            Assert.That(_halo[1, 4], Is.GreaterThan(_halo[0, 4] + 0.02f));
-            Assert.That(_halo[1, 0], Is.EqualTo(_halo[0, 0]).Within(0.001f));
+
+            // Render each switch combination through the same HDR camera and Volume.
+            _sky.SetActive(true);
+            _probe.enabled = true;
+            _probe.transform.position = Position(1010, 621);
+            float[,] _spread = new float[2, 32];
+            for (int _on = 0; _on <= 1; ++_on)
+            {
+                _bloom.intensity.Override(_on * GroundBloom);
+                EditorApplication.QueuePlayerLoopUpdate();
+                yield return null;
+                yield return null;
+                for (int _state = _on; _state < 64; _state += 2)
+                {
+                    bool Enabled(int bit) => (_state & bit) != 0;
+                    _ambient.intensity = Enabled(32) ? 0.42f : 0.14f;
+                    _probe.intensity = Enabled(16) ? 2.6f : 0;
+                    SetBoth("_UseNormalMap", Enabled(8) ? 1 : 0);
+                    SetBoth("_UseMaskMap", Enabled(4) ? 1 : 0);
+                    _surfaces[0].SetFloat("_UseHDR", Enabled(2) ? 1 : 0);
+                    _storm.Sample(Enabled(4) ? 0.08f : StormLight.Duration);
+                    _spread[_on, _state / 2] = Frame(camera, $"lab/all-{_state}", true).GlowGreen;
+                }
+            }
+            for (int _i = 0; _i < 32; ++_i)
+                Assert.That(_spread[1, _i], Is.GreaterThan(_spread[0, _i] + 0.005f), $"Bloom pair {_i}");
+            Debug.Log($"Lab combined cases=64 Bloom pairs=32, bell halo G off={_spread[0,31]:F5} on={_spread[1,31]:F5}");
+            Assert.That(_seam[1], Is.GreaterThan(1));
+            Assert.That(_stone[1], Is.EqualTo(_stone[0]).Within(0.001f));
+            Assert.That(_halo[1, 4], Is.GreaterThan(_halo[0, 4] + 0.01f));
         }
         finally
         {

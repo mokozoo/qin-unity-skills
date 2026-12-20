@@ -14,12 +14,12 @@ The reopened Unity scene uses two independent sprites and one contact shadow. Th
 
 [Open the interactive lab](https://qinbatista.github.io/qin-unity-skills/lighting/) · [Download the Unity starter kit](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip) · [Build the scene and maps](../../unity-shader-skill/references/lighting-lab.md)
 
-| [Normal · point light](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | [Mask · lightning](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | [HDR · night glow](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) |
+| [Normal · point light](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | [Mask · lightning](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | [HDR · ground glow](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) |
 | --- | --- | --- |
-| ![A local light reveals wood detail](lab/normal-1-6.jpg) | ![A fork lights the valley behind the fox](lab/mask-1-4.jpg) | ![Glass glows without any local lights](lab/hdr-1-4.jpg) |
-| [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Shop](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) | [Shop](lab/maps/TeaHouseEmission.png) · [Courier](lab/maps/CourierEmission.png) |
+| ![A local light reveals wood detail](lab/normal-1-6.jpg) | ![A fork lights the valley behind the fox](lab/mask-1-4.jpg) | ![Only the moss and stone joints gain turquoise emission](lab/hdr-1-4.jpg) |
+| [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Shop](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) | [Ground](lab/maps/TeaHouseGround.png) · [Glass](lab/maps/TeaHouseEmission.png) · [Courier](lab/maps/CourierEmission.png) |
 
-Open [lab/index.html](lab/index.html) locally for the same frame controls. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) starts from the reopened scene below. It paints and imports the six maps, samples 38 settings and checks pixels before compression. Both switches share the same image at zero flash and zero emission, leaving 36 distinct frames. [StormLight](StormLight.cs) drives the single flash in Play Mode. The lightning view combines all three maps while the HDR view isolates emission and Bloom.
+Open [lab/index.html](lab/index.html) locally for the same frame controls. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) starts from the reopened scene below. It paints and reimports seven maps. **All** combines global intensity, a point light, normals, masked lightning, ground emission and Bloom in 64 Unity captures. The three individual views sample 38 settings and share one image at zero flash. [StormLight](StormLight.cs) drives the single flash in Play Mode. Ground emission leaves the lamps unchanged. Use **Base Map** for the original artwork.
 
 ## Reproduce the lighting
 

@@ -564,7 +564,7 @@
           "file": ".agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs",
           "symbol": "CommonShaderCases.LightingLab",
           "anchor": "private IEnumerator LightingLab(Camera camera)",
-          "summary": "Render and measure the normal, masked lightning and HDR controls from the published map inputs."
+          "summary": "Replay combined lighting and single controls, including masked lightning, ground emission and Bloom."
         },
         {
           "id": "light-tea-house",

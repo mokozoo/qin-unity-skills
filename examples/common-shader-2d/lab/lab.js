@@ -2,48 +2,53 @@
 
 const byId = id => document.getElementById(id);
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const switches = Array.from(document.querySelectorAll("[data-bit]"));
+const version = new URL(document.currentScript.src).search;
+const ambient = byId("ambient");
 const level = byId("level");
 const toggle = byId("toggle");
+const glow = byId("glow");
+const base = byId("base");
 const scene = byId("scene");
 const action = byId("action");
 const notice = byId("notice");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const checked = button => button.getAttribute("aria-checked") === "true";
 const examples = {
+  all: {title: "Lighting"},
   normal: {
-    title: "Point light",
-    map: "Normal", position: "50%", toggle: "Normal map",
+    title: "Point light", map: "Normal", position: "50%", toggle: "Normal map",
     label: "Light position", ticks: ["Left", "Center", "Right"], max: 8,
     value: n => (236 + n * 150) + " pixels from the left",
-    action: "Play sweep", icon: "play", staticAction: "Next position",
-    request: "Add a moving 2D point light. Derive missing normal maps and show the relief."
+    action: "Play sweep", icon: "play", staticAction: "Next position"
   },
   mask: {
-    title: "Lightning",
-    map: "Mask", position: "18%", toggle: "Mask map",
+    title: "Lightning", map: "Mask", position: "30%", toggle: "Mask map",
     label: "Flash intensity", ticks: ["Off", "0.6", "2.4"], max: 4,
     value: n => String(15 * n * n / 100),
-    action: "Flash once", icon: "mask", staticAction: "Toggle peak",
-    request: "Use a 2D light mask for one 0.8 s lightning flash on the sky and ground only."
+    action: "Flash once", icon: "mask", staticAction: "Toggle peak"
   },
   hdr: {
-    title: "Night glow",
-    map: "Emission", position: "19%", toggle: "Bloom",
-    label: "HDR emission", ticks: ["Off", "50%", "100%"], max: 4,
+    title: "Ground glow", map: "Ground", position: "100%", toggle: "Bloom",
+    label: "Emission", ticks: ["Off", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
-    action: "Light lamps", icon: "hdr", staticAction: "Toggle emission",
-    request: "Give only the lamps HDR emission in my 2D scene. Show Bloom on and off."
+    action: "Light the path", icon: "play", staticAction: "Toggle emission"
   }
 };
-let mode = "normal";
+let mode = "all";
 let playing = false;
-let runId = 0;
-let requestId = 0;
+let revision = 0;
+let lastGlow = 4;
 
 function frame(n) {
-  // At rest the two switches give identical bytes. Both states use the same file.
-  const shared = n === 0 && mode !== "normal";
-  const on = shared || toggle.getAttribute("aria-checked") === "true";
-  return [mode, Number(on), n].join("-") + ".jpg";
+  if (base.getAttribute("aria-pressed") === "true") return base.dataset.image + version;
+  if (mode === "all") {
+    // Same bit order as the combined camera captures in CommonShaderLab.cs.
+    const state = switches.reduce((id, item) => checked(item) ? id | Number(item.dataset.bit) : id, Number(ambient.value));
+    return "all-" + state + ".jpg" + version;
+  }
+  const on = checked(toggle) || (mode === "mask" && n === 0);
+  return [mode, Number(on), n].join("-") + ".jpg" + version;
 }
 
 function readImage(src) {
@@ -58,50 +63,60 @@ function progress(message = "") {
 }
 
 function updateAction() {
+  if (mode === "all") return;
   const spec = examples[mode];
-  const icon = playing ? "pause" : spec.icon;
-  action.querySelector("use").setAttribute("href", "#" + icon);
+  action.querySelector("use").setAttribute("href", "#" + (playing ? "pause" : spec.icon));
   action.querySelector("span").textContent = playing ? "Stop" : reducedMotion.matches ? spec.staticAction : spec.action;
 }
 
 function stop() {
-  runId++;
+  revision++;
   playing = false;
   progress();
   updateAction();
 }
 
 function updateLevel(n) {
+  if (mode === "all") return;
   level.value = n;
   level.setAttribute("aria-valuetext", examples[mode].value(n));
-  level.style.setProperty("--progress", (100 * n / level.max) + "%");
-}
-
-function showImage(n) {
-  scene.src = frame(n);
-  scene.alt = "Tea house and lantern courier. " + examples[mode].title + ", " +
-    examples[mode].value(n) + ", " + examples[mode].toggle + (toggle.getAttribute("aria-checked") === "true" ? " on." : " off.");
-  updateLevel(n);
-}
-
-async function select(n) {
-  stop();
-  const id = ++requestId;
-  updateLevel(n);
-  const url = frame(n);
-  if (scene.getAttribute("src") === url) return showImage(n);
-  progress("Loading frame…");
-  try {
-    await readImage(url);
-    if (id !== requestId) return;
-    showImage(n);
-    progress();
-  } catch {
-    if (id === requestId) progress("Frame unavailable. Select a setting to retry.");
+  if (mode === "hdr") {
+    glow.setAttribute("aria-checked", n > 0);
+    if (n > 0) lastGlow = n;
   }
 }
 
-function activate(key) {
+function showImage(n) {
+  const spec = examples[mode];
+  const original = base.getAttribute("aria-pressed") === "true";
+  const effects = mode === "all" ?
+    [ambient.selectedOptions[0].text, ...switches.filter(checked).map(item => item.textContent)].join(", ") :
+    spec.title + ", " + spec.value(n) + ", " + spec.toggle + (checked(toggle) ? " on" : " off");
+  scene.alt = "Tea house and lantern courier. " + (original ? "Base map" : effects) + ".";
+  const src = frame(n);
+  if (scene.getAttribute("src") !== src) scene.src = src;
+  updateLevel(n);
+}
+
+async function select(n = Number(level.value), original = false) {
+  stop();
+  base.setAttribute("aria-pressed", original);
+  updateLevel(n);
+  const id = revision;
+  const url = frame(n);
+  if (scene.getAttribute("src") === url && scene.naturalWidth) return showImage(n);
+  progress("Loading…");
+  try {
+    await readImage(url);
+    if (id !== revision) return;
+    showImage(n);
+    progress();
+  } catch {
+    if (id === revision) progress("Frame unavailable. Choose a setting to retry.");
+  }
+}
+
+function activate(key, reset = false) {
   mode = key;
   const spec = examples[key];
   for (const tab of tabs) {
@@ -111,72 +126,85 @@ function activate(key) {
   }
   byId("panel").setAttribute("aria-labelledby", "tab-" + key);
   byId("title").textContent = spec.title;
-  byId("map").src = "maps/TeaHouse" + spec.map + ".png";
-  byId("map").style.objectPosition = "50% " + spec.position;
-  byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
-  byId("switch-label").textContent = spec.toggle;
-  toggle.setAttribute("aria-checked", "true");
-  byId("label").textContent = spec.label;
-  level.max = spec.max;
-  spec.ticks.forEach((text, i) => byId("scale").children[i].textContent = text);
-  updatePrompt();
+  byId("mix").hidden = key !== "all";
+  byId("solo").hidden = key === "all";
+  if (key === "all") {
+    if (reset) {
+      ambient.value = "32";
+      for (const item of switches) item.setAttribute("aria-checked", "true");
+    }
+  } else {
+    byId("map").src = "maps/TeaHouse" + spec.map + ".png" + version;
+    byId("map").style.objectPosition = "50% " + spec.position;
+    byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
+    byId("switch-label").textContent = spec.toggle;
+    toggle.setAttribute("aria-checked", "true");
+    glow.hidden = key !== "hdr";
+    byId("label").textContent = spec.label;
+    level.max = spec.max;
+    spec.ticks.forEach((text, i) => byId("scale").children[i].textContent = text);
+  }
   select(4);
 }
 
 async function play() {
   if (playing) return stop();
-  if (reducedMotion.matches) {
-    const n = Number(level.value);
-    return select(mode === "normal" ? (n + 1) % 9 : n ? 0 : 4);
-  }
-  const id = ++runId;
-  requestId++;
+  const n = Number(level.value);
+  if (reducedMotion.matches) return select(mode === "normal" ? (n + 1) % 9 : n ? 0 : 4);
+  base.setAttribute("aria-pressed", "false");
+  const id = ++revision;
   playing = true;
   updateAction();
-  const n = Number(level.value);
   const sequence = mode === "mask" ? [0, 4, 3, 2, 1, 0] :
     mode === "hdr" ? [0, 1, 2, 3, 4] : Array.from({length: 9}, (_, i) => n > 4 ? 8 - i : i);
   const delays = mode === "mask" ? [350, 180, 180, 180, 180, 0] : [];
-  progress("Loading Unity frames…");
+  progress("Loading…");
   try {
-    const images = await Promise.all(sequence.map(i => readImage(frame(i))));
-    if (id !== runId) return;
+    const frames = await Promise.all(sequence.map(i => readImage(frame(i))));
+    if (id !== revision) return;
     progress();
-    for (let i = 0; i < images.length; ++i) {
-      if (id !== runId) return;
+    for (let i = 0; i < frames.length; ++i) {
+      if (id !== revision) return;
       showImage(sequence[i]);
       await new Promise(resolve => setTimeout(resolve, delays[i] ?? 310));
     }
-    if (id === runId) stop();
+    if (id === revision) stop();
   } catch {
-    if (id !== runId) return;
+    if (id !== revision) return;
     stop();
-    progress("Couldn’t load all frames. Try again.");
+    progress("Frames unavailable. Try again.");
   }
 }
 
 tabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
+    if (tab.getAttribute("aria-selected") === "true") return;
     activate(tab.id.slice(4));
     if (location.protocol !== "file:") history.replaceState(null, "", "?case=" + mode);
   });
   tab.addEventListener("keydown", e => {
-    const next = {ArrowLeft: index + 2, ArrowRight: index + 1, Home: 0, End: 2}[e.key];
+    const next = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1}[e.key];
     if (next === undefined) return;
     e.preventDefault();
-    tabs[next % 3].focus();
-    tabs[next % 3].click();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    target.focus();
+    target.click();
   });
 });
 
-toggle.addEventListener("click", () => {
-  toggle.setAttribute("aria-checked", toggle.getAttribute("aria-checked") !== "true");
-  select(Number(level.value));
-});
-level.addEventListener("input", () => select(Number(level.value)));
-byId("reset").addEventListener("click", () => activate(mode));
+for (const item of [...switches, toggle]) {
+  item.addEventListener("click", () => {
+    item.setAttribute("aria-checked", !checked(item));
+    select();
+  });
+}
+ambient.addEventListener("change", () => select());
+glow.addEventListener("click", () => select(checked(glow) ? 0 : lastGlow));
+level.addEventListener("input", () => select());
+base.addEventListener("click", () => select(Number(level.value), base.getAttribute("aria-pressed") !== "true"));
+byId("reset").addEventListener("click", () => activate(mode, true));
 action.addEventListener("click", play);
-reducedMotion.addEventListener("change", () => select(Number(level.value)));
+reducedMotion.addEventListener("change", () => { if (playing) stop(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stop(); });
 
 function inspect(image, label) {
@@ -184,7 +212,7 @@ function inspect(image, label) {
   byId("large").src = image.src;
   byId("large").alt = label;
   byId("save").href = image.src;
-  byId("save").textContent = "Download " + image.src.split("/").pop();
+  byId("save").textContent = "Download " + new URL(image.src).pathname.split("/").pop();
   byId("viewer").showModal();
 }
 byId("enlarge").addEventListener("click", () => inspect(scene, scene.alt));
@@ -197,36 +225,5 @@ for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 }
-const copy = byId("copy");
-const promptText = byId("prompt");
-const edition = byId("edition");
-const feedback = copy.querySelector("span");
-let copiedTimer;
-
-function updatePrompt() {
-  clearTimeout(copiedTimer);
-  feedback.textContent = "Copy prompt";
-  const plugin = edition.value === "plugin";
-  byId("skill").textContent = plugin ? "$qin-unity-skills:unity-shader-skill" : "$unity-shader-skill";
-  byId("request").textContent = examples[mode].request;
-  byId("install").hash = plugin ? "native-plugin" : "grouped-installation";
-}
-
-edition.addEventListener("change", updatePrompt);
-copy.addEventListener("click", async () => {
-  const text = promptText.textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    if (text !== promptText.textContent) return;
-    feedback.textContent = "Copied";
-  } catch {
-    if (text !== promptText.textContent) return;
-    window.getSelection().selectAllChildren(promptText);
-    feedback.textContent = "Copy selected text";
-  }
-  clearTimeout(copiedTimer);
-  copiedTimer = setTimeout(() => { feedback.textContent = "Copy prompt"; }, 2500);
-});
-
 const key = new URLSearchParams(location.search).get("case");
-activate(Object.hasOwn(examples, key) ? key : "normal");
+activate(Object.hasOwn(examples, key) ? key : "all", true);

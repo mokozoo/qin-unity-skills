@@ -692,8 +692,14 @@ class InstalledRoutingTests(unittest.TestCase):
         for domain in ("shader", "effects"):
             self.assertIn(lab, read_topic(domain, "#choose-an-operation"))
         usage = read_topic("shader", "references/lighting-lab.md#use-the-skill-in-codex")
-        for cue in ("$unity-shader-skill", "$qin-unity-skills:unity-shader-skill", "Copy prompt", "receiving Unity project"):
+        for cue in ("$unity-shader-skill", "$qin-unity-skills:unity-shader-skill", "receiving Unity project", "ground emission"):
             self.assertIn(cue, usage)
+        page = (PROJECT / "examples/common-shader-2d/lab/index.html").read_text(encoding="utf-8")
+        for key in ("all", "normal", "mask", "hdr"):
+            self.assertIn(f'id="tab-{key}"', page)
+        self.assertIn("TeaHouseGround.png", page)
+        self.assertNotIn("prompt", page.lower())
+        self.assertNotIn("Install", page)
         lesson = read_topic("shader", lab)
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
                     "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result"):

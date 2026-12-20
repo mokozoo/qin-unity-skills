@@ -1,5 +1,6 @@
 """Run the packaged Common Shader in a disposable Unity 6.7 Renderer 2D project."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -80,16 +81,27 @@ def main():
         raise RuntimeError(f"Expected passing Common Shader cases in {output}")
     lab = run / "lab"
     for sprite in ("TeaHouse", "Courier"):
-        for channel in ("Normal", "Mask", "Emission"):
+        channels = ["Normal", "Mask", "Emission"]
+        if sprite == "TeaHouse":
+            channels.append("Ground")
+        for channel in channels:
             name = sprite + channel + ".png"
             if (lab / "maps" / name).read_bytes() != (project / "Assets" / tag / name).read_bytes():
                 raise RuntimeError(f"Published and imported bytes differ for {name}")
     for key, count in (("normal", 9), ("mask", 5), ("hdr", 5)):
         for step in range(count):
             off, on = ((lab / f"{key}-{enabled}-{step}.jpg").read_bytes() for enabled in (0, 1))
-            shared = step == 0 and key != "normal"
+            shared = step == 0 and key == "mask"
             if not off or not on or (off == on) != shared:
                 raise RuntimeError(f"Unexpected {key} pair at step {step}")
+    frames = set()
+    for state in range(64):
+        data = (lab / f"all-{state}.jpg").read_bytes()
+        if not data:
+            raise RuntimeError(f"Empty combined frame {state}")
+        frames.add(hashlib.sha256(data).digest())
+    if len(frames) != 64:
+        raise RuntimeError(f"Expected 64 distinct combined frames, got {len(frames)}")
     print([case.get("fullname") for case in cases])
 
 

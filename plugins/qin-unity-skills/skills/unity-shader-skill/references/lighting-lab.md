@@ -2,21 +2,22 @@
 
 ## Brief explanation
 
-[Open the lab](https://qinbatista.github.io/qin-unity-skills/lighting/) and move one light across the tea shop. Turn off **Normal map** without moving the light. Then try **Mask** at peak intensity and **HDR** at full emission. The controls select real Unity camera frames. Playback steps through the captures, so the website requires no Unity installation. The flash plays once on request. Reduced motion selects static samples.
+[Open the lab](https://qinbatista.github.io/qin-unity-skills/lighting/). In **All**, turn **HDR · Ground** off and on. The same stones stay in place while turquoise light appears in the joints. Choose **Base Map** for the original art. Each setting loads a Unity camera capture. Playback is opt-in and reduced motion selects static samples.
 
 | Case | What you control | What to watch |
 | --- | --- | --- |
+| [All](https://qinbatista.github.io/qin-unity-skills/lighting/?case=all) | Global light, point light, normals, masked lightning, ground HDR and Bloom | Select Dusk or Night and mix five independent switches. |
 | [Normal](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | Direction of light at the surface | The grain below the counter changes relief as the point moves. |
 | [Mask](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | Where the storm light reaches | A blue fork illuminates the valley, paving and scarf edge. The shop keeps its warm light. |
-| [HDR](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) | Which pixels emit and how strongly | Glass shines at night. Bloom spreads light beyond the silhouette. Pale fur stays reflective. |
+| [HDR](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) | Which pixels emit and how strongly | The moss glows between stones. Bloom spreads light across the edges. Lamp settings stay fixed. |
 
 Use this example for 2D world sprites. Each new game starts with Base Map only. Respect its scale, renderers and existing material controls. A lighting request includes ambient light, motivated local lights, HDR, Bloom and a final in-game comparison. Keep 3D and UI with their own pipelines.
 
 ### Use the Skill in Codex
 
-1. Open the [lab](https://qinbatista.github.io/qin-unity-skills/lighting/), choose Normal, Mask or HDR, then match the selector to your installation. Use **Install** if needed. Choose [Local Skill](https://github.com/qinbatista/qin-unity-skills#grouped-installation) for `$unity-shader-skill` or [Codex plugin](https://github.com/qinbatista/qin-unity-skills#native-plugin) for `$qin-unity-skills:unity-shader-skill`.
-2. Click **Copy prompt**. Open the receiving Unity project in Codex, paste the prompt, name the scene or sprites if needed, and send. The prompt requests the selected effect. Add any exact slider values you want to keep.
-3. Check the same camera before and after. Look for changing relief, a dark interior during the flash or a halo limited to the lamps.
+1. Open the receiving Unity project in Codex. Select [Local Skill](https://github.com/qinbatista/qin-unity-skills#grouped-installation) with `$unity-shader-skill` or [Codex plugin](https://github.com/qinbatista/qin-unity-skills#native-plugin) with `$qin-unity-skills:unity-shader-skill`.
+2. Name the scene, the sprites and the effect. For ground emission, identify which surface should glow and which areas must stay dark. Supply any authored maps. The Skill describes generated fallbacks for missing inputs.
+3. Ask for a fixed-camera comparison. Check relief under a moving light, shelf brightness during the storm and non-emitting stones beside the glowing joints. Keep these instructions in the guide. The public lab is for demonstration only.
 
 ## Concrete code
 
@@ -77,17 +78,26 @@ The full component uses scaled game time in Update. A new trigger restarts the p
 
 - Select the mint bell, attic panes, paper lantern and carried glass. In each selected region ramp the source green channel from 145 to 225 for mint and 112 to 205 for gold on an 8-bit scale. Multiply by coverage and tint linear RGB with (0.035, 0.92, 0.67) or (1, 0.39, 0.046). Leave wood, fur and ceramic black. [Glass](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) supplies the selection coordinates.
 - Import **Emission** as Default with sRGB off. These PNGs hold linear weights from 0 to 1. Enable **HDR Emission** (`_UseHDR`), assign `_EmissionMap`, leave emission color white and set `_EmissionStrength` to 3.5 and 5 respectively. The shader produces values above 1 before tonemapping. With an empty slot the shader derives emission from bright base colors. Try a generated threshold of 0.52 and check the white muzzle.
-- For this isolation view, disable the storm and all points and set ambient intensity to 0.24. Step emission from off through 25%, 50%, 75% and 100%. Switch Bloom between 0 and 0.56 with exposure fixed. Check the mint bell’s edge. For the complete evening scene, restore the point lights, ambient and normal settings. Keep ordinary lights on a separate style from the storm.
+- For the path, use **TeaHouseGround.png** in the shop’s emission slot in place of the glass map. The original stone art contains no turquoise paint. [GroundLight](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) selects dark joints and yellow-green moss under the path, restricts the result to six soft patches and varies the blue-to-mint tint with noise. Keep stone faces black in the map. An automatic bright-pixel threshold will miss these dark gaps.
+- In **HDR**, keep the courier’s glass at 5, all five supporting lights at 64.4% of their listed intensities, global intensity 0.24, the sweep and storm off and normals on. At zero switch off `_UseHDR` on the shop. Otherwise enable it and set `_EmissionStrength` to 1.5, 3, 4.5 or 6. Switch Bloom between 0 and 0.75. Even at zero ground emission, the courier lamp can still bloom.
+
+### Combine all controls
+
+Use the HDR setup. **Global light** selects Night (0.14) or Dusk (0.42). **Point light** adds the warm probe at (1010, 621) with intensity 2.6. **Normal map** toggles both surfaces. **Mask · Lightning** enables the masked peak at 80 ms or returns the storm to rest. The separate Mask view lets you remove the mask while the storm is active. **HDR · Ground** toggles the shop’s path at strength 6. **Bloom** controls the Volume independently. Keep the five supporting lamps fixed. Reset restores Dusk with all five switches enabled.
+
+The replay uses bits 32, 16, 8, 4, 2 and 1 in that order. Dusk with every switch enabled selects `all-63.jpg`. Turning off only ground emission selects `all-61.jpg`. The page loads one combination at a time.
 
 ### Verify the result
 
-The [native replay](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/replay_common_shader.py) installs the template twice, migrates a sample, reopens the original scene, exports six maps, imports the exact PNGs and renders every comparison. The controls share identical off frames at zero. Read the camera before JPEG encoding. Repeat the checks on the receiving game’s renderer and devices.
+The [native replay](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/replay_common_shader.py) installs the template twice, migrates a sample, reopens the original scene, exports seven maps, imports the exact PNGs and renders 64 combined and 38 individual settings. Only the storm shares a frame at zero. Read the camera before JPEG encoding. Repeat the checks on the receiving game’s renderer and devices.
 
 | Test | Measurement on the reference camera |
 | --- | --- |
 | Normal | At x = 1136, mean absolute red change over the 260 × 130 patch starting at (922, 601) was 0.027. Red at (674, 808) went from 0.575 to 0.294 as the probe moved from x = 686 to 1436. |
 | Mask | At (476, 224), blue rose from 0.130 to 0.917 then recovered. At (1030, 570) the masked shelf stayed at 0.105. Unmasked it reached 0.956. |
-| HDR | Before tonemapping, lamp red at (664, 694) rose from 0.065 to 4.984 while muzzle red at (573, 625) stayed at 0.062. After tonemapping, Bloom raised green at (278, 427) from 0.013 to 0.067. |
+| HDR | Before tonemapping, lamp red at (664, 694) rose from 0.065 to 4.984 while muzzle red at (573, 625) stayed at 0.062. |
+| Ground | Linear green at (947, 846) rose from 0.01865 to 2.15820. At (750, 825) the unpainted stone stayed at 0.05472. With the ground lit, Bloom raised green at (1000, 873) from 0.01715 to 0.26318 after tonemapping. |
+| All | All 64 captures differed. Bloom increased the halo in all 32 pairs. At (278, 427) with the other effects on, green rose from 0.27295 to 0.29712. |
 | Playback | A Play Mode trigger raised the storm intensity and restored zero on completion and on disable. |
 
-A second blend style, accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the actual target before adopting these reference settings. The downloadable kit excludes the Editor test harness. The live page replays the saved frames and links back to these checks.
+A second blend style, accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the actual target before adopting these reference settings. The downloadable kit excludes the Editor test harness. The kit includes this guide. The browser displays saved frames and does no Unity rendering.

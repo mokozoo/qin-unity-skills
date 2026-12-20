@@ -63,19 +63,23 @@ def build_lighting(destination, revision):
     shader = ROOT / "unity-shader-skill"
     lab = example / "lab"
     destination.mkdir(parents=True, exist_ok=True)
-    # Only ship frames that the controls can request. Off at zero reuses the on frame.
+    # Only the masked and unmasked storm share a frame at rest.
+    for state in range(64):
+        shutil.copyfile(lab / f"all-{state}.jpg", destination / f"all-{state}.jpg")
     for key, last in (("normal", 8), ("mask", 4), ("hdr", 4)):
         for enabled in (0, 1):
-            first = 1 if not enabled and key != "normal" else 0
+            first = 1 if not enabled and key == "mask" else 0
             for step in range(first, last + 1):
                 shutil.copyfile(lab / f"{key}-{enabled}-{step}.jpg", destination / f"{key}-{enabled}-{step}.jpg")
     for name in ("lab.js", "lab.css"):
         shutil.copyfile(lab / name, destination / name)
     html = (lab / "index.html").read_text(encoding="utf-8")
+    shutil.copyfile(example / "BaseMap.jpg", destination / "BaseMap.jpg")
+    html = html.replace("../BaseMap.jpg", "BaseMap.jpg")
     html = html.replace("https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip", "LanternLab.zip")
     # An existing tab can otherwise run the previous script against the new controls.
     version = quote(revision, safe="")
-    for name in ("lab.js", "lab.css", "LanternLab.zip"):
+    for name in ("lab.js", "lab.css", "LanternLab.zip", "all-63.jpg"):
         if html.count(f'"{name}"') != 1:
             raise ValueError(f"Expected one lab reference to {name}")
         html = html.replace(f'"{name}"', f'"{name}?v={version}"')
@@ -91,7 +95,10 @@ def build_lighting(destination, revision):
                 kit.write(path, "LanternLab/" + path.relative_to(shader / "assets").as_posix())
         for sprite in ("TeaHouse", "Courier"):
             kit.write(example / (sprite + ".png"), f"LanternLab/Art/{sprite}.png")
-            for channel in ("Normal", "Mask", "Emission"):
+            channels = ["Normal", "Mask", "Emission"]
+            if sprite == "TeaHouse":
+                channels.append("Ground")
+            for channel in channels:
                 name = sprite + channel + ".png"
                 shutil.copyfile(lab / "maps" / name, destination / "maps" / name)
                 kit.write(lab / "maps" / name, "LanternLab/Art/" + name)
