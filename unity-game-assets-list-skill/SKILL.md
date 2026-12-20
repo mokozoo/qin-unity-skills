@@ -7,7 +7,7 @@ description: Assess whether Unity images can be optimized, shared or removed. Tr
 
 **Project rules come first.** Follow the game's registered build workflow. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+For a grouped or native plugin install, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
 
 For a [removal or size review](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), identify the game, target and evidence source. Preserve candidates with unresolved dynamic loads. Separate source size and imported memory from packed bytes. Quantify delivery savings only from comparable builds or downloads.
 

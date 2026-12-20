@@ -1,4 +1,4 @@
-"""Exercise the published Codex hooks with a disposable installation and no live network."""
+"""Exercise first-use updates with a disposable installation and no live network."""
 
 import io
 import json
@@ -54,23 +54,15 @@ class PackUpdateTests(unittest.TestCase):
                 with patch.dict(os.environ, QIN_SKILLS_OFFLINE="0"):
                     updater.on_use()
                     updater.on_use()
-                    updater.session_start({"hook_event_name": "SessionStart", "source": "resume"}, False)
             update.assert_called_once_with(self.group, self.data, None)
             output.assert_called_once_with("updated")
         self.assertFalse(self.hooks.exists())
 
-    def test_distributed_hooks_match_startup_and_resume(self):
+    def test_distributed_pack_has_no_session_trigger(self):
         self.assertEqual((PROJECT / updater.SCRIPT).read_bytes(), (RELEASE / "skills" / updater.SCRIPT).read_bytes())
         manifest = json.loads((RELEASE / "plugin.json").read_bytes())
-        events = manifest["extensions"]["com.openai"]["hooks"]["hooks"]
-        self.assertEqual(list(events), ["SessionStart"])
-        for group in (events["SessionStart"][0], updater.grouped_hook()):
-            self.assertEqual(group["matcher"], "startup|resume")
-            handler, = group["hooks"]
-            self.assertTrue(handler["async"])
-            for platform in ("command", "commandWindows"):
-                self.assertIn(updater.SCRIPT, handler[platform])
-                self.assertIn("-IB", handler[platform])
+        self.assertNotIn("hooks", manifest["extensions"]["com.openai"])
+        self.assertFalse((RELEASE / "hooks/hooks.json").exists())
 
     def test_grouped_and_plugin_menus_reach_the_same_setup(self):
         link = "references/skill-pack-updates.md#automatic-updates-in-codex"
@@ -80,66 +72,83 @@ class PackUpdateTests(unittest.TestCase):
         menu = read_topic("code", "references/global-skill-routing.md#choose-by-task")
         self.assertIn("skill-pack-updates.md#automatic-updates-in-codex", menu)
 
-    def test_registration_preserves_existing_hooks_and_does_not_poll(self):
+    def test_legacy_removal_preserves_other_hooks_and_does_not_poll(self):
         other = {"hooks": [{"type": "command", "command": "echo existing"}]}
         original = {"description": "personal", "hooks": {"SessionStart": [other], "Stop": [other]}}
-        self.hooks.write_text(json.dumps(original), encoding="utf-8")
+        with_legacy = {"description": "personal", "hooks": {"SessionStart": [other, updater.grouped_hook()], "Stop": [other]}}
+        self.hooks.write_text(json.dumps(with_legacy), encoding="utf-8")
         with patch.object(updater, "published_files") as probe:
-            updater.configure(self.home, True, self.installer)
-            updater.configure(self.home, True, self.installer)
-            groups = json.loads(self.hooks.read_bytes())["hooks"]["SessionStart"]
-            self.assertEqual(groups, [other, updater.grouped_hook()])
-            self.assertEqual((self.data / updater.INSTALLER).read_bytes(), self.installer.read_bytes())
-            updater.configure(self.home, False, self.installer)
-            updater.configure(self.home, False, self.installer)
+            updater.remove_legacy_hook(self.home)
+            updater.remove_legacy_hook(self.home)
             self.assertEqual(json.loads(self.hooks.read_bytes()), original)
             probe.assert_not_called()
-
-    def test_malformed_config_and_legacy_installers_do_not_register(self):
         for invalid in (b"{", b'{"hooks":{"SessionStart":{}}}'):
             self.hooks.write_bytes(invalid)
             with self.assertRaises(ValueError):
-                updater.configure(self.home, True, self.installer)
+                updater.remove_legacy_hook(self.home)
             self.assertEqual(self.hooks.read_bytes(), invalid)
-        self.hooks.unlink()
-        self.installer.write_bytes(b"legacy")
-        with self.assertRaisesRegex(ValueError, "Cache-preserving"):
-            updater.configure(self.home, True, self.installer)
+
+    def test_no_work_for_legacy_commands_or_an_uninstalled_group(self):
+        self.data.mkdir(parents=True)
+        shutil.copyfile(self.installer, self.data / updater.INSTALLER)
+        with patch.object(updater, "check_daily") as check, patch.dict(os.environ, CODEX_HOME=str(self.home), QIN_SKILLS_OFFLINE="0"):
+            for action in ("session", "plugin"):
+                for source in ("startup", "resume"):
+                    event = json.dumps({"hook_event_name": "SessionStart", "source": source})
+                    with patch.object(sys, "argv", ["updater", action]), patch.object(sys, "stdin", io.StringIO(event)):
+                        updater.main()
+            with patch.object(sys, "argv", ["updater", "enable"]), patch.object(sys, "stderr", io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    updater.main()
+            (self.group / "plugin.json").unlink()
+            with patch.object(updater, "__file__", str(self.group / updater.SCRIPT)):
+                updater.on_use()
+            check.assert_not_called()
+        self.assertFalse((self.data / "daily.sqlite3").exists())
         self.assertFalse(self.hooks.exists())
 
-    def test_no_work_for_other_events_or_an_uninstalled_group(self):
-        updater.prepare_group(self.installer)
-        with patch.object(updater, "check_daily") as check:
-            for source in ("compact", "clear", "fork", ""):
-                updater.session_start({"hook_event_name": "SessionStart", "source": source}, False)
-            updater.session_start({"hook_event_name": "UserPromptSubmit", "source": "startup"}, False)
-            (self.group / "plugin.json").unlink()
-            updater.session_start({"hook_event_name": "SessionStart", "source": "startup"}, False)
-            check.assert_not_called()
+    def test_native_first_use_isolated_from_group_and_checkout(self):
+        root = self.home / "plugins/cache" / updater.PACK / updater.PACK / "1.0"
+        shutil.copytree(self.group, root / "skills")
+        shutil.copy(self.group / "plugin.json", root)
+        with patch.dict(os.environ, CODEX_HOME=str(self.home), QIN_SKILLS_OFFLINE="0"), patch.object(updater, "update_plugin", return_value=("current", None)) as update:
+            updater.on_use()
+            update.assert_not_called()
+            with patch.object(updater, "__file__", str(root / "skills" / updater.SCRIPT)):
+                with patch.dict(os.environ, QIN_SKILLS_OFFLINE="1"):
+                    updater.on_use()
+                update.assert_not_called()
+                updater.on_use()
+                updater.on_use()
+                update.assert_called_once_with(root)
+            self.assertFalse(self.data.exists())
+            self.assertEqual(len(list((self.home / "plugins/data").rglob("daily.sqlite3"))), 1)
 
-    def test_concurrent_sessions_offline_and_next_local_day(self):
-        updater.prepare_group(self.installer)
-        starts = [{"hook_event_name": "SessionStart", "source": source} for source in ("startup", "resume")]
-        with patch.object(updater, "update_group") as update, patch.object(updater, "date") as clock:
-            clock.today.return_value = date(2026, 12, 31)
-            update.return_value = "updated", "new baseline"
-            with ThreadPoolExecutor(max_workers=8) as pool:
-                results = list(pool.map(lambda event: updater.session_start(event, False), starts * 6))
-            self.assertEqual(results.count("updated"), 1)
-            update.assert_called_once()
-            clock.today.return_value = date(2027, 1, 1)
-            update.side_effect = OSError("offline")
-            with self.assertRaisesRegex(OSError, "offline"):
-                updater.session_start(starts[1], False)
-            updater.session_start(starts[0], False)
-            self.assertEqual(update.call_count, 2)
-            with closing(updater.open_state(self.data)) as db:
-                row = db.execute("SELECT day, result, baseline FROM checks").fetchone()
-                self.assertEqual(row, ("2027-01-01", "failed: offline", "new baseline"))
-            clock.today.return_value = date(2027, 1, 3)
-            update.side_effect = None
-            updater.session_start(starts[0], False)
-            self.assertEqual(update.call_count, 3)
+    def test_concurrent_uses_offline_and_next_local_day(self):
+        self.data.mkdir(parents=True)
+        shutil.copyfile(self.installer, self.data / updater.INSTALLER)
+        with patch.object(updater, "__file__", str(self.group / updater.SCRIPT)), patch.dict(os.environ, QIN_SKILLS_OFFLINE="0"):
+            with patch.object(updater, "update_group") as update, patch.object(updater, "date") as clock:
+                clock.today.return_value = date(2026, 12, 31)
+                update.return_value = "current", "new baseline"
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    futures = [pool.submit(updater.on_use) for attempt in range(12)]
+                    for future in futures:
+                        future.result()
+                update.assert_called_once()
+                clock.today.return_value = date(2027, 1, 1)
+                update.side_effect = OSError("offline")
+                with self.assertRaisesRegex(OSError, "offline"):
+                    updater.on_use()
+                updater.on_use()
+                self.assertEqual(update.call_count, 2)
+                with closing(updater.open_state(self.data)) as db:
+                    row = db.execute("SELECT day, result, baseline FROM checks").fetchone()
+                    self.assertEqual(row, ("2027-01-01", "failed: offline", "new baseline"))
+                clock.today.return_value = date(2027, 1, 3)
+                update.side_effect = None
+                updater.on_use()
+                self.assertEqual(update.call_count, 3)
 
     def test_interruption_keeps_the_attempt_for_today(self):
         update = Mock(side_effect=KeyboardInterrupt)
@@ -208,13 +217,15 @@ class PackUpdateTests(unittest.TestCase):
         shutil.copytree(self.group, candidate / "skills")
         shutil.copy(self.group / "plugin.json", candidate)
         shutil.copytree(candidate, installed)
-        plugin = {"pluginId": updater.PLUGIN, "enabled": True, "marketplaceSource": {"sourceType": "local"},
+        plugin = {"pluginId": updater.PLUGIN, "enabled": True, "version": installed.name, "marketplaceSource": {"sourceType": "local"},
                   "source": {"path": str(candidate)}}
         listing = {"installed": [plugin]}
         with patch.object(updater, "codex_plugin", return_value=listing) as cli:
             self.assertEqual(updater.update_plugin(installed)[0], "current")
             cli.assert_called_once_with("list", "--marketplace", updater.PACK)
             plugin["marketplaceSource"]["sourceType"] = "git"
+            self.assertEqual(updater.update_plugin(self.home / "inactive")[0], "disabled")
+            self.assertEqual(cli.call_count, 2)
             (installed / "skills" / updater.SCRIPT).write_bytes(b"changed upstream")
             cli.side_effect = [listing, {"errors": ["offline"]}]
             with self.assertRaisesRegex(RuntimeError, "refresh"):

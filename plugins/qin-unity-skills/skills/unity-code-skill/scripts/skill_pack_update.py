@@ -1,4 +1,4 @@
-"""Update the grouped Qin Unity pack on first use or an optional session event."""
+"""Check the selected Qin Unity installation on first use each local day."""
 
 import argparse
 import hashlib
@@ -17,7 +17,7 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 
-# Command hooks run with Python -I. Import only from the installed script directory.
+# Skill commands run with Python -I. Import only from the installed script directory.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hidden_process import hidden_process_options
 
@@ -124,7 +124,7 @@ def codex_plugin(*arguments):
 def update_plugin(root):
     plugins = codex_plugin("list", "--marketplace", PACK)["installed"]
     plugin = next((item for item in plugins if item["pluginId"] == PLUGIN and item["enabled"]), None)
-    if not plugin:
+    if not plugin or plugin["version"] != root.name:
         return "disabled", None
     source = plugin["marketplaceSource"]["sourceType"]
     if source == "git":
@@ -174,9 +174,33 @@ def check_daily(data, update):
         return result
 
 
+def native_installation():
+    """Resolve only this marketplace's installed copy and its version-independent Codex data."""
+    script = Path(__file__).resolve()
+    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").resolve()
+    root = script.parents[3]
+    if root.parent != home / "plugins/cache" / PACK / PACK or script != root / "skills" / SCRIPT:
+        return None
+    if not (root / "plugin.json").is_file():
+        return None
+    # Codex keys Agent Plugin data by marketplace, a NUL separator and plugin name.
+    key = hashlib.sha256(f"{PACK}\0{PACK}".encode()).hexdigest()
+    data = home / "plugins/data/agent-plugins" / key
+    if data.resolve() != data or (data / "daily.sqlite3").is_symlink():
+        raise ValueError("Expected a direct plugin data path")
+    return root, data
+
+
 def on_use():
-    """Share the daily claim with optional hooks and any machine-wide task launcher."""
-    if os.environ.get("QIN_SKILLS_OFFLINE") == "1" or Path(__file__).resolve() != GROUP / SCRIPT:
+    """Ignore source checkouts and claim the date only for the selected installation."""
+    if os.environ.get("QIN_SKILLS_OFFLINE") == "1":
+        return
+    if Path(__file__).resolve() != GROUP / SCRIPT:
+        native = native_installation()
+        if native:
+            root, data = native
+            if check_daily(data, lambda baseline: update_plugin(root)) == "updated":
+                print("updated")
         return
     check_group_paths()
     if not (GROUP / "plugin.json").is_file():
@@ -186,21 +210,6 @@ def on_use():
         raise ValueError("Install the current grouped Qin Unity pack to prepare its updater")
     if check_daily(DATA, lambda baseline: update_group(GROUP, installer.parent, baseline)) == "updated":
         print("updated")
-
-
-def session_start(event, plugin):
-    if not isinstance(event, dict) or event.get("hook_event_name") != "SessionStart":
-        return
-    if event.get("source") not in ("startup", "resume"):
-        return
-    if plugin:
-        root = Path(os.environ["PLUGIN_ROOT"]).resolve()
-        if (root / "skills" / SCRIPT).resolve() != Path(__file__).resolve():
-            raise ValueError("Unexpected plugin root")
-        return check_daily(Path(os.environ["PLUGIN_DATA"]), lambda _: update_plugin(root))
-    if (GROUP / "plugin.json").is_file() and (DATA / INSTALLER).is_file():
-        check_group_paths()
-        return check_daily(DATA, lambda baseline: update_group(GROUP, DATA, baseline))
 
 
 def write_file(path, payload):
@@ -215,7 +224,7 @@ def write_file(path, payload):
 
 
 def grouped_hook():
-    # A plain uninstall may leave the user hook behind. Never reinstall a removed pack.
+    """Identify the old registration exactly so disable preserves other commands."""
     launch = (f"import pathlib,runpy; p=pathlib.Path.home()/'.agents/skills/{PACK}/{SCRIPT}'; "
               "p.is_file() and runpy.run_path(str(p), run_name='__main__')")
     return {
@@ -236,21 +245,7 @@ def check_group_paths():
         raise ValueError("Expected regular installation and Cache paths")
 
 
-def prepare_group(installer):
-    check_group_paths()
-    if not (GROUP / SCRIPT).is_file() or not (GROUP / "plugin.json").is_file():
-        raise ValueError("Install the grouped Qin Unity pack first")
-    source = installer.read_bytes()
-    if b"def replace_around_cache(" not in source:
-        raise ValueError("Download the current Cache-preserving install_skill_pack.py")
-    baseline = fingerprint(inventory(GROUP))
-    with closing(open_state(DATA)) as db, db:
-        write_file(DATA / INSTALLER, source)
-        db.execute("INSERT OR IGNORE INTO checks (id) VALUES (1)")
-        db.execute("UPDATE checks SET baseline=? WHERE id=1", (baseline,))
-
-
-def configure(home, enable, installer):
+def remove_legacy_hook(home):
     path = home / "hooks.json"
     if path.is_symlink():
         raise ValueError("Review the linked hooks.json before configuring updates")
@@ -262,52 +257,46 @@ def configure(home, enable, installer):
     if not isinstance(groups, list):
         raise ValueError("Expected a Codex SessionStart array")
     hook = grouped_hook()
-    if enable:
-        prepare_group(installer)
-        if hook in groups:
-            return
-        groups.append(hook)
-    elif hook in groups:
-        groups.remove(hook)
-    else:
+    if hook not in groups:
         return
-    home.mkdir(parents=True, exist_ok=True)
+    groups.remove(hook)
     if (path.read_bytes() if path.exists() else None) != original:
-        raise RuntimeError("Codex hooks changed during setup")
+        raise RuntimeError("Codex hooks changed during removal")
     write_file(path, (json.dumps(config, ensure_ascii=False, indent=2) + "\n").encode())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("use", "enable", "disable", "status", "session", "plugin"))
-    parser.add_argument("--installer", type=Path, default=DEFAULT_INSTALLER)
     args = parser.parse_args()
-    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    # Older installations can still send either hook command on startup or resume.
+    if args.action in ("session", "plugin"):
+        return
+    if args.action == "enable":
+        parser.error("First-use checks are built in. Session hooks are retired.")
     try:
         if args.action == "use":
             return on_use()
-        if args.action in ("session", "plugin"):
-            session_start(json.load(sys.stdin), args.action == "plugin")
-        elif args.action == "status":
+        if args.action == "disable":
+            home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+            remove_legacy_hook(home)
+            print("First-use checks remain enabled. No matching legacy hook remains.")
+            return
+        native = native_installation()
+        if not native:
             check_group_paths()
-            if (DATA / "daily.sqlite3").exists():
-                with closing(open_state(DATA)) as db:
-                    row = db.execute("SELECT day, result FROM checks WHERE id=1").fetchone()
-                    print(f"{row[0]} {row[1]}" if row and row[0] else "No checks yet")
-            else:
-                print("No checks yet")
+        path = (native[1] if native else DATA) / "daily.sqlite3"
+        if path.is_file():
+            with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+                row = db.execute("SELECT day, result FROM checks WHERE id=1").fetchone()
+                print(f"{row[0]} {row[1]}" if row and row[0] else "No checks yet")
         else:
-            configure(home, args.action == "enable", args.installer)
-            print(f"Qin Unity session hook {args.action}d in {home / 'hooks.json'}")
+            print("No checks yet")
     except ERRORS as error:
         if args.action == "use":
             print(f"Qin Unity update skipped: {error}", file=sys.stderr)
             return
-        if args.action in ("session", "plugin"):
-            print(json.dumps({"systemMessage": "Qin Unity update failed. The next automatic check is on a new day."}))
-            print(error, file=sys.stderr)
-        else:
-            parser.exit(1, f"{error}\n")
+        parser.exit(1, f"{error}\n")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ description: Audit repeated Unity UI artwork across uGUI and UI Toolkit. Compare
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](../unity-code-skill/references/unity-cli.md#standalone-cli) when permitted and no project or registered shared owner governs Unity CLI.
 
-For grouped installs, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+For a grouped or native plugin install, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
 
 For a [shared frame trial](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), compare the same control at its smallest and largest mounted sizes, including pressed and disabled states. Reject variants that change seams, tint or hit targets even if the bundle shrinks.
 

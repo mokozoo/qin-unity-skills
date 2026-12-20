@@ -7,7 +7,7 @@ description: Write and review C# or implement Unity gameplay, Jobs, ScriptableOb
 
 **Project rules come first.** Follow the project's rules and registered workflows. Use the [standalone CLI gate](references/unity-cli.md#standalone-cli) for Unity work when permitted and no project or registered shared owner governs Unity CLI.
 
-For grouped installs, first run `python3 -IB "scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
+For a grouped or native plugin install, first run `python3 -IB "scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
 
 Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. Adapt the method to the project and [share reusable improvements](references/contributing.md#submit-a-skill-change). [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before delivery.
 
@@ -26,7 +26,7 @@ For a [mixed defect or review](references/global-skill-routing.md#scope-and-revi
 | Operation | Read for this task |
 | --- | --- |
 | Fix or extend this Skill pack, including findings from a local test | [Submit a Skill change](references/contributing.md#submit-a-skill-change). |
-| Enable, inspect or disable Qin Unity Skill updates | [Automatic updates in Codex](references/skill-pack-updates.md#automatic-updates-in-codex). |
+| Check first-use updates or remove a legacy session hook | [Automatic updates in Codex](references/skill-pack-updates.md#automatic-updates-in-codex). |
 | Install Unity or add Build Support for a platform | [Install only required Unity packages](references/unity-cli.md#install-only-required-unity-packages). |
 | Plan folders for a new or existing game | [Choose project folders](../unity-assets-skill/references/project-folders.md#choose-project-folders) within the game's rules and shared engine boundaries. |
 | Design a feature in an existing game | [Existing-game architecture](references/unity-cli.md#existing-game-architecture), then [Controller, Manager and data ownership](references/unity-game-code-structure-design.md#ownership) for a code design. |

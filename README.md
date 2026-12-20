@@ -38,11 +38,11 @@ Choose one installation method to avoid duplicate entries. The grouped installer
 
 ### Automatic updates in Codex
 
-The first grouped Skill use per local day checks the published pack. Each independent Game Enhancement, Optimization or Artstation checkout checks its own `main` when used. Unchanged versions stay in place. A clean, behind checkout advances automatically. Local work stays intact. See [daily checks and offline use](unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex).
+The first use of a Qin Unity Skill each local day checks that installation. Opening or resuming Codex leaves unused installations alone. Each independent Game Enhancement, Optimization or Artstation checkout checks its own `main` when used. Unchanged versions stay in place. A clean, behind checkout advances automatically. Local work stays intact. See [daily checks and offline use](unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex).
 
 ### Native plugin
 
-Use the Git marketplace for automatic updates from `master`. The plugin includes its hook. It needs Python 3 and the Codex CLI on PATH.
+The Git marketplace checks `master` on first Skill use. It needs Python 3 and the Codex CLI on PATH. Upgrade an older plugin once to remove its startup hook.
 
 ```sh
 codex plugin marketplace add qinbatista/qin-unity-skills --ref master

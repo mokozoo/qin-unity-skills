@@ -104,7 +104,7 @@
           "file": "unity-code-skill/scripts/skill_pack_update.py",
           "symbol": "on_use",
           "anchor": "def on_use():",
-          "summary": "Share the grouped daily check with other callers without requiring a hook."
+          "summary": "Check only the selected installation on first use and leave source checkouts alone."
         },
         {
           "id": "companion-daily-update",
@@ -114,11 +114,11 @@
           "summary": "Claim each checkout once per local date and reuse it on failure or repeated use."
         },
         {
-          "id": "codex-session-pack-update",
+          "id": "native-pack-installation",
           "file": "unity-code-skill/scripts/skill_pack_update.py",
-          "symbol": "session_start",
-          "anchor": "def session_start(event, plugin):",
-          "summary": "Admit Codex startup or resume once per local day and update the grouped pack or native plugin through its installer."
+          "symbol": "native_installation",
+          "anchor": "def native_installation():",
+          "summary": "Locate the installed Qin Unity plugin and its persistent daily record independently of grouped Skills."
         },
         {
           "id": "unity-cli-daily-check",
@@ -549,8 +549,8 @@
         {
           "id": "verify-pack-update",
           "file": ".agents/skills/testing-skill/tests/test_skill_pack_update.py",
-          "symbol": "PackUpdateTests.test_concurrent_sessions_offline_and_next_local_day",
-          "anchor": "def test_concurrent_sessions_offline_and_next_local_day(self):",
+          "symbol": "PackUpdateTests.test_concurrent_uses_offline_and_next_local_day",
+          "anchor": "def test_concurrent_uses_offline_and_next_local_day(self):",
           "summary": "Verify daily admission across windows and days, including a failed attempt."
         },
         {
