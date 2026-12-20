@@ -16,6 +16,8 @@ For [Sprite Lit variants](../../../unity-effects-skill/references/sprite-lit-gra
 
 [Choose a driver](../../../unity-vfx-skill/references/natural-motion.md#choose-the-driver-before-building), isolate distribution, primary and secondary motion and material response, then [check nonlinear timing](../../../unity-vfx-skill/references/natural-motion.md#enforce-nonlinear-motion-throughout). [Recover video motion](../../../unity-vfx-skill/references/natural-motion.md#recover-motion-from-video) and check fidelity separately from repeatability. [Five examples with controls](../../../examples/natural-motion/README.md) use the [Built-in player](../../../unity-vfx-skill/assets/NaturalMotion/NaturalMotionPlayer.cs) and [two fresh replays](../../../unity-vfx-skill/scripts/replay_motion.py). Follow the game’s graph route for delivery.
 
+[Cherry tree with persistent petals](../../../unity-vfx-skill/references/natural-motion.md#cherry-tree-with-persistent-petals) is the shared simulation-space case for foliage, contact and recoloring during camera travel. The game owns the art and scene bindings.
+
 [VFX Graph](../../../unity-vfx-skill/references/particles.md#design-one-vfx-graph) covers system budgets, grouping, contact particles, local and world inputs and cost. [Replay five graphs](../../../unity-effects-skill/references/particle-graph-replay.md#create-and-compare-the-five-effects) in three fresh receivers.
 
 For straight cuts or occluder outlines on a free surface, [compare native edges](../../../unity-effects-skill/references/rendering-and-verification.md#trace-an-unexplained-straight-edge) and [reconstruct the surface](../../../unity-effects-skill/references/staged-effects.md#continue-a-free-surface-through-occlusion).

@@ -36,6 +36,26 @@ For a droplet, first verify its descending center. Inject a single pressure impu
 - Inspect equal-time samples and the adjacent frames around onset, peak, turning points, contact, stop and loop seams. Compare signed steps, speed along the path and local shape relative to the parent. Check for constant increments, a single-frame jump, tip flips, stuttering, clipped tails or a static shape under moving light. Correct the responsible force, lifetime, sampling or curve and replay.
 - Save a time sequence through entry, peak and release from two independent native runs. Compare the same seed, a changed seed and a single-driver control. Verify the landmark and the expected direction of change, in addition to the pixel differences. One still, the study GIF alone or an aggregate pixel score cannot establish motion.
 
+## Cherry tree with persistent petals
+
+A side-view cherry tree grew leaves, opened blossoms and shed them on command. When the player walked away, the tree scrolled more slowly than the path. Resting petals followed the branches. Even after changing their parent, overlapping petals flickered as the camera moved.
+
+### Separate the tree from its litter
+
+The wood stayed on the original renderer. A placement mask selected twig sites from a 128 × 72 grid. Each accepted site held a hinged leaf and a bud with five individually moving petals. Each of two VFX Graph draws reserved 55,296 slots, including rejected sites with zero area. Both used the same ID map and clock. This fixed budget traded memory for predictable reuse.
+
+A gust bent adjacent twigs in sequence. Each released petal started at its current pose. Drag limited its descent and its projected width changed as it rolled. Leaves and blossoms had independent growth, tint and release controls. A new growth request waited for the current fall to finish.
+
+At first contact, the ground draw converted the landing into the path's local space and captured position, axes, size, opacity and pigment. The crown stopped drawing that piece. The ground kept its last sample for that ID until another landing or an effect restart. Stable submission order replaced camera-distance sorting for this flat transparent field. Changing the crown tint then left the resting petals alone.
+
+### Reproduce the camera failure
+
+1. Use a fixed landscape camera for comparison and a moving gameplay camera for the walk. Give the trunk and path different parallax rates. Place overlapping petals over contrasting grass.
+2. Stop new arrivals after a breeze. Compare the resting layer immediately and three seconds later. Then shed the entire crown. Hide only the resting draw to check where its contribution appears.
+3. Sample the ground from the same comparison pose while the player leaves, returns and regrows a different color. Changing either the local frame or the transparent sort order can disturb the comparison.
+
+In two independent 1280 × 720 Play runs, hiding the ground draw changed more than 61,000 grass pixels and zero sky pixels. Within each run, the isolated resting images were byte-identical after the walk and recolor. These counts describe one framing. For a different tree, compare its own before and after views. This case keeps one landing per ID for the lifetime of the effect and does not save litter across scene loads.
+
 ## Drive a UI border
 
 When marks need to stay visible and orbit a fixed icon, use [the icon halo](../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Track each glyph center and the travelling crest separately. Use a particle lifetime only for marks actually released from the path.
