@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -83,11 +84,13 @@ def build_lighting(destination, revision):
             raise ValueError(f"Expected one lab reference to {name}")
         html = html.replace(f'"{name}"', f'"{name}?v={version}"')
     html = html.replace("/blob/master/", f"/blob/{version}/")
+    html = re.sub(r'href="(maps/[A-Za-z]+\.png)"', rf'href="\1?v={version}"', html)
     html = html.replace("<head>", f'<head>\n  <meta name="source-revision" content="{escape(revision)}">')
     (destination / "index.html").write_text(html, encoding="utf-8")
     (destination / "maps").mkdir(exist_ok=True)
     with ZipFile(destination / "LanternLab.zip", "w", compression=ZIP_DEFLATED) as kit:
         kit.write(shader / "references/lighting-lab.md", "README.md")
+        kit.write(shader / "assets/LightingLab/Editor/SurfaceMaps.cs", "LanternLab/Editor/SurfaceMaps.cs")
         kit.write(example / "StormLight.cs", "LanternLab/StormLight.cs")
         for path in sorted((shader / "assets/CommonShader").rglob("*")):
             if path.suffix in (".shader", ".cs"):

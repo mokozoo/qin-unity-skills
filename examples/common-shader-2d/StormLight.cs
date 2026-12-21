@@ -9,10 +9,13 @@ namespace Qin.Lighting2D.Examples
     {
         public const float Peak = 2.4f;
         public const float Duration = 0.8f;
+        [Tooltip("Optional additive lights for the green and blue mask channels.")]
+        public Light2D greenChannel;
+        public Light2D blueChannel;
         private Light2D _light;
         private float _elapsed = Duration;
 
-        // Attach to a dedicated Global Light 2D with Additive with Mask (red).
+        // Attach to the red mask light. One clock drives all assigned channels.
         public void Trigger()
         {
             _elapsed = 0;
@@ -24,7 +27,10 @@ namespace Qin.Lighting2D.Examples
             if (!_light) _light = GetComponent<Light2D>();
             float _rise = Mathf.Clamp01(seconds / 0.08f);
             float _fade = Mathf.InverseLerp(Duration, 0.08f, seconds);
-            _light.intensity = Peak * _rise * _fade * _fade;
+            float _strength = Peak * _rise * _fade * _fade;
+            _light.intensity = _strength;
+            if (greenChannel) greenChannel.intensity = _strength;
+            if (blueChannel) blueChannel.intensity = _strength;
         }
 
         private void OnEnable()

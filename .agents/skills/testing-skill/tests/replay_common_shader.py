@@ -30,6 +30,7 @@ def prepare(project, tag):
         raise RuntimeError("The second install must reuse the game copy.")
     for script in ("CommonShaderCases.cs", "CommonShaderShowcase.cs", "CommonShaderLab.cs"):
         shutil.copyfile(TESTS / "Editor" / script, assets / script)
+    shutil.copyfile(PACK / "unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs", assets / "SurfaceMaps.cs")
     for name in ("TeaHouse.png", "Courier.png"):
         shutil.copyfile(TESTS.parents[3] / "examples/common-shader-2d" / name, assets / name)
     shutil.copyfile(TESTS.parents[3] / "examples/common-shader-2d/StormLight.cs", runtime / "StormLight.cs")

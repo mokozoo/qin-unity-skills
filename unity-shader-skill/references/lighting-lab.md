@@ -4,107 +4,111 @@
 
 [Open the lab](https://qinbatista.github.io/qin-unity-skills/lighting/). Use **All** to mix lighting or inspect the original **Base Map**. Choose **Normal**, **Mask** or **HDR**. Turn **Full scene** **Off** to see the selected effect alone on black. Turn it **On** to see the complete scene at the same position or intensity. You can also click either detail. The large image follows the selected detail. Returning to All restores its settings. Playback is opt-in and reduced motion selects static samples.
 
-| Case | What you control | What to watch |
-| --- | --- | --- |
-| [All](https://qinbatista.github.io/qin-unity-skills/lighting/?case=all) | Global light, point light, normals, masked lightning, ground HDR and Bloom | Select Dusk or Night and mix five independent switches. |
-| [Normal](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | Direction of light at the surface | Check the teapot pattern and wood grain under the same moving point light. |
-| [Mask](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | Where the storm light reaches | Off shows the fork. On adds its reflections in the valley, on the paving and along the scarf. |
-| [HDR](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) | Which pixels emit and how strongly | Off shows only the emitting joints and moss. On adds the environment and Bloom. |
+| Case | What to try |
+| --- | --- |
+| [All](https://qinbatista.github.io/qin-unity-skills/lighting/?case=all) | Choose Dusk or Night and mix the five switches. Compare the result with Base Map. |
+| [Normal](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | Move the amber point light over the teapot and paving. A fixed blue light reveals the fox and leaves at the left. |
+| [Mask](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | Flash once. Watch the bolt, mint leaf edges, copper outlines on the cups and the rim of the scarf. |
+| [HDR](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) | Raise emission from zero. Follow the courier’s lantern, window, cups, moss and stone joints. |
 
-Use this example for 2D world sprites. Each new game starts with Base Map only. Respect its scale, renderers and existing material controls. A lighting request includes ambient light, motivated local lights, HDR, Bloom and a final in-game comparison. Keep 3D and UI with their own pipelines.
+The scene has two independent sprites. The cat, cups and trees are painted into the shop image. The scarf, satchel and lamp move with the fox. Each sprite uses its own normal, RGB mask and emission maps. Open either thumbnail to inspect it. The seventh map isolates the ground for other scenes. The browser plays Unity camera captures.
 
 ### Use the Skill in Codex
 
-1. Open the receiving Unity project in Codex. Select [Local Skill](https://github.com/qinbatista/qin-unity-skills#grouped-installation) with `$unity-shader-skill` or [Codex plugin](https://github.com/qinbatista/qin-unity-skills#native-plugin) with `$qin-unity-skills:unity-shader-skill`.
-2. Name the scene, the sprites and the effect. For ground emission, identify which surface should glow and which areas must stay dark. Supply any authored maps. The Skill describes generated fallbacks for missing inputs.
-3. Ask for a fixed-camera comparison. Check relief under a moving light, shelf brightness during the storm and non-emitting stones beside the glowing joints. Keep these instructions in the guide. The public lab is for demonstration only.
+1. Open the receiving Unity project. Choose the [local Skill](https://github.com/qinbatista/qin-unity-skills#grouped-installation) with `$unity-shader-skill` or the [plugin](https://github.com/qinbatista/qin-unity-skills#native-plugin) with `$qin-unity-skills:unity-shader-skill`.
+2. Identify the 2D scene, light sources, visible objects and any authored maps. For ground emission, specify which cracks should glow and which stones should stay dark. Keep the game’s scale, sprite pivots and authored material controls.
+3. Ask for matching camera captures. Check each object under moving light, during the flash and with emission isolated. Inspect the final scene with Bloom. New games start with Base Map only until lighting is requested. Keep 3D and UI on their existing pipelines.
 
 ## Concrete code
 
-For a lightning strike, attach the kit’s [StormLight.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/examples/common-shader-2d/StormLight.cs) to the dedicated storm light. Drag its **Trigger** method into the event that announces a strike or call `storm.Trigger()` once from game code. The component drives the same intensity function sampled in the lab.
+Use [SurfaceMaps.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) in the Editor for each sprite that needs maps. Pass bottom-up sRGB bytes from a readable source texture before atlas packing. Save each output as an RGB texture with the original dimensions. Keep supplied textures for any channel the artist already authored.
 
 ~~~csharp
-// StormLight.cs
-public sealed class StormLight : MonoBehaviour
-{
-    public const float Peak = 2.4f;
-    public const float Duration = 0.8f;
-    private Light2D _light;
-    private float _elapsed = Duration;
-
-    public void Trigger()
-    {
-        _elapsed = 0;
-        Sample(_elapsed);
-    }
-
-    public void Sample(float seconds)
-    {
-        if (!_light) _light = GetComponent<Light2D>();
-        float _rise = Mathf.Clamp01(seconds / 0.08f);
-        float _fade = Mathf.InverseLerp(Duration, 0.08f, seconds);
-        _light.intensity = Peak * _rise * _fade * _fade;
-    }
-
-    // ...
-}
+// Editor, using Qin.Lighting2D.Examples
+var (normal, mask, emission) = SurfaceMaps.Bake(
+    source.GetPixels32(), source.width, source.height, step);
 ~~~
 
-The full component uses scaled game time in Update. A new trigger restarts the pulse. Disabling it clears the light. The shader reads the mask only where the renderer’s blend style requests that channel. Keep the ambient and local lights independent.
+The [lab authoring code](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) adds the fork, glass and ground accents and reimports the saved PNGs. Assign the three imported textures to each material. The example below assumes a material that already receives 2D lights.
+
+~~~csharp
+material.SetTexture("_NormalMap", normalTexture);
+material.SetTexture("_MaskTex", maskTexture);
+material.SetTexture("_EmissionMap", emissionTexture);
+CommonShader2D.RefreshMaps(material);
+material.SetFloat("_UseNormalMap", 1);
+material.SetFloat("_UseMaskMap", 1);
+material.SetFloat("_UseHDR", 1);
+material.SetFloat("_EmissionStrength", 6);
+~~~
+
+Call `storm.Trigger()` once from the gameplay event that starts a strike. [StormLight.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/examples/common-shader-2d/StormLight.cs) drives the red light and its assigned green and blue lights together. Triggering again restarts the pulse. Disabling the component clears all three lights.
 
 ## Detailed explanation and steps
 
 ### Prepare the same scene
 
-1. [Download the starter kit](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip). Extract it outside your game. It contains source files and artwork to assemble in the Editor. Use a clean Unity 6000.7.0f1 URP 17.7 2D project with UI and Tilemap. Copy the `LanternLab` folder into Assets. If the game already owns Common Shader, bring in only Art and StormLight.cs. Preserve the existing shader, material and GUIDs. See [whole-game setup](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/references/common-shader-2d.md).
-2. In the pipeline used by the active quality level, choose Renderer 2D, Linear color, HDR on, MSAA off, light texture scale 1 and assigned Post Process Data. Set the gameplay camera to orthographic size 0.4705, position (0, 0, −2), 1672 × 941, HDR and post-processing on. Include the Volume layer. Keep a single global Volume, Neutral tonemapping and high quality Bloom at threshold 1.05, intensity 0.56, scatter 0.75.
+1. [Download the starter kit](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip). Extract it outside your game. It contains source files and artwork to assemble in the Editor. Use a clean Unity 6000.7.0f1 URP 17.7 2D project with UI and Tilemap. Copy the `LanternLab` folder into Assets. If the game already owns Common Shader, bring in only Art, StormLight.cs and Editor/SurfaceMaps.cs. Preserve the existing shader, material and GUIDs. See [whole-game setup](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/references/common-shader-2d.md).
+2. In the pipeline used by the active quality level, choose Renderer 2D, Linear color, HDR on, MSAA off, light texture scale 1 and assigned Post Process Data. Set the gameplay camera to orthographic size 0.4705, position (0, 0, −2), 1672 × 941, HDR and post-processing on. Include the Volume layer. Keep a single global Volume, Neutral tonemapping and high quality Bloom at threshold 1.05, intensity 0.75, scatter 0.75.
 3. Import TeaHouse.png and Courier.png as Single sprites with sRGB, center pivots and 1000 pixels per unit. Put the shop at the origin. Put the courier at (−0.284, −0.2095, 0) with uniform scale 285/1254 and sorting order 2. The replay adds a soft contact shadow at (567, 813), order 1. For any pixel (x, y) measured from the top left, world XY is ((x − 836) / 1000, (470.5 − y) / 1000). Scale offsets, radii and normal distances together if the game uses another PPU.
 4. Keep the original map dimensions, use Clamp, Bilinear, NPOT None and uncompressed import for this reference. Use mipmaps for the reduced courier only. Use a separate **Qin/2D/Common Shader** material per sprite. Assign each SpriteRenderer its sprite and material. Enable **Receive 2D Lights**. In the material Inspector, each toggle reveals its own slot. Material assignments in code need `CommonShader2D.RefreshMaps(material)` after any map changes. Keep atlas UVs, padding and pivots aligned. Avoid tangent map rotation.
-5. Keep the full lighting rig for **All**. Use the same camera framing for each pair. Open the thumbnail beside the title to inspect the map.
+5. Match the rig below. Use the prebuilt maps for this artwork. Bake missing maps once in the Editor for new art. Inspect small details at gameplay scale and paint corrections where luminance alone misses a boundary.
 
 ### Isolate one effect
 
-- With **Full scene** On, use the Dusk preset with all five switches enabled. Vary only the selected point position, flash intensity or ground emission. This reference preset leaves any custom All settings intact.
-- With **Full scene** Off, remove the painted RGB and contact shadow. Disable every global light, all five lamps, unrelated material channels, Bloom and camera post-processing. Keep the floating-point target. Use the same UVs, pivot and sprite coverage for the active effect. Light a neutral surface for Normal, use a black surface for Mask or HDR and hide the courier for the last two.
-- Hold the position or intensity fixed while comparing views. Zero flash or zero emission produces a black frame in isolation. Use the slider to raise the intensity. Changing tabs keeps the Full scene switch. Reset restores the full scene and the default sample.
+- **On** restores Dusk, the original sprites, all five switches, contact shadow, supporting lights and post-processing. Change only the selected sample. The All tab keeps its independent settings.
+- **Off** retains both sprites’ alpha, UVs and transforms. Replace the painted RGB with neutral gray for Normal or black for Mask and HDR. Hide the contact shadow. Disable global lights, the five supporting lamps, unrelated material channels, Bloom and camera post-processing. Keep the floating-point target.
+- Keep the warm light position or intensity fixed when comparing views. Zero flash and zero emission produce black in isolation. The flash preview returns to the selected level after playback. Switching tabs retains Full scene. Reset restores On and the default sample.
 
 ### Normal map and point light
 
-- Build a height field from alpha times (0.25 + 0.75 × linear luminance). Use linear RGB weights 0.2126, 0.7152 and 0.0722. For each axis subtract the positive neighbor from the negative one. Weight the one-step difference by 2.4 and the three-step difference by 1.35. Use a one-pixel step on the shop and four on the downscaled fox. Normalize (dx, dy, 1), remap from −1…1 into 0…1 and store RGB. Check seams, flipped normals and the light direction on a known ridge.
-- Import **Normal** as Normal map with Create from Grayscale off. Assign `_NormalMap`, enable `_UseNormalMap` and set Relief to 1.7 on the shop and 1.1 on the courier in both views. Use a neutral linear RGB of 60/255 for the isolated receivers. The native check also renders a flat control at the same position. With the switch on and slot empty the shader takes four one-texel height samples for a lighter-weight authoring workflow.
-- Add a temporary Point Light 2D on Multiply with color (1, 0.64, 0.30), intensity 2.6, radius 0.492, Accurate normals and normal distance 0.144. Keep y = 621 and move x from 236 to 1436 in 150-pixel steps. If the grain stays flat, check the normal quality, normal distance and sorting layers. Disable this test light before the storm.
+1. Bake with step 1 on the shop and 4 on the reduced courier. Height is alpha times (0.2 + 0.8 × brightness), with sRGB weights 0.26, 0.64 and 0.10. Subtract opposite neighbors at one and three steps, weighting the differences by 2.1 and 1.05. Normalize (dx, dy, 1) and encode from −1…1 to 0…1.
+2. Import both Normal PNGs as Normal map with Create from Grayscale off. Set Relief to 1.7 on the shop and 1.1 on the courier. For isolation use neutral linear RGB 60/255. Check a known ridge for inverted height.
+3. Use two Point Lights on unmasked Multiply with Accurate normals, inner radius 12% and falloff 0.58. Use the table’s positions in pixels and lengths in world units. Move only the warm light. Ensure both lights cover the sprites’ sorting layers.
+
+| Light | Center | RGB | Intensity | Radius | Normal distance |
+| --- | --- | --- | --- | --- | --- |
+| Cool fill | (410, 450) | (0.22, 0.68, 1) | 2.35 | 0.875 | 0.235 |
+| Warm sweep | (236…1436 in steps of 150, 535) | (1, 0.64, 0.30) | 2.6 | 0.93 | 0.252 |
 
 ### Mask map and lightning
 
-- In TeaHouseMask.png, paint the branching bolt and its soft falloff in green. Put the sky and wet stone response in blue. Store the maximum of those two weights in red for the complete scene. In the courier image, subtract the upper-left shifted alpha from coverage to isolate the exposed rim. Keep the moving character independent of the sky. The [painting code](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) contains the exact fork coordinates, falloff and height kernel.
-- Import **Mask** as Default with sRGB off. Enable `_UseMaskMap` and assign `_MaskTex`. Use the Renderer 2D blend style **Additive with Mask**, red channel, slot 3 in this fixture. Verify the style in the receiving game. Add a dedicated Global Light 2D for that style only. Set its color to (0.48, 0.68, 1), intensity to zero and add StormLight. A scene needs only one global per layer and style.
-- Trigger once. The light reaches 2.4 after 80 ms and decays quadratically to zero by 800 ms. The page samples 0, 0.15, 0.60, 1.35 and 2.40. For the isolated view, route only green to the red mask input and disable the global flash. Use a dedicated Point Light 2D at the origin with the same color, blend style and timing. Its inner radius of 2 and outer radius of 3 cover the frame uniformly. The complete scene reads red and restores the storm light and the courier rim. The native test separately checks that leaving the flash on without a mask exposes the entire layer. An enabled empty slot derives highlight and edge weights from the sprite. Supply the authored mask for the precise fork. A game with independent parallax or multiple strike positions should put the fork on its own moving layer.
+1. Import both Mask PNGs as Default with sRGB off. Preserve all three channels. The baker uses alpha changes around cutouts and directional brightness differences inside the painting. Red, green and blue carry separate light weights. The shop mask also contains the branching strike. A white mask would flood every surface.
+2. In the example’s Renderer 2D, keep slot 0 as unmasked Multiply. Configure **Additive with Mask** for three styles, with slot 3 reading R, slot 1 reading G and slot 2 reading B. Create one pure red, green and blue Light 2D respectively. Set their intensities to zero. Avoid reassigning styles already used by a game.
+3. For the complete scene use Global lights, one per storm style and sorting layer. For isolation use Point lights at the origin with inner radius 2 and outer radius 3. Their uniform centers cover the camera. Disable the two normal lights in isolation. Attach StormLight to red and assign Green Channel and Blue Channel in the Inspector.
+4. Trigger the flash. It peaks at 2.4 after 80 ms and decays quadratically to zero by 800 ms. The slider samples 0, 0.15, 0.60, 1.35 and 2.40. Inspect the colored rims and check that the shelf interior remains dark. Move the bolt to its own layer if it must move independently.
 
 ### HDR emission and night glow
 
-- For the separate glass reference, select the mint bell, attic panes, paper lantern and carried glass. In each selected region ramp the source green channel from 145 to 225 for mint and 112 to 205 for gold on an 8-bit scale. Multiply by coverage and tint linear RGB with (0.035, 0.92, 0.67) or (1, 0.39, 0.046). Leave wood, fur and ceramic black. [Glass](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) supplies the selection coordinates.
-- Import **Emission** as Default with sRGB off. These PNGs hold linear weights from 0 to 1. Enable **HDR Emission** (`_UseHDR`), assign `_EmissionMap`, leave emission color white and set `_EmissionStrength` to 3.5 and 5 respectively. The shader produces values above 1 before tonemapping. With an empty slot the shader derives emission from bright base colors. Try a generated threshold of 0.52 and check the white muzzle.
-- For the path, use **TeaHouseGround.png** in the shop’s emission slot in place of the glass map. The original stone art contains no turquoise paint. [GroundLight](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) selects dark joints and yellow-green moss under the path, restricts the result to six soft patches and varies the blue-to-mint tint with noise. Keep stone faces black in the map. An automatic bright-pixel threshold will miss these dark gaps.
-- With the scene hidden, use black base RGB with the original coverage, white tint and white emission color. Disable light reception and assign the ground map only to the shop. Use strengths 0, 1.5, 3, 4.5 and 6. Confirm the lamp and unpainted stones stay black. Restore the painted sprites and the full rig for the other view.
+1. Use **TeaHouseEmission.png** and **CourierEmission.png** as Default with sRGB off. The baker isolates ridges, silhouettes and colored details. The example combines those with the [glass selections](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) and six patches of blue-green moss and stone joints. The lighting lab uses both complete emission maps. **TeaHouseGround.png** is an optional ground-only alternative.
+2. Enable HDR Emission. Use white emission color and strengths 0, 1.5, 3, 4.5 and 6 on both sprites. The maps store linear weights between 0 and 1. Strength raises selected pixels above 1 before tonemapping. In isolation disable Receive 2D Lights and every light. Confirm the lantern and cracks brighten while the stone beside them stays dark.
+3. Restore the full rig. Enable camera HDR, Neutral tonemapping and Bloom. Compare lamp edges before and after Bloom at constant exposure. Reduce emission on flat paint if nearby details wash out.
 
 ### Combine all controls
 
-Restore white tint and emission color, light reception, post-processing, normal strengths of 1.7 and 1.1, the courier’s glass at 5 and the ground map on the shop. Use the five [placed lamps](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/common-shader-2d#reproduce-the-lighting) on unmasked Multiply at 64.4% of the listed intensities. Use Accurate normals, 12% inner radius and falloff 0.58. Set the global light color to (0.28, 0.56, 1).
+Use the five [placed lamps](https://github.com/qinbatista/qin-unity-skills/tree/master/examples/common-shader-2d#reproduce-the-lighting) on unmasked Multiply at 64.4% of the listed intensities. Keep them fixed. Use Accurate normals, 12% inner radius and falloff 0.58. Set the ambient color to (0.28, 0.56, 1).
 
-**Global light** selects Night (0.14) or Dusk (0.42). **Point light** adds the warm probe at (1010, 621) with intensity 2.6. **Normal map** toggles both surfaces. **Mask · Lightning** enables the masked peak at 80 ms or returns the storm to rest. **HDR · Ground** toggles the shop’s path at strength 6. **Bloom** switches Volume intensity between 0 and 0.75. Keep the five supporting lamps fixed. Reset restores Dusk with all five switches enabled.
+| Control | Settings | Frame bit |
+| --- | --- | --- |
+| Global light | Night 0.14 or Dusk 0.42 | 32 |
+| Point lights | Both lights, with the warm center at (1010, 535) | 16 |
+| Normal map | Relief on both sprites | 8 |
+| Mask · Lightning | RGB rims and bolt at peak or storm lights at rest | 4 |
+| HDR · Emission | Both emission maps at strength 6 or disabled | 2 |
+| Bloom | Intensity 0.75 or 0 | 1 |
 
-The replay uses bits 32, 16, 8, 4, 2 and 1 in that order. Dusk with every switch enabled selects `all-63.jpg`. Turning off only ground emission selects `all-61.jpg`. The page loads one combination at a time.
+Dusk with everything enabled selects `all-63.jpg`. Disabling HDR selects `all-61.jpg`.
 
 ### Verify the result
 
-The [native replay](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/replay_common_shader.py) installs the template twice, migrates a sample, reopens the original scene, exports seven maps, imports the exact PNGs and renders 64 combinations and 19 matching pairs. Normal has nine positions. Mask and HDR each have five levels including zero. Read the camera before JPEG encoding. Repeat the checks on the receiving game’s renderer and devices.
+The [native replay](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/replay_common_shader.py) installs the template twice, migrates a sample and reopens the reference scene. It imports all seven saved maps and renders 64 combinations plus 19 comparison pairs. Check nine warm light positions, five flash levels and five emission levels. At the default Normal position and both peaks, measure 19 patches across the scene and courier before JPEG encoding. Require colored pixels in every Mask and HDR patch. Check actual objects at display scale as well.
 
-| Test | Measurement on the reference camera |
+| Test | Reference camera result |
 | --- | --- |
-| Normal | At x = 1136, the flat control and the mapped surface differed by 0.03347 mean absolute red over the 260 × 130 patch at (922, 601). Red at (674, 808) fell from 0.15808 to zero as the light moved from x = 686 to 1436. |
-| Mask | In isolation blue at (476, 224) rose from zero to 2.375 and returned to zero. The shelf, valley and paving stayed black. The unmasked control lit the shelf. |
-| HDR | Isolated green at (947, 846) rose from zero to 2.14063. The stone at (750, 825) and the courier lamp stayed black. |
-| All | All 64 captures differed. Bloom increased the halo in all 32 pairs. At (278, 427) with the other effects on, green rose from 0.27295 to 0.29712. |
-| Playback | A Play Mode trigger raised the storm intensity and restored zero on completion and on disable. |
+| Normal | At x = 1136, relief changed the wood patch by 0.05459 mean absolute red. Moving the warm light from x = 686 to 1436 lowered path red from 0.25000 to 0.01436. |
+| Mask | Bolt blue at (476, 224) rose from 0 to 2.375. Shelf blue at (1030, 570) stayed at 0 and reached 2.375 in the unmasked control. |
+| HDR | At (947, 846), green rose from 0 to 2.14063. At (750, 825), stone green stayed at 0. The carried lamp exceeded 1 in red. |
+| All | All 64 captures differed. Bloom increased the halo in 32 of 32 pairs. Green at (278, 427) rose from 0.32764 to 0.43408 with the other effects on. |
+| Playback | All three channels followed the same Play Mode pulse and returned to zero on completion and disable. |
 
-A second blend style, accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the actual target before adopting these reference settings. The downloadable kit excludes the Editor test harness. The kit includes this guide. The browser displays saved frames and does no Unity rendering.
+The kit includes the guide, artwork, maps, shader, Editor baker and storm component. The native test harness stays in the repository. Three additive styles, Accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the receiving game on its target hardware.

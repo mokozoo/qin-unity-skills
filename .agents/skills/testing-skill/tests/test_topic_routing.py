@@ -698,6 +698,12 @@ class InstalledRoutingTests(unittest.TestCase):
         for key in ("all", "normal", "mask", "hdr"):
             self.assertIn(f'id="tab-{key}"', page)
         self.assertIn("TeaHouseGround.png", page)
+        for sprite in ("TeaHouse", "Courier"):
+            for channel in ("Normal", "Mask", "Emission"):
+                self.assertIn(f"maps/{sprite}{channel}.png", page)
+        for preview in ("preview", "courier-preview"):
+            self.assertIn(f'id="{preview}"', page)
+        self.assertIn("Point lights", page)
         single = page.split('id="solo"', 1)[1].split("</aside>", 1)[0]
         self.assertEqual(single.count('role="switch"'), 1)
         self.assertNotIn("Bloom", single)
@@ -711,7 +717,7 @@ class InstalledRoutingTests(unittest.TestCase):
         lesson = read_topic("shader", lab)
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
                     "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result",
-                    "Isolate one effect", "Off", "On"):
+                    "Isolate one effect", "Off", "On", "SurfaceMaps.Bake", "Cool fill", "Warm sweep"):
             self.assertIn(cue, lesson)
         self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
         self.assertNotIn("only when requested", read_topic("shader", lighting))
@@ -721,7 +727,8 @@ class InstalledRoutingTests(unittest.TestCase):
         self.assertIn("3D mesh", read_topic("shader", "references/materials.md#author-a-3d-mesh-material"))
         for filename in ("scripts/common_shader.py", "assets/CommonShader/CommonShader.shader",
                          "assets/CommonShader/CommonShader2D.cs", "assets/CommonShader/CommonSpriteMaps.cs",
-                         "assets/CommonShader/Editor/CommonShaderSetup.cs", "assets/CommonShader/Editor/CommonShaderGUI.cs"):
+                         "assets/CommonShader/Editor/CommonShaderSetup.cs", "assets/CommonShader/Editor/CommonShaderGUI.cs",
+                         "assets/LightingLab/Editor/SurfaceMaps.cs"):
             relative = Path("unity-shader-skill") / filename
             self.assertEqual((PACK / relative).read_bytes(), (PROJECT / relative).read_bytes())
 

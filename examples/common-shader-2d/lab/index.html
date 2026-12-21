@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141625">
   <title>2D Lighting Lab · Qin Unity</title>
-  <meta name="description" content="Combine point lighting, masked lightning and glowing cobblestones in a Unity 2D scene.">
+  <meta name="description" content="Combine two point lights, colored lightning rims and glowing objects in a Unity 2D scene.">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
 </head>
@@ -51,8 +51,12 @@
       <aside>
         <div class="heading">
           <h2 id="title">Lighting</h2>
-          <button id="preview" aria-label="Inspect the tea house normal map" title="View map" hidden>
+          <button class="map-preview" id="preview" aria-label="Inspect the tea house normal map" title="Tea house" hidden>
             <img id="map" alt="">
+            <svg><use href="#zoom"/></svg>
+          </button>
+          <button class="map-preview" id="courier-preview" aria-label="Inspect the courier normal map" title="Courier" hidden>
+            <img id="courier-map" alt="">
             <svg><use href="#zoom"/></svg>
           </button>
           <button class="tool" id="reset" aria-label="Reset" title="Reset"><svg><use href="#reset-icon"/></svg></button>
@@ -61,10 +65,10 @@
           <label class="ambient"><svg><use href="#hdr"/></svg>Global light
             <select id="ambient"><option value="32">Dusk</option><option value="0">Night</option></select>
           </label>
-          <button class="toggle" role="switch" data-bit="16" aria-checked="true"><svg><use href="#beam"/></svg>Point light<span class="track"></span></button>
+          <button class="toggle" role="switch" data-bit="16" aria-checked="true"><svg><use href="#beam"/></svg>Point lights<span class="track"></span></button>
           <button class="toggle" role="switch" data-bit="8" aria-checked="true"><svg><use href="#normal"/></svg>Normal map<span class="track"></span></button>
           <button class="toggle" role="switch" data-bit="4" aria-checked="true"><svg><use href="#mask"/></svg>Mask · Lightning<span class="track"></span></button>
-          <button class="toggle" role="switch" data-bit="2" aria-checked="true"><svg><use href="#all"/></svg>HDR · Ground<span class="track"></span></button>
+          <button class="toggle" role="switch" data-bit="2" aria-checked="true"><svg><use href="#all"/></svg>HDR · Emission<span class="track"></span></button>
           <button class="toggle" role="switch" data-bit="1" aria-checked="true"><svg><use href="#bloom"/></svg>Bloom<span class="track"></span></button>
         </div>
         <div id="solo" hidden>

@@ -18,25 +18,25 @@ const checked = button => button.getAttribute("aria-checked") === "true";
 const examples = {
   all: {title: "Lighting"},
   normal: {
-    title: "Point light", map: "Normal", position: "50%",
+    title: "Point lights", map: "Normal",
     // Each pair follows one lit detail as the light moves across the illustration.
     focus: n => [[225, 797], [424, 787], [637, 693], [709, 801], [816, 783],
       [1111, 586], [1040, 546], [1354, 742], [1557, 540]][n],
-    label: "Light position", ticks: ["Left", "Center", "Right"], max: 8,
+    label: "Warm light position", ticks: ["Left", "Center", "Right"], max: 8,
     value: n => (236 + n * 150) + " pixels from the left",
     action: "Play sweep", icon: "play", staticAction: "Next position"
   },
   mask: {
-    title: "Lightning", map: "Mask", position: "30%", focus: () => [473, 276],
+    title: "Lightning", map: "Mask", focus: () => [561, 636],
     label: "Flash intensity", ticks: ["0", "0.6", "2.4"], max: 4,
     value: n => String(15 * n * n / 100),
     action: "Flash once", icon: "mask", staticAction: "Toggle peak"
   },
   hdr: {
-    title: "Ground glow", map: "Ground", position: "100%", focus: () => [960, 838],
+    title: "HDR glow", map: "Emission", focus: () => [659, 694],
     label: "Emission", ticks: ["0", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
-    action: "Light the path", icon: "play", staticAction: "Toggle emission"
+    action: "Light the scene", icon: "play", staticAction: "Toggle emission"
   }
 };
 let mode = "all";
@@ -141,6 +141,7 @@ function activate(key, reset = false) {
     scene.alt = "";
     for (const item of previews) item.querySelector("img").removeAttribute("src");
     byId("map").removeAttribute("src");
+    byId("courier-map").removeAttribute("src");
   }
   mode = key;
   const spec = examples[key];
@@ -154,6 +155,7 @@ function activate(key, reset = false) {
   byId("mix").hidden = key !== "all";
   byId("solo").hidden = key === "all";
   byId("preview").hidden = key === "all";
+  byId("courier-preview").hidden = key === "all";
   base.hidden = key !== "all";
   if (key === "all") {
     if (reset) {
@@ -162,7 +164,8 @@ function activate(key, reset = false) {
     }
   } else {
     byId("map").src = "maps/TeaHouse" + spec.map + ".png" + version;
-    byId("map").style.objectPosition = "50% " + spec.position;
+    byId("courier-map").src = "maps/Courier" + spec.map + ".png" + version;
+    byId("courier-preview").setAttribute("aria-label", "Inspect the courier " + spec.map.toLowerCase() + " map");
     byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
     if (reset) toggle.setAttribute("aria-checked", "true");
     byId("label").textContent = spec.label;
@@ -193,7 +196,11 @@ async function play() {
       showImage(sequence[i]);
       await new Promise(resolve => setTimeout(resolve, delays[i] ?? 310));
     }
-    if (id === revision) stop();
+    if (id === revision) {
+      stop();
+      // Return from the pulse to the chosen sample. Only a deliberate zero leaves the preview dark.
+      if (mode === "mask" && n > 0) showImage(n);
+    }
   } catch {
     if (id !== revision) return;
     stop();
@@ -250,7 +257,12 @@ function inspect(image, label) {
   byId("viewer").showModal();
 }
 byId("enlarge").addEventListener("click", () => { if (scene.naturalWidth) inspect(scene, scene.alt); });
-byId("preview").addEventListener("click", () => inspect(byId("map"), "Tea house " + examples[mode].map + " map"));
+for (const [prefix, name] of [["", "Tea house"], ["courier-", "Courier"]]) {
+  byId(prefix + "preview").addEventListener("click", () => {
+    const map = byId(prefix + "map");
+    if (map.naturalWidth) inspect(map, name + " " + examples[mode].map + " map");
+  });
+}
 byId("maps").addEventListener("click", () => {
   if (playing) stop();
   byId("sources").showModal();
