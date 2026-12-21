@@ -4,10 +4,6 @@
 
 Run under the [tagged Unity workspace](../../unity-code-skill/references/unity-cli.md#unity-cli-and-recording-output-locations). Set REPO to the absolute source checkout and PACK to the installed Skill pack. The two Play Mode replays use Python 3.11+, NumPy, Pillow and Unity with graphics. Use the Markdown version pinned in the [Pages workflow](../../.github/workflows/ui-guide.yml). For encoding install imageio-ffmpeg 0.6.0 alongside FFmpeg with libx264. The download checks need FFmpeg and ffprobe.
 
-## Publish the lighting example
-
-The [Pages builder](build.py) also publishes the [lighting lab](../../examples/common-shader-2d/lab/index.html) at /lighting/. Reproduce the images with the [Common Shader test](../../.agents/skills/testing-skill/references/test-cases.md#shaders-particles-and-water). Keep the six maps, separate bolt sprite, 64 combined frames and 19 comparison pairs beside the demo. Each position or intensity uses two Unity captures. In the file name, 0 selects the effect on black and 1 selects the full scene at that same step. Check both map previews on each tab. Verify dual lights, a flash confined to the upper edges of the fox and left lamp and emission limited to the tree house and path. HDR previews the emission map and ground-only alternative. Full Mask starts and ends at All state 59 and reaches state 63 on a strike. Full HDR spans states 57 to 59. Keep both Mask detail views in sync. Cancel the pulse on tab change, stop and reset. Pin the script, stylesheet, [comparison GIF](../../examples/common-shader-2d/lab/storm-compare.gif), kit and frame URLs to the source revision. Keep Skill instructions in the guide. Build the downloadable kit from the shader, original sprites, lab maps, Editor baker, storm component and [installed lesson](../../unity-shader-skill/references/lighting-lab.md). Check the live revision and archive contents after deployment.
-
 ## Refresh the source clips
 
 ```sh

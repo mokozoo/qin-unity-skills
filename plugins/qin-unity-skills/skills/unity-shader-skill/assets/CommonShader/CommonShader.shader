@@ -116,7 +116,8 @@ Shader "Qin/2D/Common Shader"
 
             half4 LightMask(float2 uv, half4 artwork)
             {
-                UNITY_BRANCH if (_UseMaskMap < 0.5h) return 1.0h;
+                // Ordinary world lights have no mask filter. Block the masked strike when disabled.
+                UNITY_BRANCH if (_UseMaskMap < 0.5h) return 0.0h;
                 UNITY_BRANCH if (max(_AssignedMaps.y, _SpriteMaps.y) > 0.5h)
                     return SAMPLE_TEXTURE2D(_MaskTex, sampler_MaskTex, uv);
 

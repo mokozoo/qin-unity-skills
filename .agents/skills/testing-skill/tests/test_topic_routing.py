@@ -694,7 +694,15 @@ class InstalledRoutingTests(unittest.TestCase):
         usage = read_topic("shader", "references/lighting-lab.md#use-the-skill-in-codex")
         for cue in ("$unity-shader-skill", "$qin-unity-skills:unity-shader-skill", "receiving Unity project", "ground emission"):
             self.assertIn(cue, usage)
-        page = (PROJECT / "examples/common-shader-2d/lab/index.html").read_text(encoding="utf-8")
+        preview = PACK / "unity-shader-skill/assets/LightingLab/preview"
+        page = (preview / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="tab-material"', page)
+        for channel in ("normal", "mask", "hdr"):
+            self.assertEqual(page.count(f'type="radio" name="{channel}"'), 3)
+        for cue in ("--demo", "--serve", "--export-kit"):
+            self.assertIn(cue, usage)
+        for cue in ("Generate Common 2D Maps", "SetMask", "SetNormal", "SetHDR", "Restore()"):
+            self.assertIn(cue, guide)
         for key in ("all", "normal", "mask", "hdr"):
             self.assertIn(f'id="tab-{key}"', page)
         self.assertIn("TeaHouseGround.png", page)
@@ -735,7 +743,8 @@ class InstalledRoutingTests(unittest.TestCase):
         for filename in ("scripts/common_shader.py", "assets/CommonShader/CommonShader.shader",
                          "assets/CommonShader/CommonShader2D.cs", "assets/CommonShader/CommonSpriteMaps.cs",
                          "assets/CommonShader/Editor/CommonShaderSetup.cs", "assets/CommonShader/Editor/CommonShaderGUI.cs",
-                         "assets/LightingLab/Editor/SurfaceMaps.cs"):
+                         "assets/CommonShader/Editor/SurfaceMaps.cs", "assets/CommonShader/Editor/CommonMapGenerator.cs",
+                         "assets/CommonShader/CommonShaderControls.cs", "assets/CommonShader/StormLight.cs"):
             relative = Path("unity-shader-skill") / filename
             self.assertEqual((PACK / relative).read_bytes(), (PROJECT / relative).read_bytes())
 

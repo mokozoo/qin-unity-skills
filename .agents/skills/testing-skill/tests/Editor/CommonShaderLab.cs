@@ -217,6 +217,39 @@ public sealed partial class CommonShaderCases
         Assert.That(_mask[4].r, Is.EqualTo(255));
         Assert.That(SurfaceMaps.MaskFromNormals(_normals, _art, new byte[5])[4].r, Is.Zero);
         yield return new EnterPlayMode();
+        GameObject _actor = new GameObject("Player lighting");
+        SpriteRenderer _player = _actor.AddComponent<SpriteRenderer>();
+        Material _shared = new Material(Shader.Find(CommonShader2D.ShaderName));
+        CommonShader2D.BindNew(_player, _shared);
+        CommonShaderControls _controls = _actor.AddComponent<CommonShaderControls>();
+        _controls.SetNormal(true);
+        _controls.SetMask(true);
+        _controls.SetHDR(true);
+        Material _local = _player.sharedMaterial;
+        Assert.That(_local, Is.Not.SameAs(_shared));
+        Assert.That(_local.GetVector("_AssignedMaps"), Is.EqualTo(Vector4.zero));
+        _controls.SetNormalMap(Texture2D.normalTexture);
+        _controls.SetMaskMap(Texture2D.whiteTexture);
+        _controls.SetEmissionMap(Texture2D.blackTexture);
+        Assert.That(_local.GetVector("_AssignedMaps"), Is.EqualTo(new Vector4(1,1,1,0)));
+        foreach (string _slot in new[] { "_UseNormalMap", "_UseMaskMap", "_UseHDR" })
+        {
+            Assert.That(_local.GetFloat(_slot), Is.EqualTo(1));
+            Assert.That(_shared.GetFloat(_slot), Is.Zero);
+        }
+        _controls.SetMask(false);
+        Assert.That(_local.GetFloat("_UseMaskMap"), Is.Zero);
+        Assert.That(_local.GetTexture("_MaskTex"), Is.SameAs(Texture2D.whiteTexture));
+        Assert.That(_local.GetFloat("_UseNormalMap"), Is.EqualTo(1));
+        Assert.That(_local.GetFloat("_UseHDR"), Is.EqualTo(1));
+        _controls.SetNormalMap(null);
+        _controls.SetMaskMap(null);
+        _controls.SetEmissionMap(null);
+        Assert.That(_local.GetVector("_AssignedMaps"), Is.EqualTo(Vector4.zero));
+        _controls.Restore();
+        Assert.That(_player.sharedMaterial, Is.SameAs(_shared));
+        Object.Destroy(_actor);
+        Object.Destroy(_shared);
         GameObject _owner = new GameObject("Storm clock");
         _owner.SetActive(false);
         Light2D _flash = _owner.AddComponent<Light2D>();
@@ -486,7 +519,7 @@ public sealed partial class CommonShaderCases
                     _storm.Sample(StormLight.Duration * (4 - _i) / 4f);
                     SetBoth("_UseMaskMap", _i == 0 ? 0 : _on);
                     CheckSolo(false, _on == 1 && _i > 0, false, _flash);
-                    // Keep the unmasked flash as a negative control only.
+                    // The strike must stay dark when the receiver disables its mask.
                     Frame(camera, $"lab/mask-0-{_i}", _on == 1, raw =>
                     {
                         _upperEdge[_on, _i] = raw.GetPixel(231, Height - 1 - 393).r;
@@ -495,11 +528,12 @@ public sealed partial class CommonShaderCases
                     });
                 }
             }
-            Debug.Log($"Lab lamp upper edge R rest={_upperEdge[1,0]:F5} peak={_upperEdge[1,4]:F5} shelf B rest={_shelf[1,0]:F5} open={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
+            Debug.Log($"Lab lamp upper edge R rest={_upperEdge[1,0]:F5} peak={_upperEdge[1,4]:F5} shelf B rest={_shelf[1,0]:F5} disabled={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
             Assert.That(_upperEdge[1, 0], Is.Zero.Within(0.001f));
-            Assert.That(_shelf[1, 4], Is.LessThan(_shelf[0, 4] * 0.25f));
+            Assert.That(_shelf[1, 4], Is.Zero.Within(0.001f));
             Assert.That(_upperEdge[1, 4], Is.GreaterThan(_upperEdge[1, 0] + 0.03f));
-            Assert.That(_shelf[0, 4], Is.GreaterThan(_shelf[1, 4] + 0.3f));
+            Assert.That(_shelf[0, 4], Is.Zero.Within(0.001f));
+            Assert.That(_upperEdge[0, 4], Is.Zero.Within(0.001f));
             // A deterministic camera sequence samples the same curve as the Play Mode clock.
             void RecordStorm(string view)
             {
@@ -605,6 +639,31 @@ public sealed partial class CommonShaderCases
                 SetEmission(EmissionStrength * _i / 4);
                 FullScene("hdr", _i);
             }
+            // Vary only the input source. Keep the lit rig, exposure and Bloom fixed.
+            // The lamp shares the background sprite, so only its authored matte selects it.
+            Texture[] _normals = Array.ConvertAll(_surfaces, m => m.GetTexture("_NormalMap"));
+            Texture[] _masks = Array.ConvertAll(_surfaces, m => m.GetTexture("_MaskTex"));
+            Texture _emission = _surfaces[0].GetTexture("_EmissionMap");
+            for (int _normal = 0; _normal < 3; ++_normal)
+            for (int _maskSource = 0; _maskSource < 3; ++_maskSource)
+            for (int _hdr = 0; _hdr < 3; ++_hdr)
+            {
+                SetBoth("_UseNormalMap", _normal > 0 ? 1 : 0);
+                SetEmission(_hdr > 0 ? EmissionStrength : 0);
+                for (int _i = 0; _i < _surfaces.Length; ++_i)
+                {
+                    Material _target = _surfaces[_i];
+                    _target.SetTexture("_NormalMap", _normal == 2 ? _normals[_i] : null);
+                    _target.SetTexture("_MaskTex", _maskSource == 2 ? _masks[_i] : null);
+                    _target.SetFloat("_UseMaskMap", _maskSource == 2 || (_maskSource == 1 && _i == 1) ? 1 : 0);
+                    _target.SetTexture("_EmissionMap", _hdr == 2 && _i == 0 ? _emission : null);
+                    CommonShader2D.RefreshMaps(_target);
+                }
+                _storm.Sample(_maskSource == 0 ? StormLight.Duration : 0);
+                Frame(camera, $"lab/material-{_normal}{_maskSource}{_hdr}", true);
+            }
+            // The last capture restores all assigned artwork.
+            Debug.Log("Lab material sources=27 off/auto/map");
             float[,] _spread = new float[2, 32];
             for (int _on = 0; _on <= 1; ++_on)
             {

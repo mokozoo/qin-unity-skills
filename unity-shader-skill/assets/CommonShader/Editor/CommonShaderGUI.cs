@@ -25,18 +25,25 @@ namespace Qin.Lighting2D
                 return _toggle.hasMixedValue || _toggle.floatValue > 0.5f;
             }
 
+            void Map(string name)
+            {
+                MaterialProperty _slot = Draw(name);
+                if (!_slot.hasMixedValue && !_slot.textureValue)
+                    EditorGUILayout.LabelField("Sprite texture if present, otherwise automatic", EditorStyles.miniLabel);
+            }
+
             Draw("_MainTex");
             Draw("_Color");
             Draw("_ReceiveLights");
             if (Enabled("_UseNormalMap"))
             {
-                Draw("_NormalMap");
+                Map("_NormalMap");
                 Draw("_NormalStrength");
             }
-            if (Enabled("_UseMaskMap")) Draw("_MaskTex");
+            if (Enabled("_UseMaskMap")) Map("_MaskTex");
             if (Enabled("_UseHDR"))
             {
-                Draw("_EmissionMap");
+                Map("_EmissionMap");
                 Draw("_EmissionColor");
                 Draw("_EmissionStrength");
                 Draw("_EmissionThreshold");

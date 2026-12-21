@@ -152,16 +152,12 @@ public sealed partial class CommonShaderCases
                 _display.SetPixels32(_encoded);
                 _display.Apply();
                 string _out = Environment.GetEnvironmentVariable("UNITY_TASK_RUN");
-                // Preserve faint surface shading in the two isolated views.
-                bool _thin = name.StartsWith("lab/mask-0-", StringComparison.Ordinal)
-                    || name.StartsWith("lab/hdr-0-", StringComparison.Ordinal);
-                int _quality = _thin ? 93 : name.StartsWith("lab/", StringComparison.Ordinal) ? 83 : 96;
-                if (name.StartsWith("storm/", StringComparison.Ordinal))
+                if (name.StartsWith("storm/", StringComparison.Ordinal) || name.StartsWith("lab/", StringComparison.Ordinal))
                 {
-                    Directory.CreateDirectory(Path.Combine(_out, "storm"));
+                    Directory.CreateDirectory(Path.Combine(_out, name.Split('/')[0]));
                     File.WriteAllBytes(Path.Combine(_out, name + ".png"), _display.EncodeToPNG());
                 }
-                else File.WriteAllBytes(Path.Combine(_out, name + ".jpg"), _display.EncodeToJPG(_quality));
+                else File.WriteAllBytes(Path.Combine(_out, name + ".jpg"), _display.EncodeToJPG(96));
             }
             Debug.Log($"Tea House {name} path={Pixel(674, 808).r:F4} bell={Pixel(231, 420).g:F4} halo={Pixel(278, 427).g:F4} lamp={Pixel(664, 694).r:F4} fur={Pixel(573, 625).r:F4}");
             return (Pixel(674, 808).r, Pixel(231, 420).g, Pixel(278, 427).g, Pixel(664, 694).r, Pixel(573, 625).r);

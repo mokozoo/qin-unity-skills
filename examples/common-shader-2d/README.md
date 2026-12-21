@@ -4,23 +4,23 @@
 
 The reopened Unity scene uses two independent sprites and one contact shadow. The courier's light follows its paw. Look at the stones under the lantern, the wood grain beside the door and the unlit fur on the tail.
 
-| [Base Map](BaseMap.jpg) | [Global Light 2D](Global.jpg) |
+| [Base Map](../../unity-shader-skill/assets/LightingLab/BaseMap.jpg) | [Global Light 2D](Global.jpg) |
 | --- | --- |
-| ![Diffuse art and character](BaseMap.jpg) | ![Cool ambient light](Global.jpg) |
+| ![Diffuse art and character](../../unity-shader-skill/assets/LightingLab/BaseMap.jpg) | ![Cool ambient light](Global.jpg) |
 | [Point lights and HDR, Bloom off](Light2D.jpg) | [Final, Bloom on](Final.jpg) |
 | ![Direct light with neutral tonemapping](Light2D.jpg) | ![Bloom around the lamps and window](Final.jpg) |
 
 ## 2D Lighting Lab
 
-[Open the interactive lab](https://qinbatista.github.io/qin-unity-skills/lighting/) · [Download the Unity starter kit](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip) · [Build the scene and maps](../../unity-shader-skill/references/lighting-lab.md)
+Open the demo in your [installed Skill](../../unity-shader-skill/references/lighting-lab.md#use-the-skill-in-codex). [Build the scene and maps](../../unity-shader-skill/references/lighting-lab.md)
 
-| [Normal · two point lights](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | [Mask · lightning](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | [HDR · emission](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) |
+| **Normal · two point lights** | **Mask · lightning** | **HDR · emission** |
 | --- | --- | --- |
-| ![Two lights reveal relief](lab/normal-0-6.jpg) | ![Upper edges of the fox and left lamp lit by lightning](lab/mask-0-4.jpg) | ![The tree house and paving emit](lab/hdr-0-4.jpg) |
-| ![Both lights on the scene](lab/normal-1-6.jpg) | ![Lightning on the scene](lab/mask-1-4.jpg) | ![Emission with Bloom](lab/hdr-1-4.jpg) |
-| [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Lamp](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) · [Bolt](lab/maps/TeaHouseBolt.png) | [Ground](lab/maps/TeaHouseGround.png) · [Shop](lab/maps/TeaHouseEmission.png) |
+| ![Two lights reveal relief](../../unity-shader-skill/assets/LightingLab/preview/normal-0-6.webp) | ![Upper edges of the fox and left lamp lit by lightning](../../unity-shader-skill/assets/LightingLab/preview/mask-0-4.webp) | ![The tree house and paving emit](../../unity-shader-skill/assets/LightingLab/preview/hdr-0-4.webp) |
+| ![Both lights on the scene](../../unity-shader-skill/assets/LightingLab/preview/normal-1-6.webp) | ![Lightning on the scene](../../unity-shader-skill/assets/LightingLab/preview/mask-1-4.webp) | ![Emission with Bloom](../../unity-shader-skill/assets/LightingLab/preview/hdr-1-4.webp) |
+| [Shop](../../unity-shader-skill/assets/LightingLab/preview/maps/TeaHouseNormal.png) · [Courier](../../unity-shader-skill/assets/LightingLab/preview/maps/CourierNormal.png) | [Lamp](../../unity-shader-skill/assets/LightingLab/preview/maps/TeaHouseMask.png) · [Courier](../../unity-shader-skill/assets/LightingLab/preview/maps/CourierMask.png) · [Bolt](../../unity-shader-skill/assets/LightingLab/preview/maps/TeaHouseBolt.png) | [Ground](../../unity-shader-skill/assets/LightingLab/preview/maps/TeaHouseGround.png) · [Shop](../../unity-shader-skill/assets/LightingLab/preview/maps/TeaHouseEmission.png) |
 
-Open [lab/index.html](lab/index.html) locally. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) extends the scene below with [generated maps](../../unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) and painted accents. **All** mixes six controls across 64 captures and shows the original **Base Map** on demand. The other tabs offer 19 pairs. **Full scene** Off hides the paint, ambient light, supporting lamps and post-processing. Normal uses two point lights. Press **Flash once** or [watch the synchronized GIF](lab/storm-compare.gif) to see the upper edges of the fox and left lamp catch the flash. Only positive normal Y contributes. Flat areas and downward edges stay dark. The [storm light](StormLight.cs) peaks immediately and fades over 1.2 seconds. The bolt appears only in the complete scene during that pulse. Only the tree house window, paper lamp and stone joints emit. On restores the complete rig at the same sample. The four images above document the original lighting setup.
+Open [the installed preview](../../unity-shader-skill/assets/LightingLab/preview/index.html) locally. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) extends the scene below with [generated maps](../../unity-shader-skill/assets/CommonShader/Editor/SurfaceMaps.cs) and painted accents. **All** mixes six controls across 64 captures and shows the original **Base Map** on demand. **Material** shows 27 combinations of disabled, automatic and assigned inputs. The three effect tabs offer 19 pairs. **Full scene** Off hides the paint, ambient light, supporting lamps and post-processing. Normal uses two point lights. Press **Flash once** or [watch the synchronized GIF](../../unity-shader-skill/assets/LightingLab/preview/storm-compare.gif) to see the upper edges of the fox and left lamp catch the flash. Only positive normal Y contributes. Flat areas and downward edges stay dark. The [storm light](../../unity-shader-skill/assets/CommonShader/StormLight.cs) peaks immediately and fades over 1.2 seconds. The bolt appears only in the complete scene during that pulse. Only the tree house window, paper lamp and stone joints emit. On restores the complete rig at the same sample. The four images above document the original lighting setup.
 
 ## Reproduce the lighting
 
@@ -45,7 +45,7 @@ The test reads linear half-float camera pixels before JPEG encoding. The path at
 
 ## Original artwork
 
-[Tea house](TeaHouse.png) · [Courier with transparent background](Courier.png)
+[Tea house](../../unity-shader-skill/assets/LightingLab/TeaHouse.png) · [Courier with transparent background](../../unity-shader-skill/assets/LightingLab/Courier.png)
 
 The built-in ImageGen tool produced only the two diffuse inputs. Unity renders the lighting, sprite placement, contact, emission and post-processing. The illustrations belong to this source example and stay out of the installed pack.
 

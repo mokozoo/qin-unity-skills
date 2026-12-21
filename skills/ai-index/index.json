@@ -400,7 +400,7 @@
     },
     {
       "id": "unity-effects",
-      "summary": "Lit and unlit gameplay enhancement, spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, 2D Common Shader installation, light layers and optional maps, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
+      "summary": "Lit and unlit gameplay enhancement, spell generation, player load, GPU comparisons and video fitting, 2D and 3D visibility, UI composition, effect case selection, Unity VFX natural motion, layer controls and particle authoring, Unity Shader materials, offline Common 2D Shader preview, game installation, runtime controls and map generation, 34 water composer profiles, 37 native subjects, parameter limits and an offline comparison gallery, gameplay camera adapters, animated materials and native replay",
       "document": "skills/ai-index/modules/unity-effects.md",
       "sources": [
         "unity-effects-skill",
@@ -457,6 +457,27 @@
           "summary": "Install the editable shader and binding sources in one game without replacing local changes."
         },
         {
+          "id": "preview-common-shader",
+          "file": "unity-shader-skill/scripts/common_shader.py",
+          "symbol": "main",
+          "anchor": "def main():",
+          "summary": "Select the offline page, loopback server, example export or game-only installation."
+        },
+        {
+          "id": "generate-common-maps",
+          "file": "unity-shader-skill/assets/CommonShader/Editor/CommonMapGenerator.cs",
+          "symbol": "CommonMapGenerator.Generate",
+          "anchor": "public static string[] Generate(string source)",
+          "summary": "Bake normal, positive-Y mask and emission PNGs without changing the original or replacing prior outputs."
+        },
+        {
+          "id": "control-common-shader",
+          "file": "unity-shader-skill/assets/CommonShader/CommonShaderControls.cs",
+          "symbol": "CommonShaderControls.Restore",
+          "anchor": "public void Restore()",
+          "summary": "Give one receiver independent toggles and texture bindings. Restore its original material on release."
+        },
+        {
           "id": "bind-common-shader",
           "file": "unity-shader-skill/assets/CommonShader/Editor/CommonShaderSetup.cs",
           "symbol": "CommonShaderSetup.Install",
@@ -473,8 +494,8 @@
         {
           "id": "common-shader-relief",
           "file": "unity-shader-skill/assets/CommonShader/CommonShader.shader",
-          "symbol": "Relief",
-          "anchor": "half3 Relief(float2 uv)",
+          "symbol": "SurfaceNormal",
+          "anchor": "half3 SurfaceNormal(TEXTURE2D_PARAM(source, sourceSampler), TEXTURE2D_PARAM(normals, normalSampler), float2 uv)",
           "summary": "Resolve flat, authored and generated tangent normals using the bound artwork dimensions."
         },
         {
@@ -564,7 +585,7 @@
           "file": ".agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs",
           "symbol": "CommonShaderCases.LightingLab",
           "anchor": "private IEnumerator LightingLab(Camera camera)",
-          "summary": "Verify combined lighting and isolate one effect at a time for the paired detail views."
+          "summary": "Capture 27 material inputs and 64 light combinations. Compare the same sample on black and in the full scene."
         },
         {
           "id": "light-tea-house",

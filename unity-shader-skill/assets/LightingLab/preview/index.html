@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141625">
+  <title>Common 2D Shader · Qin Unity Skills</title>
+  <meta name="description" content="Compare two point lights, lightning on upper edges and selective night glow in a Unity 2D scene.">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="lantern" viewBox="0 0 48 48">
+      <path d="M19 9V7a5 5 0 0 1 10 0v2M14 14h20l-1-5H15zm2 0-4 21h24l-4-21m-17 21-4 6h26l-4-6M4 14l4 3M2 24h5M4 34l4-3m36-17-4 3m6 7h-5m3 10-4-3"/>
+      <path fill="currentColor" d="M24 18c1 4 5 6 5 10a5 5 0 0 1-10 0c0-3 3-5 5-10Z"/>
+    </symbol>
+    <symbol id="normal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3.2 6.8L7 17l3.2-6.8Z"/><circle fill="currentColor" cx="12" cy="12" r=".7"/></symbol>
+    <symbol id="mask" viewBox="0 0 24 24"><path d="M14 1 4.5 14H11l-1 9 9.5-13H13Z"/></symbol>
+    <symbol id="hdr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M10 7v6m-3-3h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l14-9Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="all" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="before" viewBox="0 0 24 24"><path d="M9 4H4v16h5m6 0h5V4h-5m-3-2v20M4 16l4-5 4 4"/></symbol>
+    <symbol id="beam" viewBox="0 0 24 24"><path d="M9 17c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9zm1 4h4m-2-4v-6l-2-2m2 2 2-2"/></symbol>
+    <symbol id="bloom" viewBox="0 0 24 24"><path d="M10 3c1 7 2 8 9 9-7 1-8 2-9 9-1-7-2-8-9-9 7-1 8-2 9-9Z M19 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <h1><svg><use href="#lantern"/></svg>Common 2D Shader</h1>
+      <div role="tablist" aria-label="Lighting example">
+        <button role="tab" id="tab-all" aria-selected="true" aria-controls="panel"><svg><use href="#all"/></svg>All</button>
+        <button role="tab" id="tab-material" tabindex="-1" aria-selected="false" aria-controls="panel"><svg><use href="#before"/></svg>Material</button>
+        <button role="tab" id="tab-normal" tabindex="-1" aria-selected="false" aria-controls="panel"><svg><use href="#normal"/></svg>Normal</button>
+        <button role="tab" id="tab-mask" tabindex="-1" aria-selected="false" aria-controls="panel"><svg><use href="#mask"/></svg>Mask</button>
+        <button role="tab" id="tab-hdr" tabindex="-1" aria-selected="false" aria-controls="panel"><svg><use href="#hdr"/></svg>HDR</button>
+      </div>
+      <button class="tool" id="maps" aria-label="Downloads" title="Local Unity sources and maps"><svg><use href="#download"/></svg></button>
+    </header>
+    <section id="panel" role="tabpanel" aria-labelledby="tab-all">
+      <div class="stage">
+        <img alt="" id="scene" width="1672" height="941" fetchpriority="high">
+        <button class="tool" id="base" data-image="../BaseMap.jpg" aria-pressed="false" aria-label="Base Map" title="Base Map"><svg><use href="#before"/></svg><span>Base Map</span></button>
+        <button class="tool" id="enlarge" aria-label="Enlarge Unity frame"><svg><use href="#expand"/></svg></button>
+        <span id="notice" role="status" hidden></span>
+      </div>
+      <aside>
+        <div class="heading">
+          <h2 id="title">Lighting</h2>
+          <button class="map-preview" id="preview" aria-label="Inspect the tea house normal map" title="Tea house" hidden>
+            <img id="map" alt="">
+            <svg><use href="#zoom"/></svg>
+          </button>
+          <button class="map-preview" id="secondary-preview" aria-label="Inspect the courier normal map" title="Courier" hidden>
+            <img id="secondary-map" alt="">
+            <svg><use href="#zoom"/></svg>
+          </button>
+          <button class="tool" id="reset" aria-label="Reset" title="Reset"><svg><use href="#reset-icon"/></svg></button>
+        </div>
+        <div id="mix">
+          <label class="ambient"><svg><use href="#hdr"/></svg>Global light
+            <select id="ambient"><option value="32">Dusk</option><option value="0">Night</option></select>
+          </label>
+          <button class="toggle" role="switch" data-bit="16" aria-checked="true"><svg><use href="#beam"/></svg>Point lights<span class="track"></span></button>
+          <button class="toggle" role="switch" data-bit="8" aria-checked="true"><svg><use href="#normal"/></svg>Normal map<span class="track"></span></button>
+          <button class="toggle" id="strike"><svg><use href="#mask"/></svg><span>Mask · Flash once</span><svg><use href="#play"/></svg></button>
+          <button class="toggle" role="switch" data-bit="2" aria-checked="true"><svg><use href="#all"/></svg>HDR · Emission<span class="track"></span></button>
+          <button class="toggle" role="switch" data-bit="1" aria-checked="true"><svg><use href="#bloom"/></svg>Bloom<span class="track"></span></button>
+        </div>
+        <form id="material" hidden>
+          <fieldset><legend><svg><use href="#normal"/></svg>Normal</legend>
+            <label><input type="radio" name="normal" value="0" checked><span>Off</span></label>
+            <label><input type="radio" name="normal" value="1"><span>Auto</span></label>
+            <label><input type="radio" name="normal" value="2"><span>Map</span></label>
+          </fieldset>
+          <fieldset><legend><svg><use href="#mask"/></svg>Mask</legend>
+            <label><input type="radio" name="mask" value="0" checked><span>Off</span></label>
+            <label><input type="radio" name="mask" value="1"><span>Auto</span></label>
+            <label><input type="radio" name="mask" value="2"><span>Map</span></label>
+          </fieldset>
+          <fieldset><legend><svg><use href="#hdr"/></svg>HDR</legend>
+            <label><input type="radio" name="hdr" value="0" checked><span>Off</span></label>
+            <label><input type="radio" name="hdr" value="1"><span>Auto</span></label>
+            <label><input type="radio" name="hdr" value="2"><span>Map</span></label>
+          </fieldset>
+          <p>Auto uses the shader. Map uses a supplied texture.</p>
+          <button class="primary" type="button" id="pulse" disabled><svg><use href="#mask"/></svg><span>Flash once</span></button>
+        </form>
+        <div id="solo" hidden>
+          <div id="detail" role="group" aria-label="Full scene comparison">
+            <button id="off" aria-label="Off · Effect only" aria-pressed="false"><img alt=""><span>Off</span></button>
+            <button id="on" aria-label="On · Full scene" aria-pressed="true"><img alt=""><span>On</span></button>
+          </div>
+          <button class="toggle" id="toggle" role="switch" aria-checked="true"><span>Full scene</span><span class="track"></span></button>
+          <div class="slider">
+            <label for="level" id="label">Light position</label>
+            <input type="range" id="level" min="0" max="8" step="1" value="4">
+            <div id="scale" aria-hidden="true"><span>Left</span><span>Center</span><span>Right</span></div>
+          </div>
+          <button class="primary" id="action"><svg><use href="#play"/></svg><span>Play sweep</span></button>
+        </div>
+      </aside>
+    </section>
+    <noscript>Enable JavaScript to switch lighting.</noscript>
+  </main>
+  <dialog id="viewer" aria-label="Enlarged image">
+    <button class="icon" aria-label="Close image"><svg><use href="#close"/></svg></button>
+    <img id="large" alt="">
+    <a download id="save">Download</a>
+  </dialog>
+  <dialog id="sources" aria-labelledby="source-title">
+    <button class="icon" aria-label="Close source maps"><svg><use href="#close"/></svg></button>
+    <h2 id="source-title">Downloads</h2>
+    <a class="primary" href="CommonShader.zip" download><svg><use href="#download"/></svg>CommonShader.zip</a>
+    <div class="links">
+      <h3>Tea house · 1672 × 941</h3>
+      <a download href="../TeaHouse.png">Base</a>
+      <a download href="maps/TeaHouseNormal.png">Normal</a>
+      <a download href="maps/TeaHouseMask.png">Mask</a>
+      <a download href="maps/TeaHouseEmission.png">Emission</a>
+      <a download href="maps/TeaHouseGround.png">Ground</a>
+      <h3>Courier · 1254 × 1254</h3>
+      <a download href="../Courier.png">Base</a>
+      <a download href="maps/CourierNormal.png">Normal</a>
+      <a download href="maps/CourierMask.png">Mask</a>
+      <h3>Lightning</h3>
+      <a download href="maps/TeaHouseBolt.png">Bolt</a>
+      <a download href="storm-compare.gif">Mask GIF</a>
+    </div>
+  </dialog>
+</body>
+</html>

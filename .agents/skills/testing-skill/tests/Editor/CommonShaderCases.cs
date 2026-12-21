@@ -130,8 +130,45 @@ public sealed partial class CommonShaderCases
         }
         Assert.Throws<ArgumentException>(() => CommonShader2D.BindNew(_saved.GetComponentInChildren<MeshRenderer>(), _shared));
         Assert.Throws<ArgumentException>(() => CommonShader2D.BindNew(_saved.transform.Find("HUD").GetComponent<SpriteRenderer>(), _shared));
+        CheckMapGenerator();
         SpriteRenderer _newSprite = ObjectFactory.AddComponent<SpriteRenderer>(new GameObject("New sprite"));
         Assert.That(_newSprite.sharedMaterial, Is.EqualTo(_shared));
+    }
+
+    private void CheckMapGenerator()
+    {
+        string _source = _folder + "/Input.png";
+        // Keep the flat control more than three texels from the transition.
+        Texture2D _art = new Texture2D(7, 9, TextureFormat.RGBA32, false, true);
+        for (int _y = 0; _y < 9; _y++)
+        for (int _x = 0; _x < 7; _x++)
+            _art.SetPixel(_x, _y, _y < 4 ? Color.white : Color.black);
+        byte[] _input = _art.EncodeToPNG();
+        Object.DestroyImmediate(_art);
+        System.IO.File.WriteAllBytes(_source, _input);
+        AssetDatabase.ImportAsset(_source, ImportAssetOptions.ForceSynchronousImport);
+        byte[] _meta = System.IO.File.ReadAllBytes(_source + ".meta");
+        string[] _first = CommonMapGenerator.Generate(_source);
+        string[] _next = CommonMapGenerator.Generate(_source);
+        CollectionAssert.AreEqual(_input, System.IO.File.ReadAllBytes(_source));
+        CollectionAssert.AreEqual(_meta, System.IO.File.ReadAllBytes(_source + ".meta"));
+        Assert.That(_first.Length, Is.EqualTo(3));
+        for (int _i = 0; _i < 3; _i++)
+        {
+            Assert.That(_next[_i], Is.Not.EqualTo(_first[_i]));
+            TextureImporter _settings = (TextureImporter)AssetImporter.GetAtPath(_first[_i]);
+            Assert.That(_settings.textureType, Is.EqualTo(_i == 0 ? TextureImporterType.NormalMap : TextureImporterType.Default));
+            Assert.That(_settings.sRGBTexture, Is.False);
+            Texture2D _result = AssetDatabase.LoadAssetAtPath<Texture2D>(_first[_i]);
+            Assert.That(_result.width, Is.EqualTo(7));
+            Assert.That(_result.height, Is.EqualTo(9));
+            Texture2D _png = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            Assert.That(_png.LoadImage(System.IO.File.ReadAllBytes(_first[_i])));
+            Assert.That(_png.GetPixel(3, 3).g, Is.GreaterThan(0.8f));
+            Assert.That(_png.GetPixel(3, 8).g, Is.LessThan(0.6f));
+            Object.DestroyImmediate(_png);
+        }
+        Debug.Log("Common map generation preserved source, imports and three existing maps.");
     }
 
     [UnityTest, Timeout(900000)]
@@ -255,8 +292,12 @@ public sealed partial class CommonShaderCases
             _world.sprite = _sprite;
             Assert.That(Render("sprite swap"), Is.EqualTo(_generated).Within(0.01f));
             _material.SetFloat("_UseMaskMap", 0);
-            Assert.That(Render("mask off"), Is.EqualTo(_lit).Within(0.02f));
+            Assign("_MaskTex", Color.white);
+            Assert.That(Render("mask off"), Is.Zero.Within(0.005f));
+            _material.SetTexture("_MaskTex", null);
+            CommonShader2D.RefreshMaps(_material);
             _lamp.blendStyleIndex = 0;
+            Assert.That(Render("ordinary light with mask off"), Is.EqualTo(_lit).Within(0.02f));
             _lamp.lightType = Light2D.LightType.Point;
             _lamp.pointLightOuterRadius = 4;
             _lamp.pointLightInnerRadius = 3;
