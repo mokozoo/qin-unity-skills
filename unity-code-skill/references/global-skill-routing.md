@@ -60,6 +60,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Create or verify 2D water flow, a water spell, a waterfall or fluid collisions | [Effects operations for simulated water](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Preview a star field, aurora or explicitly requested animated material study | [Effects operations for material studies](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Author Shader Graph, HLSL, a Sprite Lit or mesh material, change lighting, masks or emission | [Unity Shader](../../unity-shader-skill/SKILL.md) |
+| Layer grass and flowers over a walkable slope or attach leaf and blossom clusters to a tree | [Unity VFX](../../unity-vfx-skill/SKILL.md) · Living trees and grounded vegetation |
 | Grow or shed tree foliage and keep fallen cherry blossoms on terrain | [Unity VFX](../../unity-vfx-skill/SKILL.md) · Cherry tree with persistent petals |
 | Author VFX Graph particles, trails, contact events, nonlinear natural motion, feather drift, gravity-free streamlines or lightning, reproduce an effect from video, or convert a Particle System | [Unity VFX](../../unity-vfx-skill/SKILL.md) |
 | Compose or revise a complete gameplay effect, coordinate multiple layers or compare motion | [Unity Effects](../../unity-effects-skill/SKILL.md) |

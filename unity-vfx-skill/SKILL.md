@@ -1,6 +1,6 @@
 ---
 name: unity-vfx-skill
-description: Pair WebGL and non-WebGL effects with local Addressables. Build and verify Unity VFX Graph particle motion, trails, GPU events and impacts. Route icon halos with orbiting glyphs and flowing light to their UI host. Reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
+description: Pair WebGL and non-WebGL effects with local Addressables. Build and verify Unity VFX Graph particle motion, trails, GPU events and impacts. Route icon halos with orbiting glyphs and flowing light to their UI host. Grow and shed tree clusters, layer rooted grass and flowers, reconstruct motion from video, choose physical drivers and convert editable Particle Systems. Use Shader for output shading.
 ---
 
 # Unity VFX
@@ -32,6 +32,7 @@ Use local Addressables for deferred assets. Keep unsupported dependencies in ina
 | Orbiting musical notes, runes or flowing light around an icon | [Use the icon halo](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Keep persistent glyphs on the path. Simulate detached particles only when requested. |
 | Prepare WebGL and non-WebGL VFX or defer assets with Addressables | [Prepare both renderers](#prepare-both-renderers) and verify the first use, missing content and reset. |
 | Assess VFX Graph for a baked frame sequence, procedural shading or preserved art | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for the layer decision and matched playback. Verify target support first. A Particle System replay cannot establish VFX Graph parity. |
+| Dress a tree, grass bank or flowering path for a moving camera | [Living trees and grounded vegetation](references/natural-motion.md#living-trees-and-grounded-vegetation) covers reference selection, hinged groups, wind, occlusion and landing errors. |
 | Grow a flowering tree or keep shed petals still while the camera moves | [Cherry tree with persistent petals](references/natural-motion.md#cherry-tree-with-persistent-petals) covers per-petal release, terrain contact and a fixed-view check. |
 | Find a VFX case or carry a fix forward | [Select a case](../unity-effects-skill/references/effect-cases.md#select-a-case-for-each-job) and [record a tested technique](../unity-effects-skill/references/effect-cases.md#extend-the-right-casebook). |
 | Compare shader quality, GPU cost, particle budgets or 30 simultaneous casts | [Run the standalone player comparison](../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives). |
