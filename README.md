@@ -127,7 +127,7 @@ Use this shared Skill library as a starting point and choose the best approach f
 
 ## Examples
 
-In the [2D Lighting Lab](https://qinbatista.github.io/qin-unity-skills/lighting/), move a warm light past a cool fill, flash white rims on the fox and left lamp and raise emission on the tree house and path. Turn **Full scene** off to see each effect alone. [Recreate the scene](unity-shader-skill/references/lighting-lab.md) using the [two illustrations, six maps, a bolt sprite and editable Unity sources](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip).
+In the [2D Lighting Lab](https://qinbatista.github.io/qin-unity-skills/lighting/), move a warm light past a cool fill, trigger a brief white flash on the lit faces of the fox and left lamp and raise emission on the tree house and path. Turn **Full scene** off to see each effect alone. [Recreate the scene](unity-shader-skill/references/lighting-lab.md) using the [two illustrations, six maps, a bolt sprite and editable Unity sources](https://qinbatista.github.io/qin-unity-skills/lighting/LanternLab.zip).
 
 The [illustrated image optimization replay](https://github.com/qinbatista/qin-optimization-skill/blob/main/examples/image-optimization/README.md) shows one ground tile across two platforms, oak trees with adjustable trunks, compact UI artwork at several sizes, a real target import and a packed Sprite Atlas. Open the Unity captures beside the source pieces, or [reproduce every image case from the installed pack](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/performance-cases.md#replay-the-image-optimization-examples).
 

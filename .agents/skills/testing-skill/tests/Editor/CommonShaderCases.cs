@@ -218,7 +218,13 @@ public sealed partial class CommonShaderCases
             _lamp.blendStyleIndex = 2;
             _material.SetFloat("_UseMaskMap", 1);
             float _generated = Render("generated mask");
-            Assert.That(_generated, Is.InRange(0.25f, 0.35f));
+            // Opposing slopes under equal coverage, with point light shading disabled.
+            Assert.That(_pixels.GetPixel(20, 32).r, Is.GreaterThan(_generated + 0.03f));
+            Assign("_NormalMap", new Color(0.5f, 0.9f, 0.8f, 1));
+            float _toward = Render("normal facing flash");
+            Assign("_NormalMap", new Color(0.5f, 0.1f, 0.8f, 1));
+            Assert.That(Render("normal facing away"), Is.LessThan(_toward - 0.1f));
+            _material.SetTexture("_NormalMap", null);
             Assign("_MaskTex", Color.white);
             Assert.That(Render("white mask"), Is.EqualTo(_lit).Within(0.02f));
             Assign("_MaskTex", Color.green);

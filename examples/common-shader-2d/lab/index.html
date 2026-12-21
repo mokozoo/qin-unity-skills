@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141625">
   <title>2D Lighting Lab · Qin Unity</title>
-  <meta name="description" content="Compare two point lights, white lightning rims and selective night glow in a Unity 2D scene.">
+  <meta name="description" content="Compare two point lights, normal-based lightning and selective night glow in a Unity 2D scene.">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
 </head>
@@ -67,7 +67,7 @@
           </label>
           <button class="toggle" role="switch" data-bit="16" aria-checked="true"><svg><use href="#beam"/></svg>Point lights<span class="track"></span></button>
           <button class="toggle" role="switch" data-bit="8" aria-checked="true"><svg><use href="#normal"/></svg>Normal map<span class="track"></span></button>
-          <button class="toggle" role="switch" data-bit="4" aria-checked="true"><svg><use href="#mask"/></svg>Mask · Lightning<span class="track"></span></button>
+          <button class="toggle" id="strike"><svg><use href="#mask"/></svg><span>Mask · Flash once</span><svg><use href="#play"/></svg></button>
           <button class="toggle" role="switch" data-bit="2" aria-checked="true"><svg><use href="#all"/></svg>HDR · Emission<span class="track"></span></button>
           <button class="toggle" role="switch" data-bit="1" aria-checked="true"><svg><use href="#bloom"/></svg>Bloom<span class="track"></span></button>
         </div>
@@ -106,8 +106,9 @@
       <h3>Courier · 1254 × 1254</h3>
       <a download href="maps/CourierNormal.png">Normal</a>
       <a download href="maps/CourierMask.png">Mask</a>
-      <h3>Lightning · 336 × 360</h3>
+      <h3>Lightning</h3>
       <a download href="maps/TeaHouseBolt.png">Bolt</a>
+      <a download href="storm-compare.gif">Mask GIF</a>
     </div>
   </dialog>
 </body>

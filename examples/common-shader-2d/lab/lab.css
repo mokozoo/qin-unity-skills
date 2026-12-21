@@ -75,6 +75,10 @@ h1 svg { width: 29px; height: 29px; stroke-width: 2.4; color: var(--accent) }
 }
 .stage { position: relative; align-self: center; aspect-ratio: 1672 / 941; background: #0b101e; overflow: hidden }
 #scene { display: block; width: 100%; height: 100%; object-fit: contain }
+.stage .pulse { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.pulse { pointer-events: none }
+#mix #strike svg:last-child { margin-left: auto; margin-right: 12px; width: 18px }
+#action:disabled { opacity: .55; cursor: default }
 .stage button, .icon, #notice { position: absolute; top: 12px; right: 12px; background: #081324d9; color: white }
 #base { left: 12px; right: auto; width: auto; padding-inline: 12px; font-size: 14px; font-weight: 580 }
 #notice { top: auto; bottom: 12px; left: 12px; right: auto; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 7px }
@@ -101,7 +105,7 @@ select { padding: 5px 6px 5px 9px; margin-left: auto; min-height: 36px; border-c
 .map-preview { position: relative; flex: 0 0 42px; height: 36px; overflow: hidden; border-color: var(--line); background: black }
 .map-preview img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover }
 /* Legible thumbnails of the linear maps. Keep the opened PNG and the camera frame untouched. */
-.map-preview img:is([src*="Ground"], [src*="Emission"]) { filter: brightness(3.2) }
+.map-preview img:is([src*="Ground"], [src*="Emission"], [src*="Mask"]) { filter: brightness(3.2) }
 #secondary-map[src*="Courier"] { transform: scale(1.3); transform-origin: 55% 48% }
 #map[src*="Emission"] { object-position: 85% 50% }
 #map[src*="Mask"] { object-position: left; transform: translate(27%, 4%) scale(8.5); transform-origin: 21% 45% }

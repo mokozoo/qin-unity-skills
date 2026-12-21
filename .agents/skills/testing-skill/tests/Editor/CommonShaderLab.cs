@@ -140,7 +140,9 @@ public sealed partial class CommonShaderCases
                     _matte[_p] = 255;
             }
         }
-        var (_normals, _mask, _emission) = SurfaceMaps.Bake(_art, _w, _h, _shop ? 1 : 4, _matte);
+        // The strike is above the courier and to the right of the suspended lamp.
+        Vector3 _direction = new Vector3(_shop ? 0.72f : -0.36f, 0.84f, 0.33f);
+        var (_normals, _mask, _emission) = SurfaceMaps.Bake(_art, _w, _h, _shop ? 1 : 4, _matte, _direction);
         Color32[] _ground = _shop ? new Color32[_art.Length] : null;
         if (_shop)
         {
@@ -222,13 +224,15 @@ public sealed partial class CommonShaderCases
         float _initial = _flash.intensity;
         CheckBolt();
         _storm.Trigger();
-        float _peak = 0;
+        float _peak = _flash.intensity;
+        Assert.That(_peak, Is.EqualTo(StormLight.Peak));
+        CheckBolt();
         float _end = Time.time + StormLight.Duration + 0.2f;
         while (Time.time < _end)
         {
             yield return null;
             CheckBolt();
-            _peak = Mathf.Max(_peak, _flash.intensity);
+            Assert.That(_flash.intensity, Is.InRange(0f, _peak));
         }
         float _rest = _flash.intensity;
         CheckBolt();
@@ -312,10 +316,10 @@ public sealed partial class CommonShaderCases
         Assert.That(_right, Is.GreaterThan(800));
         if (mask)
         {
-            Assert.That(_left, Is.LessThan(1200));
-            Assert.That(_right, Is.LessThan(15000));
-            Assert.That(frame.GetPixel(231, Height - 1 - 420).maxColorComponent, Is.Zero);
-            Assert.That(frame.GetPixel(573, Height - 1 - 625).maxColorComponent, Is.Zero);
+            Assert.That(_left, Is.GreaterThan(1200));
+            Assert.That(_right, Is.GreaterThan(15000));
+            Assert.That(frame.GetPixel(231, Height - 1 - 420).r, Is.GreaterThan(0.02f));
+            Assert.That(frame.GetPixel(573, Height - 1 - 625).r, Is.GreaterThan(0.02f));
         }
         else Assert.That(_ground, Is.GreaterThan(1000));
     }
@@ -394,8 +398,8 @@ public sealed partial class CommonShaderCases
                     if (_lamp.isActiveAndEnabled) Assert.That(sources, Does.Contain(_lamp));
             }
             // The flat pass is a test control. Both published views keep the normal map active.
-            Light2D _probe = Point("Sweep", Vector3.zero, new Color(1, 0.64f, 0.3f), 2.6f, 930, 252, 0);
-            Light2D _fill = Point("Cool fill", Position(410, 450), new Color(0.22f, 0.68f, 1), 2.35f, 875, 235, 0);
+            Light2D _probe = Point("Sweep", Vector3.zero, new Color(1, 0.64f, 0.3f), 2.6f, 930, 252);
+            Light2D _fill = Point("Cool fill", Position(410, 450), new Color(0.22f, 0.68f, 1), 2.35f, 875, 235);
             yield return null;
             yield return null;
             float[] _path = new float[9];
@@ -462,34 +466,47 @@ public sealed partial class CommonShaderCases
             StormLight _storm = _sky.AddComponent<StormLight>();
             _sky.SetActive(true);
             yield return null;
-            float[,] _rim = new float[2, 5];
+            float[,] _glass = new float[2, 5];
             float[,] _shelf = new float[2, 5];
             for (int _on = 0; _on <= 1; ++_on)
             {
-                _storm.Trigger();
-                Assert.That(_flash.intensity, Is.Zero);
                 for (int _i = 0; _i <= 4; ++_i)
                 {
-                    _storm.Sample(0.08f + 0.18f * (4 - _i));
+                    _storm.Sample(StormLight.Duration * (4 - _i) / 4f);
                     SetBoth("_UseMaskMap", _i == 0 ? 0 : _on);
                     CheckSolo(false, _on == 1 && _i > 0, false, _flash);
                     // Keep the unmasked flash as a negative control only.
                     Frame(camera, $"lab/mask-0-{_i}", _on == 1, raw =>
                     {
-                        _rim[_on, _i] = raw.GetPixel(231, Height - 1 - 394).r;
+                        _glass[_on, _i] = raw.GetPixel(231, Height - 1 - 420).r;
                         _shelf[_on, _i] = raw.GetPixel(1030, Height - 1 - 570).b;
                         if (_on == 1 && _i == 4) CheckSelective(raw, true);
                     });
                 }
             }
-            Debug.Log($"Lab lamp rim R rest={_rim[1,0]:F5} peak={_rim[1,4]:F5} shelf B rest={_shelf[1,0]:F5} open={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
-            Assert.That(_rim[1, 0], Is.Zero.Within(0.001f));
+            Debug.Log($"Lab lamp glass R rest={_glass[1,0]:F5} peak={_glass[1,4]:F5} shelf B rest={_shelf[1,0]:F5} open={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
+            Assert.That(_glass[1, 0], Is.Zero.Within(0.001f));
             Assert.That(_shelf[1, 4], Is.LessThan(_shelf[0, 4] * 0.25f));
-            Assert.That(_rim[1, 4], Is.GreaterThan(_rim[1, 0] + 0.3f));
+            Assert.That(_glass[1, 4], Is.GreaterThan(_glass[1, 0] + 0.03f));
             Assert.That(_shelf[0, 4], Is.GreaterThan(_shelf[1, 4] + 0.3f));
-            _storm.Sample(StormLight.Duration);
-            Assert.That(_flash.intensity, Is.Zero);
-            Frame(camera, "After flash", false, raw => Assert.That(raw.GetPixel(231, Height - 1 - 394).r, Is.EqualTo(_rim[1, 0]).Within(0.01f)));
+            // A deterministic camera sequence samples the same curve as the Play Mode clock.
+            void RecordStorm(string view)
+            {
+                const int Fps = 25;
+                int _steps = Mathf.RoundToInt(StormLight.Duration * Fps);
+                float _previous = float.PositiveInfinity;
+                for (int _i = -1; _i <= _steps; ++_i)
+                {
+                    _storm.Sample(_i < 0 ? StormLight.Duration : _i / (float)Fps);
+                    var _capture = Frame(camera, $"storm/{view}-{_i + 1:D2}", true);
+                    if (view != "mask" || _i < 0) continue;
+                    Assert.That(_capture.BellGreen, Is.LessThanOrEqualTo(_previous + 0.0001f));
+                    _previous = _capture.BellGreen;
+                }
+                Assert.That(_flash.intensity, Is.Zero);
+            }
+            RecordStorm("mask");
+            Frame(camera, "After flash", false, raw => Assert.That(raw.GetPixel(231, Height - 1 - 420).r, Is.EqualTo(_glass[1, 0]).Within(0.01f)));
             _sky.SetActive(false);
             _flash.lightType = Light2D.LightType.Global;
             SetBoth("_UseMaskMap", 0);
@@ -539,7 +556,7 @@ public sealed partial class CommonShaderCases
             _bloom.intensity.Override(SceneBloom);
             SetBoth("_UseNormalMap", 1);
             SetBoth("_UseMaskMap", 1);
-            _storm.Sample(0.08f);
+            _storm.Sample(StormLight.Duration);
             EditorApplication.QueuePlayerLoopUpdate();
             yield return null;
             yield return null;
@@ -564,9 +581,10 @@ public sealed partial class CommonShaderCases
             yield return null;
             for (int _i = 0; _i <= 4; ++_i)
             {
-                _storm.Sample(0.08f + 0.18f * (4 - _i));
+                _storm.Sample(StormLight.Duration * (4 - _i) / 4f);
                 FullScene("mask", _i);
             }
+            RecordStorm("full");
             for (int _i = 0; _i <= 4; ++_i)
             {
                 SetEmission(EmissionStrength * _i / 4);
@@ -588,7 +606,7 @@ public sealed partial class CommonShaderCases
                     SetBoth("_UseNormalMap", Enabled(8) ? 1 : 0);
                     SetBoth("_UseMaskMap", Enabled(4) ? 1 : 0);
                     SetEmission(Enabled(2) ? EmissionStrength : 0);
-                    _storm.Sample(Enabled(4) ? 0.08f : StormLight.Duration);
+                    _storm.Sample(Enabled(4) ? 0f : StormLight.Duration);
                     _spread[_on, _state / 2] = Frame(camera, $"lab/all-{_state}", true).GlowGreen;
                 }
             }

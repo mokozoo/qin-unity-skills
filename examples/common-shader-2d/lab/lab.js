@@ -12,6 +12,7 @@ const previews = [byId("off"), byId("on")];
 const base = byId("base");
 const scene = byId("scene");
 const action = byId("action");
+const strike = byId("strike");
 const notice = byId("notice");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const checked = button => button.getAttribute("aria-checked") === "true";
@@ -28,9 +29,9 @@ const examples = {
   },
   mask: {
     title: "Lightning", map: "Mask", focus: () => [545, 678],
-    label: "Flash intensity", ticks: ["0", "0.6", "2.4"], max: 4,
-    value: n => String(15 * n * n / 100),
-    action: "Flash once", icon: "mask", staticAction: "Toggle peak"
+    label: "Flash peak", ticks: ["0", "0.6", "2.4"], max: 4,
+    value: n => "Peak " + (15 * n * n / 100),
+    action: "Flash once", icon: "mask", staticAction: "Flash once"
   },
   hdr: {
     title: "HDR glow", map: "Emission", focus: () => [950, 846],
@@ -48,14 +49,14 @@ function comparisonFrame(n, fullScene) {
   return [mode, Number(fullScene), n].join("-") + ".jpg" + version;
 }
 
-function frame(n) {
+function frame(n, flash = false) {
   if (base.getAttribute("aria-pressed") === "true") return base.dataset.image + version;
   if (mode === "all") {
     // Same bit order as the combined camera captures in CommonShaderLab.cs.
     const state = switches.reduce((id, item) => checked(item) ? id | Number(item.dataset.bit) : id, Number(ambient.value));
-    return "all-" + state + ".jpg" + version;
+    return "all-" + (flash ? state | 4 : state) + ".jpg" + version;
   }
-  return comparisonFrame(n, checked(toggle));
+  return comparisonFrame(mode === "mask" ? 0 : n, checked(toggle));
 }
 
 function readImage(src) {
@@ -70,7 +71,11 @@ function progress(message = "") {
 }
 
 function updateAction() {
-  if (mode === "all") return;
+  if (mode === "all") {
+    strike.querySelector("span").textContent = playing ? "Mask · Stop" : "Mask · Flash once";
+    strike.querySelector("svg:last-child use").setAttribute("href", playing ? "#pause" : "#play");
+    return;
+  }
   const spec = examples[mode];
   action.querySelector("use").setAttribute("href", "#" + (playing ? "pause" : spec.icon));
   action.querySelector("span").textContent = playing ? "Stop" : reducedMotion.matches ? spec.staticAction : spec.action;
@@ -78,6 +83,10 @@ function updateAction() {
 
 function stop() {
   revision++;
+  for (const layer of document.querySelectorAll(".pulse")) {
+    for (const animation of layer.getAnimations()) animation.cancel();
+    layer.remove();
+  }
   playing = false;
   progress();
   updateAction();
@@ -85,6 +94,7 @@ function stop() {
 
 function updateLevel(n) {
   if (mode === "all") return;
+  action.disabled = mode === "mask" && n === 0;
   level.value = n;
   level.setAttribute("aria-valuetext", examples[mode].value(n));
   previews.forEach((item, index) => item.setAttribute("aria-pressed", checked(toggle) === Boolean(index)));
@@ -113,7 +123,7 @@ function showImage(n) {
   scene.alt = context + ". " + (original ? "Base map" : effects) + ".";
   const src = frame(n);
   if (scene.getAttribute("src") !== src) scene.src = src;
-  if (mode !== "all") compare(n);
+  if (mode !== "all") compare(mode === "mask" ? 0 : n);
 }
 
 async function select(n = Number(level.value), original = false) {
@@ -178,17 +188,61 @@ function activate(key, reset = false) {
   select(key === "normal" ? 6 : 4);
 }
 
+// The underlying camera images always stay at rest. Each successive exposure
+// fades into the next dimmer Unity capture, ending on the unchanged scene.
+async function flashOnce(peak) {
+  if (!peak) return;
+  base.setAttribute("aria-pressed", "false");
+  const id = ++revision;
+  playing = true;
+  updateAction();
+  showImage(peak);
+  progress("Loading…");
+  const targets = mode === "all" ? [scene] : [scene, ...previews.map(button => button.querySelector("img"))];
+  const count = mode === "all" ? 1 : peak;
+  try {
+    const layers = await Promise.all(targets.map(async (target, index) => {
+      const full = index === 0 ? checked(toggle) : index === 2;
+      return Promise.all(Array.from({length: count}, (_, i) =>
+        readImage(mode === "all" ? frame(0, true) : comparisonFrame(i + 1, full))));
+    }));
+    if (id !== revision) return;
+    progress();
+    const fades = [];
+    targets.forEach((target, index) => {
+      const stack = layers[index];
+      target.after(...stack);
+      stack.forEach((image, i) => {
+        image.alt = "";
+        image.className = "pulse";
+        const start = (count - i - 1) / count;
+        const duration = 1200 / count;
+        const fade = image.animate([{opacity: 1}, {opacity: 0}], {
+          delay: start * 1200, duration, fill: "both",
+          easing: count === 1 ? "cubic-bezier(.33,.67,.67,1)" : "linear"
+        });
+        fades.push(fade.finished);
+      });
+    });
+    await Promise.all(fades);
+    if (id === revision) stop();
+  } catch {
+    if (id !== revision) return;
+    stop();
+    progress("Frames unavailable. Try again.");
+  }
+}
+
 async function play() {
   if (playing) return stop();
   const n = Number(level.value);
+  if (mode === "all" || mode === "mask") return flashOnce(mode === "all" ? 4 : n);
   if (reducedMotion.matches) return select(mode === "normal" ? (n + 1) % 9 : n ? 0 : 4);
   base.setAttribute("aria-pressed", "false");
   const id = ++revision;
   playing = true;
   updateAction();
-  const sequence = mode === "mask" ? [0, 4, 3, 2, 1, 0] :
-    mode === "hdr" ? [0, 1, 2, 3, 4] : Array.from({length: 9}, (_, i) => n > 4 ? 8 - i : i);
-  const delays = mode === "mask" ? [350, 180, 180, 180, 180, 0] : [];
+  const sequence = mode === "hdr" ? [0, 1, 2, 3, 4] : Array.from({length: 9}, (_, i) => n > 4 ? 8 - i : i);
   progress("Loading…");
   try {
     const frames = await Promise.all(sequence.map(i => readImage(frame(i))));
@@ -197,13 +251,9 @@ async function play() {
     for (let i = 0; i < frames.length; ++i) {
       if (id !== revision) return;
       showImage(sequence[i]);
-      await new Promise(resolve => setTimeout(resolve, delays[i] ?? 310));
+      await new Promise(resolve => setTimeout(resolve, 310));
     }
-    if (id === revision) {
-      stop();
-      // Return from the pulse to the chosen sample. Only a deliberate zero leaves the preview dark.
-      if (mode === "mask" && n > 0) showImage(n);
-    }
+    if (id === revision) stop();
   } catch {
     if (id !== revision) return;
     stop();
@@ -248,6 +298,7 @@ level.addEventListener("input", () => select());
 base.addEventListener("click", () => select(Number(level.value), base.getAttribute("aria-pressed") !== "true"));
 byId("reset").addEventListener("click", () => activate(mode, true));
 action.addEventListener("click", play);
+strike.addEventListener("click", play);
 reducedMotion.addEventListener("change", () => { if (playing) stop(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stop(); });
 

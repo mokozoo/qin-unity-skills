@@ -16,11 +16,11 @@ The reopened Unity scene uses two independent sprites and one contact shadow. Th
 
 | [Normal · two point lights](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | [Mask · lightning](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | [HDR · emission](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) |
 | --- | --- | --- |
-| ![Two lights reveal relief](lab/normal-0-6.jpg) | ![White rims on the fox and left lamp](lab/mask-0-4.jpg) | ![The tree house and paving emit](lab/hdr-0-4.jpg) |
+| ![Two lights reveal relief](lab/normal-0-6.jpg) | ![Normal-based flash on the fox and left lamp](lab/mask-0-4.jpg) | ![The tree house and paving emit](lab/hdr-0-4.jpg) |
 | ![Both lights on the scene](lab/normal-1-6.jpg) | ![Lightning on the scene](lab/mask-1-4.jpg) | ![Emission with Bloom](lab/hdr-1-4.jpg) |
 | [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Lamp](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) · [Bolt](lab/maps/TeaHouseBolt.png) | [Ground](lab/maps/TeaHouseGround.png) · [Shop](lab/maps/TeaHouseEmission.png) |
 
-Open [lab/index.html](lab/index.html) locally. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) extends the scene below with [generated maps](../../unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) and painted accents. **All** mixes six controls across 64 captures and shows the original **Base Map** on demand. The other tabs offer 19 pairs. **Full scene** Off hides the paint, ambient light, supporting lamps and post-processing. Normal uses two point lights. The [white flash](StormLight.cs) outlines only the fox and left lamp. The bolt appears in the complete scene. Only the tree house window, paper lamp and stone joints emit. On restores the complete rig at the same sample. The four images above document the original lighting setup.
+Open [lab/index.html](lab/index.html) locally. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) extends the scene below with [generated maps](../../unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) and painted accents. **All** mixes six controls across 64 captures and shows the original **Base Map** on demand. The other tabs offer 19 pairs. **Full scene** Off hides the paint, ambient light, supporting lamps and post-processing. Normal uses two point lights. Press **Flash once** or [watch the synchronized GIF](lab/storm-compare.gif) to see light reach the fox and left lamp according to their normals. The [storm light](StormLight.cs) peaks immediately and fades over 1.2 seconds. The bolt appears only in the complete scene during that pulse. Only the tree house window, paper lamp and stone joints emit. On restores the complete rig at the same sample. The four images above document the original lighting setup.
 
 ## Reproduce the lighting
 
@@ -37,7 +37,7 @@ The reference uses Unity 6000.7.0f1, URP 17.7, Renderer 2D, linear rendering and
 | Counter fill | 1030, 520 | 1.34 | 385 | 220 |
 | Carried lamp | 662, 693 | 4.6 | 349 | 175 |
 
-The light radii and distances use 1000 pixels per unit. Points have Accurate normals, 12% inner radius and 0.58 falloff. The four light sources use Multiply with Mask on red. The ambient and counter fill use unmasked Multiply. Generated normals use relief 1.7 on the shop and 1.1 on the courier. Both use generated light masks.
+The light radii and distances use 1000 pixels per unit. Points have Accurate normals, 12% inner radius and 0.58 falloff. The ambient and point lights use unmasked Multiply. Reserve Additive with Mask for the lightning event. Generated normals use relief 1.7 on the shop and 1.1 on the courier.
 
 The automatic HDR pass also picks up the fox's white muzzle. The final material uses an aligned emission map derived from the glass locations and brightness in each sprite. This keeps reflected light on the muzzle while the glass emits. The shop uses emission strength 3.5 and the courier uses 5. The camera and pipeline enable HDR. Assign Renderer 2D Post Process Data and a global Volume with Bloom threshold 1.05, intensity 0.56, scatter 0.75 and high quality filtering.
 

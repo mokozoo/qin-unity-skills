@@ -43,6 +43,32 @@ Shader "Qin/2D/Common Shader"
         {
             return dot(rgb, half3(0.2126h, 0.7152h, 0.0722h));
         }
+
+        half HeightAt(TEXTURE2D_PARAM(source, sourceSampler), float2 uv)
+        {
+            half4 texel = SAMPLE_TEXTURE2D(source, sourceSampler, uv);
+            return texel.a * (0.25h + 0.75h * Brightness(texel.rgb));
+        }
+
+        // A mask can use the normal independently of point light shading.
+        half3 SurfaceNormal(TEXTURE2D_PARAM(source, sourceSampler), TEXTURE2D_PARAM(normals, normalSampler), float2 uv)
+        {
+            UNITY_BRANCH if (max(_AssignedMaps.x, _SpriteMaps.x) > 0.5h)
+            {
+                half3 n = UnpackNormal(SAMPLE_TEXTURE2D(normals, normalSampler, uv));
+                return normalize(half3(n.xy * _NormalStrength, max(n.z, 0.001h)));
+            }
+
+            // SpriteRenderer can override the texture without updating the material texel size.
+            uint width, height;
+            source.GetDimensions(width, height);
+            float2 stepUV = rcp(float2(width, height));
+            half dx = HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv - float2(stepUV.x, 0))
+                    - HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv + float2(stepUV.x, 0));
+            half dy = HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv - float2(0, stepUV.y))
+                    - HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv + float2(0, stepUV.y));
+            return normalize(half3(half2(dx, dy) * _NormalStrength, 1.0h));
+        }
         ENDHLSL
 
         Pass
@@ -90,9 +116,10 @@ Shader "Qin/2D/Common Shader"
                 UNITY_BRANCH if (max(_AssignedMaps.y, _SpriteMaps.y) > 0.5h)
                     return SAMPLE_TEXTURE2D(_MaskTex, sampler_MaskTex, uv);
 
-                // Give painted highlights and the inside edge more of the masked light.
-                half edge = saturate(fwidth(artwork.a));
-                half response = lerp(0.2h, 1.0h, saturate(Brightness(artwork.rgb) + edge));
+                half3 n = SurfaceNormal(TEXTURE2D_ARGS(_MainTex, sampler_MainTex),
+                    TEXTURE2D_ARGS(_NormalMap, sampler_NormalMap), uv);
+                half facing = saturate(dot(n, normalize(half3(-0.36h, 0.84h, 0.33h))));
+                half response = artwork.a * 0.4h * PositivePow(facing, 1.65h);
                 return response.xxxx;
             }
 
@@ -160,34 +187,14 @@ Shader "Qin/2D/Common Shader"
                 return output;
             }
 
-            half HeightAt(float2 uv)
-            {
-                half4 texel = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
-                return texel.a * (0.25h + 0.75h * Brightness(texel.rgb));
-            }
-
-            half3 Relief(float2 uv)
-            {
-                UNITY_BRANCH if (_UseNormalMap < 0.5h) return half3(0,0,1);
-                UNITY_BRANCH if (max(_AssignedMaps.x, _SpriteMaps.x) > 0.5h)
-                {
-                    half3 n = UnpackNormal(SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, uv));
-                    return normalize(half3(n.xy * _NormalStrength, max(n.z, 0.001h)));
-                }
-
-                // SpriteRenderer can override the texture without updating the material texel size.
-                uint width, height;
-                _MainTex.GetDimensions(width, height);
-                float2 stepUV = rcp(float2(width, height));
-                half dx = HeightAt(uv - float2(stepUV.x, 0)) - HeightAt(uv + float2(stepUV.x, 0));
-                half dy = HeightAt(uv - float2(0, stepUV.y)) - HeightAt(uv + float2(0, stepUV.y));
-                return normalize(half3(half2(dx, dy) * _NormalStrength, 1.0h));
-            }
-
             half4 ReliefFragment(Varyings input) : SV_Target
             {
                 half coverage = input.alpha * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a;
-                return NormalsRenderingShared(coverage.xxxx, Relief(input.uv), input.tangentWS, input.bitangentWS, input.normalWS);
+                half3 n = half3(0,0,1);
+                UNITY_BRANCH if (_UseNormalMap > 0.5h)
+                    n = SurfaceNormal(TEXTURE2D_ARGS(_MainTex, sampler_MainTex),
+                        TEXTURE2D_ARGS(_NormalMap, sampler_NormalMap), input.uv);
+                return NormalsRenderingShared(coverage.xxxx, n, input.tangentWS, input.bitangentWS, input.normalWS);
             }
             ENDHLSL
         }

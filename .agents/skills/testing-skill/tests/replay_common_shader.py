@@ -97,8 +97,12 @@ def main():
     # A zero-strength effect with no visible artwork must yield the same black frame in both tabs.
     if (lab / "mask-0-0.jpg").read_bytes() != (lab / "hdr-0-0.jpg").read_bytes():
         raise RuntimeError("A scene layer leaked into a zero-strength effect")
-    for key, rest in (("mask", 59), ("hdr", 61)):
-        for step, state in ((0, rest), (4, 63)):
+    for view in ("mask", "full"):
+        sequence = [(run / "storm" / f"{view}-{i:02}.png").read_bytes() for i in range(32)]
+        if sequence[0] != sequence[-1] or sequence[0] == sequence[1] or sequence[16] in sequence[:2]:
+            raise RuntimeError(f"Expected a flash, visible decay and exact return to idle in {view}")
+    for key, rest, peak in (("mask", 59, 63), ("hdr", 57, 59)):
+        for step, state in ((0, rest), (4, peak)):
             if (lab / f"{key}-1-{step}.jpg").read_bytes() != (lab / f"all-{state}.jpg").read_bytes():
                 raise RuntimeError(f"Full scene for {key} at {step} differs from All state {state}")
     frames = set()

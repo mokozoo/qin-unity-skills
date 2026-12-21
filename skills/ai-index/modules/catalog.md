@@ -14,7 +14,7 @@ The [graphics routes](unity-effects.md) share one case selection and replay work
 
 ## UI guide website
 
-[Pages](../../../docs/ui-guide/build.py) builds the UI guide, Gold Panner cases, record and [2D Lighting Lab](../../../examples/common-shader-2d/lab/index.html). Preserve All settings. Compare Off and On at one sample. Preview masks for both sprites and HDR for the house and paving. Put [Skill usage](../../../unity-shader-skill/references/lighting-lab.md#use-the-skill-in-codex) in the guide and baker in the kit. [Deploy](../../../.github/workflows/ui-guide.yml) and [verify](../../../.agents/skills/testing-skill/SKILL.md) revision, navigation, narrow layout and downloads.
+[Pages](../../../docs/ui-guide/build.py) builds the UI guide, Gold Panner cases, record and [2D Lighting Lab](../../../examples/common-shader-2d/lab/index.html). Preserve All settings. Compare Off and On at one sample. Pulse Mask once and check the GIF. Preview normals, masks and selective HDR. Put [Skill usage](../../../unity-shader-skill/references/lighting-lab.md#use-the-skill-in-codex) in the guide and baker in the kit. [Deploy](../../../.github/workflows/ui-guide.yml) and [verify](../../../.agents/skills/testing-skill/SKILL.md) revision, navigation, narrow layout and downloads.
 
 [Encode](../../../docs/ui-guide/encode.py) only verified UI replays. The [video builder](../../../docs/ui-guide/videos.py) derives the close-ups, combined films and downloadable bundle from eleven group and comparison clips. Pages reads the published archive by digest. [Run the publication checks](../../../docs/ui-guide/README.md) before changing the public URLs or sources.
 

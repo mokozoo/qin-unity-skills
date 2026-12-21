@@ -707,6 +707,9 @@ class InstalledRoutingTests(unittest.TestCase):
         for preview in ("preview", "secondary-preview"):
             self.assertIn(f'id="{preview}"', page)
         self.assertIn("Point lights", page)
+        self.assertIn('href="storm-compare.gif"', page)
+        self.assertIn('id="strike"', page)
+        self.assertNotIn('data-bit="4"', page)
         single = page.split('id="solo"', 1)[1].split("</aside>", 1)[0]
         self.assertEqual(single.count('role="switch"'), 1)
         self.assertNotIn("Bloom", single)
@@ -721,7 +724,7 @@ class InstalledRoutingTests(unittest.TestCase):
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
                     "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result",
                     "Isolate one effect", "Off", "On", "SurfaceMaps.Bake", "Cool fill", "Warm sweep",
-                    "white rims", "TeaHouseBolt.png", "TeaHouseEmission.png"):
+                    "MaskFromNormals", "Flash once", "TeaHouseBolt.png", "TeaHouseEmission.png"):
             self.assertIn(cue, lesson)
         self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
         self.assertNotIn("only when requested", read_topic("shader", lighting))

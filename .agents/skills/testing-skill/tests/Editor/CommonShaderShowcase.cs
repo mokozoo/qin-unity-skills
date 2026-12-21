@@ -23,14 +23,14 @@ public sealed partial class CommonShaderCases
         return new Vector3(x - Width * 0.5f, Height * 0.5f - y, 0) / Ppu;
     }
 
-    private static Light2D Point(string name, Vector3 position, Color color, float intensity, float radius, float distance, int style = 2)
+    private static Light2D Point(string name, Vector3 position, Color color, float intensity, float radius, float distance)
     {
         Light2D _lamp = new GameObject(name).AddComponent<Light2D>();
         _lamp.lightType = Light2D.LightType.Point;
         _lamp.transform.position = position;
         _lamp.color = color;
         _lamp.intensity = intensity;
-        _lamp.blendStyleIndex = style;
+        _lamp.blendStyleIndex = 0; // Ordinary light must remain independent of the storm mask.
         _lamp.pointLightOuterRadius = radius / Ppu;
         _lamp.pointLightInnerRadius = radius * 0.12f / Ppu;
         _lamp.falloffIntensity = 0.58f;
@@ -152,11 +152,16 @@ public sealed partial class CommonShaderCases
                 _display.SetPixels32(_encoded);
                 _display.Apply();
                 string _out = Environment.GetEnvironmentVariable("UNITY_TASK_RUN");
-                // Thin white rims and dark emissive details need higher fidelity in isolation.
+                // Preserve faint surface shading in the two isolated views.
                 bool _thin = name.StartsWith("lab/mask-0-", StringComparison.Ordinal)
                     || name.StartsWith("lab/hdr-0-", StringComparison.Ordinal);
                 int _quality = _thin ? 93 : name.StartsWith("lab/", StringComparison.Ordinal) ? 83 : 96;
-                File.WriteAllBytes(Path.Combine(_out, name + ".jpg"), _display.EncodeToJPG(_quality));
+                if (name.StartsWith("storm/", StringComparison.Ordinal))
+                {
+                    Directory.CreateDirectory(Path.Combine(_out, "storm"));
+                    File.WriteAllBytes(Path.Combine(_out, name + ".png"), _display.EncodeToPNG());
+                }
+                else File.WriteAllBytes(Path.Combine(_out, name + ".jpg"), _display.EncodeToJPG(_quality));
             }
             Debug.Log($"Tea House {name} path={Pixel(674, 808).r:F4} bell={Pixel(231, 420).g:F4} halo={Pixel(278, 427).g:F4} lamp={Pixel(664, 694).r:F4} fur={Pixel(573, 625).r:F4}");
             return (Pixel(674, 808).r, Pixel(231, 420).g, Pixel(278, 427).g, Pixel(664, 694).r, Pixel(573, 625).r);
@@ -189,7 +194,7 @@ public sealed partial class CommonShaderCases
             Point("Mint bell", Position(231, 422), new Color(0.11f, 0.97f, 0.83f), 4.5f, 355, 188),
             Point("Attic", Position(1283, 256), _amber, 2.45f, 462, 225),
             Point("Paper lantern", Position(1520, 398), _amber, 5.0f, 435, 230),
-            Point("Counter bounce", Position(1030, 520), new Color(1, 0.61f, 0.24f), 1.34f, 385, 220, 0),
+            Point("Counter bounce", Position(1030, 520), new Color(1, 0.61f, 0.24f), 1.34f, 385, 220),
             _lantern
         };
         Camera _camera = new GameObject("Tea House").AddComponent<Camera>();
@@ -232,7 +237,6 @@ public sealed partial class CommonShaderCases
             {
                 _material.SetFloat("_ReceiveLights", 1);
                 _material.SetFloat("_UseNormalMap", 1);
-                _material.SetFloat("_UseMaskMap", 1);
             }
             var _global = Frame(_camera, "Global", true);
             foreach (Light2D _point in _points) _point.enabled = true;

@@ -8,7 +8,7 @@ namespace Qin.Lighting2D.Examples
     public sealed class StormLight : MonoBehaviour
     {
         public const float Peak = 2.4f;
-        public const float Duration = 0.8f;
+        public const float Duration = 1.2f;
         [Tooltip("Optional white bolt sprite for the complete scene.")]
         public SpriteRenderer bolt;
         private Light2D _light;
@@ -24,9 +24,9 @@ namespace Qin.Lighting2D.Examples
         public void Sample(float seconds)
         {
             if (!_light) _light = GetComponent<Light2D>();
-            float _rise = Mathf.Clamp01(seconds / 0.08f);
-            float _fade = Mathf.InverseLerp(Duration, 0.08f, seconds);
-            float _strength = Peak * _rise * _fade * _fade;
+            // The event reaches peak in the triggering frame. Only the decay takes time.
+            float _fade = 1f - Mathf.Clamp01(seconds / Duration);
+            float _strength = Peak * _fade * _fade;
             _light.intensity = _strength;
             if (bolt)
             {
