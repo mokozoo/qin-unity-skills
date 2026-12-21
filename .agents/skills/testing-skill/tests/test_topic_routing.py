@@ -699,9 +699,12 @@ class InstalledRoutingTests(unittest.TestCase):
             self.assertIn(f'id="tab-{key}"', page)
         self.assertIn("TeaHouseGround.png", page)
         for sprite in ("TeaHouse", "Courier"):
-            for channel in ("Normal", "Mask", "Emission"):
+            for channel in ("Normal", "Mask"):
                 self.assertIn(f"maps/{sprite}{channel}.png", page)
-        for preview in ("preview", "courier-preview"):
+        self.assertIn("maps/TeaHouseEmission.png", page)
+        self.assertIn("maps/TeaHouseBolt.png", page)
+        self.assertNotIn("CourierEmission", page)
+        for preview in ("preview", "secondary-preview"):
             self.assertIn(f'id="{preview}"', page)
         self.assertIn("Point lights", page)
         single = page.split('id="solo"', 1)[1].split("</aside>", 1)[0]
@@ -717,7 +720,8 @@ class InstalledRoutingTests(unittest.TestCase):
         lesson = read_topic("shader", lab)
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
                     "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result",
-                    "Isolate one effect", "Off", "On", "SurfaceMaps.Bake", "Cool fill", "Warm sweep"):
+                    "Isolate one effect", "Off", "On", "SurfaceMaps.Bake", "Cool fill", "Warm sweep",
+                    "white rims", "TeaHouseBolt.png", "TeaHouseEmission.png"):
             self.assertIn(cue, lesson)
         self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
         self.assertNotIn("only when requested", read_topic("shader", lighting))

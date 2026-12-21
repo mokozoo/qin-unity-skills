@@ -9,13 +9,12 @@ namespace Qin.Lighting2D.Examples
     {
         public const float Peak = 2.4f;
         public const float Duration = 0.8f;
-        [Tooltip("Optional additive lights for the green and blue mask channels.")]
-        public Light2D greenChannel;
-        public Light2D blueChannel;
+        [Tooltip("Optional white bolt sprite for the complete scene.")]
+        public SpriteRenderer bolt;
         private Light2D _light;
         private float _elapsed = Duration;
 
-        // Attach to the red mask light. One clock drives all assigned channels.
+        // Attach to the white masked light. The bolt is separate from the receiving surfaces.
         public void Trigger()
         {
             _elapsed = 0;
@@ -29,8 +28,13 @@ namespace Qin.Lighting2D.Examples
             float _fade = Mathf.InverseLerp(Duration, 0.08f, seconds);
             float _strength = Peak * _rise * _fade * _fade;
             _light.intensity = _strength;
-            if (greenChannel) greenChannel.intensity = _strength;
-            if (blueChannel) blueChannel.intensity = _strength;
+            if (bolt)
+            {
+                Color _tint = bolt.color;
+                _tint.a = _strength / Peak;
+                bolt.color = _tint;
+                bolt.enabled = _strength > 0;
+            }
         }
 
         private void OnEnable()

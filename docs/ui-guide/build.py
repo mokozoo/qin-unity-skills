@@ -97,9 +97,9 @@ def build_lighting(destination, revision):
                 kit.write(path, "LanternLab/" + path.relative_to(shader / "assets").as_posix())
         for sprite in ("TeaHouse", "Courier"):
             kit.write(example / (sprite + ".png"), f"LanternLab/Art/{sprite}.png")
-            channels = ["Normal", "Mask", "Emission"]
+            channels = ["Normal", "Mask"]
             if sprite == "TeaHouse":
-                channels.append("Ground")
+                channels.extend(("Emission", "Ground", "Bolt"))
             for channel in channels:
                 name = sprite + channel + ".png"
                 shutil.copyfile(lab / "maps" / name, destination / "maps" / name)

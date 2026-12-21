@@ -16,11 +16,11 @@ The reopened Unity scene uses two independent sprites and one contact shadow. Th
 
 | [Normal · two point lights](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | [Mask · lightning](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | [HDR · emission](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) |
 | --- | --- | --- |
-| ![Two lights reveal relief](lab/normal-0-6.jpg) | ![Colored outlines and the fork](lab/mask-0-4.jpg) | ![The fox, tea house and paving emit](lab/hdr-0-4.jpg) |
+| ![Two lights reveal relief](lab/normal-0-6.jpg) | ![White rims on the fox and left lamp](lab/mask-0-4.jpg) | ![The tree house and paving emit](lab/hdr-0-4.jpg) |
 | ![Both lights on the scene](lab/normal-1-6.jpg) | ![Lightning on the scene](lab/mask-1-4.jpg) | ![Emission with Bloom](lab/hdr-1-4.jpg) |
-| [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Shop](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) | [Ground](lab/maps/TeaHouseGround.png) · [Shop](lab/maps/TeaHouseEmission.png) · [Courier](lab/maps/CourierEmission.png) |
+| [Shop](lab/maps/TeaHouseNormal.png) · [Courier](lab/maps/CourierNormal.png) | [Lamp](lab/maps/TeaHouseMask.png) · [Courier](lab/maps/CourierMask.png) · [Bolt](lab/maps/TeaHouseBolt.png) | [Ground](lab/maps/TeaHouseGround.png) · [Shop](lab/maps/TeaHouseEmission.png) |
 
-Open [lab/index.html](lab/index.html) locally. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) extends the scene below with [generated maps](../../unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) and painted accents. **All** mixes six controls across 64 captures and shows the original **Base Map** on demand. The other tabs offer 19 pairs. **Full scene** Off hides the paint, ambient light, supporting lamps and post-processing. Inspect both sprites under two point lights, during the [RGB flash](StormLight.cs) or by their own emission. On restores the complete rig at the same sample. The four images above document the original lighting setup.
+Open [lab/index.html](lab/index.html) locally. [LightingLab](../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) extends the scene below with [generated maps](../../unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) and painted accents. **All** mixes six controls across 64 captures and shows the original **Base Map** on demand. The other tabs offer 19 pairs. **Full scene** Off hides the paint, ambient light, supporting lamps and post-processing. Normal uses two point lights. The [white flash](StormLight.cs) outlines only the fox and left lamp. The bolt appears in the complete scene. Only the tree house window, paper lamp and stone joints emit. On restores the complete rig at the same sample. The four images above document the original lighting setup.
 
 ## Reproduce the lighting
 

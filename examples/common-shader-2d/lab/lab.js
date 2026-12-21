@@ -27,16 +27,16 @@ const examples = {
     action: "Play sweep", icon: "play", staticAction: "Next position"
   },
   mask: {
-    title: "Lightning", map: "Mask", focus: () => [561, 636],
+    title: "Lightning", map: "Mask", focus: () => [545, 678],
     label: "Flash intensity", ticks: ["0", "0.6", "2.4"], max: 4,
     value: n => String(15 * n * n / 100),
     action: "Flash once", icon: "mask", staticAction: "Toggle peak"
   },
   hdr: {
-    title: "HDR glow", map: "Emission", focus: () => [659, 694],
+    title: "HDR glow", map: "Emission", focus: () => [950, 846],
     label: "Emission", ticks: ["0", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
-    action: "Light the scene", icon: "play", staticAction: "Toggle emission"
+    action: "Raise emission", icon: "play", staticAction: "Toggle emission"
   }
 };
 let mode = "all";
@@ -141,7 +141,7 @@ function activate(key, reset = false) {
     scene.alt = "";
     for (const item of previews) item.querySelector("img").removeAttribute("src");
     byId("map").removeAttribute("src");
-    byId("courier-map").removeAttribute("src");
+    byId("secondary-map").removeAttribute("src");
   }
   mode = key;
   const spec = examples[key];
@@ -155,7 +155,7 @@ function activate(key, reset = false) {
   byId("mix").hidden = key !== "all";
   byId("solo").hidden = key === "all";
   byId("preview").hidden = key === "all";
-  byId("courier-preview").hidden = key === "all";
+  byId("secondary-preview").hidden = key === "all";
   base.hidden = key !== "all";
   if (key === "all") {
     if (reset) {
@@ -164,8 +164,11 @@ function activate(key, reset = false) {
     }
   } else {
     byId("map").src = "maps/TeaHouse" + spec.map + ".png" + version;
-    byId("courier-map").src = "maps/Courier" + spec.map + ".png" + version;
-    byId("courier-preview").setAttribute("aria-label", "Inspect the courier " + spec.map.toLowerCase() + " map");
+    const secondary = key === "hdr" ? "Ground" : "Courier";
+    const file = key === "hdr" ? "TeaHouseGround" : "Courier" + spec.map;
+    byId("secondary-map").src = "maps/" + file + ".png" + version;
+    byId("secondary-preview").title = secondary;
+    byId("secondary-preview").setAttribute("aria-label", "Inspect the " + secondary.toLowerCase() + " " + spec.map.toLowerCase() + " map");
     byId("preview").setAttribute("aria-label", "Inspect the tea house " + spec.map.toLowerCase() + " map");
     if (reset) toggle.setAttribute("aria-checked", "true");
     byId("label").textContent = spec.label;
@@ -257,10 +260,10 @@ function inspect(image, label) {
   byId("viewer").showModal();
 }
 byId("enlarge").addEventListener("click", () => { if (scene.naturalWidth) inspect(scene, scene.alt); });
-for (const [prefix, name] of [["", "Tea house"], ["courier-", "Courier"]]) {
+for (const prefix of ["", "secondary-"]) {
   byId(prefix + "preview").addEventListener("click", () => {
     const map = byId(prefix + "map");
-    if (map.naturalWidth) inspect(map, name + " " + examples[mode].map + " map");
+    if (map.naturalWidth) inspect(map, byId(prefix + "preview").title + " " + examples[mode].map + " map");
   });
 }
 byId("maps").addEventListener("click", () => {

@@ -152,7 +152,7 @@ public sealed partial class CommonShaderCases
                 _display.SetPixels32(_encoded);
                 _display.Apply();
                 string _out = Environment.GetEnvironmentVariable("UNITY_TASK_RUN");
-                // Thin colored rims and dark emissive details need higher fidelity in isolation.
+                // Thin white rims and dark emissive details need higher fidelity in isolation.
                 bool _thin = name.StartsWith("lab/mask-0-", StringComparison.Ordinal)
                     || name.StartsWith("lab/hdr-0-", StringComparison.Ordinal);
                 int _quality = _thin ? 93 : name.StartsWith("lab/", StringComparison.Ordinal) ? 83 : 96;

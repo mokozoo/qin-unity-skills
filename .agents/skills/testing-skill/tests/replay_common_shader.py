@@ -82,9 +82,9 @@ def main():
         raise RuntimeError(f"Expected passing Common Shader cases in {output}")
     lab = run / "lab"
     for sprite in ("TeaHouse", "Courier"):
-        channels = ["Normal", "Mask", "Emission"]
+        channels = ["Normal", "Mask"]
         if sprite == "TeaHouse":
-            channels.append("Ground")
+            channels.extend(("Emission", "Ground", "Bolt"))
         for channel in channels:
             name = sprite + channel + ".png"
             if (lab / "maps" / name).read_bytes() != (project / "Assets" / tag / name).read_bytes():

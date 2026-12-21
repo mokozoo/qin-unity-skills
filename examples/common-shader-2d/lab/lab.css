@@ -101,10 +101,11 @@ select { padding: 5px 6px 5px 9px; margin-left: auto; min-height: 36px; border-c
 .map-preview { position: relative; flex: 0 0 42px; height: 36px; overflow: hidden; border-color: var(--line); background: black }
 .map-preview img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover }
 /* Legible thumbnails of the linear maps. Keep the opened PNG and the camera frame untouched. */
-.map-preview img:is([src*="Mask"], [src*="Emission"]) { filter: brightness(3.2) }
-#courier-map { transform: scale(1.3); transform-origin: 55% 48% }
+.map-preview img:is([src*="Ground"], [src*="Emission"]) { filter: brightness(3.2) }
+#secondary-map[src*="Courier"] { transform: scale(1.3); transform-origin: 55% 48% }
 #map[src*="Emission"] { object-position: 85% 50% }
-#map[src*="Mask"] { transform: scale(1.75); transform-origin: 16% 27% }
+#map[src*="Mask"] { object-position: left; transform: translate(27%, 4%) scale(8.5); transform-origin: 21% 45% }
+#secondary-map[src*="Ground"] { transform: scale(2); transform-origin: 50% 130% }
 .map-preview svg { position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px; padding: 2px; border-radius: 5px; background: #081324ba; color: white }
 .map-preview:hover { border-color: var(--accent) }
 #detail { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; min-height: 95px }
@@ -118,8 +119,8 @@ select { padding: 5px 6px 5px 9px; margin-left: auto; min-height: 36px; border-c
   transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
   pointer-events: none;
 }
-#panel[aria-labelledby="tab-mask"] #detail img { height: 390% }
-#panel[aria-labelledby="tab-hdr"] #detail img { height: 520% }
+#panel[aria-labelledby="tab-mask"] #detail img { height: 315% }
+#panel[aria-labelledby="tab-hdr"] #detail img { height: 540% }
 #detail span {
   position: absolute;
   left: 5px; top: 5px;
