@@ -50,7 +50,12 @@ Shader "Qin/2D/Common Shader"
             return texel.a * (0.25h + 0.75h * Brightness(texel.rgb));
         }
 
-        // A mask can use the normal independently of point light shading.
+        half VerticalSlope(TEXTURE2D_PARAM(source, sourceSampler), float2 uv, float stepY)
+        {
+            return HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv - float2(0, stepY))
+                 - HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv + float2(0, stepY));
+        }
+
         half3 SurfaceNormal(TEXTURE2D_PARAM(source, sourceSampler), TEXTURE2D_PARAM(normals, normalSampler), float2 uv)
         {
             UNITY_BRANCH if (max(_AssignedMaps.x, _SpriteMaps.x) > 0.5h)
@@ -65,8 +70,7 @@ Shader "Qin/2D/Common Shader"
             float2 stepUV = rcp(float2(width, height));
             half dx = HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv - float2(stepUV.x, 0))
                     - HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv + float2(stepUV.x, 0));
-            half dy = HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv - float2(0, stepUV.y))
-                    - HeightAt(TEXTURE2D_ARGS(source, sourceSampler), uv + float2(0, stepUV.y));
+            half dy = VerticalSlope(TEXTURE2D_ARGS(source, sourceSampler), uv, stepUV.y);
             return normalize(half3(half2(dx, dy) * _NormalStrength, 1.0h));
         }
         ENDHLSL
@@ -116,10 +120,18 @@ Shader "Qin/2D/Common Shader"
                 UNITY_BRANCH if (max(_AssignedMaps.y, _SpriteMaps.y) > 0.5h)
                     return SAMPLE_TEXTURE2D(_MaskTex, sampler_MaskTex, uv);
 
-                half3 n = SurfaceNormal(TEXTURE2D_ARGS(_MainTex, sampler_MainTex),
-                    TEXTURE2D_ARGS(_NormalMap, sampler_NormalMap), uv);
-                half facing = saturate(dot(n, normalize(half3(-0.36h, 0.84h, 0.33h))));
-                half response = artwork.a * 0.4h * PositivePow(facing, 1.65h);
+                // Match SurfaceMaps.MaskFromNormals. Point-light relief and X/Z do not affect this mask.
+                half normalY;
+                UNITY_BRANCH if (max(_AssignedMaps.x, _SpriteMaps.x) > 0.5h)
+                    normalY = UnpackNormal(SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, uv)).y;
+                else
+                {
+                    uint width, height;
+                    _MainTex.GetDimensions(width, height);
+                    half dy = VerticalSlope(TEXTURE2D_ARGS(_MainTex, sampler_MainTex), uv, rcp(float(height)));
+                    normalY = dy * rsqrt(1.0h + dy * dy);
+                }
+                half response = artwork.a * smoothstep(0.30h, 0.70h, normalY);
                 return response.xxxx;
             }
 

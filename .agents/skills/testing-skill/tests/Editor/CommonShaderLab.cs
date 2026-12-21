@@ -140,9 +140,7 @@ public sealed partial class CommonShaderCases
                     _matte[_p] = 255;
             }
         }
-        // The strike is above the courier and to the right of the suspended lamp.
-        Vector3 _direction = new Vector3(_shop ? 0.72f : -0.36f, 0.84f, 0.33f);
-        var (_normals, _mask, _emission) = SurfaceMaps.Bake(_art, _w, _h, _shop ? 1 : 4, _matte, _direction);
+        var (_normals, _mask, _emission) = SurfaceMaps.Bake(_art, _w, _h, _shop ? 1 : 4, _matte);
         Color32[] _ground = _shop ? new Color32[_art.Length] : null;
         if (_shop)
         {
@@ -206,6 +204,18 @@ public sealed partial class CommonShaderCases
     [UnityTest, Timeout(180000)]
     public IEnumerator StormPlayback()
     {
+        // Equal green means equal coverage even with very different X and Z.
+        Color32[] _normals = { new(128, 128, 255, 255), new(128, 32, 196, 255),
+            new(48, 191, 205, 255), new(185, 191, 223, 255), new(128, 222, 214, 255) };
+        Color32 _white = new Color32(255, 255, 255, 255);
+        Color32[] _art = { _white, _white, _white, _white, _white };
+        Color32[] _mask = SurfaceMaps.MaskFromNormals(_normals, _art);
+        Assert.That(_mask[0].r, Is.Zero);
+        Assert.That(_mask[1].r, Is.Zero);
+        Assert.That(_mask[2].r, Is.InRange(123, 129));
+        Assert.That(_mask[3].r, Is.EqualTo(_mask[2].r));
+        Assert.That(_mask[4].r, Is.EqualTo(255));
+        Assert.That(SurfaceMaps.MaskFromNormals(_normals, _art, new byte[5])[4].r, Is.Zero);
         yield return new EnterPlayMode();
         GameObject _owner = new GameObject("Storm clock");
         _owner.SetActive(false);
@@ -316,10 +326,11 @@ public sealed partial class CommonShaderCases
         Assert.That(_right, Is.GreaterThan(800));
         if (mask)
         {
-            Assert.That(_left, Is.GreaterThan(1200));
-            Assert.That(_right, Is.GreaterThan(15000));
-            Assert.That(frame.GetPixel(231, Height - 1 - 420).r, Is.GreaterThan(0.02f));
-            Assert.That(frame.GetPixel(573, Height - 1 - 625).r, Is.GreaterThan(0.02f));
+            // Keep a few upward-facing ridges, with no fill across the glass or cheek.
+            Assert.That(_left, Is.LessThan(400));
+            Assert.That(_right, Is.LessThan(18000));
+            Assert.That(frame.GetPixel(231, Height - 1 - 420).r, Is.Zero.Within(0.001f));
+            Assert.That(frame.GetPixel(573, Height - 1 - 625).r, Is.Zero.Within(0.001f));
         }
         else Assert.That(_ground, Is.GreaterThan(1000));
     }
@@ -466,7 +477,7 @@ public sealed partial class CommonShaderCases
             StormLight _storm = _sky.AddComponent<StormLight>();
             _sky.SetActive(true);
             yield return null;
-            float[,] _glass = new float[2, 5];
+            float[,] _upperEdge = new float[2, 5];
             float[,] _shelf = new float[2, 5];
             for (int _on = 0; _on <= 1; ++_on)
             {
@@ -478,16 +489,16 @@ public sealed partial class CommonShaderCases
                     // Keep the unmasked flash as a negative control only.
                     Frame(camera, $"lab/mask-0-{_i}", _on == 1, raw =>
                     {
-                        _glass[_on, _i] = raw.GetPixel(231, Height - 1 - 420).r;
+                        _upperEdge[_on, _i] = raw.GetPixel(231, Height - 1 - 393).r;
                         _shelf[_on, _i] = raw.GetPixel(1030, Height - 1 - 570).b;
                         if (_on == 1 && _i == 4) CheckSelective(raw, true);
                     });
                 }
             }
-            Debug.Log($"Lab lamp glass R rest={_glass[1,0]:F5} peak={_glass[1,4]:F5} shelf B rest={_shelf[1,0]:F5} open={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
-            Assert.That(_glass[1, 0], Is.Zero.Within(0.001f));
+            Debug.Log($"Lab lamp upper edge R rest={_upperEdge[1,0]:F5} peak={_upperEdge[1,4]:F5} shelf B rest={_shelf[1,0]:F5} open={_shelf[0,4]:F5} protected={_shelf[1,4]:F5}");
+            Assert.That(_upperEdge[1, 0], Is.Zero.Within(0.001f));
             Assert.That(_shelf[1, 4], Is.LessThan(_shelf[0, 4] * 0.25f));
-            Assert.That(_glass[1, 4], Is.GreaterThan(_glass[1, 0] + 0.03f));
+            Assert.That(_upperEdge[1, 4], Is.GreaterThan(_upperEdge[1, 0] + 0.03f));
             Assert.That(_shelf[0, 4], Is.GreaterThan(_shelf[1, 4] + 0.3f));
             // A deterministic camera sequence samples the same curve as the Play Mode clock.
             void RecordStorm(string view)
@@ -498,15 +509,19 @@ public sealed partial class CommonShaderCases
                 for (int _i = -1; _i <= _steps; ++_i)
                 {
                     _storm.Sample(_i < 0 ? StormLight.Duration : _i / (float)Fps);
-                    var _capture = Frame(camera, $"storm/{view}-{_i + 1:D2}", true);
-                    if (view != "mask" || _i < 0) continue;
-                    Assert.That(_capture.BellGreen, Is.LessThanOrEqualTo(_previous + 0.0001f));
-                    _previous = _capture.BellGreen;
+                    Frame(camera, $"storm/{view}-{_i + 1:D2}", true, raw =>
+                    {
+                        if (view != "mask" || _i < 0) return;
+                        float _edge = raw.GetPixel(231, Height - 1 - 393).r;
+                        if (_i == 0) Assert.That(_edge, Is.GreaterThan(0.3f));
+                        Assert.That(_edge, Is.LessThanOrEqualTo(_previous + 0.0001f));
+                        _previous = _edge;
+                    });
                 }
                 Assert.That(_flash.intensity, Is.Zero);
             }
             RecordStorm("mask");
-            Frame(camera, "After flash", false, raw => Assert.That(raw.GetPixel(231, Height - 1 - 420).r, Is.EqualTo(_glass[1, 0]).Within(0.01f)));
+            Frame(camera, "After flash", false, raw => Assert.That(raw.GetPixel(231, Height - 1 - 393).r, Is.EqualTo(_upperEdge[1, 0]).Within(0.01f)));
             _sky.SetActive(false);
             _flash.lightType = Light2D.LightType.Global;
             SetBoth("_UseMaskMap", 0);

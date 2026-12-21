@@ -724,7 +724,7 @@ class InstalledRoutingTests(unittest.TestCase):
         for cue in ("_NormalMap", "_MaskTex", "_EmissionMap", "Additive with Mask", "storm.Trigger()",
                     "Normal map and point light", "HDR emission and night glow", "LanternLab.zip", "Verify the result",
                     "Isolate one effect", "Off", "On", "SurfaceMaps.Bake", "Cool fill", "Warm sweep",
-                    "MaskFromNormals", "Flash once", "TeaHouseBolt.png", "TeaHouseEmission.png"):
+                    "MaskFromNormals", "smoothstep(0.30, 0.70, normalY)", "Flash once", "TeaHouseBolt.png", "TeaHouseEmission.png"):
             self.assertIn(cue, lesson)
         self.assertIn("Base Map only until lighting is requested", read_topic("shader", lighting))
         self.assertNotIn("only when requested", read_topic("shader", lighting))

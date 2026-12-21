@@ -8,7 +8,7 @@
 | --- | --- |
 | [All](https://qinbatista.github.io/qin-unity-skills/lighting/?case=all) | Choose Dusk or Night, mix the four switches and trigger **Mask · Flash once**. Compare the result with Base Map. |
 | [Normal](https://qinbatista.github.io/qin-unity-skills/lighting/?case=normal) | Move the amber point light over the teapot and paving. A fixed blue light reveals the fox and leaves at the left. |
-| [Mask](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | Set **Flash peak**. Press **Flash once**. With Full scene off, white light reveals the fox and left lamp on black. Turn it on and replay to see the sky bolt. |
+| [Mask](https://qinbatista.github.io/qin-unity-skills/lighting/?case=mask) | Set **Flash peak**. Press **Flash once**. With Full scene off, a white flash catches only the upper edges of the fox and left lamp. Turn it on and replay to see the sky bolt. |
 | [HDR](https://qinbatista.github.io/qin-unity-skills/lighting/?case=hdr) | Raise emission from zero. Watch the stone joints, tree house window and paper lantern. The fox and left lamp stay dark in isolation. |
 
 The shop and courier are separate sprites. The lamp on the left is painted into the shop. Normal and Mask each have two thumbnails, one per sprite. HDR shows the tree house emission and the ground-only alternative. Downloads include the six maps and a separate lightning sprite. The page plays Unity camera captures.
@@ -23,7 +23,7 @@ The shop and courier are separate sprites. The lamp on the left is painted into 
 
 Call `storm.Trigger()` once from the event that starts a strike. [StormLight.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/examples/common-shader-2d/StormLight.cs) sets the white light to 2.4 immediately. The light and optional bolt fade together for 1.2 seconds. A repeat trigger restarts the pulse. Disabling the component clears it.
 
-Use [SurfaceMaps.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) in the Editor to prepare a sprite before atlas packing. `SurfaceMaps.Bake(art, width, height, step, maskCoverage, towardFlash)` takes bottom-up sRGB pixels and an optional byte matte aligned with the source. Omit the matte to use sprite alpha. The returned arrays contain the normal, a grayscale directional mask and a bright-pixel emission fallback. Keep authored channels and select emitters explicitly for this example.
+Use [SurfaceMaps.cs](https://github.com/qinbatista/qin-unity-skills/blob/master/unity-shader-skill/assets/LightingLab/Editor/SurfaceMaps.cs) in the Editor to prepare a sprite before atlas packing. `SurfaceMaps.Bake(art, width, height, step, maskCoverage)` takes bottom-up sRGB pixels and an optional byte matte aligned with the source. Omit the matte to use sprite alpha. The returned arrays contain the normal, a grayscale upper-edge mask and a bright-pixel emission fallback. Keep authored channels and select emitters explicitly for this example.
 
 The [lab authoring code](https://github.com/qinbatista/qin-unity-skills/blob/master/.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) saves the maps as RGB textures and bakes a separate RGBA bolt. It reimports the exact PNGs used in the kit. Bind both normals and masks. Only the shop material receives an emission texture.
 
@@ -57,9 +57,9 @@ The [lab authoring code](https://github.com/qinbatista/qin-unity-skills/blob/mas
 ### Mask map and lightning
 
 1. Use Courier.png alpha for the fox coverage. For the left lamp in TeaHouse.png, supply a byte matte for the mint glass. In the rectangle x = 185…276 and y = 390…454, select pixels with G > 155, G − R > 32 and B > 116. Leave the timber, sky, shop and paving black.
-2. Run `SurfaceMaps.MaskFromNormals(normals, art, towardFlash, selection)` on the original RGB tangent normals before Unity packs them. Bake calls it after generating missing normals. Decode RGB from 0…255 to −1…1 and normalize. Use (−0.36, 0.84, 0.33) for the fox and (0.72, 0.84, 0.33) for the lamp. Multiply coverage by `0.4 × max(0, dot(N, L))^1.65` with both vectors normalized. This shades cloth folds, ears and glass according to their slope. Alpha and selection only limit coverage. Never trace the silhouette. Rebake when the direction or art changes.
-3. Import both Mask PNGs as Default with sRGB off. Enable `_UseMaskMap` and bind `_MaskTex`. Use one white storm light on **Additive with Mask**, slot 3 reading red in URP 17.7. The mask carries a single weight. The light supplies its color. Keep the ordinary lights on unmasked Multiply. In another game, verify its blend style assignment before editing the renderer.
-4. For isolation, use only a white Point Light at the origin with inner radius 2 and outer radius 3 to cover the frame uniformly. Omit the sky sprite. Check for graded white highlights on the ear, scarf and lamp glass against black at peak. Disable the effect by setting its light intensity to zero. An unmasked active light would flood the frame.
+2. Run `SurfaceMaps.MaskFromNormals(normals, art, selection)` on the original tangent-space RGB normals before Unity packs them. Bake calls this method after generating missing normals. Decode `normalY = G × 2 / 255 − 1` and multiply coverage by `smoothstep(0.30, 0.70, normalY)`. Only upward edges contribute. X and Z have no effect. Flat areas, weak texture and lower edges stay dark. Use a positive green channel for up. Correct inverted normals before baking.
+3. Import both Mask PNGs as Default with sRGB off. Enable `_UseMaskMap` and bind `_MaskTex`. Use one white storm light on **Additive with Mask**, slot 3 reading red in URP 17.7. The mask carries a single weight. The light supplies its color. Keep the ordinary lights on unmasked Multiply. An assigned mask takes precedence. Without one, Common Shader uses the unpacked normal Y or derives it from two vertical height samples. For selective lighting on an opaque painting, bind the baked mask. Verify the blend style in each receiving game.
+4. For isolation, use only a white Point Light at the origin with inner radius 2 and outer radius 3 to cover the frame uniformly. Omit the sky sprite. At peak check the upper edges of the ears, scarf and glass. The cheek, center of the glass and shelf must remain black. Disable the effect by setting its light intensity to zero. An unmasked active light would flood the frame.
 5. For the composite, use one white Global Light on the storm style. Import **TeaHouseBolt.png** as a Single sprite with center pivot, 1000 PPU and no mipmaps. Place its 336 × 360 frame at pixel (456, 290), order 1. Use a Base Map only material. Assign it to Bolt on StormLight. At idle keep intensity and bolt opacity at zero. On the lightning event call `storm.Trigger()`. The intensity follows `2.4 × (1 − clamp01(t / 1.2))²` for time t in seconds. The web demo interpolates Unity captures at 0, 0.15, 0.60, 1.35 and 2.40. The All tab fades its matching peak into the current idle capture.
 
 ### HDR emission and night glow
@@ -77,7 +77,7 @@ Use the five [placed lamps](https://github.com/qinbatista/qin-unity-skills/tree/
 | Global light | Night 0.14 or Dusk 0.42 | 32 |
 | Point lights | Both lights, with the warm center at (1010, 535) | 16 |
 | Normal map | Relief on both sprites | 8 |
-| Mask · Lightning | A momentary white flash and separate bolt | 4 |
+| Mask · Lightning | A white flash on upper edges and a separate bolt | 4 |
 | HDR · Emission | Shop and paving at strength 6 or disabled | 2 |
 | Bloom | Intensity 0.75 or 0 | 1 |
 
@@ -90,9 +90,9 @@ The [native replay](https://github.com/qinbatista/qin-unity-skills/blob/master/.
 | Test | Reference camera result |
 | --- | --- |
 | Normal | At x = 1136, relief changed the wood patch by 0.05459 mean absolute red. Moving the warm light from x = 686 to 1436 lowered path red from 0.25000 to 0.01436. |
-| Mask | The isolated peak lit 33,862 fox pixels and 2,617 lamp pixels. The maximum channel difference and outside contribution were zero at peak. Red reached 0.12103 inside the lamp at (231, 420). Shelf blue fell from 2.375 unmasked to zero masked. |
+| Mask | The isolated peak lit 11,150 fox pixels and 206 lamp pixels. The upper edge at (231, 393) reached 2.29102 red. The glass center, cheek, shelf, channel difference and outside contribution stayed at zero at peak. Changing X and Z at fixed Y gave 0.247 red in both shader samples. |
 | HDR | The window, paper lantern and ground emitted. Green at (947, 846) rose to 1.45801. The stone at (750, 825) and the courier lantern stayed at 0. |
-| All | All 64 captures differed. Bloom increased the halo in 32 of 32 pairs. With all other effects enabled, green at (278, 427) rose from 0.32764 to 0.37207. |
+| All | All 64 captures differed. Bloom increased the halo in 32 of 32 pairs. With all other effects enabled, green at (278, 427) rose from 0.32764 to 0.37085. |
 | Playback | The light and bolt clear on completion and disable in Play Mode. Compare both camera sequences at 25 fps. Frame 0 is idle, 1 is the peak, 16 shows the decay and 31 matches frame 0 byte for byte. |
 
 The kit includes the guide, artwork, maps, shader, Editor baker and storm component. The native test harness stays in the repository. A masked additive style, Accurate normals, full-resolution light buffers and high quality Bloom add GPU work. Measure the receiving game on its target hardware.

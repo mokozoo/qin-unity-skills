@@ -8,8 +8,7 @@ namespace Qin.Lighting2D.Examples
     {
         // Use a larger step on sprites rendered smaller than their source dimensions.
         public static (Color32[] normal, Color32[] mask, Color32[] emission) Bake(
-            Color32[] art, int width, int height, int step = 1, byte[] maskCoverage = null,
-            Vector3? towardFlash = null)
+            Color32[] art, int width, int height, int step = 1, byte[] maskCoverage = null)
         {
             if (art == null || width <= 0 || height <= 0 || (long)width * height != art.Length
                 || (maskCoverage != null && maskCoverage.Length != art.Length)
@@ -45,30 +44,26 @@ namespace Qin.Lighting2D.Examples
                 Vector3 n = new Vector3(Slope(step, 0), Slope(0, step), 1).normalized * 0.5f + Vector3.one * 0.5f;
                 normals[p] = new Color(n.x, n.y, n.z);
             }
-            return (normals, MaskFromNormals(normals, art, towardFlash ?? new Vector3(-0.36f, 0.84f, 0.33f),
-                maskCoverage), emission);
+            return (normals, MaskFromNormals(normals, art, maskCoverage), emission);
         }
 
         // Input is an uncompressed RGB tangent-space normal map, before Unity texture packing.
-        // Alpha and the optional selection only limit coverage. Light direction determines the tone.
-        public static Color32[] MaskFromNormals(Color32[] normals, Color32[] art, Vector3 towardFlash,
-            byte[] selection = null)
+        // Only positive tangent Y selects upper edges. Alpha and the matte limit coverage.
+        public static Color32[] MaskFromNormals(Color32[] normals, Color32[] art, byte[] selection = null)
         {
             if (normals == null || art == null || normals.Length != art.Length
-                || (selection != null && selection.Length != art.Length) || towardFlash.sqrMagnitude < 1e-8f)
-                throw new ArgumentException("Supply matching pixels and a nonzero flash direction.");
-            Vector3 light = towardFlash.normalized;
+                || (selection != null && selection.Length != art.Length))
+                throw new ArgumentException("Supply matching normal, artwork and selection pixels.");
             Color32[] mask = new Color32[normals.Length];
             for (int i = 0; i < normals.Length; ++i)
             {
                 float coverage = art[i].a / 255f;
                 if (selection != null) coverage *= selection[i] / 255f;
                 if (coverage <= 0) continue;
-                Color32 rgb = normals[i];
-                Vector3 normal = new Vector3(rgb.r * 2 - 255, rgb.g * 2 - 255, rgb.b * 2 - 255).normalized;
-                float facing = Mathf.Clamp01(Vector3.Dot(normal, light));
-                // Reserve headroom for the example's 2.4 intensity additive white light.
-                byte value = (byte)Mathf.RoundToInt(255f * coverage * 0.4f * Mathf.Pow(facing, 1.65f));
+                // Match CommonShader.LightMask. Decode the green channel before thresholding.
+                float normalY = normals[i].g * (2f / 255f) - 1f;
+                float edge = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.30f, 0.70f, normalY));
+                byte value = (byte)Mathf.RoundToInt(255f * coverage * edge);
                 mask[i] = new Color32(value, value, value, 255);
             }
             return mask;

@@ -218,12 +218,27 @@ public sealed partial class CommonShaderCases
             _lamp.blendStyleIndex = 2;
             _material.SetFloat("_UseMaskMap", 1);
             float _generated = Render("generated mask");
-            // Opposing slopes under equal coverage, with point light shading disabled.
-            Assert.That(_pixels.GetPixel(20, 32).r, Is.GreaterThan(_generated + 0.03f));
-            Assign("_NormalMap", new Color(0.5f, 0.9f, 0.8f, 1));
-            float _toward = Render("normal facing flash");
+            // Identical rows have no Y slope, even where X changes sharply.
+            Assert.That(_generated, Is.Zero.Within(0.005f));
+            Assert.That(_pixels.GetPixel(20, 32).r, Is.Zero.Within(0.005f));
+            _art.SetPixel(3, 0, Color.white);
+            _art.SetPixel(3, 1, new Color(0.25f, 0.25f, 0.25f, 1));
+            _art.Apply();
+            Assert.That(Render("vertical gradient"), Is.GreaterThan(0.05f));
+            _art.SetPixel(3, 0, _mid);
+            _art.SetPixel(3, 1, _mid);
+            _art.Apply();
+            Assign("_NormalMap", new Color(0.1f, 0.5f, 0.8f, 1));
+            Assert.That(Render("side normal"), Is.Zero.Within(0.005f));
             Assign("_NormalMap", new Color(0.5f, 0.1f, 0.8f, 1));
-            Assert.That(Render("normal facing away"), Is.LessThan(_toward - 0.1f));
+            Assert.That(Render("lower edge"), Is.Zero.Within(0.005f));
+            Assign("_NormalMap", new Color(0.5f, 0.9f, 0.8f, 1));
+            Assert.That(Render("upper edge"), Is.EqualTo(_lit).Within(0.02f));
+            Assign("_NormalMap", new Color(0.2f, 0.75f, 0.81f, 1));
+            float _slope = Render("half edge");
+            Assert.That(_slope, Is.EqualTo(_lit * 0.5f).Within(0.02f));
+            Assign("_NormalMap", new Color(0.65f, 0.75f, 0.9f, 1));
+            Assert.That(Render("same Y"), Is.EqualTo(_slope).Within(0.005f));
             _material.SetTexture("_NormalMap", null);
             Assign("_MaskTex", Color.white);
             Assert.That(Render("white mask"), Is.EqualTo(_lit).Within(0.02f));
