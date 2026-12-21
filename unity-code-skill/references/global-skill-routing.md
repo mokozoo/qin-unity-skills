@@ -14,6 +14,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 
 | Requested result | Start here |
 | --- | --- |
+| Check missing light, normal response or local coverage in an existing Player | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) selects the active draw and checks each receiver. |
 | Explain or demonstrate 2D point lights, masked lightning and HDR glow | [Unity Shader’s 2D Lighting Lab](../../unity-shader-skill/SKILL.md#choose-an-operation) for map production, a timed storm, saved Unity comparisons and measured checks. |
 | Create a 2D Unity game, introduce world sprites or tiles, or add 2D lighting | [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) installs the game-owned Common Shader. Start with Base Map only. Apply the same contract to custom world variants. For lighting, tune the global light, local sources and Bloom and show the final Unity view. |
 | Configure a checkpoint on pause, focus, resume or quit | [Unity Code application events](so-data-controller.md#configure-application-events) for the existing SO binding. Check that a resumed save cannot refresh a replacement account. |

@@ -36,5 +36,6 @@ When a shared material changes, [check its consumers](../unity-code-skill/refere
 | Reveal a ring, propagate a hit or dissolve a surface | [Drive coverage and transport separately](references/materials.md#reveal-a-surface-from-a-contact). |
 | Keep an emissive outline on a fading body | [Separate line coverage from opacity](references/materials.md#fade-the-body-and-keep-the-line). |
 | Share HLSL with Shader Graph or compare a migration | [Bind the same calculation to both callers](references/materials.md#share-a-calculation-across-passes). |
+| Check a lit surface in an existing scene | [Follow the actual draw](../unity-effects-skill/references/lighting-acceptance.md#follow-the-draw-before-changing-it) and prove local response in the full Player. |
 | Debug missing, pink or misplaced pixels, lighting or overdraw | [Verify the active draw](references/materials.md#verify-the-active-draw) and [trace unintended cuts](../unity-effects-skill/references/rendering-and-verification.md#trace-an-unexplained-straight-edge). |
 | Recreate an editable graph from declared inputs | [Generate and compare Sprite Lit Tint three times](../unity-effects-skill/references/sprite-lit-graphs.md#generate-the-same-shader-three-times). |

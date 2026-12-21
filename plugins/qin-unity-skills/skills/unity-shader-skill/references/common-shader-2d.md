@@ -6,6 +6,8 @@ Every new 2D Unity game owns one editable **Common Shader** and a shared default
 
 Apply this contract to world SpriteRenderer and TilemapRenderer draws, including backgrounds, characters, props and inactive or streamed content. Keep Canvas, UI Toolkit, particles, dedicated effect passes and 3D surfaces with their own renderers. In a mixed game classify each draw. Preserve explicit user exceptions. A custom 2D world shader still follows the map, scale, light, coverage and verification rules below.
 
+For existing orthographic meshes rendered by URP Forward, preserve the active pipeline. [Check the actual draw and each receiver](../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) before changing any material or light.
+
 ### Install the game copy
 
 1. Use URP with Renderer 2D for new projects. Verify the active quality pipeline, default renderer and gameplay camera. The [template](../assets/CommonShader/CommonShader.shader) targets Unity 6000.7, URP 17.7, shader model 3.5, UI and Tilemap modules. For an existing pipeline, adapt its Sprite Lit passes to this contract and test that backend. Keep the project's render pipeline and 3D lighting intact.

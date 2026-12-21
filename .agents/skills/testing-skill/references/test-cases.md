@@ -71,6 +71,10 @@ Run [test_webgl_size.py](https://github.com/qinbatista/qin-optimization-skill/bl
 | Mobile frame pacing installs from the shipped Skill, preserves an existing owner and applies the four tiers in Unity | 2 | [Install and replay mobile frame pacing](native-replays.md#run-the-mobile-frame-pacing-replay). |
 | The installed performance casebook selects each native scenario, rejects incomplete results and replays runtime code, loading, simulation, contacts and rendering | 2 | [Installed replay procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/performance-cases.md#run-the-installed-casebook), using [Editor fixtures](https://github.com/qinbatista/qin-optimization-skill/tree/main/unity-performance-skill/assets/cases/Editor) and the [packaged runner tests](https://github.com/qinbatista/qin-optimization-skill/blob/main/tests/test_performance_replay.py). |
 
+## Receiver lighting
+
+Run [test_lighting_acceptance.py](../tests/test_lighting_acceptance.py) for the offline [receiver checks](../../../../unity-effects-skill/references/lighting-acceptance.md#measure-matched-frames). Replay on project-owned original Player frames for a visual claim.
+
 ## Shaders, particles and water
 
 | Purpose | Level | Runner and owner |

@@ -1,5 +1,7 @@
 # Unity Testing
 
+[Receiver lighting](../../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) covers pipeline selection, matched frames and [negative cases](../../../.agents/skills/testing-skill/tests/test_lighting_acceptance.py).
+
 For a lit 2D world, [LightTheTeaHouse](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) uses [two sprites](../../../examples/common-shader-2d/README.md) and the packaged Common Shader. Check the reopened camera, emitted and reflected light and Bloom response with the [native replay](../../../.agents/skills/testing-skill/tests/replay_common_shader.py).
 
 The [2D Lighting Lab replay](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) imports six maps and a bolt sprite and compares 64 combinations, 32 Bloom pairs and 19 isolated/full pairs. CheckSolo keeps both receivers without art, global lights or post-processing. CheckNormalCoverage samples 19 patches. CheckSelective measures the normal-based white flash inside the fox and lamp, HDR on the tree house and paving and zero spill. RecordStorm verifies both views return to idle after 1.2 seconds. Compare zero and peak endpoints with All. StormPlayback checks [StormLight](../../../examples/common-shader-2d/StormLight.cs) sync and reset in Play Mode. [Rebuild the page](../../../docs/ui-guide/README.md#publish-the-lighting-example) from verified frames.

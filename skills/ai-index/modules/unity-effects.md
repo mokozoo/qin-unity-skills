@@ -1,5 +1,7 @@
 # Unity Effects
 
+[Receiver lighting](../../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) covers pipeline selection, matched frames and [negative cases](../../../.agents/skills/testing-skill/tests/test_lighting_acceptance.py).
+
 [Classify motion](../../../unity-effects-skill/references/effect-space.md#classify-an-effect-by-motion). [UI halos](../../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) cover orbiting glyphs and rings.
 
 The [enhancement launcher](../../../unity-effects-skill/scripts/enhancement_link.py) reads the Skill and both lighting guides. Games own captures and replay.
