@@ -38,20 +38,17 @@ For a droplet, first verify its descending center. Inject a single pressure impu
 
 ## Living trees and grounded vegetation
 
-Start with one frame of the actual walk and a short pan. Mark the supporting wood, open sky, tread, planted sole and nearest occluder. Search the effect catalog by **motion** first, for example `hinged canopy`, `petal release`, `grass wind` or `foot pressure`. Compare the still for silhouette, the video for timing and the original for parent scale, instance overrides, space and output. Record the useful mechanism and the gap. Use approved art and the receiving camera to size the effect.
+Match silhouette in the still, timing in the video and parent scale, overrides and space in the original. Useful motion searches include `hinged canopy`, `petal release`, `grass wind` and `foot pressure`. Calibrate with the receiving camera. Keep the game's art IDs, sorting bands, travel ratios and contact target in its scene workflow.
 
-### Build from the support outward
+| Failure in the walk | Repair and proof |
+| --- | --- |
+| Floating leaves or a flat crown | Restrict stable sites to actual boughs. Preserve sky openings. Hinge a spray on each site, flowers on the spray and petals on each flower centre. Thin by whole group across small rear, full middle and larger near tiers. Hide the graph to expose duplicate paint. |
+| Leaves replace blossoms | Separate growth, tint and release by species. Track one petal from its current hinge through tumble to first contact. The [landing case](#cherry-tree-with-persistent-petals) covers drag, transparent order and regrowth. |
+| Sliding feet or a bare strip | Keep collision and terrain. Sample support at each root. Share one carrier between independent grass and flower draws. Lock the contact row to the tread. Overlap tips with adjacent roots even in a gust. Inspect crests and hollows at both pan limits. |
+| Flat ranks or hidden ankles at the wrong depth | Stagger roots and vary apparent size within each rank. Increase size and screen travel towards the lens. Count measured travel ratios. Compare the same planted stride with and without grass. Measure cover from the sole as a fraction of standing height. |
+| Synchronized swaying or detached heads | Use one signed spatial wind field. Vary response by height, stiffness and phase. Keep each bloom on its bent stem tip. Reverse the wind and isolate local foot pressure. |
 
-| Part | Construction | Fast way to catch a false result |
-| --- | --- | --- |
-| Wood and crown | Keep the trunk and branches. Restrict sites to the boughs of this particular painting. A site owns a hinged spray, the spray owns several flowers, and each flower owns a centre and independently turning petals. For foliage, give each leaf a hinge on the shoot. Stable IDs can share one graph. | Hide the live crown. A second copy of the replaced foliage reveals baked paint. Check the empty spaces against the sky, especially at either pan limit. Mark retained distant foliage separately. |
-| Depth and species | Stagger small rear groups, a fuller middle and fewer larger tips. Vary orientation, density and value by whole group. Preserve branch openings. Separate blossom growth, leaf growth, tint and release. | Thin one tier, then turn off one flower. Neighbours retain their positions. A blossom-only tree stays free of substitute leaves during growth and fall. |
-| Walkable bank | Preserve terrain and collision. Sample the actual support at each root. A row carries separate grass and flower draws, with independently seeded plants. Stem and bloom share the same bent tip. Use the output shader for blade taper, veins, translucency and local colour. | Walk over a crest and a hollow. A drifting heel means the contact row has the wrong travel. A bright slit or dark trench calls for more overlap between adjacent root and tip ranges at maximum bend. |
-| Perspective and cover | Arrange plants in depth lanes with irregular boundaries. Nearer heads grow progressively larger and cross the screen faster. Keep contact art at world speed. Tune the cover line as a fraction of measured standing height above the soles. | Reveal one plane at a time during the same run. Count distinct measured travel ratios. Separate flower and grass draws can share a plane. Compare the actor with and without the tread at the same stride. |
-| Wind and contact | Sample one signed wind field in world space. Bend from fixed roots. Offset response by height, stiffness and phase. Apply local pressure only near the foot. | Pause the camera, stop the wind, then reverse it. Plants recover without sliding. A passing character bends nearby stems while distant plants keep their own rhythm. |
-| Detachment and rest | At release capture the current hinge pose in the receiving frame. Integrate drift, drag, gravity and tumble. On **first** terrain contact hand the same piece to a bounded ground draw behind the contact grass. Freeze pose, pigment and transparent order until replacement. | Shed, request regrowth mid-fall, pan away and return. Compare isolated ground pixels from the same camera pose. The old landing must survive a moving or recoloured crown. State which restart clears it. |
-
-Budget by live slots, rejected sites, overdraw and update cost. Reuse the graph and immutable site data. Avoid one GameObject or one update loop per blade. Trace one site through three fresh native plays with the same seed and camera. Save the solo draw, its omission and the composite at the same tick. A row count, a nonzero particle count or a still alone cannot establish contact or motion. Keep the game's precise layer names, speeds, art IDs, silhouette targets and test entry points in its scene workflow.
+Reuse graphs and stable IDs. Budget rejected sites and overdraw. Compare each draw with its same-tick omission during three fresh native walks.
 
 ## Cherry tree with persistent petals
 
