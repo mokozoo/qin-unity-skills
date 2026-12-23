@@ -40,6 +40,21 @@ class InstalledRoutingTests(unittest.TestCase):
                 for path, content in expected.items():
                     self.assertEqual(bundle.read(path), content, path)
 
+    def test_mass_spawning_reaches_one_creation_decision(self):
+        address = "references/entity-creation.md#choose-how-to-create-objects"
+        decision = read_topic("code", address)
+        for cue in ("CreateEntity(archetype, count)", "Instantiate(prefab, count)", "SceneSystem.LoadSceneAsync",
+                    "EntityCommandBuffer", "GameObjects"):
+            self.assertIn(cue, decision)
+        menu = read_topic("code", "#choose-an-operation")
+        self.assertIn(address, menu)
+        rows = [line for line in run_reader().stdout.splitlines() if "entity-creation.md" in line]
+        self.assertEqual(len(rows), 1)
+        for request in ("弹幕", "ECS", "baking"):
+            self.assertIn(request, rows[0])
+        batch = read_topic("code", "references/entity-creation.md#create-a-batch-in-code")
+        self.assertIn("manager.CreateEntity(archetype, count, Allocator.Temp)", batch)
+
     def test_flowing_icon_halo_reaches_both_hosts_from_each_effect_menu(self):
         address = "references/frame-effects.md#orbit-symbols-around-an-icon"
         self.assertIn("../../unity-ui-skill/" + address, run_reader().stdout)

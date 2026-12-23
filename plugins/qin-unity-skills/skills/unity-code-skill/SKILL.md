@@ -1,6 +1,6 @@
 ---
 name: unity-code-skill
-description: Write and review C# or implement Unity gameplay, Jobs, ScriptableObject saves and SDK integrations. Trace incorrect state to its writer and route mixed Unity tasks or Skill pack changes.
+description: Write and review C# or implement Unity gameplay, Jobs, ECS entities and mass spawning (大量生成), ScriptableObject saves and SDK integrations. Trace incorrect state to its writer and route mixed Unity tasks or Skill pack changes.
 ---
 
 # Unity Code
@@ -42,6 +42,7 @@ For a [mixed defect or review](references/global-skill-routing.md#scope-and-revi
 | Save ScriptableObject data for an offline-capable game with optional cloud sync | [Local-first ScriptableObject cloud saves](references/local-first-cloud-saves.md#implement-a-local-first-save) pairs the local JSON with a replaceable cloud adapter. |
 | Write or review C# | [Style and method boundaries](references/unity-csharp-rules.md#c-style) and the [source check](#c-source-checks). Call the real owner directly. |
 | Choose a callback, handle reentry or edit serialized state | [Frame cadence](references/unity-lifecycle-and-serialization.md#frame-callbacks), [async ownership](references/unity-lifecycle-and-serialization.md#async-and-main-thread-safety) or [serialization](references/unity-lifecycle-and-serialization.md#serialization-and-authored-data), according to the change. |
+| Spawn many bullets, enemies or units, use ECS or Entities, or decide on baking | [Choose how to create objects](references/entity-creation.md#choose-how-to-create-objects) by count, then [create a batch in code](references/entity-creation.md#create-a-batch-in-code). Creating entities one component at a time was nine times slower. |
 | Schedule Jobs or move Controllers in batches | [Scheduling and reuse](references/runtime-resources-and-gc.md#schedule-data-and-bound-reuse). For centralized movement the Job writes root positions and the Manager publishes one read-only batch after completion when Controllers consume it. [Completed Job batches](references/unity-game-code-structure-design.md#completed-job-batches) |
 | Reduce hot-path allocations or retire assets and pools | For GC use [recurring operations](references/allocation-and-ownership-patterns.md#recurring-managed-work) and [calibrated measurement](references/runtime-resources-and-gc.md#measure-a-recurring-path). For leaks use [acquisition and release](references/runtime-resources-and-gc.md#own-acquisition-and-release). |
 | Integrate an SDK or handle a purchase | [Provider boundary](references/unity-service-integration.md#stable-boundary), then [dependencies](references/unity-service-integration.md#transfer-into-a-receiving-game) for a transfer or [durable side effects](references/unity-service-integration.md#purchase-and-durable-side-effects) for transactions. |
