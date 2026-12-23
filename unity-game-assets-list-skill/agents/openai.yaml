@@ -1,4 +1,6 @@
 interface:
   display_name: "Game Assets List"
-  short_description: "Trace image use, optimize artwork and inspect Unity packages"
-  default_prompt: "Use $unity-game-assets-list-skill to trace this sprite to its screens, report its peak display size and flag unresolved uses before I decide whether to remove it."
+  short_description: "Browse project assets, verify usage and inspect Unity packages"
+  default_prompt: "Use $unity-game-assets-list-skill to show this project's asset library in the private WebGL viewer and verify its local and remote assets."
+policy:
+  allow_implicit_invocation: true

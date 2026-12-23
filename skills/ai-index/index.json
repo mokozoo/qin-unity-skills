@@ -261,7 +261,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Installed Qin Optimization route. Image usage, replacement and reuse, WebGL local and remote columns, scene references, build inputs, Addressables and exact archive byte accounting",
+      "summary": "Route project asset browsing to the verified private WebGL viewer. Trace image use, replacement, scene references, Addressables and archive bytes with Qin Optimization.",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill"

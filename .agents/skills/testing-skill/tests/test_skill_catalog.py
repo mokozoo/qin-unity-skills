@@ -345,6 +345,9 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             and target.endswith("#review-and-optimize-textures")
                         )
                         art_route = (
+                            document == PROJECT / "unity-assets-skill/SKILL.md"
+                            and resolved == gallery / "SKILL.md" and target.endswith("#open-asset-review-mode")
+                        ) or (
                             document in {ui_owner / "SKILL.md", ugui / "SKILL.md", PROJECT / "unity-assets-skill/SKILL.md",
                                          PROJECT / "unity-game-assets-list-skill/SKILL.md"}
                             and resolved == art / "SKILL.md" and target.endswith("#choose-an-operation")

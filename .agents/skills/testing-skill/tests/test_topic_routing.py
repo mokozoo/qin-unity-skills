@@ -166,6 +166,27 @@ class InstalledRoutingTests(unittest.TestCase):
                      "unity-ugui-skill/scripts/saved_controls.py"):
             self.assertEqual((PACK / name).read_bytes(), (PROJECT / name).read_bytes())
 
+    def test_project_asset_library_opens_the_verified_private_review_by_default(self):
+        owner = "unity-game-assets-list-skill"
+        address = "#open-asset-review-mode"
+        entry = (PACK / owner / "SKILL.md").read_text(encoding="utf-8")
+        description = next(line for line in entry.splitlines() if line.startswith("description:"))
+        menu = run_reader().stdout.splitlines()
+        for phrase in ("素材资源库", "素材库", "asset library"):
+            self.assertIn(phrase, description)
+            self.assertTrue(any(phrase in line and owner + "/SKILL.md" + address in line for line in menu), phrase)
+        self.assertIn(owner + "/SKILL.md" + address, read_topic("assets", "#choose-an-operation"))
+        case, = (p for p in entry.split("\n\n") if "](" + address + ")" in p)
+        for evidence in ("--live", "playerStatus", "current", "built-in browser", "Resources", "Addressables",
+                         "custom gallery"):
+            self.assertIn(evidence, case)
+        for name in (owner, "$qin-unity-skills:" + owner):
+            for link in ("SKILL.md", "#choose-an-operation", address, "references/asset-audit.md" + address):
+                with self.subTest(name=name, link=link):
+                    self.assertEqual(read_topic(name, link).count(case), 1)
+        for link in ("#review-and-optimize-textures", "references/asset-audit.md#check-sizes-without-launching-unity"):
+            self.assertNotIn(case, read_topic(owner, link))
+
     def test_each_asset_size_and_cleanup_routes(self):
         self.assertIn("trace skill IDs", run_reader().stdout)
         menu = run_reader("game-assets-list").stdout

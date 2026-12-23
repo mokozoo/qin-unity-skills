@@ -1,6 +1,6 @@
 ---
 name: unity-game-assets-list-skill
-description: Assess whether Unity images can be optimized, shared or removed. Trace use, duplicates and peak size across scenes, Resources and Addressables without a build. Inspect APK, AAB and IPA contents or open a private game asset website on request.
+description: Show a Unity project's asset library (素材资源库, 素材库, 查看项目素材, 素材审查) in its private WebGL viewer by default. Verify local and remote assets. Trace image use, duplicates and peak size for optimization or removal without a build. Inspect APK, AAB and IPA contents.
 ---
 
 # Game Assets List
@@ -13,9 +13,11 @@ For a [removal or size review](../unity-code-skill/references/global-skill-routi
 
 ## Choose an operation
 
+Treat “show me this project's asset library” (素材资源库 or 素材库) as a platform inventory request. [Open asset review mode](#open-asset-review-mode) even when no website is named. Respect explicit platform, source-only or no-build requests. Otherwise run `review_project.py --project "<game>" --live` and wait for WebGL with `playerStatus` = `current`. If inputs change, recapture once they settle. Report any blocker without substituting a custom gallery. Open the returned URL in the built-in browser. Verify both columns against the inventory, including one Resources asset and one remote Addressables asset when present.
+
 Default to full review for artwork optimization and follow-ups. Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" procedural-art "references/image-review.md#work-through-the-whole-game"`. Open all sheets before individual trials. On any image or importer addition or edit, automatically compare against the full library and recheck that asset and its consumers with `--asset` or `--changed`. Verify all eight methods and finish with `--check`. Respect explicit scope and preserve the code framework.
 
-Start with a read-only trace of local and remote consumers in the selected game. Keep generated reviews in its ignored `Cache/temp-*/review/`. For a game website open the private WebGL review with Resources and Addressables. Reserve the [public comparison site](https://qinbatista.github.io/qin-optimization-skill/) for generic examples.
+Keep generated reviews in the game's ignored `Cache/temp-*/review/`. Reserve the [public comparison site](https://qinbatista.github.io/qin-optimization-skill/) for generic examples.
 
 Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list` before selecting a procedure. Here `<pack>` is the directory containing this Skill folder. The [topic reader](../unity-code-skill/scripts/read_topic.py) and existing script names automatically clone [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) on first use and reuse its Git checkout at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` on every platform. Use `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/unity-game-assets-list-skill/` as `<skill>` for its live instructions, scripts, templates and evidence. Maintain the optimization there. Keep using installed Qin Unity for shared Unity guides and the receiving project’s workflow for builds and tests.
 
@@ -27,11 +29,11 @@ Read [the complete operation menu](https://github.com/qinbatista/qin-optimizatio
 
 If this work adds or changes textures or importers, automatically [review the changed art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) with `--asset` or `--changed` and verify the final consumers before handoff.
 
-Trace real consumers, peak display size and alternatives before changing imports. Respect saved identifiers and test every affected state. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list "#review-and-optimize-textures"`.
+Start with a read-only trace of local and remote consumers, peak display size and alternatives before changing imports. Respect saved identifiers and test every affected state. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list "#review-and-optimize-textures"`.
 
 ## Open asset review mode
 
-Use `review_project.py --project "<game>" --live` for a private interactive review. Follow the selected game’s rules for any requested native probe or build. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list "#open-asset-review-mode"`.
+Follow the selected game's build workflow. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list "#open-asset-review-mode"`. For WebGL, check the target, core and delivery sizes and the matching `audit.json` and `assets.csv`. Report missing measurements. Leave game assets unchanged when browsing.
 
 ## Open the standalone asset website
 

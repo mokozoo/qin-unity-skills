@@ -51,18 +51,17 @@ def markdown_headings(lines):
     return headings
 
 
-def optimization_menu(entry, guide):
-    """Keep the pack's review case with the live procedures, including local guide edits."""
-    link = f"](../unity-code-skill/{HUB}#scope-and-review-a-change)"
-    cases = [p for p in entry.read_text(encoding="utf-8").split("\n\n") if link in p]
+def insert_entry_case(entry, guide, anchor, link):
+    """Keep the installed routing decision alongside the companion's current procedure."""
+    cases = [p for p in entry.read_text(encoding="utf-8").split("\n\n") if f"]({link})" in p]
     if len(cases) != 1:
-        raise ValueError(f"Expected one review case in {entry}")
+        raise ValueError(f"Expected one route to {link} in {entry}")
     lines = guide.splitlines(keepends=True)
     for heading in markdown_headings(lines):
-        if heading.anchor == "choose-an-operation":
+        if heading.anchor == anchor:
             lines.insert(heading.line + 1, "\n" + cases[0] + "\n")
             return "".join(lines)
-    raise ValueError(f"Missing operation menu in the {entry.parent.name} guide")
+    raise ValueError(f"Missing #{anchor} in the {entry.parent.name} guide")
 
 
 def read_topic(domain, address):
@@ -88,8 +87,13 @@ def read_topic(domain, address):
     # Resolve only after applying the installed reader's domain and Markdown restrictions.
     if relative[0] in optimization_link.DOMAINS:
         source = optimization_link.topic(relative)
-        if entry and (not separator or anchor == "choose-an-operation"):
-            source = optimization_menu(path, source)
+        menu = entry and (not separator or anchor == "choose-an-operation")
+        if menu:
+            source = insert_entry_case(path, source, "choose-an-operation",
+                                       f"../unity-code-skill/{HUB}#scope-and-review-a-change")
+        if relative[0] == "unity-game-assets-list-skill" and (menu or anchor == "open-asset-review-mode"):
+            source = insert_entry_case(PACK / relative[0] / "SKILL.md", source,
+                                       anchor or "choose-an-operation", "#open-asset-review-mode")
     else:
         source = path.read_text(encoding="utf-8")
     if entry and not separator:
