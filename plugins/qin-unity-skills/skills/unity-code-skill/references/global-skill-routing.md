@@ -14,7 +14,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 
 | Requested result | Start here |
 | --- | --- |
-| Choose or audit 3D lighting, baking, real-time GI, shadows, APV, reflection probes, SSR, Global Volume or Forward vs Deferred | [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md) traces the active camera and separates diffuse bounce, specular reflections and camera overrides. |
+| Choose or audit 3D lighting, baking, real-time GI, shadows, APV, reflection probes, SSR, Global Volume or Forward vs Deferred, record UnityCar or measure 3D lighting FPS (光照实测、一键录制) | [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md) traces the active camera and separates diffuse bounce, specular reflections and camera overrides. Use its recording procedure to compare the current settings with candidates. |
 | Check missing light, normal response or local coverage in an existing Player | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) selects the active draw and checks each receiver. |
 | Open the local Common 2D Shader demo or explain point lights, masked lightning and HDR glow | [Unity Shader’s 2D Lighting Lab](../../unity-shader-skill/SKILL.md#choose-an-operation) ships with the Skill. Compare Off, Auto and Map offline. Route game installation, map generation and player controls to the same Skill. |
 | Create a 2D Unity game, introduce world sprites or tiles, or add 2D lighting | [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) installs the game-owned Common Shader. Start with Base Map only. Apply the same contract to custom world variants. For lighting, tune the global light, local sources and Bloom and show the final Unity view. |

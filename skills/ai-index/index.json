@@ -224,6 +224,13 @@
           "symbol": "Draw Call task",
           "anchor": "| Measure Draw Call, DrawCall or SetPass, check 合批, shadow passes and post-processing | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |",
           "summary": "Select the installed Performance entry for a rendering comparison."
+        },
+        {
+          "id": "lighting-route",
+          "file": "unity-code-skill/references/global-skill-routing.md",
+          "symbol": "Record 3D lighting",
+          "anchor": "| Choose or audit 3D lighting, baking, real-time GI, shadows, APV, reflection probes, SSR, Global Volume or Forward vs Deferred, record UnityCar or measure 3D lighting FPS (光照实测、一键录制) | [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md) traces the active camera and separates diffuse bounce, specular reflections and camera overrides. Use its recording procedure to compare the current settings with candidates. |",
+          "summary": "Route car measurements to the lighting owner."
         }
       ],
       "features": [
@@ -246,6 +253,16 @@
               "check": "Simulate missing NumPy and verify the managed interpreter and arguments."
             }
           ]
+        },
+        {
+          "id": "find-lighting",
+          "action": "Request a 3D lighting recording.",
+          "steps": [
+            "lighting-route",
+            "read-installed-topic"
+          ],
+          "result": "The installed reader reaches lighting comparisons.",
+          "verify": "Run the 3D lighting topic test in both installations."
         }
       ]
     },
@@ -643,7 +660,7 @@
     },
     {
       "id": "unity-lighting",
-      "summary": "3D lighting, GI baking, reflections, camera Volumes and rendering path selection in Unity 6.7",
+      "summary": "3D lighting, GI baking, reflections, camera Volumes and rendering path selection in Unity 6.7, Player recordings and evidence checks",
       "document": "skills/ai-index/modules/unity-lighting.md",
       "sources": [
         "unity-lighting-skill"
@@ -652,6 +669,10 @@
         {
           "module": "unity-code",
           "reason": "The installed topic reader and tagged Unity launcher select and run the audit."
+        },
+        {
+          "module": "unity-performance",
+          "reason": "The compatibility entry verifies the active game's recorded measurements."
         }
       ],
       "code_targets": [
@@ -668,6 +689,43 @@
           "symbol": "QinLightingAudit.InspectCamera",
           "anchor": "private static void InspectCamera(Camera camera, UniversalRenderPipelineAsset pipeline)",
           "summary": "Resolve the camera renderer and sample a separate Volume stack when URP is initialized."
+        },
+        {
+          "id": "record-lighting",
+          "file": "unity-lighting-skill/references/recording.md",
+          "symbol": "Record a lighting comparison",
+          "anchor": "## Record a lighting comparison",
+          "summary": "Resolve the matching native Player run and controlled lighting pairs."
+        },
+        {
+          "id": "lighting-menu",
+          "file": "unity-lighting-skill/SKILL.md",
+          "symbol": "Record a car",
+          "anchor": "| How do I record the car or compare lighting in a changing game? | [Record a lighting comparison](references/recording.md#record-a-lighting-comparison), [choose controlled pairs](references/recording.md#choose-controlled-pairs) and [check the current inputs](references/recording.md#check-the-current-inputs). |",
+          "summary": "Select the matching comparison and retest route."
+        }
+      ],
+      "features": [
+        {
+          "id": "record-lighting",
+          "action": "Request a repeatable 3D lighting comparison.",
+          "steps": [
+            "lighting-menu",
+            "record-lighting",
+            "inspect-lighting",
+            "inspect-camera",
+            "unity-performance/lighting-results"
+          ],
+          "result": "The game returns matched scenes and dated clips with recomputed metrics.",
+          "verify": "Run both installed topic routes, the demo command and the verifier.",
+          "pitfalls": [
+            {
+              "symptom": "A Local Volume stays at the global default.",
+              "cause": "Runtime activation cached an empty collider list before the collider was added.",
+              "guard": "UpdateColliders after attaching the collider, then sample both sides.",
+              "check": "Require strength 0 and 0 with the layer excluded and 1 and 0 with it included."
+            }
+          ]
         }
       ]
     },
@@ -729,6 +787,20 @@
           "symbol": "test_reviews_with_pillow_but_no_numpy_use_the_companion_environment",
           "anchor": "def test_reviews_with_pillow_but_no_numpy_use_the_companion_environment(self):",
           "summary": "Check the managed interpreter fallback for the image checker."
+        },
+        {
+          "id": "lighting-replay",
+          "file": ".agents/skills/testing-skill/references/test-cases.md",
+          "symbol": "Lighting replay",
+          "anchor": "| Record 3D lighting and detect obsolete evidence | 2 | Exercise the [lighting route](../tests/test_topic_routing.py) and [report handoff](../tests/test_optimization_link.py). Run the [real Player matrix](../../../unity-lighting-skill/references/recording.md#record-a-lighting-comparison) in its owning game. Reject a changed material, absent GPU counter or incomplete frame window. |",
+          "summary": "Select the minimum test and the receiver replay."
+        },
+        {
+          "id": "lighting-handoff",
+          "file": ".agents/skills/testing-skill/tests/test_optimization_link.py",
+          "symbol": "OptimizationLinkTests.test_lighting_results_forward_live_project_and_recording",
+          "anchor": "def test_lighting_results_forward_live_project_and_recording(self):",
+          "summary": "Ensure arguments and the receiver checkout survive the handoff."
         }
       ],
       "features": [
@@ -749,6 +821,16 @@
               "check": "Resolve every published fragment against the live companion."
             }
           ]
+        },
+        {
+          "id": "test-lighting-recording",
+          "action": "Verify the lighting comparison workflow.",
+          "steps": [
+            "lighting-replay",
+            "lighting-handoff"
+          ],
+          "result": "The grouped and native guides reach the independent verifier.",
+          "verify": "Run the route and handoff tests plus the real car comparison."
         }
       ]
     },
@@ -787,6 +869,13 @@
           "symbol": "dispatch",
           "anchor": "dispatch(globals())",
           "summary": "Forward the run folder to the companion checker."
+        },
+        {
+          "id": "lighting-results",
+          "file": "unity-performance-skill/scripts/lighting_results.py",
+          "symbol": "dispatch",
+          "anchor": "dispatch(globals())",
+          "summary": "Forward the current project and report to Qin Optimization."
         }
       ],
       "features": [
@@ -808,6 +897,24 @@
               "cause": "The shadow is outside the initial camera.",
               "guard": "Require an independent turn in the native comparison.",
               "check": "Compare a light override at both angles and flag changed pixels."
+            }
+          ]
+        },
+        {
+          "id": "verify-lighting",
+          "action": "Check saved lighting evidence against current inputs.",
+          "steps": [
+            "lighting-results",
+            "unity-code/optimization-entry"
+          ],
+          "result": "The verifier distinguishes matched, stale, incomplete and invalid runs.",
+          "verify": "Run test_optimization_link and the mounted car example.",
+          "pitfalls": [
+            {
+              "symptom": "A previous measurement appears current after editing the scene.",
+              "cause": "The old report can still play offline.",
+              "guard": "Read live hashes through the companion.",
+              "check": "Change a recorded material in a fixture and require stale."
             }
           ]
         }
@@ -968,6 +1075,23 @@
               "cause": "An in-game replay includes private images.",
               "guard": "Link only the procedural grid.",
               "check": "Inspect both captures and the example manifest."
+            }
+          ]
+        },
+        {
+          "id": "find-lighting-recording",
+          "action": "Choose UnityCar recording from the task menu.",
+          "steps": [
+            "verify-lighting-route"
+          ],
+          "result": "Both installed forms reach the comparison, pair matrix and verifier.",
+          "verify": "Run test_topic_routing.InstalledRoutingTests.test_3d_lighting_routes.",
+          "pitfalls": [
+            {
+              "symptom": "A source guide is missing in the installed pack.",
+              "cause": "The native plugin is generated separately.",
+              "guard": "Regenerate its mirror and compare both readers.",
+              "check": "Check every packaged lighting source and the three new sections."
             }
           ]
         }

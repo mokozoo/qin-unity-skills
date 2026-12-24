@@ -1,6 +1,6 @@
 ---
 name: unity-lighting-skill
-description: Choose and audit Unity 3D scene lighting, light baking, indirect illumination, shadows, reflection probes, SSR, Global and Local Volumes, and Forward or Deferred paths. Use for 3D lighting optimization, Unity 6.7 URP migration and lighting settings that appear to do nothing.
+description: Choose and audit Unity 3D scene lighting, light baking, indirect illumination, shadows, reflection probes, SSR, Global and Local Volumes, and Forward or Deferred paths. Use for 3D lighting optimization, Unity 6.7 URP migration repeatable UnityCar lighting recordings, FPS and GPU comparisons, and lighting settings that appear to do nothing.
 ---
 
 # Unity 3D Lighting
@@ -17,6 +17,7 @@ For a [corridor review](../unity-code-skill/references/global-skill-routing.md#s
 
 | Question | Procedure |
 | --- | --- |
+| How do I record the car or compare lighting in a changing game? | [Record a lighting comparison](references/recording.md#record-a-lighting-comparison), [choose controlled pairs](references/recording.md#choose-controlled-pairs) and [check the current inputs](references/recording.md#check-the-current-inputs). |
 | Which settings actually drive this frame, including an older project? | [Trace the camera and frame](references/rendering.md#trace-the-camera-and-frame). For URP 17.7 use the [Editor audit](references/rendering.md#read-a-scene-in-unity) and [portable source](assets/Editor/QinLightingAudit.cs). |
 | Should this camera use Forward, Forward+, Deferred or Deferred+? | [Choose a rendering path](references/rendering.md#choose-a-rendering-path) using the lit receivers and target hardware. |
 | Which lights, shadows and bounces must change? | [Choose light modes](references/illumination.md#choose-light-modes) and [budget shadows](references/illumination.md#budget-shadows). |

@@ -81,6 +81,19 @@ class OptimizationLinkTests(unittest.TestCase):
             setup.assert_called_once_with(root)
             self.assertEqual(call.call_args.args[0], ["managed", "-B", target, "--help"])
 
+    def test_lighting_results_forward_live_project_and_recording(self):
+        root = self.fixture()
+        path = Path("unity-performance-skill/scripts/lighting_results.py")
+        target = root / path
+        target.parent.mkdir()
+        target.write_text("import sys\nseen = sys.argv[1:]\n")
+        args = ["game directory", "game directory/LightingBench/Results"]
+        with patch.object(sys, "path", list(sys.path)), patch.object(sys, "argv", ["checks", *args]):
+            result = runpy.run_path(str(PACK / path), run_name="__main__")
+        self.assertEqual(result["seen"], args)
+        guide = read_topic("lighting","references/recording.md#check-the-current-inputs")
+        self.assertIn(path.name, guide)
+
     def test_webgl_network_checks_use_the_live_companion_and_installed_routes(self):
         root = self.fixture()
         path = Path("unity-performance-skill/scripts/webgl_checks.py")

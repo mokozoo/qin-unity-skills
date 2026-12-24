@@ -40,6 +40,8 @@ python3 -B "<pack>/unity-performance-skill/scripts/web_content.py" "$candidate" 
 
 Use matching Unity 6 build directories or ZIPs. If an older companion lacks this entry, use `optimization_link.py update` on its clean main branch. Without a baseline, omit `--before` and report an inventory only. Investigate changed content and repeat matched visual, interaction, cold network and first-use checks including external assets before accepting savings.
 
+For recorded 3D lighting, [select the controlled pairs](../unity-lighting-skill/references/recording.md#choose-controlled-pairs) and [check the live inputs](../unity-lighting-skill/references/recording.md#check-the-current-inputs). The [lighting results launcher](scripts/lighting_results.py) dispatches to the Qin Optimization verifier.
+
 ## Compare draw calls
 
 Read the [Draw Call procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#compare-draw-calls). Follow the [native URP example](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) for a controlled comparison in a disposable tagged receiver. Use the same original and turned views. Report any missing baseline, changed pixels, additional mesh memory and remaining device checks.

@@ -10,7 +10,7 @@ See [Job State Batches sample](../../../examples/job-state-batches/README.md) fo
 
 [Platform delivery](../../../unity-performance-skill/SKILL.md#select-a-platform) routes [WebGL receipts](../../../unity-performance-skill/scripts/webgl_checks.py) and [content](../../../unity-performance-skill/scripts/web_content.py) to Qin Optimization. Check quality, replay and deferred traffic.
 
-[Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) [3D lighting](unity-lighting.md) separately from the 2D Common Shader. The [graphics routes](unity-effects.md) share one case selection and replay workflow. The [Shader menu](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX menu](../../../unity-vfx-skill/SKILL.md#choose-an-operation) own their respective techniques. Keep legacy Effects anchors working through the installed reader.
+[Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) the [recording and verification route](../../../unity-lighting-skill/references/recording.md#record-a-lighting-comparison) in grouped and plugin installs. Test [3D lighting](unity-lighting.md) separately from the 2D Common Shader. The [graphics routes](unity-effects.md) share one case selection and replay workflow. The [Shader menu](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX menu](../../../unity-vfx-skill/SKILL.md#choose-an-operation) own their respective techniques. Keep legacy Effects anchors working through the installed reader.
 
 ## UI guide website
 

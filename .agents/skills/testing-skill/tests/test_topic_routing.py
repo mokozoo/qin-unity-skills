@@ -58,11 +58,16 @@ class InstalledRoutingTests(unittest.TestCase):
         lighting, = [row for row in task.splitlines() if "unity-lighting-skill/SKILL.md" in row]
         self.assertIn("3D lighting", lighting)
         self.assertIn("Global Volume", lighting)
+        self.assertIn("UnityCar", lighting)
+        self.assertIn("recording procedure", lighting)
         sprites, = [row for row in task.splitlines() if "Create a 2D Unity game" in row]
         self.assertIn("unity-shader-skill/", sprites)
         self.assertNotIn("unity-lighting-skill/", sprites)
         menu = read_topic("lighting", "#choose-an-operation")
         for address, controls in {
+            "recording.md#record-a-lighting-comparison": ("Run Lighting.command", "FPS", "RSS", "FrameTiming"),
+            "recording.md#choose-controlled-pairs": ("Distance Shadowmask", "Volume.UpdateColliders()", "Forward+"),
+            "recording.md#check-the-current-inputs": ("lighting_results.py", "stale", "LightingBench/Results"),
             "rendering.md#choose-a-rendering-path": ("Forward+", "Deferred+", "MSAA"),
             "illumination.md#choose-light-modes": ("Baked Indirect", "Distance Shadowmask", "Subtractive"),
             "reflections.md#find-the-control": ("Box Size", "Blend Distance", "Max Ray Length", "Linear"),
