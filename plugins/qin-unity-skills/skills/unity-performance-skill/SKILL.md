@@ -15,6 +15,8 @@ For a [performance claim](../unity-code-skill/references/global-skill-routing.md
 
 Choose the [platform procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/platform-delivery.md) before configuring a package. Follow the matching build and [Unity Testing](../unity-testing-skill/SKILL.md#test-packaging) path. Keep unrelated targets untouched.
 
+For a quick size answer, or before adding a package, [look up the measured sizes](../unity-code-skill/references/package-size.md#look-up-a-package-size) of an empty player and of 41 packages on iOS, Android and WebGL.
+
 For WebGL read [release and network checks](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/webgl-validation.md). Use one verified ZIP for strong and weak links crossed with host and throttled CPU. Record first visible draw, action, frame intervals, return visit, optional requests and fallback. Report separate totals for the archive, compressed runtime, initial page and first use. Keep simulated slowdown separate from physical hardware results.
 
 ~~~sh

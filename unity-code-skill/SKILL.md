@@ -31,6 +31,7 @@ For a [mixed defect or review](references/global-skill-routing.md#scope-and-revi
 | Plan daily rewards, offline income, promotions, ad timing or subscription benefits | [Game publishing strategy](references/game-publishing-strategy.md#choose-the-owner). Keep one decision per class and place fulfillment with the game's data owner. |
 | Fix or extend this Skill pack, including findings from a local test | [Submit a Skill change](references/contributing.md#submit-a-skill-change). |
 | Check first-use updates or remove a legacy session hook | [Automatic updates in Codex](references/skill-pack-updates.md#automatic-updates-in-codex). |
+| Look up the size of an empty player or how much a Unity package adds | [Look up a package size](references/package-size.md#look-up-a-package-size), then [each package](references/package-size.md#size-added-by-each-package) on iOS, Android and WebGL. |
 | Install Unity or add Build Support for a platform | [Install only required Unity packages](references/unity-cli.md#install-only-required-unity-packages). |
 | Plan folders for a new or existing game | [Choose project folders](../unity-assets-skill/references/project-folders.md#choose-project-folders) within the game's rules and shared engine boundaries. |
 | Design a feature in an existing game | [Existing-game architecture](references/unity-cli.md#existing-game-architecture), then [Controller, Manager and data ownership](references/unity-game-code-structure-design.md#ownership) for a code design. |

@@ -55,6 +55,20 @@ class InstalledRoutingTests(unittest.TestCase):
         batch = read_topic("code", "references/entity-creation.md#create-a-batch-in-code")
         self.assertIn("manager.CreateEntity(archetype, count, Allocator.Temp)", batch)
 
+    def test_package_size_lookup_reaches_one_table(self):
+        address = "references/package-size.md#look-up-a-package-size"
+        self.assertIn("WebGL, all files with Brotli", read_topic("code", address))
+        self.assertIn(address, read_topic("code", "#choose-an-operation"))
+        rows = [line for line in run_reader().stdout.splitlines() if "package-size.md" in line]
+        self.assertEqual(len(rows), 1)
+        for request in ("包体大小", "空包大小", "how much does a package add"):
+            self.assertIn(request, rows[0])
+        performance = (PACK / "unity-performance-skill/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("../unity-code-skill/" + address, performance)
+        added = read_topic("code", "references/package-size.md#size-added-by-each-package")
+        packages = [line for line in added.splitlines() if line.startswith("| ")][2:]
+        self.assertEqual(len(packages), 41)
+
     def test_flowing_icon_halo_reaches_both_hosts_from_each_effect_menu(self):
         address = "references/frame-effects.md#orbit-symbols-around-an-icon"
         self.assertIn("../../unity-ui-skill/" + address, run_reader().stdout)
