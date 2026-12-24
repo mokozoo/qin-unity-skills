@@ -201,13 +201,14 @@ class InstalledRoutingTests(unittest.TestCase):
         entry = (PACK / owner / "SKILL.md").read_text(encoding="utf-8")
         description = next(line for line in entry.splitlines() if line.startswith("description:"))
         menu = run_reader().stdout.splitlines()
-        for phrase in ("素材资源库", "素材库", "asset library"):
+        for phrase in ("素材资源库", "素材库", "asset library", "UI 集群"):
             self.assertIn(phrase, description)
             self.assertTrue(any(phrase in line and owner + "/SKILL.md" + address in line for line in menu), phrase)
         self.assertIn(owner + "/SKILL.md" + address, read_topic("assets", "#choose-an-operation"))
         case, = (p for p in entry.split("\n\n") if "](" + address + ")" in p)
         for evidence in ("--live", "playerStatus", "current", "built-in browser", "Resources", "Addressables",
-                         "custom gallery"):
+                         "custom gallery", "optimization checklist first", "visual UI clusters", "#clusters", "#ui",
+                         "#library", "Shader", "VFX", "no permission to edit assets"):
             self.assertIn(evidence, case)
         for name in (owner, "$qin-unity-skills:" + owner):
             for link in ("SKILL.md", "#choose-an-operation", address, "references/asset-audit.md" + address):

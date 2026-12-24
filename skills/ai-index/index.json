@@ -261,15 +261,25 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Route project asset browsing to the verified private WebGL viewer. Trace image use, replacement, scene references, Addressables and archive bytes with Qin Optimization.",
+      "summary": "Route project asset browsing to a visual checklist, UI clusters and separate verified package and placement views. Trace image use, replacement, scene references, Addressables and archive bytes with Qin Optimization.",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
-        "unity-game-assets-list-skill"
+        "unity-game-assets-list-skill",
+        ".agents/skills/testing-skill/tests/test_topic_routing.py"
       ],
       "dependencies": [
         {
           "module": "unity-assets",
           "reason": "The receiving game owns source imagery and importer decisions."
+        }
+      ],
+      "code_targets": [
+        {
+          "id": "verify-visual-library",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "InstalledRoutingTests.test_project_asset_library_opens_the_verified_private_review_by_default",
+          "anchor": "def test_project_asset_library_opens_the_verified_private_review_by_default(self):",
+          "summary": "Verify the grouped and marketplace asset-library operation resolves to a suggestion-only visual checklist before the separate delivery views."
         }
       ]
     },

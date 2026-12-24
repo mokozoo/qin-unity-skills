@@ -1,6 +1,6 @@
 interface:
   display_name: "Game Assets List"
-  short_description: "Browse project assets, verify usage and inspect Unity packages"
-  default_prompt: "Use $unity-game-assets-list-skill to show this project's asset library in the private WebGL viewer and verify its local and remote assets."
+  short_description: "Compare UI parts and review read-only optimization suggestions"
+  default_prompt: "Use $unity-game-assets-list-skill to open the private WebGL asset library, review visual UI clusters, compare merging, Shader and VFX options, and verify local and remote assets without editing them."
 policy:
   allow_implicit_invocation: true
