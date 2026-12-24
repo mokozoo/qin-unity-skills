@@ -65,10 +65,10 @@ def dispatch(namespace):
     if namespace["__name__"] == "__main__":
         needs = ("PIL", "numpy", "UnityPy") if domain == "unity-game-assets-list-skill" else ("PIL",)
         if domain != "unity-game-assets-list-skill" and file.name in (
-            "webgl_tiers.py", "image_review.py", "sweep_effects.py", "compact_ui.py", "audit_ui.py", "replay.py"
+            "webgl_tiers.py", "draw_calls.py", "image_review.py", "sweep_effects.py", "compact_ui.py", "audit_ui.py", "replay.py"
         ):
             needs = ("PIL", "numpy")
-        if domain == "unity-performance-skill" and file.name not in ("webgl_tiers.py", "compare_image_replays.py"):
+        if domain == "unity-performance-skill" and file.name not in ("webgl_tiers.py", "draw_calls.py", "compare_image_replays.py"):
             needs = ()
         if domain == "unity-performance-skill" and file.name == "web_content.py":
             needs = ("PIL", "numpy", "UnityPy")

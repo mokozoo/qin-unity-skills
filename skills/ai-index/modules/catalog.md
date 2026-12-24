@@ -1,10 +1,10 @@
 # Public Skill catalog
 
-The [README example directory](../../../README.md#examples) links the public Skills and every numbered case by its stable anchor. The [Charge Pulse project structure](../../../examples/charge-pulse/CASEBOOK.md#project-structure) shows the runtime, asset, Editor and host owners. The [casebook findings](../../../examples/charge-pulse/CASEBOOK.md#findings-from-this-review) link the seven reviewed failures to their evidence.
+Keep [README example directory](../../../README.md#examples) anchors stable. See [Charge Pulse project structure](../../../examples/charge-pulse/CASEBOOK.md#project-structure) for ownership and [casebook findings](../../../examples/charge-pulse/CASEBOOK.md#findings-from-this-review) for failure evidence. [Draw Call comparisons](unity-performance.md) use the public Qin Optimization grid.
 
-The [Codex C# writing regression](../../../.agents/skills/testing-skill/references/codex-writing-regression.md) replays four scoped coding prompts and checks the generated method bodies against the native Charge Pulse assertions. The repository testing owner maintains the prompts.
+Testing owns the four [Codex C# writing regression](../../../.agents/skills/testing-skill/references/codex-writing-regression.md) prompts and native Charge Pulse assertions.
 
-The [Job State Batches sample](../../../examples/job-state-batches/README.md) owns the five standalone movement scenes, their native authoring route and [Play Mode cases](../../../examples/job-state-batches/README.md#run-the-five-cases).
+See [Job State Batches sample](../../../examples/job-state-batches/README.md) for five standalone movement scenes and [Play Mode cases](../../../examples/job-state-batches/README.md#run-the-five-cases).
 
 [Routing](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) includes [technical explanations](unity-tech-explain.md). The [reader](../../../unity-code-skill/scripts/read_topic.py) supports both installs. See the [Charge replay](../../../README.md), [YoFaAssets contracts](../../../docs/yofaassets-comparison.md) and [release tests](../../../.agents/skills/testing-skill/SKILL.md). Keep [C# helpers](unity-code.md) identical to the Code pack’s Git scope and quiet-process helpers.
 

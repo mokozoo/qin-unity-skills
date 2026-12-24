@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs, tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
+description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs. Compare Draw Call, DrawCall, SetPass and 合批 with matched views. Tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
 ---
 
 # Unity Performance
@@ -40,7 +40,19 @@ python3 -B "<pack>/unity-performance-skill/scripts/web_content.py" "$candidate" 
 
 Use matching Unity 6 build directories or ZIPs. If an older companion lacks this entry, use `optimization_link.py update` on its clean main branch. Without a baseline, omit `--before` and report an inventory only. Investigate changed content and repeat matched visual, interaction, cold network and first-use checks including external assets before accepting savings.
 
+## Compare draw calls
+
+Read the [Draw Call procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#compare-draw-calls). Follow the [native URP example](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) for a controlled comparison in a disposable tagged receiver. Use the same original and turned views. Report any missing baseline, changed pixels, additional mesh memory and remaining device checks.
+
+~~~sh
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#compare-draw-calls"
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#run-the-urp-replay"
+python3 -B "<pack>/unity-performance-skill/scripts/draw_calls.py" "<run>/review/<id>"
+~~~
+
 ## Choose an operation
+
+For Draw Call, DrawCall, SetPass, static batching, 合批 and shadow costs, [compare draw calls](#compare-draw-calls).
 
 For platform packaging, WebGL network or CPU classes, [select a platform](#select-a-platform) first.
 

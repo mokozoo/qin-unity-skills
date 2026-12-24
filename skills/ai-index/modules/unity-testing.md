@@ -1,5 +1,7 @@
 # Unity Testing
 
+For Draw Call comparisons verify the [installed topic](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) and [managed reader fallback](../../../.agents/skills/testing-skill/tests/test_optimization_link.py). The [native grid](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) verifies actual rendering. Keep private scene captures out of both repositories.
+
 [Receiver lighting](../../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) covers pipeline selection, matched frames and [negative cases](../../../.agents/skills/testing-skill/tests/test_lighting_acceptance.py).
 
 For a lit 2D world, [LightTheTeaHouse](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) uses [two sprites](../../../examples/common-shader-2d/README.md) and the packaged Common Shader. Check the reopened camera, emitted and reflected light and Bloom response with the [native replay](../../../.agents/skills/testing-skill/tests/replay_common_shader.py).

@@ -217,6 +217,35 @@
           "symbol": "SODataLifecycle.RefreshBoundDomain",
           "anchor": "private async void RefreshBoundDomain(Binding entry, SOStorageMode slot, int transition)",
           "summary": "Join pending saves and initialization before refreshing the same live online binding."
+        },
+        {
+          "id": "draw-route",
+          "file": "unity-code-skill/references/global-skill-routing.md",
+          "symbol": "Draw Call task",
+          "anchor": "| Measure Draw Call, DrawCall or SetPass, check 合批, shadow passes and post-processing | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |",
+          "summary": "Select the installed Performance entry for a rendering comparison."
+        }
+      ],
+      "features": [
+        {
+          "id": "route-draw-calls",
+          "action": "Find the independent Draw Call procedure and launch its checker.",
+          "steps": [
+            "draw-route",
+            "read-installed-topic",
+            "optimization-guide",
+            "optimization-entry"
+          ],
+          "result": "The installed reader and checker reach the same companion checkout.",
+          "verify": "Run test_topic_routing and test_optimization_link.",
+          "pitfalls": [
+            {
+              "symptom": "The command cannot load NumPy.",
+              "cause": "Generic performance commands need no image readers.",
+              "guard": "Declare the two image dependencies for draw_calls.py.",
+              "check": "Simulate missing NumPy and verify the managed interpreter and arguments."
+            }
+          ]
         }
       ]
     },
@@ -654,12 +683,46 @@
           "symbol": "SODeviceProbeBuilder.Build",
           "anchor": "public static void Build()",
           "summary": "Export the independent iOS fixture with IL2CPP High stripping and private signing selectors."
+        },
+        {
+          "id": "draw-test",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "test_draw_calls_reach_the_native_replay",
+          "anchor": "def test_draw_calls_reach_the_native_replay(self):",
+          "summary": "Resolve grouped and plugin names through the companion guide."
+        },
+        {
+          "id": "draw-environment",
+          "file": ".agents/skills/testing-skill/tests/test_optimization_link.py",
+          "symbol": "test_reviews_with_pillow_but_no_numpy_use_the_companion_environment",
+          "anchor": "def test_reviews_with_pillow_but_no_numpy_use_the_companion_environment(self):",
+          "summary": "Check the managed interpreter fallback for the image checker."
+        }
+      ],
+      "features": [
+        {
+          "id": "verify-draw-route",
+          "action": "Verify Draw Call navigation through the package.",
+          "steps": [
+            "draw-test",
+            "draw-environment"
+          ],
+          "result": "Both menu forms open the same section and the managed interpreter gets the run path.",
+          "verify": "Run both installed routing suites.",
+          "pitfalls": [
+            {
+              "symptom": "A packaged link cannot find its heading.",
+              "cause": "Performance entries resolve through the independent GUIDE.md.",
+              "guard": "Keep matching headings in both entries.",
+              "check": "Resolve every published fragment against the live companion."
+            }
+          ]
         }
       ]
     },
     {
       "id": "unity-performance",
-      "summary": "Installed Qin Optimization route. WebGL download size, mobile pressure, adaptive FPS, runtime cost, content lifetime, simulation and matched performance verification",
+      "summary": "Installed Qin Optimization route for Draw Call and SetPass comparisons. WebGL download size, mobile pressure, adaptive FPS, runtime cost, content lifetime, simulation and matched performance verification",
       "document": "skills/ai-index/modules/unity-performance.md",
       "sources": [
         "unity-performance-skill"
@@ -676,6 +739,45 @@
         {
           "module": "unity-testing",
           "reason": "Binds comparisons to the actual workload and target."
+        }
+      ],
+      "code_targets": [
+        {
+          "id": "draw-calls",
+          "file": "unity-performance-skill/SKILL.md",
+          "symbol": "Compare draw calls",
+          "anchor": "## Compare draw calls",
+          "summary": "Find the static URP replay, private report and device acceptance checks."
+        },
+        {
+          "id": "compare-replay",
+          "file": "unity-performance-skill/scripts/draw_calls.py",
+          "symbol": "dispatch",
+          "anchor": "dispatch(globals())",
+          "summary": "Forward the run folder to the companion checker."
+        }
+      ],
+      "features": [
+        {
+          "id": "compare-draw-calls",
+          "action": "Compare a current and proposed rendering workload.",
+          "steps": [
+            "draw-calls",
+            "unity-code/read-installed-topic",
+            "unity-code/optimization-guide",
+            "compare-replay",
+            "unity-code/optimization-entry"
+          ],
+          "result": "The companion checks both views and reports command and pixel changes.",
+          "verify": "Run test_topic_routing, test_optimization_link and the native grid.",
+          "pitfalls": [
+            {
+              "symptom": "One view hides missing shadows.",
+              "cause": "The shadow is outside the initial camera.",
+              "guard": "Require an independent turn in the native comparison.",
+              "check": "Compare a light override at both angles and flag changed pixels."
+            }
+          ]
         }
       ]
     },
@@ -810,6 +912,32 @@
           "symbol": "build",
           "anchor": "def build(output, revision):",
           "summary": "Publish UI guides, downloads and the lighting lab. Version the lab script, stylesheet and kit with the source revision."
+        },
+        {
+          "id": "draw-example",
+          "file": "README.md",
+          "symbol": "Compare Draw Calls",
+          "anchor": "[Compare Draw Calls](unity-performance-skill/SKILL.md#compare-draw-calls) in a disposable URP scene. The [native grid](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) shows why the original view, a second angle and mesh memory all matter.",
+          "summary": "Route the example to the installed command and the native public case."
+        }
+      ],
+      "features": [
+        {
+          "id": "find-draw-example",
+          "action": "Open the native Draw Call example.",
+          "steps": [
+            "draw-example"
+          ],
+          "result": "The catalog links the procedure and its public evidence.",
+          "verify": "Check the README link and installed route.",
+          "pitfalls": [
+            {
+              "symptom": "A public example would expose game content.",
+              "cause": "An in-game replay includes private images.",
+              "guard": "Link only the procedural grid.",
+              "check": "Inspect both captures and the example manifest."
+            }
+          ]
         }
       ]
     },

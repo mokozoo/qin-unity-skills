@@ -40,6 +40,19 @@ class InstalledRoutingTests(unittest.TestCase):
                 for path, content in expected.items():
                     self.assertEqual(bundle.read(path), content, path)
 
+    def test_draw_calls_reach_the_native_replay(self):
+        self.assertIn("unity-performance-skill/SKILL.md#compare-draw-calls", run_reader().stdout)
+        menu = read_topic("performance", "#choose-an-operation")
+        for section, cues in (("compare-draw-calls", ("Frame Debugger", "Shadow Casters Count", "SetPass")),
+                              ("run-the-urp-replay", ("DrawCallReplay.Measure", "draw_calls.py", "comparison.json"))):
+            address = "references/draw-calls.md#" + section
+            self.assertIn(address, menu)
+            procedure = read_topic("performance", address)
+            self.assertEqual(procedure, read_topic("qin-unity-skills:unity-performance-skill", address))
+            for cue in cues:
+                self.assertIn(cue, procedure)
+        self.assertTrue((PACK / "unity-performance-skill/scripts/draw_calls.py").is_file())
+
     def test_3d_lighting_routes(self):
         task = run_reader().stdout
         lighting, = [row for row in task.splitlines() if "unity-lighting-skill/SKILL.md" in row]

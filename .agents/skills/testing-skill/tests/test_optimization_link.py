@@ -64,7 +64,8 @@ class OptimizationLinkTests(unittest.TestCase):
 
     def test_reviews_with_pillow_but_no_numpy_use_the_companion_environment(self):
         root = self.fixture()
-        for domain, name in [("procedural-art", "image_review.py"), ("procedural-art", "sweep_effects.py"),
+        for domain, name in [("performance", "draw_calls.py"),
+                             ("procedural-art", "image_review.py"), ("procedural-art", "sweep_effects.py"),
                              ("ui-art-optimization", "compact_ui.py"), ("ui-art-optimization", "audit_ui.py"),
                              ("ui-art-optimization", "replay.py")]:
             path = Path(f"unity-{domain}-skill/scripts") / name
