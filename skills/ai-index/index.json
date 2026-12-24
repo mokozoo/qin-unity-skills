@@ -329,6 +329,13 @@
           "symbol": "main",
           "anchor": "def main(arguments):",
           "summary": "Resolve Unity CLI even when the GUI host omits the usual user bin directory."
+        },
+        {
+          "id": "frame-route",
+          "file": "unity-code-skill/references/global-skill-routing.md",
+          "symbol": "Whole-frame draw task",
+          "anchor": "| Audit whole-frame draws for models, materials, textures, sprites, Canvas, UI Toolkit, fonts, particles, generated geometry and camera passes | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |",
+          "summary": "Send art and UI cost questions to the installed performance route."
         }
       ],
       "features": [
@@ -1118,6 +1125,20 @@
           "symbol": "Simulation",
           "anchor": "| Many similar objects or 3D and 2D physics | [Choose the object model](../unity-code-skill/references/many-object-physics.md#choose-the-object-model) before comparing costs. Match the count, solver, drawing and target. |",
           "summary": "Start with the shared object model decision before profiling."
+        },
+        {
+          "id": "frame-guide",
+          "file": "unity-performance-skill/SKILL.md",
+          "symbol": "Whole-frame procedure",
+          "anchor": "python3 -B \"<pack>/unity-code-skill/scripts/read_topic.py\" performance \"references/draw-calls.md#audit-the-whole-frame\"",
+          "summary": "Load the companion inventory and isolation procedure."
+        },
+        {
+          "id": "canvas-guide",
+          "file": "unity-performance-skill/SKILL.md",
+          "symbol": "Canvas procedure",
+          "anchor": "python3 -B \"<pack>/unity-code-skill/scripts/read_topic.py\" performance \"references/draw-calls.md#compare-a-canvas\"",
+          "summary": "Select dual-orientation UI replay instructions."
         }
       ],
       "features": [
@@ -1178,6 +1199,30 @@
               "cause": "The reader loads a companion guide.",
               "guard": "Insert the host row through insert_entry_case.",
               "check": "Resolve the exact row through both installed names."
+            }
+          ]
+        },
+        {
+          "id": "audit-frame-costs",
+          "action": "Inspect meshes, maps, UI, VFX and renderer passes.",
+          "steps": [
+            "draw-calls",
+            "unity-code/frame-route",
+            "frame-guide",
+            "canvas-guide",
+            "unity-code/read-installed-topic",
+            "unity-code/optimization-guide",
+            "compare-replay",
+            "unity-code/optimization-entry"
+          ],
+          "result": "The installed menu reaches the complete cost matrix and Canvas replay.",
+          "verify": "Run test_topic_routing and test_optimization_link.",
+          "pitfalls": [
+            {
+              "symptom": "A lighting-only audit misses UI.",
+              "cause": "The menu names only pass costs.",
+              "guard": "Route assets and panels to one companion and distinguish mounted tests.",
+              "check": "Check both anchors through both installed aliases."
             }
           ]
         }

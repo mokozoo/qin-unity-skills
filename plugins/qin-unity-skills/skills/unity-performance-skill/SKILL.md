@@ -46,15 +46,21 @@ For recorded 3D lighting, [select the controlled pairs](../unity-lighting-skill/
 
 ## Compare draw calls
 
+Audit the whole frame for every request. Trace models, materials, textures, sprites, uGUI, UI Toolkit, fonts, VFX, cameras, lights, features and generated draws. Separate file references, active objects, submitted passes and reversible trials. Compare both UI orientations and preserve interactions. Keep isolated prefabs separate from game totals.
+
 Read the [Draw Call procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#compare-draw-calls). Follow the [native URP example](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) for a controlled comparison in a disposable tagged receiver. Use the same original and turned views. Report any missing baseline, changed pixels, additional mesh memory and remaining device checks.
 
 ~~~sh
 python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#compare-draw-calls"
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#audit-the-whole-frame"
+python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#compare-a-canvas"
 python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#run-the-urp-replay"
-python3 -B "<pack>/unity-performance-skill/scripts/draw_calls.py" "<run>/review/<id>"
+python3 -B "<pack>/unity-performance-skill/scripts/draw_calls.py" "<run>/review/<id>" --assets "Game=<project>/Assets"
 ~~~
 
 ## Choose an operation
+
+Trace every draw request through [assets, meshes, UI, particles and passes](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#audit-the-whole-frame). [Compare a Canvas](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#compare-a-canvas) separately if it was absent from the captured view.
 
 | Simulation | Start here |
 | --- | --- |

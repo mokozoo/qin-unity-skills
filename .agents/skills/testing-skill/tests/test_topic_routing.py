@@ -42,8 +42,11 @@ class InstalledRoutingTests(unittest.TestCase):
 
     def test_draw_calls_reach_the_native_replay(self):
         self.assertIn("unity-performance-skill/SKILL.md#compare-draw-calls", run_reader().stdout)
+        self.assertIn("Canvas, UI Toolkit, fonts, particles", run_reader().stdout)
         menu = read_topic("performance", "#choose-an-operation")
         for section, cues in (("compare-draw-calls", ("Frame Debugger", "Shadow Casters Count", "SetPass")),
+                              ("audit-the-whole-frame", ("--assets", "FrameInventory", "isolate", "VFX Graph")),
+                              ("compare-a-canvas", ("canvas.json", "CanvasReplay", "portrait", "raycast")),
                               ("run-the-urp-replay", ("DrawCallReplay.Measure", "draw_calls.py", "comparison.json"))):
             address = "references/draw-calls.md#" + section
             self.assertIn(address, menu)

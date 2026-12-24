@@ -75,6 +75,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Shrink WebGL without changing content, 极限压缩 or 无损瘦身 | [Compare player content and delivery](../../unity-performance-skill/SKILL.md#choose-an-operation) at fixed quality, then replay the same game paths. |
 | Reduce WebGL build size, explain a larger first download or compare CI gzip bytes | [WebGL size](../../unity-performance-skill/SKILL.md#choose-an-operation). The game's optimization workflow takes precedence. |
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |
+| Audit whole-frame draws for models, materials, textures, sprites, Canvas, UI Toolkit, fonts, particles, generated geometry and camera passes | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |
 | Measure Draw Call, DrawCall or SetPass, check 合批, shadow passes and post-processing | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |
 | Compare game builds or a gameplay API change under the same load | [Performance comparisons](../../unity-performance-skill/SKILL.md#choose-an-operation) |
 | Profile a simulation, remove recurring work, reuse effects, or manage asset lifetimes | [Performance](../../unity-performance-skill/SKILL.md) |
