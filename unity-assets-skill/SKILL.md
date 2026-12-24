@@ -31,7 +31,7 @@ On every texture or importer addition, edit, replacement or import, [automatical
 
 | Operation | Read for this task |
 | --- | --- |
-| Browse a project's asset library, 素材资源库 or 素材库 | [Open the private game asset review](../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) for its read-only optimization checklist, visual UI clusters, Shader and VFX suggestions and separate local and remote columns. |
+| Browse a project's asset library, 素材资源库 or 素材库 | [Open the private game asset review](../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) in Assets for the local and remote grids. Switch to Suggestions on that page for visual UI clusters, Shader and VFX options. Keep browsing read-only. |
 | Split UI artwork, match a visual style, use a panel or style ID | [Open Qin Artstation](references/artstation.md#open-a-style-collection-or-split-a-ui) for panels, styles or both. |
 | Run the companion tests, debug it or submit a gallery change | [Use the independent checkout](references/artstation.md#debug-and-submit-changes). |
 | Is a moving image really a baked texture, a material or a particle effect? | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for layer ownership and a matched replacement trial. |

@@ -247,7 +247,7 @@
           "id": "review-project-folders",
           "file": "unity-assets-skill/scripts/check_unity_assets_layout.py",
           "symbol": "audit_layout",
-          "anchor": "def audit_layout(",
+          "anchor": "def audit_layout(project_root: Path, test_code_roots: tuple[Path, ...] = (), *,",
           "summary": "Review selected paths and metadata read-only with explicit game exclusions and optional stricter rules."
         },
         {
@@ -261,7 +261,7 @@
     },
     {
       "id": "game-assets-list",
-      "summary": "Route project asset browsing to a visual checklist, UI clusters and separate verified package and placement views. Trace image use, replacement, scene references, Addressables and archive bytes with Qin Optimization.",
+      "summary": "Open private Unity asset previews and read-only visual suggestions in two tabs on the same page. Trace image use, replacement, scene references, Addressables and archive bytes with Qin Optimization.",
       "document": "skills/ai-index/modules/game-assets-list.md",
       "sources": [
         "unity-game-assets-list-skill",
@@ -279,7 +279,7 @@
           "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
           "symbol": "InstalledRoutingTests.test_project_asset_library_opens_the_verified_private_review_by_default",
           "anchor": "def test_project_asset_library_opens_the_verified_private_review_by_default(self):",
-          "summary": "Verify the grouped and marketplace asset-library operation resolves to a suggestion-only visual checklist before the separate delivery views."
+          "summary": "Verify both packaged and grouped operations open the native preview first, with UI comparisons and details on the Suggestions tab."
         }
       ]
     },
