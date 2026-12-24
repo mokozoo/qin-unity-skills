@@ -1,0 +1,32 @@
+{
+  "id": "atlas",
+  "tab": "动画图集",
+  "title": "复用水晶旋转的对称视角",
+  "text": "保留八个独立角度，按原时序反向读取对应视图。图集高度减半，在两种背景下对照完整旋转和循环处的画面。",
+  "metric": "LZ4 材质包大小",
+  "values": [
+    156024,
+    87563
+  ],
+  "rows": [
+    [
+      "图集分辨率",
+      "512 × 512  →  512 × 256"
+    ],
+    [
+      "像素变化帧",
+      "0 / 130 帧"
+    ]
+  ],
+  "source": "unity-procedural-art-skill/references/frame-animation.md#shader-and-blender",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "unity-procedural-art-skill/assets/flipbook/full-capture.png",
+    "unity-procedural-art-skill/assets/flipbook/keys-capture.png"
+  ],
+  "inputs": [
+    "unity-procedural-art-skill/scripts/replay/flipbook/Crystal.shader",
+    "unity-procedural-art-skill/scripts/replay/flipbook/FlipbookReplay.cs"
+  ]
+}

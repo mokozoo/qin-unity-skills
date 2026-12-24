@@ -12,7 +12,7 @@
 
 [Spell Lab](../../../unity-effects-skill/references/spell-lab.md#generate-three-playable-spells) covers URP casts, isolation, cancellation and reuse. See [inputs and limits](../../../unity-effects-skill/references/spell-lab.md#verify-independent-creation-and-recovery), [captures](../../../examples/spell-lab/README.md), [timing](../../../unity-effects-skill/references/spell-lab.md#verify-timing-and-repeatability), [mixed casts, GPU cost and Android](../../../unity-effects-skill/references/spell-lab.md#compare-player-load-and-shader-alternatives).
 
-Use [Common Shader](../../../unity-shader-skill/references/common-shader-2d.md#set-up-a-2d-game) in 2D. Bind world renderers. CommonShaderControls toggles automatic or assigned maps. Bake editable maps in the Editor. [Replay](unity-testing.md) checks two lights, upper edges from normal Y and selective HDR with Bloom.
+[Common Shader](../../../unity-shader-skill/references/common-shader-2d.md#set-up-a-2d-game) binds world renderers. CommonShaderControls switches automatic or assigned maps. Bake editable maps in the Editor. [Preview case 02](../../../unity-shader-skill/assets/LightingLab/preview/index.html) for Normal, Mask and HDR. [Replay](unity-testing.md) checks two lights, normal Y at upper edges and selective Bloom.
 
 For [Sprite Lit variants](../../../unity-effects-skill/references/sprite-lit-graphs.md), [check three generations](../../../unity-effects-skill/references/sprite-lit-graphs.md#generate-the-same-shader-three-times) of the [template](../../../unity-effects-skill/scripts/create_sprite_lit_tint.py) against saved graphs and pixels. Handle [3D materials](../../../unity-shader-skill/references/materials.md#author-a-3d-mesh-material) separately.
 

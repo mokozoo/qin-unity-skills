@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实例独立释放 · Qin</title>
+<style>
+/* Shared by the local catalog, comparisons, and both standalone lighting labs. */
+:root {
+  color-scheme:dark;
+  --ink:#e9eef7; --sub:#b2bfd2; --quiet:#a5b4c9; --bg:#07090f;
+  --panel:rgba(18,22,33,.76); --deep:#131824; --tint:rgba(216,232,255,.07);
+  --line:rgba(220,232,255,.15); --stroke:var(--line);
+  --mint:#b6deda; --accent:var(--mint); --dark-ink:#213f3d; --gold:#ffbc93;
+  --hover:rgba(178,211,242,.12); --radius:14px;
+  --wide:min(94%,1480px);
+  font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; color:var(--ink);background:var(--bg);accent-color:var(--mint);
+}
+body {
+  margin:0; min-height:100dvh;
+  background:
+    radial-gradient(ellipse 68% 145% at 7% 9%,#293e51 0%,#24304787 36%,transparent 73%),
+    radial-gradient(ellipse 47% 105% at 92% 0%,#3b1934c9,transparent 78%),
+    radial-gradient(ellipse 72% 109% at 65% 111%,#42296e 0%,#27215295 55%,transparent 85%),
+    linear-gradient(156deg,#181b23 36%,#21203b 77%,#1b1635);
+  background-attachment:fixed;
+}
+*,*::before,*::after { box-sizing:border-box }
+
+body{padding:12px max(3%,(100% - 1090px)/2) 32px}
+header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header{min-height:54px}a{color:var(--mint);text-decoration:none}
+button{color:inherit;font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--tint)}
+button[aria-pressed=true]{background:var(--mint);color:var(--dark-ink);font-weight:650}
+small,.muted{color:var(--sub)}h1{font-size:clamp(23px,3vw,33px);letter-spacing:-.03em;margin:15px 0 18px}
+section,aside{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2.6vw,32px)}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px}
+section{min-height:334px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+h2{margin:0;font-size:16px;font-weight:500;color:var(--sub)}strong{font-size:clamp(28px,4vw,46px);color:var(--mint);line-height:1.4}
+#chart{display:grid;gap:19px}figure,p{margin:0}figure b{font-weight:600;font-size:17px}
+.track{height:22px;border-radius:5px;background:#7384a329;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:#879bc1;border-radius:5px;transition:width .22s ease}
+figure:last-child .track i{background:var(--mint)}
+#chart[data-kind=events] .track{height:48px;background:repeating-linear-gradient(90deg,#617a9d44 0 calc(5% - 3px),transparent calc(5% - 3px) 5%)}
+#chart[data-kind=events] .track i{background:repeating-linear-gradient(90deg,#899fcc 0 calc(var(--step) - 3px),transparent calc(var(--step) - 3px) var(--step))}
+#chart[data-kind=events] figure:last-child .track i{background-color:var(--mint);background-image:none;mask:repeating-linear-gradient(90deg,#000 0 calc(var(--step) - 3px),transparent calc(var(--step) - 3px) var(--step))}
+#note{color:var(--sub);font-size:15px;line-height:1.6}nav{flex-wrap:wrap;justify-content:start;gap:7px;margin:14px 0 20px}
+nav button{flex-grow:1}input{display:block;width:100%;margin:17px 0 22px}output{color:var(--mint);font-weight:650}#reset{font-size:14px;padding:7px 12px}
+details{margin-top:18px;border-top:1px solid var(--line);line-height:1.7}
+summary{cursor:pointer;padding:14px 0 8px;font-weight:600}details p{margin:5px 0 8px;color:var(--sub)}
+code{display:block;overflow-wrap:anywhere;font-size:13px;color:var(--sub);white-space:pre-wrap}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:750px){main{grid-template-columns:1fr;gap:12px}header{min-height:36px}h1{margin:10px 0 13px}
+section{min-height:0;gap:14px}#chart{gap:13px}.track{height:16px}figure b{font-size:15px}nav{margin:10px 0 12px}
+button{padding:9px 11px;font-size:14px}input{margin:14px 0}body{padding-top:7px}details{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style></head>
+<body>
+<header><a id="home" href="../../index.html#runtime">‹ 案例库</a><small>Unity 记录 · 演算</small></header>
+<h1>实例独立释放</h1>
+<main><section aria-live="polite"><div><h2 id="metric"></h2><strong id="result"></strong></div>
+<div id="chart"></div><p id="note"></p></section>
+<aside><div class="row"><b id="pick"></b><button id="reset">重置</button></div><nav id="options"></nav>
+<div id="range"><div class="row"><label for="input" id="factor"></label><output id="value"></output></div><input type="range" id="input"></div>
+<details id="more"><summary>怎么算</summary><p id="formula"></p><p id="limit"></p></details>
+<details id="source"><summary>规则与记录</summary><code id="proof"></code></details></aside></main>
+<script>
+'use strict';
+const model = {
+ "source": "examples/performance-cases/Verification.json\nAddressableCases.InstantiatedPeersRetainIndependentLeases\nprovider=UnityEngine.ResourceManagement.ResourceProviders.AssetDatabaseProvider; instances=2, independent retirements=2, idle peer reused",
+ "pick": "操作",
+ "items": [
+  [
+   "加载两个",
+   2,
+   2,
+   "两个实例分别持有自己的句柄。"
+  ],
+  [
+   "释放 A",
+   2,
+   1,
+   "B 仍可独立复用。"
+  ],
+  [
+   "释放 B",
+   2,
+   0,
+   "两个句柄均已归还。"
+  ]
+ ],
+ "measure": "存活句柄变化",
+ "labels": [
+  "初始持有",
+  "当前持有"
+ ],
+ "unit": "个",
+ "formula": "剩余句柄 = 原始持有 − 已释放。",
+ "limit": "记录来自 Editor 的 AssetDatabaseProvider。",
+ "range": null,
+ "kind": "events",
+ "math": true
+};
+const byId=id=>document.getElementById(id);
+const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:7});
+let selected=0;
+const input=byId('input');
+byId('pick').textContent=model.pick;
+byId('limit').textContent=model.limit;
+byId('proof').textContent=model.source;
+if(window!==window.top)byId('home').style.visibility='hidden';
+if(!new URLSearchParams(location.search).has('library')){
+  byId('home').textContent='查看规则';
+  byId('home').href='#source';
+  byId('home').onclick=()=>byId('source').open=true;
+}
+if(model.range){
+ const [label,min,max,step,initial]=model.range;
+ byId('factor').textContent=label;
+ Object.assign(input,{min,max,step,value:initial});
+}else byId('range').hidden=true;
+const choices=model.items.map((row,i)=>{
+ const b=document.createElement('button');b.textContent=row[0];
+ b.onclick=()=>{selected=i;render()};byId('options').append(b);return b;
+});
+function update(i,x,row){
+ let [,a,b,note]=row;
+ let metric=model.unit, label=model.measure, formula=model.formula;
+ let verdict='';
+
+ return {a,b,note,metric,label,formula,verdict};
+}
+function render(){
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected===i)));
+ const x=Number(input.value);
+ byId('value').textContent=number(x)+(model.range?.[5]||'');
+ const {a,b,note,metric,label,formula,verdict}=update(selected,x,model.items[selected]);
+ byId('metric').textContent=label;
+ const delta=b-a;
+ byId('result').textContent=verdict||(delta===0?'相同':(delta<0?'−':'+')+number(Math.abs(delta))+' '+metric);
+ byId('formula').textContent=formula+(model.math===false?'':'   '+number(b)+' − '+number(a)+' = '+number(delta)+' '+metric);
+ byId('note').textContent=note;
+ const chart=byId('chart');chart.replaceChildren();
+ chart.dataset.kind=model.kind;
+ const max=Math.max(1,a,b);
+ for(const [j,v] of [a,b].entries()){
+   const box=document.createElement('figure');
+   const head=document.createElement('div');head.className='row';
+   const title=document.createElement('span');title.textContent=model.labels[j];
+   const val=document.createElement('b');val.textContent=number(v)+' '+metric;
+   head.append(title,val);
+   const track=document.createElement('div');track.className='track';
+   const fill=document.createElement('i');const pct=v/max*100;
+   fill.style.width=pct+'%';fill.style.setProperty('--step',(pct?500/pct:5)+'%');
+   track.append(fill);box.append(head,track);chart.append(box);
+ }
+}
+byId('reset').onclick=()=>{selected=0;if(model.range)input.value=model.range[4];render()};
+input.oninput=render;render();
+</script></body></html>

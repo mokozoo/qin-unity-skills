@@ -376,6 +376,13 @@
           "symbol": "dispatch",
           "anchor": "if domain == \"unity-performance-skill\" and file.name not in (\"webgl_tiers.py\", \"draw_calls.py\", \"atlas_check.py\", \"compare_image_replays.py\"):",
           "summary": "Select Pillow for real image comparisons."
+        },
+        {
+          "id": "local-launch",
+          "file": "unity-code-skill/scripts/optimization_link.py",
+          "symbol": "local_view",
+          "anchor": "def local_view(selection=None, list_only=False):",
+          "summary": "Open the installed catalog before resolving the external checkout."
         }
       ],
       "features": [
@@ -1309,6 +1316,10 @@
         {
           "module": "unity-testing",
           "reason": "Binds comparisons to the actual workload and target."
+        },
+        {
+          "module": "catalog",
+          "reason": "The pack build and installed catalog own the offline case export."
         }
       ],
       "code_targets": [
@@ -1367,6 +1378,13 @@
           "symbol": "dispatch",
           "anchor": "dispatch(globals())",
           "summary": "Send comparable round directories to the independent checker."
+        },
+        {
+          "id": "local-menu",
+          "file": "unity-performance-skill/assets/CaseLibrary/library.js",
+          "symbol": "render",
+          "anchor": "function render(){",
+          "summary": "Open a numbered lesson and retain the last visit locally."
         }
       ],
       "features": [
@@ -1473,6 +1491,17 @@
               "check": "Run test_optimization_link."
             }
           ]
+        },
+        {
+          "id": "browse-local",
+          "action": "View a comparison or a deployment rule offline.",
+          "steps": [
+            "local-menu",
+            "unity-code/local-launch",
+            "catalog/local-records"
+          ],
+          "result": "The installed catalog, picker and resume control work without downloading any runtime data.",
+          "verify": "Run the optimization bridge suite and navigate a fresh package through both lighting cases and a delivery control."
         }
       ]
     },
@@ -1668,6 +1697,13 @@
           "symbol": "Asset imports and UI",
           "anchor": "| An icon request or a plain WebGL build triggers sprite intake. Code-only work skips it. | Installed reader and compatibility launcher | Run `test_topic_routing`, `test_skill_catalog` and `test_optimization_link`. Keep the [WebGL replay and exclusions](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls/sprites) in Qin Optimization. |",
           "summary": "Keep domain tests with the replay owner."
+        },
+        {
+          "id": "local-records",
+          "file": "docs/local-cases/build.py",
+          "symbol": "build",
+          "anchor": "def build(owner):",
+          "summary": "Convert the pinned Unity measurements into standalone exercises."
         }
       ],
       "features": [

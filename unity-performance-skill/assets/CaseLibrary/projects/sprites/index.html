@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 图集 · Qin</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head>
+<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>UI 图集</span><small>Unity 实测</small></header>
+<main><section><figure style="--cut:50%">
+<div><img src="after.png" alt="优化后"></div><div id="original"><img src="before.png" alt="优化前"></div>
+<i></i><input type="range" min="0" max="100" value="50" aria-label="对比分界线"><b>优化前</b><b>优化后</b></figure>
+<div class="pair"><nav><button data-cut="100">之前</button><button data-cut="50">分屏</button><button data-cut="0">之后</button></nav>
+<div class="tools"><button id="minus" aria-label="缩小">−</button><output>1×</output><button id="plus" aria-label="放大">＋</button></div></div></section>
+<article><h1>按同屏使用整理图集</h1><p>放大徽章，检查边线是否发糊。</p><h2>每帧 Draw Call</h2><strong>−87.5%</strong>
+<label>前<span><em></em></span>16 次</label><label>后<span><em style="width:12.500%"></em></span>2 次</label>
+<details><summary>怎么算</summary><p>节省比例 = 1 − 优化后 ÷ 优化前</p><p>(16 − 2) ÷ 16 = 87.5%</p><dl><dt>贴图数量</dt><dd>32 → 18</dd><dt>压缩后下载</dt><dd>4,921,513 → 4,919,645 B</dd></dl><p>15 种徽章在同一界面出现。直接打图集会多下载 18,252 字节。过度缩小会让橙色徽章变糊。保留 128 像素后，再逐档测试压缩。放大检查轮廓与细线。</p></details>
+<details id="code"><summary>源码与数据</summary><aside><a href="source/BadgeBoard.cs" download>BadgeBoard.cs ↓</a> <a href="source/BuildBoard.cs" download>BuildBoard.cs ↓</a> <a href="source/evidence.json" download>evidence.json ↓</a> <a href="evidence.json" download>实测数据 ↓</a></aside></details></article></main></body></html>

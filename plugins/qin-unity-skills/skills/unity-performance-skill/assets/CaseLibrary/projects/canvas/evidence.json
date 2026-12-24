@@ -1,0 +1,37 @@
+{
+  "id": "canvas",
+  "tab": "UI 合批",
+  "title": "把 24 个界面图标放进同一页",
+  "text": "两个方向的截图逐像素一致，8 个点击目标保持不变。临时页比原图占用更多基础像素，应用前还要验证图集内存和触控。",
+  "metric": "每帧 Draw Call",
+  "unit": " 次",
+  "values": [
+    25,
+    2
+  ],
+  "rows": [
+    [
+      "贴图页",
+      "24 → 1"
+    ],
+    [
+      "SetPass",
+      "2 → 2"
+    ],
+    [
+      "三角形",
+      "50 → 50"
+    ]
+  ],
+  "source": "examples/draw-calls/README.md#reproduce-the-canvas",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "examples/draw-calls/canvas/icons/current-0.png",
+    "examples/draw-calls/canvas/icons/candidate-0.png"
+  ],
+  "inputs": [
+    "unity-performance-skill/assets/draw-calls/CanvasReplay.cs",
+    "examples/draw-calls/canvas/comparison.json"
+  ]
+}

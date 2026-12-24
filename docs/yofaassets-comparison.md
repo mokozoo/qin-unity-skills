@@ -1,6 +1,6 @@
 # YoFaAssets and standalone Unity Skills
 
-[Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) maintains the performance, private asset review, UI reuse and procedural art tools. Qin Unity keeps their installed names and downloads into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` on first use. The [comparison website](https://qinbatista.github.io/qin-optimization-skill/) serves public examples only. No YoFaAssets setup is required for these operations.
+[Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) maintains the performance, private asset review, UI reuse and procedural art tools. Qin Unity keeps their installed names and downloads into `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` on first use. The [case library](../unity-performance-skill/assets/CaseLibrary/index.html) ships with Qin Unity and runs locally before any checkout. No YoFaAssets setup is required for these operations.
 
 Public Skills supplement the receiving project's rules. Start with the project's `AGENTS.md` and follow its declared order for project Skills, the registered YoFaAssets `explain task-entry`, and the selected shared topic. Accept results through the project's own runner, fixtures and runtime requirements. See [Unity workflow and precedence](../unity-code-skill/references/unity-cli.md).
 

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "car",
+    "title": "六轮车 · 3D 光照",
+    "group": "render",
+    "repo": "UnityLightingSystem",
+    "revision": "e059a0dbd1cbde1c7187f5e2e9b761a9d377fbd0",
+    "source": "LightingBench/Results/",
+    "path": "projects/car/index.html",
+    "cover": "projects/car/native.jpg",
+    "mark": "46 组对照",
+    "shortcuts": [
+      [
+        "渲染比例",
+        "#case=native"
+      ],
+      [
+        "补光",
+        "#case=grade"
+      ],
+      [
+        "反射",
+        "#case=each"
+      ]
+    ]
+  },
+  {
+    "id": "lighting-2d",
+    "title": "茶屋 · 2D 光照",
+    "group": "render",
+    "repo": "Unity2DLightingLab",
+    "revision": "1f2ae4ec97af38201066b1259f430bcbb19868b8",
+    "source": "docs/",
+    "path": "../../../unity-shader-skill/assets/LightingLab/preview/index.html",
+    "cover": "../../../unity-shader-skill/assets/LightingLab/preview/all-59.webp",
+    "mark": "5 种模式",
+    "shortcuts": [
+      [
+        "Normal",
+        "?case=normal"
+      ],
+      [
+        "Mask",
+        "?case=mask"
+      ],
+      [
+        "HDR",
+        "?case=hdr"
+      ]
+    ]
+  },
+  {
+    "id": "texture",
+    "title": "纹理尺寸",
+    "group": "art",
+    "repo": "UnityTextureSizeLab",
+    "revision": "a6ee4ed30b58f838b5ab1623659da61ca9989e72",
+    "source": "source/",
+    "path": "projects/texture/index.html",
+    "cover": "projects/texture/after.png",
+    "mark": "纹理对象内存"
+  },
+  {
+    "id": "slice",
+    "title": "UI 九宫格",
+    "group": "art",
+    "repo": "UnityNineSliceLab",
+    "revision": "9b693be81cb4fb41950f78aadfabf2dc3ed34fca",
+    "source": "source/",
+    "path": "projects/slice/index.html",
+    "cover": "projects/slice/after.png",
+    "mark": "纹理首层数据量"
+  },
+  {
+    "id": "ripple",
+    "title": "水波特效",
+    "group": "render",
+    "repo": "UnityRippleShaderLab",
+    "revision": "93b9f02ba1e5a848fd2aacb326b1c65fddafa3ec",
+    "source": "source/",
+    "path": "projects/ripple/index.html",
+    "cover": "projects/ripple/after.png",
+    "mark": "LZ4 材质包大小"
+  },
+  {
+    "id": "atlas",
+    "title": "动画图集",
+    "group": "art",
+    "repo": "UnityAnimationAtlasLab",
+    "revision": "25bc1c5f002d6a7d4c854ab929edb0cb346a5a01",
+    "source": "source/",
+    "path": "projects/atlas/index.html",
+    "cover": "projects/atlas/after.png",
+    "mark": "LZ4 材质包大小"
+  },
+  {
+    "id": "gradient",
+    "title": "单线渐变",
+    "group": "art",
+    "repo": "UnityGradientLab",
+    "revision": "e9448dc0aaf54327c64a919a4abeabac59c0d8ea",
+    "source": "source/",
+    "path": "projects/gradient/index.html",
+    "cover": "projects/gradient/after.png",
+    "mark": "纹理首层数据量"
+  },
+  {
+    "id": "caps",
+    "title": "单轴切片",
+    "group": "art",
+    "repo": "UnitySingleAxisSliceLab",
+    "revision": "e409987416f224289132f5e8d4cf51450e8f5e53",
+    "source": "source/",
+    "path": "projects/caps/index.html",
+    "cover": "projects/caps/after.png",
+    "mark": "纹理首层数据量"
+  },
+  {
+    "id": "draws",
+    "title": "Draw Call",
+    "group": "render",
+    "repo": "UnityDrawCallLab",
+    "revision": "b6d237a69be58d39d93c0e77a24b144f4cd1aa87",
+    "source": "source/",
+    "path": "projects/draws/index.html",
+    "cover": "projects/draws/after.png",
+    "mark": "每帧 Draw Call"
+  },
+  {
+    "id": "canvas",
+    "title": "UI 合批",
+    "group": "render",
+    "repo": "UnityCanvasBatchingLab",
+    "revision": "804741312a5de6e8932312cbc71872bb31dd2a18",
+    "source": "source/",
+    "path": "projects/canvas/index.html",
+    "cover": "projects/canvas/after.png",
+    "mark": "每帧 Draw Call"
+  },
+  {
+    "id": "sprites",
+    "title": "UI 图集",
+    "group": "render",
+    "repo": "UnitySpriteAtlasLab",
+    "revision": "192e99fd4215a8841f03e8ef27961c4112bf02a1",
+    "source": "source/",
+    "path": "projects/sprites/index.html",
+    "cover": "projects/sprites/after.png",
+    "mark": "每帧 Draw Call"
+  }
+]

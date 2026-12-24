@@ -19,29 +19,36 @@ const isSolo = () => Boolean(examples[mode].map);
 const notice = byId("notice");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const checked = button => button.getAttribute("aria-checked") === "true";
+const lessons = {
+  all: "切换点光源、法线和自发光，对照茶屋灯笼和信使的边缘。画面来自同一机位的 Unity 实录。",
+  material: "关闭、自动、贴图分别表示跳过通道、按原图估算、读取指定纹理。开启遮罩后点闪光。",
+  normal: "法线贴图记录表面朝向。拖动暖光，观察光线方向和表面朝向如何一起改变石路的明暗。",
+  mask: "遮罩控制每个像素接收多少闪光。自动模式用透明度和法线朝上的程度估算亮边，贴图模式直接读取遮罩。",
+  hdr: "自发光 = 发光贴图 × 顶点色 × 发光色 × 强度。它加在受光结果上，泛光再扩散亮部。"
+};
 const examples = {
-  all: {title: "Lighting"},
-  material: {title: "Map sources"},
+  all: {title: "光照"},
+  material: {title: "贴图来源"},
   normal: {
-    title: "Point lights", map: "Normal",
+    title: "点光源", map: "Normal",
     // Each pair follows one lit detail as the light moves across the illustration.
     focus: n => [[225, 797], [424, 787], [637, 693], [709, 801], [816, 783],
       [1111, 586], [1040, 546], [1354, 742], [1557, 540]][n],
-    label: "Warm light position", ticks: ["Left", "Center", "Right"], max: 8,
+    label: "暖光位置", ticks: ["左", "中", "右"], max: 8,
     value: n => (236 + n * 150) + " pixels from the left",
-    action: "Play sweep", icon: "play", staticAction: "Next position"
+    action: "移动光源", icon: "play", staticAction: "下一个位置"
   },
   mask: {
-    title: "Lightning", map: "Mask", focus: () => [545, 678],
-    label: "Flash peak", ticks: ["0", "0.6", "2.4"], max: 4,
+    title: "遮罩闪光", map: "Mask", focus: () => [545, 678],
+    label: "闪光强度", ticks: ["0", "0.6", "2.4"], max: 4,
     value: n => "Peak " + (15 * n * n / 100),
-    action: "Flash once", icon: "mask", staticAction: "Flash once"
+    action: "闪光", icon: "mask", staticAction: "闪光"
   },
   hdr: {
-    title: "HDR glow", map: "Emission", focus: () => [950, 846],
-    label: "Emission", ticks: ["0", "50%", "100%"], max: 4,
+    title: "HDR 发光", map: "Emission", focus: () => [950, 846],
+    label: "发光强度", ticks: ["0", "50%", "100%"], max: 4,
     value: n => (25 * n) + "% of full emission",
-    action: "Raise emission", icon: "play", staticAction: "Toggle emission"
+    action: "增强发光", icon: "play", staticAction: "切换发光"
   }
 };
 let mode = "all";
@@ -81,18 +88,18 @@ function progress(message = "") {
 function updateAction() {
   if (mode === "material") {
     pulse.disabled = material.elements.mask.value === "0";
-    pulse.querySelector("span").textContent = playing ? "Stop" : "Flash once";
+    pulse.querySelector("span").textContent = playing ? "停止" : "闪光";
     pulse.querySelector("use").setAttribute("href", playing ? "#pause" : "#mask");
     return;
   }
   if (mode === "all") {
-    strike.querySelector("span").textContent = playing ? "Mask · Stop" : "Mask · Flash once";
+    strike.querySelector("span").textContent = playing ? "停止" : "遮罩闪光";
     strike.querySelector("svg:last-child use").setAttribute("href", playing ? "#pause" : "#play");
     return;
   }
   const spec = examples[mode];
   action.querySelector("use").setAttribute("href", "#" + (playing ? "pause" : spec.icon));
-  action.querySelector("span").textContent = playing ? "Stop" : reducedMotion.matches ? spec.staticAction : spec.action;
+  action.querySelector("span").textContent = playing ? "停止" : reducedMotion.matches ? spec.staticAction : spec.action;
 }
 
 function stop() {
@@ -149,14 +156,14 @@ async function select(n = Number(level.value), original = false) {
   const id = revision;
   const url = frame(n);
   if (scene.getAttribute("src") === url && scene.naturalWidth) return showImage(n);
-  progress("Loading…");
+  progress("载入中…");
   try {
     await readImage(url);
     if (id !== revision) return;
     showImage(n);
     progress();
   } catch {
-    if (id === revision) progress("Frame unavailable. Choose a setting to retry.");
+    if (id === revision) progress("画面未载入，切换设置重试。");
   }
 }
 
@@ -178,6 +185,7 @@ function activate(key, reset = false) {
   }
   byId("panel").setAttribute("aria-labelledby", "tab-" + key);
   byId("title").textContent = spec.title;
+  byId("explain").textContent = lessons[key];
   byId("mix").hidden = key !== "all";
   material.hidden = key !== "material";
   byId("solo").hidden = !isSolo();
@@ -216,7 +224,7 @@ async function flashOnce(peak) {
   playing = true;
   updateAction();
   showImage(peak);
-  progress("Loading…");
+  progress("载入中…");
   const targets = !isSolo() ? [scene] : [scene, ...previews.map(button => button.querySelector("img"))];
   const count = !isSolo() ? 1 : peak;
   try {
@@ -262,7 +270,7 @@ async function play() {
   playing = true;
   updateAction();
   const sequence = mode === "hdr" ? [0, 1, 2, 3, 4] : Array.from({length: 9}, (_, i) => n > 4 ? 8 - i : i);
-  progress("Loading…");
+  progress("载入中…");
   try {
     const frames = await Promise.all(sequence.map(i => readImage(frame(i))));
     if (id !== revision) return;
@@ -328,7 +336,7 @@ function inspect(image, label) {
   byId("large").src = image.src;
   byId("large").alt = label;
   byId("save").href = image.src;
-  byId("save").textContent = "Download " + new URL(image.src).pathname.split("/").pop();
+  byId("save").textContent = "下载 " + new URL(image.src).pathname.split("/").pop();
   byId("viewer").showModal();
 }
 byId("enlarge").addEventListener("click", () => { if (scene.naturalWidth) inspect(scene, scene.alt); });

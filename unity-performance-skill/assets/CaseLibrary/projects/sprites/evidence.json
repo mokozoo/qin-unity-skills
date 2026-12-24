@@ -1,0 +1,34 @@
+{
+  "id": "sprites",
+  "tab": "UI 图集",
+  "title": "让 120 个按钮共用一张图集",
+  "text": "15 种徽章在同一界面出现。直接打图集会多下载 18,252 字节。过度缩小会让橙色徽章变糊。保留 128 像素后，再逐档测试压缩。放大检查轮廓与细线。",
+  "metric": "每帧 Draw Call",
+  "unit": " 次",
+  "values": [
+    16,
+    2
+  ],
+  "rows": [
+    [
+      "贴图数量",
+      "32 → 18"
+    ],
+    [
+      "压缩后下载",
+      "4,921,513 → 4,919,645 B"
+    ]
+  ],
+  "source": "examples/draw-calls/sprites/README.md#replay-the-board",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "examples/draw-calls/sprites/current.png",
+    "examples/draw-calls/sprites/tuned.png"
+  ],
+  "inputs": [
+    "examples/draw-calls/sprites/BadgeBoard.cs",
+    "examples/draw-calls/sprites/BuildBoard.cs",
+    "examples/draw-calls/sprites/evidence.json"
+  ]
+}

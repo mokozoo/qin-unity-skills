@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from importlib.util import find_spec
 import os
 from pathlib import Path
@@ -81,6 +82,25 @@ def dispatch(namespace):
     exec(compile(target.read_bytes(), str(target), "exec", dont_inherit=True), namespace)
 
 
+def local_view(selection=None, list_only=False):
+    """Read only the files packaged alongside this script, even on first use."""
+    base = Path(__file__).resolve().parents[2] / "unity-performance-skill/assets/CaseLibrary"
+    page = checked_file(base, "index.html")
+    data = checked_file(base, "catalog.js").read_text(encoding="utf-8")
+    entries = json.loads(data.removeprefix("const catalog = ").strip().removesuffix(";"))
+    if list_only:
+        return "\n".join("\t".join([row["number"], row["id"], row["title"]]) for row in entries)
+    if not selection:
+        return page.as_uri()
+    key = selection.strip().lower()
+    if key.isdecimal():
+        key = key.zfill(2)
+    for item in entries:
+        if key in (item["number"], item["id"], item["title"].lower()):
+            return page.as_uri() + "#case=" + item["number"]
+    raise ValueError("Unknown example. Use site --list to see the available cases.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="command", required=True)
@@ -88,20 +108,22 @@ def main():
     setup = actions.add_parser("setup", help="Clone on first use and print the checkout root.")
     setup.add_argument("--with-deps", action="store_true", help="Prepare the isolated Python readers too.")
     actions.add_parser("update", help="Fast-forward a clean main checkout.")
-    site = actions.add_parser("site", help="Open the local public examples without reading a game.")
+    site = actions.add_parser("site", help="Open bundled comparisons or deployment rules offline.")
+    site.add_argument("case", nargs="?", help="Optional number, title or case ID")
+    site.add_argument("--list", action="store_true", help="Print case numbers and names")
     site.add_argument("--no-open", action="store_true")
     args = parser.parse_args()
     try:
+        if args.command == "site":
+            url = local_view(args.case, args.list)
+            print(url)
+            if not args.no_open and not args.list and not webbrowser.open(url):
+                parser.exit(1, "Open the printed local URL in a browser.\n")
+            return
         root = update() if args.command == "update" else resolve(args.command != "path")
         if args.command == "setup" and args.with_deps:
             environment(root)
-        if args.command == "site":
-            url = (root / "index.html").as_uri()
-            print(url)
-            if not args.no_open and not webbrowser.open(url):
-                parser.exit(1, "Open the printed local URL in a browser.\n")
-        else:
-            print(root)
+        print(root)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         parser.exit(2, f"{exc}\n")
 

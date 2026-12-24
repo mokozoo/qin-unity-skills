@@ -12,7 +12,9 @@ For Draw Call comparisons verify the [installed topic](../../../.agents/skills/t
 
 For a lit 2D world, [LightTheTeaHouse](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderShowcase.cs) uses [two sprites](../../../examples/common-shader-2d/README.md) and the packaged Common Shader. Check the reopened camera, emitted and reflected light and Bloom response with the [native replay](../../../.agents/skills/testing-skill/tests/replay_common_shader.py).
 
-The [2D Lighting Lab replay](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) verifies 27 material states, 64 lighting states, 32 Bloom pairs and 19 isolated/full pairs. Check positive normal Y, no masked spill and HDR coverage. [StormLight](../../../unity-shader-skill/assets/CommonShader/StormLight.cs) peaks immediately and clears after 1.2 seconds. Test player controls and source preservation. Use `--encode-preview` to regenerate WebP captures and CommonShader.zip. [Verify the installed page and kit](../../../.agents/skills/testing-skill/tests/test_common_shader_local.py) locally.
+[2D Lighting Lab](../../../.agents/skills/testing-skill/tests/Editor/CommonShaderLab.cs) covers 27 material states, 64 lighting states, 32 Bloom pairs and 19 isolated/full pairs. Check positive normal Y, masked spill and HDR. [StormLight](../../../unity-shader-skill/assets/CommonShader/StormLight.cs) peaks immediately and clears after 1.2 seconds. Regenerate WebP and CommonShader.zip with `--encode-preview`. [Check controls, kit and sources](../../../.agents/skills/testing-skill/tests/test_common_shader_local.py).
+
+[Exercise every case](../../../.agents/skills/testing-skill/tests/test_optimization_link.py) from the extracted pack without companion setup. Check the preview, picker, resume and reference search. Test the cache example after installer exclusions.
 
 [Platform acceptance](../../../unity-testing-skill/SKILL.md#test-packaging) uses the [shared WebGL profiles](../../../unity-performance-skill/SKILL.md#select-a-platform) and verifies the receiver’s artifact, browser results and actions.
 

@@ -1,0 +1,33 @@
+{
+  "id": "ripple",
+  "tab": "水波特效",
+  "title": "用着色器计算水波",
+  "text": "把 512 × 512 水波序列图替换为实时公式。两种背景下全部帧一致，简单隔帧播放则有 64 帧不同。还需在目标设备测算 GPU 开销。",
+  "metric": "LZ4 材质包大小",
+  "values": [
+    68223,
+    18631
+  ],
+  "rows": [
+    [
+      "序列图",
+      "512 × 512  →  无贴图"
+    ],
+    [
+      "像素变化帧",
+      "0 / 130 帧"
+    ]
+  ],
+  "source": "unity-procedural-art-skill/references/frame-animation.md#shader-and-blender",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "unity-procedural-art-skill/assets/flipbook/sheet.png",
+    "unity-procedural-art-skill/assets/flipbook/math.png"
+  ],
+  "inputs": [
+    "unity-procedural-art-skill/scripts/replay/flipbook/RippleMath.shader",
+    "unity-procedural-art-skill/scripts/replay/flipbook/RippleSheet.shader",
+    "unity-procedural-art-skill/scripts/replay/flipbook/FlipbookReplay.cs"
+  ]
+}

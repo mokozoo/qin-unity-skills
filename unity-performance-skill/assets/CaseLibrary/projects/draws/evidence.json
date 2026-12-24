@@ -1,0 +1,33 @@
+{
+  "id": "draws",
+  "tab": "Draw Call",
+  "title": "把 35 个静止方块合成静态批次",
+  "text": "同一材质、两个机位，合批前后截图逐像素一致。引用的网格内存从 5,912 增至 103,976 字节，实际帧耗时还需在目标设备验证。",
+  "metric": "每帧 Draw Call",
+  "unit": " 次",
+  "values": [
+    36,
+    2
+  ],
+  "rows": [
+    [
+      "SetPass",
+      "2 → 2"
+    ],
+    [
+      "三角形",
+      "422 → 422"
+    ]
+  ],
+  "source": "examples/draw-calls/README.md#reproduce-the-grid",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "examples/draw-calls/grid/cubes/current-0.png",
+    "examples/draw-calls/grid/cubes/candidate-0.png"
+  ],
+  "inputs": [
+    "unity-performance-skill/assets/draw-calls/DrawCallReplay.cs",
+    "examples/draw-calls/grid/comparison.json"
+  ]
+}

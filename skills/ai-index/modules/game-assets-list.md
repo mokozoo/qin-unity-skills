@@ -1,8 +1,8 @@
 # Game Assets List
 
-For an offline preview, [check the Python and image dependencies](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) without changing bundle inputs.
+See [offline examples](unity-performance.md). For private previews [check tools](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) without changing inputs.
 
-[Game Assets List](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/GUIDE.md) belongs to [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill). Qin Unity owns the [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [reader](../../../unity-code-skill/scripts/read_topic.py). See [companion routes](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json) for implementation and tests.
+[Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) owns the [guide](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/GUIDE.md), [code and tests](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json). Qin Unity owns the [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [reader](../../../unity-code-skill/scripts/read_topic.py).
 
 ## Image review
 
@@ -20,7 +20,7 @@ Run [measured WebGL trials](https://github.com/qinbatista/qin-optimization-skill
 
 ## Private game inventory
 
-The [entry](../../../unity-game-assets-list-skill/SKILL.md#choose-an-operation) opens Assets (`#library`) with folder → package totals and search. Both tabs use the same final package. Check source-only files separately. [Suggestions](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/visual-review.md) (`#plan`, `#clusters`) ranks by cost. [Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) package scope, small effects, Play bounds and separate removal checks. [Draw Calls](unity-performance.md) stays separate.
+[Assets](../../../unity-game-assets-list-skill/SKILL.md#choose-an-operation) searches folder and package totals at `#library`. Both tabs use the final package. Separate source-only files. [Suggestions](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/visual-review.md) ranks costs at `#plan` and `#clusters`. [Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) package scope, small effects, Play bounds and removal separately. See [Draw Calls](unity-performance.md).
 
 Open [private review](../../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) via [the viewer](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/asset-audit.md#open-asset-review-mode) with `--project <game> --live`. Check [WebGL columns](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/assets/platform-review.js) against [delivery](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/scripts/webgl_delivery.py), scenes, Resources and Addressables. Keep HTML, JSON and CSV in ignored `Cache/temp-*/review/`. Portals open it or copy a prompt.
 

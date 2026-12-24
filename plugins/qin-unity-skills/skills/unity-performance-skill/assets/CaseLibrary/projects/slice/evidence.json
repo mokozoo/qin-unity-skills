@@ -1,0 +1,33 @@
+{
+  "id": "slice",
+  "tab": "UI 九宫格",
+  "title": "把圆角边框缩成九宫格",
+  "text": "保留四角，只拉伸中间区域。八组画面逐像素一致，顶点从 4 个增加到 36 个，独立资源包仅减少 105 字节。",
+  "metric": "纹理首层数据量",
+  "values": [
+    14080,
+    400
+  ],
+  "rows": [
+    [
+      "独立包大小",
+      "4,550 B  →  4,445 B"
+    ],
+    [
+      "逐像素一致",
+      "8 / 8 组画面"
+    ]
+  ],
+  "source": "unity-ui-art-optimization-skill/references/reuse.md#reproduce-the-two-frame-cases",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "unity-ui-art-optimization-skill/assets/captures/rounded-before.png",
+    "unity-ui-art-optimization-skill/assets/captures/rounded-after.png"
+  ],
+  "inputs": [
+    "unity-ui-art-optimization-skill/scripts/UiArtComparison.cs",
+    "unity-ui-art-optimization-skill/assets/rounded.png",
+    "unity-ui-art-optimization-skill/assets/rounded-slice.png"
+  ]
+}

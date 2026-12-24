@@ -1,22 +1,21 @@
 # Public Skill catalog
 
-The [private asset library](game-assets-list.md#private-game-inventory) opens the final local and remote delivery grids. Check the [packaged entry](../../../plugins/qin-unity-skills/skills/unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) after preparing the marketplace.
+Check the [private asset library](game-assets-list.md#private-game-inventory) and its final local and remote grids in the [packaged entry](../../../plugins/qin-unity-skills/skills/unity-game-assets-list-skill/SKILL.md#open-asset-review-mode).
 
 Check [physics](unity-code.md) in Code and Performance. Keep [example anchors](../../../README.md#examples) stable. See Charge Pulse [owners](../../../examples/charge-pulse/CASEBOOK.md#project-structure) and [failures](../../../examples/charge-pulse/CASEBOOK.md#findings-from-this-review). [Draw Calls](unity-performance.md) cover the grid and automatic UI atlas trials.
 
-Testing owns the four [Codex C# writing regression](../../../.agents/skills/testing-skill/references/codex-writing-regression.md) prompts and native Charge Pulse assertions.
+Testing owns the four [Codex C# regression](../../../.agents/skills/testing-skill/references/codex-writing-regression.md) prompts and Charge Pulse assertions. See [Job State Batches](../../../examples/job-state-batches/README.md) and its five [Play Mode cases](../../../examples/job-state-batches/README.md#run-the-five-cases).
 
-See [Job State Batches sample](../../../examples/job-state-batches/README.md) for five standalone movement scenes and [Play Mode cases](../../../examples/job-state-batches/README.md#run-the-five-cases).
 
 [Routing](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) includes [technical explanations](unity-tech-explain.md). The [reader](../../../unity-code-skill/scripts/read_topic.py) supports both installs. See the [Charge replay](../../../README.md), [YoFaAssets contracts](../../../docs/yofaassets-comparison.md) and [release tests](../../../.agents/skills/testing-skill/SKILL.md). Keep [C# helpers](unity-code.md) identical to the Code pack’s Git scope and quiet-process helpers.
 
 [Platform delivery](../../../unity-performance-skill/SKILL.md#select-a-platform) routes [WebGL receipts](../../../unity-performance-skill/scripts/webgl_checks.py) and [content](../../../unity-performance-skill/scripts/web_content.py) to Qin Optimization. Check quality, replay and deferred traffic.
 
-[Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) the [recording and verification route](../../../unity-lighting-skill/references/recording.md#record-a-lighting-comparison) in grouped and plugin installs. Test [3D lighting](unity-lighting.md) separately from the 2D Common Shader. The [graphics routes](unity-effects.md) share one case selection and replay workflow. The [Shader menu](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX menu](../../../unity-vfx-skill/SKILL.md#choose-an-operation) own their respective techniques. Keep legacy Effects anchors working through the installed reader.
+[Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) [recording](../../../unity-lighting-skill/references/recording.md#record-a-lighting-comparison) in both installs. Separate [3D lighting](unity-lighting.md) from Common Shader. [Effects](unity-effects.md) shares replay with [Shader](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX](../../../unity-vfx-skill/SKILL.md#choose-an-operation). Preserve legacy reader anchors.
 
 ## UI guide website
 
-[Pages](../../../docs/ui-guide/build.py) and its [workflow](../../../.github/workflows/ui-guide.yml) own the public UI guide and videos. The [offline 2D Lighting Lab](../../../unity-shader-skill/assets/LightingLab/preview/index.html) belongs to Unity Shader. [Launch it](../../../unity-shader-skill/references/lighting-lab.md#use-the-skill-in-codex) from either installation without a checkout. Verify the [local assets, kit and game copy](../../../.agents/skills/testing-skill/tests/test_common_shader_local.py) separately from Pages.
+[Pages](../../../docs/ui-guide/build.py) and its [workflow](../../../.github/workflows/ui-guide.yml) publish only the UI guide and videos. The [offline library](../../../unity-performance-skill/assets/CaseLibrary/index.html) uses a [generator](../../../docs/local-cases/build.py) for fixtures, references and paths. [Launch](../../../unity-shader-skill/references/lighting-lab.md#use-the-skill-in-codex) Shader’s [2D lab](../../../unity-shader-skill/assets/LightingLab/preview/index.html) from either install without a checkout. [Verify assets, kit and game copy](../../../.agents/skills/testing-skill/tests/test_common_shader_local.py).
 
 [Encode](../../../docs/ui-guide/encode.py) only verified UI replays. The [video builder](../../../docs/ui-guide/videos.py) derives the close-ups, combined films and downloadable bundle from eleven group and comparison clips. Pages reads the published archive by digest. [Run the publication checks](../../../docs/ui-guide/README.md) before changing the public URLs or sources.
 
@@ -50,7 +49,7 @@ The [Game Assets List domain](game-assets-list.md) owns package-backed inventory
 
 The [pack updater](../../../unity-code-skill/references/skill-pack-updates.md#automatic-updates-in-codex) checks each installation on first use. Keep the plugin manifest free of update hooks. Every companion has its own [daily check](../../../unity-code-skill/scripts/companion_update.py). Keep that portable file identical in the three standalone repositories. Run [the pack suite](../../../.agents/skills/testing-skill/tests/test_skill_pack_update.py) and [local Git replay](../../../.agents/skills/testing-skill/tests/test_companion_update.py).
 
-Each public Skill owns its discovery description in `SKILL.md` and its picker label, summary and starter prompt in `agents/openai.yaml`. Use [the catalog and routing cases](../../../.agents/skills/testing-skill/references/test-cases.md#catalog-and-routing) to check the published metadata and both installed name formats. The repository [test menu](../../../.agents/skills/testing-skill/SKILL.md) links to the case tables and [native fixture procedures](../../../.agents/skills/testing-skill/references/native-replays.md).
+Keep discovery in `SKILL.md` and picker text in `agents/openai.yaml`. [Test metadata and both names](../../../.agents/skills/testing-skill/references/test-cases.md#catalog-and-routing). See the [test menu](../../../.agents/skills/testing-skill/SKILL.md) and [native procedures](../../../.agents/skills/testing-skill/references/native-replays.md).
 
 The [project memory owner catalog](../../../unity-code-skill/assets/project-memory-owners.json) declares the Documents-relative game checkouts used by the general memory reader. Its [identity regression](../../../.agents/skills/testing-skill/tests/test_project_memory_owners.py) covers historical and current checkout names.
 
@@ -58,4 +57,4 @@ The [plugin manifest](../../../plugins/qin-unity-skills/plugin.json) and [Skill 
 
 The UI pack owns [per-interface admission](../../../unity-ui-skill/references/screen-adaptation.md#admit-each-new-interface) and the [native evidence verifier](../../../unity-ui-skill/scripts/verify_surface_matrix.py). Receivers supply production routes, device fixtures and locale registration.
 
-All four optimization entries share [one checkout](../../../unity-code-skill/scripts/optimization_link.py) in `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`. Resolve published guides, references and Python launchers there. [Image review](../../../unity-procedural-art-skill/SKILL.md#choose-an-operation) owns inventory, methods and comparisons. Test [first use](../../../.agents/skills/testing-skill/tests/test_optimization_link.py).
+The four domains share [one checkout](../../../unity-code-skill/scripts/optimization_link.py) at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` for guides, references and tools. [Image review](../../../unity-procedural-art-skill/SKILL.md#choose-an-operation) owns inventory, methods and comparisons. [Test offline launch before setup](../../../.agents/skills/testing-skill/tests/test_optimization_link.py).

@@ -413,8 +413,15 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         standard_link = audit_handoff or asset_handoff or atlas_handoff or asset_review or review or image_replay or explanation_style or server_data_ownership or whole_ui or resolved in SHARED_GUIDES
                         duo_route = document in DUO_OWNERS and resolved == DUO_ENTRY
                         duo_reference = package == DUO_ENTRY.parent and resolved in DUO_OWNERS
+                        local_cases = PROJECT / "unity-performance-skill"
+                        library_entry = local_cases / "assets/CaseLibrary/index.html"
+                        local_case_link = (document, resolved) in {
+                            (PROJECT / "unity-code-skill/references/global-skill-routing.md", library_entry),
+                            (PROJECT / "unity-game-assets-list-skill/SKILL.md", library_entry),
+                            (local_cases / "references/local-cases.md", PROJECT / "unity-code-skill/scripts/optimization_link.py"),
+                        }
                         self.assertTrue(
-                            shared_entry or standard_link or performance_handoff or explained_source
+                            local_case_link or shared_entry or standard_link or performance_handoff or explained_source
                             or duo_route or duo_reference or canvas_route or art_route or procedural_route or package in resolved.parents
                         )
                         self.assertTrue(resolved.is_file())

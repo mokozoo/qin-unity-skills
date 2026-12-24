@@ -19,7 +19,7 @@ Treat “show me this project's asset library” (素材资源库 or 素材库) 
 
 Default to full review for artwork optimization and follow-ups. Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" procedural-art "references/image-review.md#work-through-the-whole-game"`. Open all sheets before individual trials. On any image or importer addition or edit, automatically compare against the full library and recheck that asset and its consumers with `--asset` or `--changed`. Verify all eight methods and finish with `--check`. Respect explicit scope and preserve the code framework.
 
-Keep generated reviews in the game's ignored `Cache/temp-*/review/`. Reserve the [public comparison site](https://qinbatista.github.io/qin-optimization-skill/) for generic examples.
+Keep generated reviews in the game's ignored `Cache/temp-*/review/` folder. Use the [local case library](../unity-performance-skill/assets/CaseLibrary/index.html) for generic comparisons.
 
 Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list` before selecting a procedure. Here `<pack>` is the directory containing this Skill folder. The [topic reader](../unity-code-skill/scripts/read_topic.py) and existing script names automatically clone [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) on first use and reuse its Git checkout at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` on every platform. Use `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/unity-game-assets-list-skill/` as `<skill>` for its live instructions, scripts, templates and evidence. Maintain the optimization there. Keep using installed Qin Unity for shared Unity guides and the receiving project’s workflow for builds and tests.
 
@@ -45,4 +45,4 @@ Follow the selected game's build workflow. Read the current procedure with `pyth
 
 ## Open the standalone asset website
 
-Use the game-specific review procedure and its saved local page. Keep the selected game out of the public viewer. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list "#open-the-standalone-asset-website"`.
+Use the game-specific review procedure and its saved local page. Keep the selected game out of the bundled examples. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" game-assets-list "#open-the-standalone-asset-website"`.

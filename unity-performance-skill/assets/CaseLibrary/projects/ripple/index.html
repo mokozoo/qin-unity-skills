@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水波特效 · Qin</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head>
+<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>水波特效</span><small>Unity 实测</small></header>
+<main><section><figure style="--cut:50%">
+<div><img src="after.png" alt="优化后"></div><div id="original"><img src="before.png" alt="优化前"></div>
+<i></i><input type="range" min="0" max="100" value="50" aria-label="对比分界线"><b>优化前</b><b>优化后</b></figure>
+<div class="pair"><nav><button data-cut="100">之前</button><button data-cut="50">分屏</button><button data-cut="0">之后</button></nav>
+<div class="tools"><button id="minus" aria-label="缩小">−</button><output>1×</output><button id="plus" aria-label="放大">＋</button></div></div></section>
+<article><h1>用公式画水波</h1><p>比较圆环外缘与透明过渡。</p><h2>LZ4 材质包大小</h2><strong>−72.7%</strong>
+<label>前<span><em></em></span>68,223 B</label><label>后<span><em style="width:27.309%"></em></span>18,631 B</label>
+<details><summary>怎么算</summary><p>半径 = 像素到中心的距离</p><p>(68,223 − 18,631) ÷ 68,223 = 72.7%</p><dl><dt>序列图</dt><dd>512 × 512  →  无贴图</dd><dt>像素变化帧</dt><dd>0 / 130 帧</dd></dl><p>把 512 × 512 水波序列图替换为实时公式。两种背景下全部帧一致，简单隔帧播放则有 64 帧不同。还需在目标设备测算 GPU 开销。</p></details>
+<details id="code"><summary>源码与数据</summary><aside><a href="source/RippleMath.shader" download>RippleMath.shader ↓</a> <a href="source/RippleSheet.shader" download>RippleSheet.shader ↓</a> <a href="source/FlipbookReplay.cs" download>FlipbookReplay.cs ↓</a> <a href="evidence.json" download>实测数据 ↓</a></aside></details></article></main></body></html>

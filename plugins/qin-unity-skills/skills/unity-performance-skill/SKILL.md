@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs. Automatically optimize atlases for 2D/UI image edits and builds. Compare Draw Call, DrawCall, SetPass and 合批 with matched views. Tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
+description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs. Automatically optimize atlases for 2D/UI image edits and builds. Compare Draw Call, DrawCall, SetPass and 合批 with matched views. Tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open the bundled offline case library and deployment lessons for 优化网站, 看优化案例 or 优化前后对比.
 ---
 
 # Unity Performance
@@ -74,7 +74,11 @@ For platform packaging, WebGL network or CPU classes, [select a platform](#selec
 
 Default to full review for artwork optimization and follow-ups. Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" procedural-art "references/image-review.md#work-through-the-whole-game"`. Open all sheets before individual trials. On any image or importer addition or edit, automatically compare against the full library and recheck that asset and its consumers with `--asset` or `--changed`. Verify all eight methods and finish with `--check`. Respect explicit scope and preserve the code framework.
 
-Choose a comparable workload for CPU, GC, pooling, rendering, physics, memory, mobile pacing, Data Saver or WebGL delivery. For the optimization site, 优化网站, 看优化案例 or 优化前后对比, use `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site`. Open the local examples, or share [the public comparisons](https://qinbatista.github.io/qin-optimization-skill/). For the current game’s website use the asset review operation.
+For case browsing, open the [offline case library](assets/CaseLibrary/index.html). For the optimization site, 优化网站, 看优化案例 or 优化前后对比, use this entry even on a fresh installation. Open a requested case directly or continue with the next one. Keep private asset reviews separate.
+
+Run `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site` to open the library. Add a number or ID, such as `site 12` or `site cache`. Use `site --list` to look up a case. The local site command needs no game, network, Git or companion checkout. Use the [local guide](references/local-cases.md) to inspect records or add a case.
+
+Choose a comparable workload for CPU, GC, pooling, rendering, physics, memory, mobile pacing, Data Saver or WebGL delivery.
 
 Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" performance` before selecting a procedure. Here `<pack>` is the directory containing this Skill folder. The [topic reader](../unity-code-skill/scripts/read_topic.py) and existing script names automatically clone [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) on first use and reuse its Git checkout at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/` on every platform. Use `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/unity-performance-skill/` as `<skill>` for its live instructions, scripts, templates and evidence. Maintain the optimization there. Keep using installed Qin Unity for shared Unity guides and the receiving project’s workflow for builds and tests.
 

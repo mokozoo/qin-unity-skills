@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 合批 · Qin</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head>
+<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>UI 合批</span><small>Unity 实测</small></header>
+<main><section><figure style="--cut:50%">
+<div><img src="after.png" alt="优化后"></div><div id="original"><img src="before.png" alt="优化前"></div>
+<i></i><input type="range" min="0" max="100" value="50" aria-label="对比分界线"><b>优化前</b><b>优化后</b></figure>
+<div class="pair"><nav><button data-cut="100">之前</button><button data-cut="50">分屏</button><button data-cut="0">之后</button></nav>
+<div class="tools"><button id="minus" aria-label="缩小">−</button><output>1×</output><button id="plus" aria-label="放大">＋</button></div></div></section>
+<article><h1>图标共用一张图集</h1><p>检查图标、层级和重叠位置。</p><h2>每帧 Draw Call</h2><strong>−92.0%</strong>
+<label>前<span><em></em></span>25 次</label><label>后<span><em style="width:8.000%"></em></span>2 次</label>
+<details><summary>怎么算</summary><p>24 个纹理页 → 1 个纹理页</p><p>(25 − 2) ÷ 25 = 92.0%</p><dl><dt>贴图页</dt><dd>24 → 1</dd><dt>SetPass</dt><dd>2 → 2</dd><dt>三角形</dt><dd>50 → 50</dd></dl><p>两个方向的截图逐像素一致，8 个点击目标保持不变。临时页比原图占用更多基础像素，应用前还要验证图集内存和触控。</p></details>
+<details id="code"><summary>源码与数据</summary><aside><a href="source/CanvasReplay.cs" download>CanvasReplay.cs ↓</a> <a href="source/comparison.json" download>comparison.json ↓</a> <a href="evidence.json" download>实测数据 ↓</a></aside></details></article></main></body></html>

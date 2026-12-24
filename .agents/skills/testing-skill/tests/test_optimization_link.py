@@ -1,6 +1,8 @@
 """Exercise the installed Qin Unity handoff without a network dependency."""
 
 from pathlib import Path
+import json
+import re
 import runpy
 import subprocess
 import sys
@@ -205,11 +207,50 @@ class OptimizationLinkTests(unittest.TestCase):
             result = runpy.run_path(str(PACK / path), run_name="__main__")
         self.assertEqual(result["result"], (target, ["--example"]))
 
-    def test_site_uses_the_verified_local_checkout_without_a_game(self):
-        self.fixture()
-        with patch.object(sys, "argv", ["optimization_link.py", "site"]), patch.object(link.webbrowser, "open") as open_page:
+    def test_site_opens_the_installed_catalog_without_a_checkout(self):
+        root = PACK / "unity-performance-skill/assets/CaseLibrary"
+        self.assertEqual(link.local_view(), (root / "index.html").as_uri())
+        self.assertEqual(link.local_view("car"), link.local_view("1"))
+        with self.assertRaises(ValueError):
+            link.local_view("../missing")
+        data = (root / "catalog.js").read_text(encoding="utf-8")
+        records = json.loads(data.removeprefix("const catalog = ").strip().removesuffix(";"))
+        self.assertEqual([c["number"] for c in records], [f"{i+1:02d}" for i in range(len(records))])
+        self.assertEqual(len({c["id"] for c in records}), len(records))
+        self.assertEqual(len({c["repo"] for c in records if "repo" in c}), 11)
+        for c in records:
+            page = (root / c["path"]).resolve()
+            self.assertIn(PACK.resolve(), page.parents)
+            for part in page.relative_to(PACK.resolve()).parts:
+                self.assertNotIn(part.casefold(), {"cache", "local", "readme", "tests", "test", "ai-index"})
+                self.assertFalse(part.casefold().startswith((".", "readme.")))
+            self.assertEqual(link.local_view(c["id"]), link.local_view(c["number"]))
+            self.assertIn(c["id"], link.local_view(list_only=True))
+            self.assertEqual(page.read_bytes(), (PROJECT / page.relative_to(PACK)).read_bytes())
+            text = page.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r'(?:href|src|data-image)="https?://|fetch\(|XMLHttpRequest')
+            for asset in re.findall(r'(?:href|src|data-image)="([^"#?]+)', text):
+                self.assertTrue((page.parent / asset).is_file(), (c["id"], asset))
+            if "cover" in c:
+                self.assertTrue((root / c["cover"]).is_file())
+            if "repo" in c:
+                self.assertRegex(c["revision"], "^[0-9a-f]{40}$")
+        raw = (root / "references.js").read_text(encoding="utf-8")
+        directory = json.loads(raw.removeprefix("const directory = ").strip().removesuffix(";"))
+        self.assertTrue(directory["references"] and directory["paths"])
+        self.assertTrue(all(r["url"].startswith("https://") and r["used"] for r in directory["references"]))
+        for case in records:
+            if "repo" in case:
+                self.assertTrue(any(entry["repo"] == "qinbatista/" + case["repo"]
+                                    and entry["ref"] == case["revision"] for entry in directory["owners"].values()))
+        car = root / "projects/car"
+        records = json.loads((car / "data.json").read_text(encoding="utf-8"))["records"]
+        self.assertEqual({f.stem for f in (car / "media").glob("*.webp")}, {r["id"] for r in records})
+        self.assertEqual(len(records), 46)
+        with patch.object(sys, "argv", ["optimization_link.py", "site", "cache"]), patch.object(link.webbrowser, "open") as opener:
             link.main()
-        open_page.assert_called_once_with((self.dest / "index.html").as_uri())
+        opener.assert_called_once_with(link.local_view("cache"))
+        self.assertFalse(self.group.exists())
 
     def test_references_stay_inside_the_approved_domain(self):
         self.fixture()

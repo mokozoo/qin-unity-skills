@@ -1,0 +1,33 @@
+{
+  "id": "gradient",
+  "tab": "单线渐变",
+  "title": "一列像素铺满渐变背景",
+  "text": "把 192 × 128 的纵向渐变缩成 1 × 128。横向用 Repeat，纵向用 Clamp，避免上下两端串色。明暗背景下的四档缩放都逐像素一致，仍用 4 个顶点。",
+  "metric": "纹理首层数据量",
+  "values": [
+    98304,
+    512
+  ],
+  "rows": [
+    [
+      "独立包大小",
+      "5,313 B  →  4,607 B"
+    ],
+    [
+      "逐像素一致",
+      "8 / 8 组画面"
+    ]
+  ],
+  "source": "unity-ui-art-optimization-skill/references/reuse.md#replay-the-gradient-example",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "unity-ui-art-optimization-skill/assets/captures/gradient-before.png",
+    "unity-ui-art-optimization-skill/assets/captures/gradient-after.png"
+  ],
+  "inputs": [
+    "unity-ui-art-optimization-skill/scripts/UiArtComparison.cs",
+    "unity-ui-art-optimization-skill/assets/gradient.png",
+    "unity-ui-art-optimization-skill/assets/column.png"
+  ]
+}

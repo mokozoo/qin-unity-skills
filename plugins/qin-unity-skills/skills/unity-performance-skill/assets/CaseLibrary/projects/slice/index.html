@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 九宫格 · Qin</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head>
+<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>UI 九宫格</span><small>Unity 实测</small></header>
+<main><section><figure style="--cut:50%">
+<div><img src="after.png" alt="优化后"></div><div id="original"><img src="before.png" alt="优化前"></div>
+<i></i><input type="range" min="0" max="100" value="50" aria-label="对比分界线"><b>优化前</b><b>优化后</b></figure>
+<div class="pair"><nav><button data-cut="100">之前</button><button data-cut="50">分屏</button><button data-cut="0">之后</button></nav>
+<div class="tools"><button id="minus" aria-label="缩小">−</button><output>1×</output><button id="plus" aria-label="放大">＋</button></div></div></section>
+<article><h1>只拉伸边缘与中心</h1><p>放大检查四个圆角。</p><h2>纹理首层数据量</h2><strong>−97.2%</strong>
+<label>前<span><em></em></span>14,080 B</label><label>后<span><em style="width:2.841%"></em></span>400 B</label>
+<details><summary>怎么算</summary><p>四角固定，边宽不随面板缩放</p><p>(14,080 − 400) ÷ 14,080 = 97.2%</p><dl><dt>独立包大小</dt><dd>4,550 B  →  4,445 B</dd><dt>逐像素一致</dt><dd>8 / 8 组画面</dd></dl><p>保留四角，只拉伸中间区域。八组画面逐像素一致，顶点从 4 个增加到 36 个，独立资源包仅减少 105 字节。</p></details>
+<details id="code"><summary>源码与数据</summary><aside><a href="source/UiArtComparison.cs" download>UiArtComparison.cs ↓</a> <a href="source/rounded.png" download>rounded.png ↓</a> <a href="source/rounded-slice.png" download>rounded-slice.png ↓</a> <a href="evidence.json" download>实测数据 ↓</a></aside></details></article></main></body></html>

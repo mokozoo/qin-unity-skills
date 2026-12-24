@@ -1,0 +1,31 @@
+{
+  "id": "texture",
+  "tab": "纹理尺寸",
+  "title": "按实际显示尺寸导入树冠",
+  "text": "树冠在游戏中最多显示为 192 × 144 像素。调整导入上限和每单位像素数，保持世界尺寸不变，减少纹理内存。",
+  "metric": "纹理对象内存",
+  "values": [
+    3539952,
+    394224
+  ],
+  "rows": [
+    [
+      "导入分辨率",
+      "768 × 576  →  256 × 192"
+    ],
+    [
+      "轮廓重合率",
+      "99.965%"
+    ]
+  ],
+  "source": "examples/image-optimization/README.md#import-size-at-the-game-camera",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "examples/image-optimization/Captures/Import-Before.png",
+    "examples/image-optimization/Captures/Import-After.png"
+  ],
+  "inputs": [
+    "unity-performance-skill/assets/image-optimization/Editor/ImportAtlasExample.cs"
+  ]
+}

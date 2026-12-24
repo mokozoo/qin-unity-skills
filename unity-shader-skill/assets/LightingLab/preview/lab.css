@@ -206,10 +206,24 @@ dialog::backdrop { background: #050911d9 }
   dialog { padding-inline: 15px }
 }
 @media (max-width: 385px) {
-  header { flex-wrap: wrap }
-  h1 { display: flex; font-size: 16px }
-  [role="tablist"] { flex-basis: 100%; order: 2 }
+  header { gap: 4px }
+  [role="tab"] { padding-inline: 0; font-size: 13px }
+  [role="tablist"] { grid-template-columns: 1fr 1fr 1.5fr 1.1fr .9fr }
 }
 @media (prefers-contrast: more) {
   :root { --glass: #0d1118f5; --deep: #0d1118; --line: #e1efff73; --dim: #dae7f6 }
 }
+
+body main { width:var(--wide); max-width:1480px; padding:0 0 20px }
+body [role=tablist] { background:var(--panel); border-color:var(--line); box-shadow:none }
+body [role=tab][aria-selected=true], body .primary, body #base[aria-pressed=true],
+body button.primary:hover { color:var(--dark-ink); background:var(--mint); border-color:transparent }
+body .toggle[aria-checked=true] .track { background:var(--mint) }
+body .toggle[aria-checked=true] .track::before { background:var(--dark-ink) }
+body aside, body .stage { background:var(--panel); box-shadow:none }
+body header h1 { font-size:18px }
+body header h1 svg { display:none }
+.lesson { margin-top:14px; border-top:1px solid var(--line); padding:14px 0; color:var(--sub) }
+.lesson summary { color:var(--mint); cursor:pointer; width:fit-content }
+.lesson p { margin:9px 0; max-width:56em; line-height:1.7 }
+@media(max-width:450px){body [role=tablist]{grid-template-columns:1fr 1fr 1.58fr 1.12fr .9fr}}

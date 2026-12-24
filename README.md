@@ -1,5 +1,7 @@
 # qin-unity-skills
 
+**[Offline case library](unity-performance-skill/assets/CaseLibrary/index.html)** · [View or extend a case](unity-performance-skill/references/local-cases.md). Download the pack and open the local file. Use the numbered picker, Previous, Next or Resume.
+
 For an existing Canvas, use [Unity uGUI](unity-ugui-skill/SKILL.md) (`$unity-ugui-skill`). Test the mounted controls and make only small, requested changes in place. Preserve the hierarchy, Prefabs, bindings and input ownership. In mixed projects select the workflow per control.
 
 For Unity UI Toolkit screen adaptation, use the [web guide](https://qinbatista.github.io/qin-unity-skills/), [blank per-screen record](unity-ui-skill/references/screen-adaptation-record.md) and [Gold Panner casebook](unity-ui-skill/references/gold-panner.md). Start with the [running host](unity-ui-skill/references/adaptation-guide.md#identify-the-running-host). The casebook compares clear desktop and tablet windows, mobile browser insets, both Duo cover rotations and the unfolded display.
@@ -101,7 +103,7 @@ From the installed pack run `python3 -B unity-effects-skill/scripts/enhancement_
 
 The existing Performance, Game Assets List, UI Art Optimization and Procedural Art names, topic links and Python commands continue to work. With only Qin Unity installed, the first optimization request clones [qin-optimization-skill](https://github.com/qinbatista/qin-optimization-skill) from public `main` into **`~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`**. Every host uses that path for execution and maintenance. Local edits remain in place. Normal use never pulls over them. Installing or updating the Unity pack with the current installer preserves this checkout.
 
-Ask for “优化网站” or “看优化案例” to compare [native Unity captures and measured costs](https://qinbatista.github.io/qin-optimization-skill/). The local copy also works offline. For a private game review, ask to inspect that game's assets. Game data stays in the project's ignored `Cache/temp-*/review/`.
+Open the [case library](unity-performance-skill/assets/CaseLibrary/index.html) for offline comparisons, runtime exercises and delivery checks. Private game output stays in the game’s ignored review workspace.
 
 Use Git and Python 3.11+ with the installed `unity-code-skill/scripts/optimization_link.py`. The following commands run from the installed group. Each legacy entry can perform first-use setup automatically. Package readers can use a private `.venv` in the checkout.
 

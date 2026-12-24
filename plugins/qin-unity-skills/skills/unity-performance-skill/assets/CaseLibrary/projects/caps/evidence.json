@@ -1,0 +1,33 @@
+{
+  "id": "caps",
+  "tab": "单轴切片",
+  "title": "只缩短按钮中间的纯色段",
+  "text": "左右各保留 16 像素，按 ASTC 4×4 的压缩块对齐，只留下 4 像素的中段。按钮宽度不变，仍用 12 个顶点。独立包实际减少 82 字节。",
+  "metric": "纹理首层数据量",
+  "values": [
+    14080,
+    3168
+  ],
+  "rows": [
+    [
+      "导入分辨率",
+      "160 × 88  →  36 × 88"
+    ],
+    [
+      "逐像素一致",
+      "8 / 8 组画面"
+    ]
+  ],
+  "source": "unity-ui-art-optimization-skill/references/reuse.md#keep-an-existing-pair-of-caps",
+  "revision": "95c910ca0c69a0ab18dde09e30ec08d34a04963b",
+  "origin": "qinbatista/qin-optimization-skill",
+  "upstream": [
+    "unity-ui-art-optimization-skill/assets/captures/rounded-caps-before.png",
+    "unity-ui-art-optimization-skill/assets/captures/rounded-caps-after.png"
+  ],
+  "inputs": [
+    "unity-ui-art-optimization-skill/scripts/UiArtComparison.cs",
+    "unity-ui-art-optimization-skill/assets/rounded.png",
+    "unity-ui-art-optimization-skill/assets/rounded-caps.png"
+  ]
+}
