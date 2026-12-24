@@ -13,7 +13,12 @@
       "sources": [
         "unity-code-skill"
       ],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "module": "unity-assets",
+          "reason": "Follow the same image intake and comparison procedure for UI edits and player builds."
+        }
+      ],
       "code_targets": [
         {
           "id": "register-singleton",
@@ -336,6 +341,41 @@
           "symbol": "Whole-frame draw task",
           "anchor": "| Audit whole-frame draws for models, materials, textures, sprites, Canvas, UI Toolkit, fonts, particles, generated geometry and camera passes | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |",
           "summary": "Send art and UI cost questions to the installed performance route."
+        },
+        {
+          "id": "atlas-task",
+          "file": "unity-code-skill/references/global-skill-routing.md",
+          "symbol": "Choose by task",
+          "anchor": "| Add or replace icons, 给这个界面加几张图标, build a player or bundle, 打个 WebGL 包 | [Unity Assets](../../unity-assets-skill/SKILL.md#choose-an-operation) checks for packaged 2D/UI images and runs the [atlas step](../../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) before delivery. Continue with the owning UI or build workflow. |",
+          "summary": "Run the same asset step for an icon or package."
+        },
+        {
+          "id": "atlas-code-entry",
+          "file": "unity-code-skill/SKILL.md",
+          "symbol": "Choose an operation",
+          "anchor": "Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.",
+          "summary": "Inspect real changes in addition to request wording."
+        },
+        {
+          "id": "atlas-trigger",
+          "file": "unity-code-skill/scripts/read_topic.py",
+          "symbol": "image_task",
+          "anchor": "def image_task(brief):",
+          "summary": "Separate ordinary edits and deliveries from code-only work."
+        },
+        {
+          "id": "atlas-reader",
+          "file": "unity-code-skill/scripts/read_topic.py",
+          "symbol": "main",
+          "anchor": "result += \"\\n\" + read_topic(\"performance\", \"references/draw-calls.md#optimize-sprite-atlases\")",
+          "summary": "Print both owners for matching briefs."
+        },
+        {
+          "id": "atlas-runtime",
+          "file": "unity-code-skill/scripts/optimization_link.py",
+          "symbol": "dispatch",
+          "anchor": "if domain == \"unity-performance-skill\" and file.name not in (\"webgl_tiers.py\", \"draw_calls.py\", \"atlas_check.py\", \"compare_image_replays.py\"):",
+          "summary": "Select Pillow for real image comparisons."
         }
       ],
       "features": [
@@ -433,6 +473,28 @@
               "check": "Launch both workspace and CLI from a different directory with Python -IB."
             }
           ]
+        },
+        {
+          "id": "automatic-sprite-atlases",
+          "action": "Resolve optional atlas work for an ordinary Unity request.",
+          "steps": [
+            "atlas-task",
+            "atlas-code-entry",
+            "atlas-trigger",
+            "atlas-reader",
+            "atlas-runtime",
+            "unity-assets/atlas-step"
+          ],
+          "result": "The installed reader returns the owner and the player procedure together.",
+          "verify": "Run test_topic_routing and test_optimization_link.",
+          "pitfalls": [
+            {
+              "symptom": "Generic builds bypass review.",
+              "cause": "The former menu required an optimization keyword.",
+              "guard": "Inspect content at the build entry.",
+              "check": "Compare a plain WebGL request with an edit to the build script."
+            }
+          ]
         }
       ]
     },
@@ -472,6 +534,40 @@
           "symbol": "WorldRepeatSprite.ConfigureForDisplay",
           "anchor": "public static bool ConfigureForDisplay(string assetPath, string platform,",
           "summary": "Derive a cap from the full canvas and its largest projected extent, then configure a rendering-only Single Sprite in an isolated import trial."
+        },
+        {
+          "id": "atlas-intake",
+          "file": "unity-assets-skill/SKILL.md",
+          "symbol": "Choose an operation",
+          "anchor": "Automatically [pack sprites that load together](references/texture-intake.md#pack-sprites-that-load-together) on every 2D/UI image addition, change or package. A single icon or a WebGL build qualifies. Verify matched draws, memory, size, appearance and input before keeping changes. Skip code-only work.",
+          "summary": "Start before the player build or art handoff."
+        },
+        {
+          "id": "atlas-step",
+          "file": "unity-assets-skill/references/texture-intake.md",
+          "symbol": "Pack sprites that load together",
+          "anchor": "### Pack sprites that load together",
+          "summary": "Scope shared lifetimes, repeated textures and existing atlas ownership."
+        }
+      ],
+      "features": [
+        {
+          "id": "automatic-sprite-atlases",
+          "action": "Admit a changed or packaged 2D image.",
+          "steps": [
+            "atlas-intake",
+            "atlas-step"
+          ],
+          "result": "The active receiver verifies a candidate or reports why it should stay unchanged.",
+          "verify": "Use the WebGL board and test_topic_routing.",
+          "pitfalls": [
+            {
+              "symptom": "A new icon adds a draw.",
+              "cause": "Atlas review waited for a complaint.",
+              "guard": "Check intake on every image change.",
+              "check": "Read the icon brief without a performance term."
+            }
+          ]
         }
       ]
     },
@@ -580,6 +676,10 @@
         {
           "module": "unity-effects",
           "reason": "The frame gallery checks fixed layer order and spatial occlusion against the shared world comparison."
+        },
+        {
+          "module": "unity-assets",
+          "reason": "Follow the same image intake and comparison procedure for UI edits and player builds."
         }
       ],
       "code_targets": [
@@ -645,6 +745,41 @@
           "symbol": "QinClearPadTop",
           "anchor": "extern \"C\" int QinClearPadTop()",
           "summary": "Confirm fullscreen tablet geometry and a hidden status bar before releasing top padding. Use QinPadHiddenBar for rotated occlusion strips on the same view."
+        },
+        {
+          "id": "atlas-ui",
+          "file": "unity-ui-skill/SKILL.md",
+          "symbol": "Choose an operation",
+          "anchor": "Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.",
+          "summary": "Review the controls in their current framework."
+        },
+        {
+          "id": "atlas-ugui",
+          "file": "unity-ugui-skill/SKILL.md",
+          "symbol": "Choose an operation",
+          "anchor": "Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.",
+          "summary": "Review the controls in their current framework."
+        }
+      ],
+      "features": [
+        {
+          "id": "automatic-sprite-atlases",
+          "action": "Add icons without changing the UI framework.",
+          "steps": [
+            "atlas-ui",
+            "atlas-ugui",
+            "unity-assets/atlas-step"
+          ],
+          "result": "Each UI route hands off to asset intake.",
+          "verify": "Read both installed operation menus.",
+          "pitfalls": [
+            {
+              "symptom": "One UI host skips the check.",
+              "cause": "Only the shared menu mentioned images.",
+              "guard": "Link both host entries.",
+              "check": "Run test_implicit_sprite_atlas_work."
+            }
+          ]
         }
       ]
     },
@@ -940,7 +1075,12 @@
         "unity-testing-skill",
         ".agents/skills/testing-skill"
       ],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "module": "unity-assets",
+          "reason": "Follow the same image intake and comparison procedure for UI edits and player builds."
+        }
+      ],
       "code_targets": [
         {
           "id": "lighting-lab",
@@ -1039,6 +1179,27 @@
           "symbol": "SkillRuntimeTests.test_cli_reuses_user_install_when_path_is_incomplete",
           "anchor": "def test_cli_reuses_user_install_when_path_is_incomplete(self):",
           "summary": "Check missing PATH recovery, no-update behavior and the forwarded exit code."
+        },
+        {
+          "id": "atlas-package",
+          "file": "unity-testing-skill/SKILL.md",
+          "symbol": "Test packaging",
+          "anchor": "Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.",
+          "summary": "Check shipped content even without an art diff."
+        },
+        {
+          "id": "atlas-brief-test",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "test_implicit_sprite_atlas_work",
+          "anchor": "def test_implicit_sprite_atlas_work(self):",
+          "summary": "Exercise ordinary requests, quiet skips and packaged owners."
+        },
+        {
+          "id": "atlas-launch-test",
+          "file": ".agents/skills/testing-skill/tests/test_optimization_link.py",
+          "symbol": "test_atlas_checker_forwards_samples_to_the_companion",
+          "anchor": "def test_atlas_checker_forwards_samples_to_the_companion(self):",
+          "summary": "Test the managed interpreter and forwarded arguments."
         }
       ],
       "features": [
@@ -1104,6 +1265,26 @@
               "cause": "The child does not inherit the interactive shell search path.",
               "guard": "Prefer the configured executable and check the supported user install.",
               "check": "Run with a restricted PATH and verify the child exit status."
+            }
+          ]
+        },
+        {
+          "id": "automatic-sprite-atlases",
+          "action": "Test delivery with image-bearing packages.",
+          "steps": [
+            "atlas-package",
+            "atlas-brief-test",
+            "atlas-launch-test",
+            "unity-assets/atlas-step"
+          ],
+          "result": "Package acceptance includes the atlas checks.",
+          "verify": "Run the installed menu and launcher tests.",
+          "pitfalls": [
+            {
+              "symptom": "A code-only request launches extra work.",
+              "cause": "Image terms were mistaken for asset edits.",
+              "guard": "Keep a negative request matrix.",
+              "check": "Check controller and build-script edits."
             }
           ]
         }
@@ -1172,6 +1353,20 @@
           "symbol": "Canvas procedure",
           "anchor": "python3 -B \"<pack>/unity-code-skill/scripts/read_topic.py\" performance \"references/draw-calls.md#compare-a-canvas\"",
           "summary": "Select dual-orientation UI replay instructions."
+        },
+        {
+          "id": "atlas-compare",
+          "file": "unity-performance-skill/SKILL.md",
+          "symbol": "Compare draw calls",
+          "anchor": "For 2D/UI image changes or packages, use [the automatic atlas procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#optimize-sprite-atlases) and its WebGL replay. Run [the comparison checker](scripts/atlas_check.py) on the matching sample folders.",
+          "summary": "Open the companion procedure and WebGL case."
+        },
+        {
+          "id": "atlas-check",
+          "file": "unity-performance-skill/scripts/atlas_check.py",
+          "symbol": "dispatch",
+          "anchor": "dispatch(globals())",
+          "summary": "Send comparable round directories to the independent checker."
         }
       ],
       "features": [
@@ -1258,6 +1453,26 @@
               "check": "Check both anchors through both installed aliases."
             }
           ]
+        },
+        {
+          "id": "automatic-sprite-atlases",
+          "action": "Check UI draws with matched WebGL samples.",
+          "steps": [
+            "atlas-compare",
+            "atlas-check",
+            "unity-code/atlas-runtime",
+            "unity-testing/atlas-launch-test"
+          ],
+          "result": "The checker separates measured regressions from missing verification.",
+          "verify": "Test argument forwarding and missing Pillow.",
+          "pitfalls": [
+            {
+              "symptom": "A comparison fails to import PIL.",
+              "cause": "Generic commands do not request it.",
+              "guard": "Declare the image dependency.",
+              "check": "Run test_optimization_link."
+            }
+          ]
         }
       ]
     },
@@ -1293,7 +1508,12 @@
         ".github/workflows/publish-plugin.yml",
         ".github/workflows/ui-guide.yml"
       ],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "module": "unity-assets",
+          "reason": "Follow the same image intake and comparison procedure for UI edits and player builds."
+        }
+      ],
       "code_targets": [
         {
           "id": "verify-pack-update",
@@ -1427,6 +1647,27 @@
           "symbol": "SkillRuntimeTests.test_every_entry_reaches_the_packaged_preflight",
           "anchor": "def test_every_entry_reaches_the_packaged_preflight(self):",
           "summary": "Check the runtime route and startup syntax in every shipped entry."
+        },
+        {
+          "id": "atlas-example",
+          "file": "README.md",
+          "symbol": "WebGL badge board",
+          "anchor": "Adding a single icon or building a player with 2D/UI art automatically runs [atlas intake](unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together). See the [WebGL badge board](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls/sprites) for a loose, packed and tuned comparison.",
+          "summary": "Expose the three matched WebGL variants."
+        },
+        {
+          "id": "atlas-catalog",
+          "file": ".agents/skills/testing-skill/tests/test_skill_catalog.py",
+          "symbol": "test_package_links_resolve_and_references_are_linked",
+          "anchor": "atlas_handoff = (",
+          "summary": "Allow only the intended handoff and anchor."
+        },
+        {
+          "id": "atlas-pack-test",
+          "file": ".agents/skills/testing-skill/references/test-cases.md",
+          "symbol": "Asset imports and UI",
+          "anchor": "| An icon request or a plain WebGL build triggers sprite intake. Code-only work skips it. | Installed reader and compatibility launcher | Run `test_topic_routing`, `test_skill_catalog` and `test_optimization_link`. Keep the [WebGL replay and exclusions](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls/sprites) in Qin Optimization. |",
+          "summary": "Keep domain tests with the replay owner."
         }
       ],
       "features": [
@@ -1499,6 +1740,26 @@
               "cause": "The Unity installation lacks a sibling runtime dependency.",
               "guard": "Keep the selector and process launcher together in Unity Code.",
               "check": "Probe the standalone package with an empty user home."
+            }
+          ]
+        },
+        {
+          "id": "automatic-sprite-atlases",
+          "action": "Package the automatic intake links.",
+          "steps": [
+            "atlas-example",
+            "atlas-catalog",
+            "atlas-pack-test",
+            "unity-assets/atlas-intake"
+          ],
+          "result": "The packaged Skill routes to one method.",
+          "verify": "Rebuild the plugin and run the catalog tests.",
+          "pitfalls": [
+            {
+              "symptom": "Valid cross-domain links fail.",
+              "cause": "The previous catalog knew only the general asset entry.",
+              "guard": "Allow scoped links to the intake heading.",
+              "check": "Check the packaged links."
             }
           ]
         }

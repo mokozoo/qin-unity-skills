@@ -38,7 +38,7 @@ The [completed Job batch contract](../../../unity-code-skill/references/unity-ga
 
 The [Job State Batches sample](../../../examples/job-state-batches/README.md#five-scenes) demonstrates the same contract in five independent systems. Each saved scene exercises movement while its presentation Controller is detached and applies the completed state when subscribed.
 
-The [pack task menu](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) covers mixed tasks and [review](../../../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change). The [section reader](../../../unity-code-skill/scripts/read_topic.py) resolves menu links. Keep the local review in the full entry and menu. For [Draw Call](unity-performance.md) verify the live guide and managed interpreter fallback.
+The [pack task menu](../../../unity-code-skill/references/global-skill-routing.md#choose-by-task) covers mixed tasks and [review](../../../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change). The [section reader](../../../unity-code-skill/scripts/read_topic.py) resolves links and checks ordinary image and build requests with `--task`. Keep review in both entry and menu. For [Draw Call](unity-performance.md) verify the live guide and managed interpreter fallback.
 
 Route new game paths to [Unity Assets](unity-assets.md). The [SODataController setup](../../../unity-code-skill/assets/script/SODataController/Usage.md) distinguishes the portable source at `assets/script/SODataController/` from the game's shared runtime location. Fresh [foundation fixtures](../../../.agents/skills/testing-skill/references/native-replays.md#run-the-foundation-fixture) exercise the default `Assets/Scripts/` destination.
 

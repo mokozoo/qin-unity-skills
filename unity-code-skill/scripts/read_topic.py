@@ -120,11 +120,36 @@ def read_topic(domain, address):
     raise ValueError(f"Unknown heading #{anchor} in {path.name}. Omit the fragment to list its headings.")
 
 
+def image_task(brief):
+    """Recognize common image edits and packaging requests before inspecting actual inputs."""
+    text = brief.casefold().strip()
+    package = (r"打包|打(?:一?个|一下)?\s*(?:webgl|安卓|ios|android|windows|资源|游戏|发布|测试)?\s*包"
+               r"|构建.{0,18}(?:webgl|玩家|资源包)|\b(?:build|package|export|ship)\b.{0,30}"
+               r"\b(?:aab|apk|webgl|player|bundles?|addressables|ios|android|game)\b")
+    edits = r"加|增|换|导入|修改|更新|改动|重画|调整|生成|绘制|打入|\b(?:add|import|replace|edit|update|create|resize|draw)\b"
+    art = r"图标|图片|贴图|精灵|立绘|界面图|按钮图|背景图|插画|纹理|图像|\.(?:png|jpe?g|webp|psd)\b|\b(?:icons?|sprites?|images?|textures?|artwork)\b"
+    if re.search(package, text) and not re.search(r"不(?:要|用|需)?打包|without building|build script|打包脚本|打包逻辑|打包代码|构建脚本|打包工具|不打.{0,8}包", text):
+        return True
+    if re.search(r"只改代码|纯代码|不改图|code[ -]only|without (?:art|images)|(?:图标|图片|精灵|贴图)(?:的)?(?:点击逻辑|加载代码|加载逻辑|控制器)|(?:image|icon|sprite) (?:controller|handler|loader)\b", text):
+        return False
+    return bool(re.search(edits, text) and re.search(art, text))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("domain", nargs="?", help="Domain, installed Skill name or #heading in the task menu")
     parser.add_argument("link", nargs="?", help="Link from the domain entry, including its #heading")
+    parser.add_argument("--task", help="Select the additional artwork check for an ordinary task brief")
     args = parser.parse_args()
+    if args.task is not None:
+        if args.domain or args.link:
+            parser.error("Use --task by itself.")
+        if image_task(args.task):
+            args.domain = "assets"
+            args.link = "references/texture-intake.md#pack-sprites-that-load-together"
+        else:
+            # No additional artwork pass. Leave the primary domain decision to the task menu.
+            return
     domain = args.domain or "#choose-by-task"
     address = args.link or "#choose-an-operation"
     if domain.startswith("#"):
@@ -134,6 +159,8 @@ def main():
         domain = "code"
     try:
         result = read_topic(domain, address)
+        if args.task is not None:
+            result += "\n" + read_topic("performance", "references/draw-calls.md#optimize-sprite-atlases")
     except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(2, f"{error}\n")
     sys.stdout.buffer.write(result.encode("utf-8"))

@@ -25,6 +25,8 @@ For [missed taps after reflow](../unity-code-skill/references/global-skill-routi
 
 ## Choose an operation
 
+Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.
+
 For a new Toolkit screen follow [Build a screen](#build-a-screen). For an existing Toolkit page start with [Adapt an existing screen](#adapt-an-existing-screen). Apply [per-interface admission](references/screen-adaptation.md#admit-each-new-interface) and register [minimum painted gaps](references/screen-adaptation.md#register-visible-spacing) for each affected surface, including child overlays and code-created controls.
 
 | Problem | Read and verify |

@@ -40,6 +40,28 @@ class InstalledRoutingTests(unittest.TestCase):
                 for path, content in expected.items():
                     self.assertEqual(bundle.read(path), content, path)
 
+    def test_implicit_sprite_atlas_work(self):
+        for brief in ("给这个界面加几张图标", "打个 WebGL 包", "替换按钮图", "Add two icons", "更新 HUD.png",
+                      "Build the Addressables bundles", "不改图片，打包 WebGL"):
+            with self.subTest(brief=brief):
+                run = run_reader("--task", brief)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                for cue in ("### Pack sprites that load together", "## Optimize sprite atlases",
+                            "SpriteAtlasBatch.cs", "-atlasApply", "SRP Batcher", "80%", "不需要改"):
+                    self.assertIn(cue, run.stdout)
+        for brief in ("修改结算代码", "只改代码，调整图标的点击逻辑", "重构 WebGL 打包脚本",
+                      "修改图标的点击逻辑", "修改打包脚本", "Update the sprite loader",
+                      "Fix a null check in the player controller", "Code-only update to icons"):
+            with self.subTest(brief=brief):
+                run = run_reader("--task", brief)
+                self.assertEqual((run.returncode, run.stdout), (0, ""), run.stderr)
+        for domain in ("assets", "ui", "ugui", "code"):
+            self.assertIn("texture-intake.md#pack-sprites-that-load-together",
+                          read_topic(domain, "#choose-an-operation"))
+        self.assertIn("optimize-sprite-atlases", read_topic("performance", "#choose-an-operation"))
+        self.assertIn("pack-sprites-that-load-together", read_topic("testing", "#test-packaging"))
+        self.assertIn("pack-sprites-that-load-together", run_reader().stdout)
+
     def test_draw_calls_reach_the_native_replay(self):
         self.assertIn("unity-performance-skill/SKILL.md#compare-draw-calls", run_reader().stdout)
         self.assertIn("Canvas, UI Toolkit, fonts, particles", run_reader().stdout)

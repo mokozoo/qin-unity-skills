@@ -49,6 +49,8 @@ Keep automation with its Editor-only or external owner. Follow the tester’s or
 
 ## Test packaging
 
+Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.
+
 Resolve the requested artifact before allocating a build workspace. Select the matching Unity Performance procedure using the [section reader](../unity-code-skill/scripts/read_topic.py). Record target, build settings, digest and real device or simulated conditions. Keep a separate acceptance decision for each requested target.
 
 ~~~sh

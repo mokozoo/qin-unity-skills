@@ -305,6 +305,12 @@ class PublicSkillCatalogTests(unittest.TestCase):
                             and resolved == PROJECT / "unity-assets-skill/references/project-folders.md"
                             and target.endswith("#choose-project-folders")
                         )
+                        atlas_handoff = (
+                            (document == entry or document == UNITY_ROUTING_GUIDE)
+                            and package.name in {"unity-code-skill", "unity-testing-skill", "unity-ugui-skill", "unity-ui-skill"}
+                            and resolved == PROJECT / "unity-assets-skill/references/texture-intake.md"
+                            and target.partition("#")[2] == "pack-sprites-that-load-together"
+                        )
                         content_review_cases = {
                             PROJECT / "unity-assets-skill/SKILL.md": "trace-a-ui-image-to-painted-output",
                             PROJECT / "unity-assets-skill/references/texture-intake.md": "gold-panner-resource-dictionary-migration",
@@ -404,7 +410,7 @@ class PublicSkillCatalogTests(unittest.TestCase):
                         if explained_source:
                             published = PROJECT / "plugins/qin-unity-skills/skills" / resolved.relative_to(PROJECT)
                             self.assertEqual(resolved.read_bytes(), published.read_bytes())
-                        standard_link = audit_handoff or asset_handoff or asset_review or review or image_replay or explanation_style or server_data_ownership or whole_ui or resolved in SHARED_GUIDES
+                        standard_link = audit_handoff or asset_handoff or atlas_handoff or asset_review or review or image_replay or explanation_style or server_data_ownership or whole_ui or resolved in SHARED_GUIDES
                         duo_route = document in DUO_OWNERS and resolved == DUO_ENTRY
                         duo_reference = package == DUO_ENTRY.parent and resolved in DUO_OWNERS
                         self.assertTrue(

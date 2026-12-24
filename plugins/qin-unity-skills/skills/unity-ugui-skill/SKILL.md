@@ -19,6 +19,8 @@ For a [missed or duplicate tap](../unity-code-skill/references/global-skill-rout
 
 ## Choose an operation
 
+Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.
+
 Trace the requested screen or control from its production opener. A `UnityEngine.Canvas` with `RectTransform` and `UnityEngine.UI` graphics or `TextMeshProUGUI` belongs here. In a mixed scene follow each control's actual renderer and input owner. A Toolkit panel elsewhere, an installed package or an Editor window does not determine the game's UI. If the scene, Prefab and runtime factory leave ownership unclear, keep the investigation read-only.
 
 | Request | Procedure |

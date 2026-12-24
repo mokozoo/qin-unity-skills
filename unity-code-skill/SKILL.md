@@ -27,6 +27,8 @@ For a [mixed defect or review](references/global-skill-routing.md#scope-and-revi
 
 ## Choose an operation
 
+Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.
+
 | Operation | Read for this task |
 | --- | --- |
 | Change background, focus, resume or quit behavior for saved data | [Per-domain SO events](references/so-data-controller.md#configure-application-events). Check the bound player before a delayed refresh. |

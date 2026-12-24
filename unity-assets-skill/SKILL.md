@@ -1,6 +1,6 @@
 ---
 name: unity-assets-skill
-description: 'Open Qin Artstation for UI拆分, UI 拆图, 拆 UI, 切图, 画风, 风格库, 美术风格, Style ID, Panel ID or screenshot layers. Manage Unity folders, asset moves, replacements, imports, atlases and texture compression while preserving references.'
+description: 'Automatically check sprite atlases when adding icons, changing 2D/UI images or packaging a player. Open Qin Artstation for UI拆分, UI 拆图, 拆 UI, 切图, 画风, 风格库, 美术风格, Style ID, Panel ID or screenshot layers. Manage Unity folders, asset moves, replacements, imports, atlases and texture compression while preserving references.'
 ---
 
 # Unity Assets
@@ -28,6 +28,8 @@ For every image read, received, generated, edited or reused for Unity, audit its
 For a missing sprite, compare the serialized GUID and file ID with the sliced subasset before reimporting. For a [replacement review](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), reopen the consuming Prefab and check the sprite in each affected state. A stable GUID alone can hide a changed slice.
 
 ## Choose an operation
+
+Automatically [pack sprites that load together](references/texture-intake.md#pack-sprites-that-load-together) on every 2D/UI image addition, change or package. A single icon or a WebGL build qualifies. Verify matched draws, memory, size, appearance and input before keeping changes. Skip code-only work.
 
 On every texture or importer addition, edit, replacement or import, [automatically recheck the changed art](references/texture-intake.md#select-the-workflow-and-scope) with `--asset` or `--changed`. For active game art optimization use the [full per-image procedure](../unity-procedural-art-skill/SKILL.md#choose-an-operation) by default.
 

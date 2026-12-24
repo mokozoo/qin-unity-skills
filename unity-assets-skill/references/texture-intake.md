@@ -71,9 +71,11 @@ The helper reads the original source dimensions, converts both screen bounds to 
 
 ### Pack sprites that load together
 
-Share a Sprite directly for copies with the same image, import contract and lifetime. Before consolidating duplicate files, verify GUID consumers and dynamic loads. Pack distinct Sprites into a Sprite Atlas by screen, scene or other shared loading lifetime. Choose page size, platform compression, padding and filter settings from the packed output. Inspect page count, empty space, page bytes and the load footprint when only one Sprite is visible. A large mixed-lifetime page can increase memory.
+Run this step by default on **every addition, edit, replacement, importer change or package containing 2D or UI images**. Check player and Addressables inputs before building, including an unchanged library. A single new icon qualifies. Skip a pure code change without image changes or packaging. No performance complaint or explicit atlas request is needed.
 
-For tiled and sliced art, keep rectangular regions, give adjacent sprites enough padding for the chosen filtering and mips, and turn off rotation for consumers that require upright packed UVs. Native SpriteRenderer tiling confines each repeat to the Sprite. A material that repeats texture UVs samples the whole texture, so use a dedicated repeat texture for that shader or implement verified atlas-region sampling. Check the packed result alongside its neighbors, the batched draw calls and loaded textures in the receiving scene. [Unity Sprite Atlas workflow](https://docs.unity3d.com/Manual/SpriteAtlasWorkflow.html)
+Follow [Qin Optimization’s player procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#optimize-sprite-atlases) now. From either install run `python3 -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "references/draw-calls.md#optimize-sprite-atlases"`. With write access, carry the plan through trials, verification and application of the winning change automatically. For read-only scope, report eligible items and expected benefit with its basis. When measurement finds no gain, say “不需要改”. Label missing evidence “未测”.
+
+Share an identical Sprite directly only after verifying import contracts, GUID consumers and dynamic loads. Check native, Addressable and UI Toolkit dynamic atlases before proposing a page. Preserve the current UI host. Keep tiled surfaces and shader repeat textures separate by default. For a measured exception, verify UV confinement, upright regions, padding, borders and seams at every scale. [Unity Sprite Atlas workflow](https://docs.unity3d.com/Manual/SpriteAtlasWorkflow.html)
 
 ## Choose settings by use and target
 

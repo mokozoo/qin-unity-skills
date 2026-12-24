@@ -81,6 +81,22 @@ class OptimizationLinkTests(unittest.TestCase):
             setup.assert_called_once_with(root)
             self.assertEqual(call.call_args.args[0], ["managed", "-B", target, "--help"])
 
+    def test_atlas_checker_forwards_samples_to_the_companion(self):
+        root = self.fixture()
+        path = Path("unity-performance-skill/scripts/atlas_check.py")
+        target = root / path
+        target.parent.mkdir()
+        target.write_text("raise AssertionError('wrong interpreter')")
+        args = ["--current", "before", "--candidate", "trial"]
+        with patch.object(link, "find_spec", return_value=None), \
+                patch.object(link, "environment", return_value="managed") as setup, \
+                patch.object(link.subprocess, "call", return_value=0) as call, \
+                patch.object(sys, "argv", ["checks", *args]), self.assertRaises(SystemExit) as result:
+            link.dispatch(dict(__file__=str(PACK / path), __name__="__main__"))
+        self.assertEqual(result.exception.code, 0)
+        setup.assert_called_once_with(root)
+        self.assertEqual(call.call_args.args[0], ["managed", "-B", target, *args])
+
     def test_lighting_results_forward_live_project_and_recording(self):
         root = self.fixture()
         path = Path("unity-performance-skill/scripts/lighting_results.py")

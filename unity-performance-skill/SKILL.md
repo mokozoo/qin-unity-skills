@@ -1,6 +1,6 @@
 ---
 name: unity-performance-skill
-description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs. Compare Draw Call, DrawCall, SetPass and 合批 with matched views. Tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
+description: Measure and reduce Unity CPU, GC, memory, physics and rendering costs. Automatically optimize atlases for 2D/UI image edits and builds. Compare Draw Call, DrawCall, SetPass and 合批 with matched views. Tune mobile frame pacing and compare WebGL downloads or CI artifacts. Select platform packaging and tests for 包体, 弱网, 强网, 弱CPU and 强CPU. Use for WebGL 极限压缩 and 无损瘦身 with game content preserved. Package game artwork with Data Saver by default. Open Qin Optimization comparisons for 优化网站, 看优化案例 or 优化前后对比.
 ---
 
 # Unity Performance
@@ -48,6 +48,8 @@ For recorded 3D lighting, [select the controlled pairs](../unity-lighting-skill/
 
 Audit the whole frame for every request. Trace models, materials, textures, sprites, uGUI, UI Toolkit, fonts, VFX, cameras, lights, features and generated draws. Separate file references, active objects, submitted passes and reversible trials. Compare both UI orientations and preserve interactions. Keep isolated prefabs separate from game totals.
 
+For 2D/UI image changes or packages, use [the automatic atlas procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#optimize-sprite-atlases) and its WebGL replay. Run [the comparison checker](scripts/atlas_check.py) on the matching sample folders.
+
 Read the [Draw Call procedure](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/draw-calls.md#compare-draw-calls). Follow the [native URP example](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) for a controlled comparison in a disposable tagged receiver. Use the same original and turned views. Report any missing baseline, changed pixels, additional mesh memory and remaining device checks.
 
 ~~~sh
@@ -91,6 +93,8 @@ Check the project for an existing frame policy before installing or tuning one. 
 Explain the default Data Saver policy and expected detail tradeoff before building. Honor the requested quality. Read the current procedure with `python -B "<pack>/unity-code-skill/scripts/read_topic.py" performance "#default-game-delivery"`.
 
 ## Review every Unity task
+
+Automatically [check sprite atlases and draw calls](../unity-assets-skill/references/texture-intake.md#pack-sprites-that-load-together) when adding, editing or packaging 2D or UI images. Inspect package inputs even for a plain build request. Skip code-only work.
 
 If this work adds or changes textures or importers, automatically [review the changed art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) with `--asset` or `--changed` and verify the final consumers before handoff.
 
