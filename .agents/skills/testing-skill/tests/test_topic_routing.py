@@ -304,7 +304,10 @@ class InstalledRoutingTests(unittest.TestCase):
                          "custom gallery", "one page with two tabs", "Default to Assets (素材预览)",
                          "Suggestions (优化建议)", "visual UI clusters", "#clusters", "#plan", "#images",
                          "preview selector to packages and all source images", "folder", "right arrow", "local plus remote",
-                         "#library", "Shader", "VFX", "no permission to edit assets"):
+                         "#library", "Shader", "VFX", "no permission to edit assets",
+                         "Priority (优先建议)", "Reference (仅参考)", "project and packed bytes",
+                         "Resolution (尺寸优化)", "in-game peak draws", "complete reverse dependency scan",
+                         "Removal checks (删除候选)"):
             self.assertIn(evidence, case)
         self.assertNotIn("#ui", entry)
         self.assertNotIn("optimization checklist first", entry)

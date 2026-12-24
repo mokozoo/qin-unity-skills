@@ -16,11 +16,11 @@ Include unassigned art with `plan --packed`. For [native pixel comparisons](http
 
 Reconcile the inventory with [Data Saver](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/game-saver.md#default-to-data-saver) before validating first download.
 
-For browser optimization run [measured WebGL trials](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/webgl-tiers.md#from-resource-review-to-a-measured-change) and recheck the actual build.
+Run [measured WebGL trials](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-performance-skill/references/webgl-tiers.md#from-resource-review-to-a-measured-change) on the build.
 
 ## Private game inventory
 
-The [entry](../../../unity-game-assets-list-skill/SKILL.md#choose-an-operation) opens two read-only tabs. Assets defaults to packages (`#library`) or all images (`#images`). Check folder → package totals on phones. Use binding evidence in [Suggestions](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/visual-review.md) (`#plan`, `#clusters`). [Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) fresh and reopened reviews. Route [Draw Calls](unity-performance.md) separately.
+The [entry](../../../unity-game-assets-list-skill/SKILL.md#choose-an-operation) opens Assets (`#library`, `#images`) with folder → package totals. [Suggestions](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/visual-review.md) (`#plan`, `#clusters`) ranks by cost. [Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) small effects, Play bounds and removal checks. [Draw Calls](unity-performance.md) stays separate.
 
 Open [private review](../../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) via [the viewer](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/references/asset-audit.md#open-asset-review-mode) with `--project <game> --live`. Check [WebGL columns](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/assets/platform-review.js) against [delivery](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/scripts/webgl_delivery.py), scenes, Resources and Addressables. Keep HTML, JSON and CSV in ignored `Cache/temp-*/review/`. Portals open it or copy a prompt.
 

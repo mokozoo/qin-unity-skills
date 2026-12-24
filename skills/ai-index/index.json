@@ -507,6 +507,13 @@
           "symbol": "Open asset review mode",
           "anchor": "## Open asset review mode",
           "summary": "Open the native preview and inspect sizes before switching to visual comparisons."
+        },
+        {
+          "id": "priority-entry",
+          "file": "unity-game-assets-list-skill/SKILL.md",
+          "symbol": "Open asset review mode",
+          "anchor": "## Open asset review mode",
+          "summary": "Verify cost, Play Mode evidence and reverse references in the native review before making a recommendation."
         }
       ],
       "features": [
@@ -527,6 +534,26 @@
               "guard": "Offer only package and all-image scopes. Describe the source folder before the platform package, keeping placement evidence inside comparisons.",
               "check": "Read the installed operation under both Skill names and assert the choices, arrow order and absence of the retired deep link."
             }
+          ]
+        },
+        {
+          "id": "prioritize-asset-review",
+          "action": "Open Suggestions and check which assets justify work after the project scan.",
+          "result": "Priority separates substantial matches from small effects. Compare source and platform costs, verify display and check possible removals without changing the game.",
+          "verify": "Reopen two games. Compare pixel matches and local plus remote bytes. Check both orientations, sampled runtime bounds and a new loader that invalidates removal leads.",
+          "pitfalls": [
+            {
+              "symptom": "A small effect, a translation or a missing draw prompts an unsafe change.",
+              "cause": "The ranking used visual similarity or absence from one build as proof of benefit.",
+              "guard": "Keep tiny or conflicting matches in Reference. Require coverage for numeric targets and a full reverse scan for removal review.",
+              "check": "Test small crops on large sheets, conflicting imports, a larger Play draw and stale references."
+            }
+          ],
+          "steps": [
+            "open-library",
+            "priority-entry",
+            "unity-code/compose-optimization-menu",
+            "verify-visual-library"
           ]
         }
       ]
