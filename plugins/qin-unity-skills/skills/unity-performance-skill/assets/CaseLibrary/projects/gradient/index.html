@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>单线渐变 · Qin</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head>
-<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>单线渐变</span><small>Unity 实测</small></header>
+<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>单线渐变</span><small>Unity 实测</small></header><script>if(window!==window.top)document.getElementById("home").style.visibility="hidden";</script>
 <main><section><figure style="--cut:50%">
 <div><img src="after.png" alt="优化后"></div><div id="original"><img src="before.png" alt="优化前"></div>
 <i></i><input type="range" min="0" max="100" value="50" aria-label="对比分界线"><b>优化前</b><b>优化后</b></figure>
 <div class="pair"><nav><button data-cut="100">之前</button><button data-cut="50">分屏</button><button data-cut="0">之后</button></nav>
 <div class="tools"><button id="minus" aria-label="缩小">−</button><output>1×</output><button id="plus" aria-label="放大">＋</button></div></div></section>
-<article><h1>只存一列像素</h1><p>横向颜色相同，比较渐变色带。</p><h2>纹理首层数据量</h2><strong>−99.5%</strong>
+<article><h1>只存一列像素</h1><p>横向颜色一致时只保留一列像素，按纵向坐标采样。拉宽后比较渐变和透明过渡。</p><h2>纹理首层数据量</h2><strong>−99.5%</strong>
 <label>前<span><em></em></span>98,304 B</label><label>后<span><em style="width:0.521%"></em></span>512 B</label>
 <details><summary>怎么算</summary><p>RGBA32 = 宽 × 高 × 4 B</p><p>(98,304 − 512) ÷ 98,304 = 99.5%</p><dl><dt>独立包大小</dt><dd>5,313 B  →  4,607 B</dd><dt>逐像素一致</dt><dd>8 / 8 组画面</dd></dl><p>把 192 × 128 的纵向渐变缩成 1 × 128。横向用 Repeat，纵向用 Clamp，避免上下两端串色。明暗背景下的四档缩放都逐像素一致，仍用 4 个顶点。</p></details>
 <details id="code"><summary>源码与数据</summary><aside><a href="source/UiArtComparison.cs" download>UiArtComparison.cs ↓</a> <a href="source/gradient.png" download>gradient.png ↓</a> <a href="source/column.png" download>column.png ↓</a> <a href="evidence.json" download>实测数据 ↓</a></aside></details></article></main></body></html>

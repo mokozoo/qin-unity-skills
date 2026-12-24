@@ -25,12 +25,12 @@ body {
 }
 *,*::before,*::after { box-sizing:border-box }
 
-body{padding:12px max(3%,(100% - 1090px)/2) 32px}
+body{padding:6px max(3%,(100% - 1090px)/2) 32px}
 header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
-header{min-height:54px}a{color:var(--mint);text-decoration:none}
+header{min-height:37px}a{color:var(--mint);text-decoration:none}
 button{color:inherit;font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--tint)}
 button[aria-pressed=true]{background:var(--mint);color:var(--dark-ink);font-weight:650}
-small,.muted{color:var(--sub)}h1{font-size:clamp(23px,3vw,33px);letter-spacing:-.03em;margin:15px 0 18px}
+small,.muted{color:var(--sub)}h1{font-size:clamp(22px,2.45vw,30px);letter-spacing:-.03em;margin:8px 0}
 section,aside{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2.6vw,32px)}
 main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px}
 section{min-height:334px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
@@ -52,10 +52,13 @@ code{display:block;overflow-wrap:anywhere;font-size:13px;color:var(--sub);white-
 section{min-height:0;gap:14px}#chart{gap:13px}.track{height:16px}figure b{font-size:15px}nav{margin:10px 0 12px}
 button{padding:9px 11px;font-size:14px}input{margin:14px 0}body{padding-top:7px}details{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.method{margin:0 0 20px;font-size:16px;line-height:1.75;max-width:55em;color:#d3deeb}
+@media(max-width:750px){.method{font-size:15px;margin-bottom:14px}h1{margin:4px 0}}
 </style></head>
 <body>
 <header><a id="home" href="../../index.html#runtime">‹ 案例库</a><small>Unity 记录 · 实测</small></header>
 <h1>多个命中特效共用一个宿主</h1>
+<p class="method">把不同位置的命中交给同一个粒子系统发射，逐次指定颜色和位置。移动镜头检查每个命中点。</p>
 <main><section aria-live="polite"><div><h2 id="metric"></h2><strong id="result"></strong></div>
 <div id="chart"></div><p id="note"></p></section>
 <aside><div class="row"><b id="pick"></b><button id="reset">重置</button></div><nav id="options"></nav>

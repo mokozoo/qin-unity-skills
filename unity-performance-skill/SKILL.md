@@ -74,7 +74,7 @@ For platform packaging, WebGL network or CPU classes, [select a platform](#selec
 
 Default to full review for artwork optimization and follow-ups. Run `python -B "<pack>/unity-code-skill/scripts/read_topic.py" procedural-art "references/image-review.md#work-through-the-whole-game"`. Open all sheets before individual trials. On any image or importer addition or edit, automatically compare against the full library and recheck that asset and its consumers with `--asset` or `--changed`. Verify all eight methods and finish with `--check`. Respect explicit scope and preserve the code framework.
 
-For case browsing, open the [offline case library](assets/CaseLibrary/index.html). For the optimization site, 优化网站, 看优化案例 or 优化前后对比, use this entry even on a fresh installation. Open a requested case directly or continue with the next one. Keep private asset reviews separate.
+For case browsing, open the [offline case library](assets/CaseLibrary/index.html). For the optimization site, 优化网站, 看优化案例 or 优化前后对比, use this entry even on a fresh installation. Use one cover per module. Show methods and controls inside the selected module. Open a requested case directly or continue with the next one. Keep private asset reviews separate.
 
 Run `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site` to open the library. Add a number or ID, such as `site 12` or `site cache`. Use `site --list` to look up a case. The local site command needs no game, network, Git or companion checkout. Use the [local guide](references/local-cases.md) to inspect records or add a case.
 

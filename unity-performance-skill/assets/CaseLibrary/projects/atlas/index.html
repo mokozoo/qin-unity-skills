@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>动画图集 · Qin</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head>
-<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>动画图集</span><small>Unity 实测</small></header>
+<body><header><a href="../../index.html" id="home" target="_top">‹ 案例库</a><span>动画图集</span><small>Unity 实测</small></header><script>if(window!==window.top)document.getElementById("home").style.visibility="hidden";</script>
 <main><section><figure style="--cut:50%">
 <div><img src="after.png" alt="优化后"></div><div id="original"><img src="before.png" alt="优化前"></div>
 <i></i><input type="range" min="0" max="100" value="50" aria-label="对比分界线"><b>优化前</b><b>优化后</b></figure>
 <div class="pair"><nav><button data-cut="100">之前</button><button data-cut="50">分屏</button><button data-cut="0">之后</button></nav>
 <div class="tools"><button id="minus" aria-label="缩小">−</button><output>1×</output><button id="plus" aria-label="放大">＋</button></div></div></section>
-<article><h1>镜像复用旋转帧</h1><p>检查水晶的高光方向。</p><h2>LZ4 材质包大小</h2><strong>−43.9%</strong>
+<article><h1>镜像复用旋转帧</h1><p>把左右对称的旋转帧合成一份，播放另一侧时翻转采样坐标。重点看水晶高光有没有反向。</p><h2>LZ4 材质包大小</h2><strong>−43.9%</strong>
 <label>前<span><em></em></span>156,024 B</label><label>后<span><em style="width:56.121%"></em></span>87,563 B</label>
 <details><summary>怎么算</summary><p>另一半帧由已经保存的视角还原</p><p>(156,024 − 87,563) ÷ 156,024 = 43.9%</p><dl><dt>图集分辨率</dt><dd>512 × 512  →  512 × 256</dd><dt>像素变化帧</dt><dd>0 / 130 帧</dd></dl><p>保留八个独立角度，按原时序反向读取对应视图。图集高度减半，在两种背景下对照完整旋转和循环处的画面。</p></details>
 <details id="code"><summary>源码与数据</summary><aside><a href="source/Crystal.shader" download>Crystal.shader ↓</a> <a href="source/FlipbookReplay.cs" download>FlipbookReplay.cs ↓</a> <a href="evidence.json" download>实测数据 ↓</a></aside></details></article></main></body></html>

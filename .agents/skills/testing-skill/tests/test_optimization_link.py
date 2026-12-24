@@ -207,6 +207,32 @@ class OptimizationLinkTests(unittest.TestCase):
             result = runpy.run_path(str(PACK / path), run_name="__main__")
         self.assertEqual(result["result"], (target, ["--example"]))
 
+    def test_gallery_routes_each_case_once_and_keeps_guidance_inside(self):
+        root = PACK / "unity-performance-skill/assets/CaseLibrary"
+        landing = (root / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("<input", landing)
+        self.assertNotIn("searchbox", landing)
+        self.assertIn('id="methods"', landing)
+        for name in re.findall(r'<script defer src="([^"]+)"', landing):
+            self.assertEqual((root / name).read_bytes(), (PROJECT / (root / name).relative_to(PACK)).read_bytes())
+        modules = json.loads((PROJECT / "docs/local-cases/modules.json").read_text(encoding="utf-8"))
+        routes = (root / "modules.js").read_text(encoding="utf-8")
+        public = json.loads(routes.removeprefix("const topics = ").strip().removesuffix(";"))
+        self.assertEqual(public, [{**m, "items": [row[:2] for row in m["items"]]} for m in modules])
+        self.assertEqual(len({m["id"] for m in modules}), len(modules))
+        raw = (root / "catalog.js").read_text(encoding="utf-8")
+        cases = json.loads(raw.removeprefix("const catalog = ").strip().removesuffix(";"))
+        pages = {case["id"]: root / case["path"] for case in cases}
+        self.assertCountEqual([row[0] for m in modules for row in m["items"]], list(pages))
+        for module in modules:
+            self.assertTrue(module["items"])
+            for key, caption, *instructions in module["items"]:
+                self.assertTrue(caption)
+                if key not in ("car", "lighting-2d"):
+                    instruction, = instructions
+                    self.assertIn(instruction, pages[key].read_text(encoding="utf-8"))
+                    self.assertNotIn(instruction, routes)
+
     def test_site_opens_the_installed_catalog_without_a_checkout(self):
         root = PACK / "unity-performance-skill/assets/CaseLibrary"
         self.assertEqual(link.local_view(), (root / "index.html").as_uri())

@@ -1,6 +1,6 @@
 # Offline case library
 
-Open [index.html](../assets/CaseLibrary/index.html) from the downloaded pack. The example library, Unity captures and rules work without a service, a game or an internet connection. Select a number, use Previous and Next or select Resume. The browser stores viewed IDs and the most recent case on this device when local storage is available. A direct case number always works.
+Open [index.html](../assets/CaseLibrary/index.html) locally. Each cover opens the first working method directly. Use the tabs for related functions and the grid icon to return. The arrow buttons and number picker follow the original case numbers across modules. The history icon resumes the last case if browser storage is available.
 
 | Range | Content |
 | --- | --- |
@@ -9,8 +9,12 @@ Open [index.html](../assets/CaseLibrary/index.html) from the downloaded pack. Th
 | 12–32 | Runtime cases including memory, loading, physics and effects |
 | 33–45 | Delivery, WebGL, quality tiers and mobile performance |
 
-Run the [launcher](../../unity-code-skill/scripts/optimization_link.py) with **site**. Add **--list**, a number or **--no-open** as needed. For an installed case, use the same pack root as the launcher. The project directory button shows its repository, revision, original path and packaged entry. Choose the website or file relationship tab to search the bundled references. Only following a GitHub or external link requires network access. The car uses 46 matched 1280×720 stills and measured frame times. Motion checks require the pinned original recordings in UnityLightingSystem.
+Run the [launcher](../../unity-code-skill/scripts/optimization_link.py) with **site**. Add **--list**, a number, an ID or **--no-open** as needed. The books icon groups projects, citations by domain and file relationships by repository. Only external links require a connection. The car includes 46 matched 1280×720 stills. Motion checks use the pinned UnityLightingSystem recordings.
 
 ## Maintain a case
 
-Keep each comparison in its own source repository with Pages disabled. Ship a regular file snapshot, never a submodule. In the Qin Unity source checkout, update the revision and paths in **docs/local-cases/projects.json**. Keep the original visual evidence and label any derived scenario. For rules, keep the observed inputs separate from the calculation in **docs/local-cases/build.py**. Run that script with the Qin Optimization checkout as its only argument. The runtime record comes from **examples/performance-cases/Verification.json**, with water reuse tracked separately. Delivery probes use the WebGL floor and delivery examples. Preserve existing numbers when adding entries. Avoid installer exclusions such as **cache** in folder names. Case 38 keeps **cache** as its ID and uses **webgl-cache** on disk. Test the actual offline package, including mobile navigation, local downloads and the archive size limit.
+Keep the home screen visual. Use one full-cover link per module and just its title. Keep explanations, filters, extra actions and metrics off the covers. Preserve the two lighting labs’ own controls.
+
+Pin each independent comparison in **docs/local-cases/projects.json** and keep Pages disabled. Ship regular files. Register each case ID exactly once in **docs/local-cases/modules.json** with a short function label and a concrete instruction for the detail view. Add a corresponding module icon in **artwork.js**. Keep existing numbers stable.
+
+Run **docs/local-cases/build.py** with the Qin Optimization checkout. The generator reads the comparison registry and the measured runtime, water and WebGL examples. Separate measured inputs from scenarios. Check the extracted install for omitted paths. Case 38 retains the ID **cache** and uses **webgl-cache** on disk.

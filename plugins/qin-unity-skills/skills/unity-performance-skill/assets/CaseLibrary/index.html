@@ -1,23 +1,53 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qin Unity · 本地案例库</title>
-<link rel="icon" href="projects/car/mark.svg"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="library.css">
-<script defer src="catalog.js"></script><script defer src="references.js"></script><script defer src="library.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qin Unity · 优化画廊</title>
+<link rel="icon" href="projects/car/mark.svg">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="library.css">
+<script defer src="catalog.js"></script>
+<script defer src="modules.js"></script>
+<script defer src="references.js"></script>
+<script defer src="artwork.js"></script>
+<script defer src="library.js"></script>
 </head>
 <body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="shelf" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16M11 6v14M15 4l6 15"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6M12 7v5l3 2"/></symbol>
+  <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+</svg>
 <main id="library">
-<header><a href="#all" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 15 8-15 8L1 10Z"/><path opacity=".77" d="m1 16 4-2 11 6 11-6 4 2-15 8z"/><path opacity=".55" d="m1 22 4-2 11 6 11-6 4 2-15 8z"/></svg>Qin Unity</a>
-<div class="actions"><a class="resume" id="resume" href="#case=01">开始查看</a><button id="sources">项目目录</button></div></header>
-<div class="bar"><nav aria-label="案例分类" id="filters"></nav><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索案例" placeholder="编号、名称、规则"></label></div>
-<section id="cards"></section>
-<p hidden id="nothing">没找到这个案例 <button id="clear">清空</button></p>
+  <header class="mast">
+    <div class="brand" aria-label="Qin Unity"><strong>QIN</strong> UNITY</div>
+    <div class="tools">
+      <a class="icon" id="resume" hidden aria-label="继续上次"><svg><use href="#history"/></svg></a>
+      <button class="icon" id="sources" title="项目目录与引用网站" aria-label="项目目录"><svg><use href="#shelf"/></svg></button>
+    </div>
+  </header>
+  <nav id="cards" aria-label="优化模块"></nav>
 </main>
 <div id="reader" hidden>
-<header><button id="back" aria-label="返回案例库">‹ <span>案例库</span></button><select id="jump" aria-label="跳转到案例"></select>
-<div class="actions"><button id="prev" aria-label="上一项">‹ <span>上一项</span></button><button id="next" aria-label="下一项"><span>下一项</span> ›</button></div></header>
-<iframe id="viewer" title="本地案例"></iframe>
+  <header class="controls">
+    <button id="back" aria-label="返回画廊" title="返回画廊"><svg><use href="#tiles"/></svg><span id="moduleTitle"></span></button>
+    <nav id="methods" aria-label="模块功能"></nav>
+    <div class="tools pager">
+      <button id="prev" class="icon" title="上一项" aria-label="上一项"><svg><use href="#arrow"/></svg></button>
+      <label class="picker"><span id="counter"></span><svg><use href="#arrow"/></svg><select id="jump" aria-label="跳转到案例"></select></label>
+      <button id="next" class="icon" title="下一项" aria-label="下一项"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </header>
+  <iframe id="viewer" title="优化方法"></iframe>
 </div>
-<dialog id="projects" aria-label="项目目录"><form method="dialog"><nav aria-label="资料分类"><button type="button" id="cases">项目目录</button><button type="button" id="web">引用网站</button><button type="button" id="paths">文件关系</button></nav><button aria-label="关闭">×</button></form><input id="findSource" type="search" placeholder="搜索项目、网址、文件" aria-label="搜索资料"><section id="listing"></section></dialog>
+<dialog id="projects" aria-label="项目目录">
+  <form method="dialog"><nav aria-label="资料分类">
+    <button type="button" id="cases">项目目录</button>
+    <button type="button" id="web">引用网站</button>
+    <button type="button" id="paths">文件关系</button>
+  </nav><button aria-label="关闭" class="icon">×</button></form>
+  <section id="listing"></section>
+</dialog>
 </body></html>

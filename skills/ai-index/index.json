@@ -1383,8 +1383,8 @@
           "id": "local-menu",
           "file": "unity-performance-skill/assets/CaseLibrary/library.js",
           "symbol": "render",
-          "anchor": "function render(){",
-          "summary": "Open a numbered lesson and retain the last visit locally."
+          "anchor": "function render() {",
+          "summary": "Route a single-cover gallery to the active lesson and its module tabs. Resume by stable case ID."
         }
       ],
       "features": [
@@ -1500,8 +1500,8 @@
             "unity-code/local-launch",
             "catalog/local-records"
           ],
-          "result": "The installed catalog, picker and resume control work without downloading any runtime data.",
-          "verify": "Run the optimization bridge suite and navigate a fresh package through both lighting cases and a delivery control."
+          "result": "One link per module opens its first method. Function tabs, the global number picker and history work offline.",
+          "verify": "Check every cover, function, direct number and resume in an extracted install. Test narrow screens."
         }
       ]
     },
@@ -1703,7 +1703,7 @@
           "file": "docs/local-cases/build.py",
           "symbol": "build",
           "anchor": "def build(owner):",
-          "summary": "Convert the pinned Unity measurements into standalone exercises."
+          "summary": "Bind measured exercises to the module manifest and embed the instructions in the detail pages."
         }
       ],
       "features": [

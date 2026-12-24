@@ -166,11 +166,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/hud/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      60,
-      2
-    ],
-    "unit": "次",
     "number": "12"
   },
   {
@@ -180,11 +175,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/pool/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      16,
-      2
-    ],
-    "unit": "次",
     "number": "13"
   },
   {
@@ -194,11 +184,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/alloc/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      128,
-      0
-    ],
-    "unit": "次",
     "number": "14"
   },
   {
@@ -208,11 +193,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/active/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      2048,
-      45
-    ],
-    "unit": "个",
     "number": "15"
   },
   {
@@ -222,11 +202,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/logs/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      128,
-      0
-    ],
-    "unit": "次",
     "number": "16"
   },
   {
@@ -236,11 +211,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/tint/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      2,
-      1
-    ],
-    "unit": "份",
     "number": "17"
   },
   {
@@ -250,11 +220,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/load/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      100.958,
-      0.379
-    ],
-    "unit": "ms",
     "number": "18"
   },
   {
@@ -264,11 +229,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/leases/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      2,
-      2
-    ],
-    "unit": "个",
     "number": "19"
   },
   {
@@ -278,11 +238,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/late/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      1,
-      0
-    ],
-    "unit": "个",
     "number": "20"
   },
   {
@@ -292,11 +247,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/bundle/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      1,
-      0
-    ],
-    "unit": "个",
     "number": "21"
   },
   {
@@ -306,11 +256,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/tail/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      3.2,
-      0
-    ],
-    "unit": "μs",
     "number": "22"
   },
   {
@@ -320,11 +265,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/passes/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      16,
-      8
-    ],
-    "unit": "次",
     "number": "23"
   },
   {
@@ -334,11 +274,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/hits/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      160,
-      160
-    ],
-    "unit": "px",
     "number": "24"
   },
   {
@@ -348,11 +283,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/emit/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      2,
-      2
-    ],
-    "unit": "个",
     "number": "25"
   },
   {
@@ -362,11 +292,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/chunk/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      3000,
-      24
-    ],
-    "unit": "次",
     "number": "26"
   },
   {
@@ -376,11 +301,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/world/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      1,
-      1
-    ],
-    "unit": "个",
     "number": "27"
   },
   {
@@ -390,11 +310,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/pickup/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      2,
-      1
-    ],
-    "unit": "个",
     "number": "28"
   },
   {
@@ -404,11 +319,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/depth/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      1,
-      1
-    ],
-    "unit": "次",
     "number": "29"
   },
   {
@@ -418,11 +328,6 @@ const catalog = [
     "mark": "Unity 记录 · 演算",
     "path": "rules/actors/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      2,
-      1
-    ],
-    "unit": "个",
     "number": "30"
   },
   {
@@ -432,11 +337,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/grid/index.html",
     "source": "examples/performance-cases/Verification.json",
-    "preview": [
-      1378,
-      70
-    ],
-    "unit": "对",
     "number": "31"
   },
   {
@@ -446,11 +346,6 @@ const catalog = [
     "mark": "Unity 记录 · 实测",
     "path": "rules/water/index.html",
     "source": "examples/performance-cases/WaterReuse.json",
-    "preview": [
-      4,
-      1
-    ],
-    "unit": "份",
     "number": "32"
   },
   {
@@ -460,11 +355,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/floor/index.html",
     "source": "examples/webgl-floor/README.md",
-    "preview": [
-      2178782,
-      3270307
-    ],
-    "unit": "B",
     "number": "33"
   },
   {
@@ -474,11 +364,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/versions/index.html",
     "source": "examples/webgl-floor/README.md",
-    "preview": [
-      2079030,
-      2179850
-    ],
-    "unit": "B",
     "number": "34"
   },
   {
@@ -488,11 +373,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/strip/index.html",
     "source": "examples/webgl-floor/README.md",
-    "preview": [
-      4655859,
-      3289108
-    ],
-    "unit": "B",
     "number": "35"
   },
   {
@@ -502,11 +382,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/network/index.html",
     "source": "examples/webgl-delivery/README.md",
-    "preview": [
-      2522.0,
-      32327.0
-    ],
-    "unit": "ms",
     "number": "36"
   },
   {
@@ -516,11 +391,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/cpu/index.html",
     "source": "examples/webgl-delivery/README.md",
-    "preview": [
-      222.0,
-      362.0
-    ],
-    "unit": "ms",
     "number": "37"
   },
   {
@@ -530,11 +400,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/webgl-cache/index.html",
     "source": "examples/webgl-delivery/README.md",
-    "preview": [
-      2522.0,
-      460.0
-    ],
-    "unit": "ms",
     "number": "38"
   },
   {
@@ -544,11 +409,6 @@ const catalog = [
     "mark": "WebGL 实测",
     "path": "rules/first-use/index.html",
     "source": "examples/webgl-delivery/README.md",
-    "preview": [
-      4562131,
-      4543714
-    ],
-    "unit": "B",
     "number": "39"
   },
   {
@@ -558,11 +418,6 @@ const catalog = [
     "mark": "合成用例",
     "path": "rules/saver/index.html",
     "source": "unity-performance-skill/references/webgl-tiers.md",
-    "preview": [
-      1200,
-      900
-    ],
-    "unit": "B",
     "number": "40"
   },
   {
@@ -572,11 +427,6 @@ const catalog = [
     "mark": "合成用例",
     "path": "rules/parity/index.html",
     "source": "unity-performance-skill/references/webgl-size.md",
-    "preview": [
-      900,
-      800
-    ],
-    "unit": "B",
     "number": "41"
   },
   {
@@ -586,11 +436,6 @@ const catalog = [
     "mark": "合成用例",
     "path": "rules/budget/index.html",
     "source": "unity-performance-skill/references/webgl-size.md",
-    "preview": [
-      1500,
-      1440
-    ],
-    "unit": "B",
     "number": "42"
   },
   {
@@ -600,11 +445,6 @@ const catalog = [
     "mark": "规则演算",
     "path": "rules/retry/index.html",
     "source": "unity-performance-skill/references/webgl-validation.md",
-    "preview": [
-      1000,
-      600
-    ],
-    "unit": "B",
     "number": "43"
   },
   {
@@ -614,11 +454,6 @@ const catalog = [
     "mark": "规则演算",
     "path": "rules/blocks/index.html",
     "source": "unity-performance-skill/references/game-saver.md",
-    "preview": [
-      4194304,
-      1048576
-    ],
-    "unit": "B",
     "number": "44"
   },
   {
@@ -628,11 +463,6 @@ const catalog = [
     "mark": "规则演算",
     "path": "rules/pacing/index.html",
     "source": "unity-performance-skill/references/mobile-frame-pacing.md",
-    "preview": [
-      40,
-      25
-    ],
-    "unit": "ms",
     "number": "45"
   }
 ];

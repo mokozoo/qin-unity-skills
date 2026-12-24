@@ -9,7 +9,48 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1] / "unity-performance-skill/assets/CaseLibrary"
 
 
+def read_modules():
+    modules = json.loads((HERE / "modules.json").read_text(encoding="utf-8"))
+    items = {}
+    seen = set()
+    for module in modules:
+        if module["id"] in seen or not module["items"]:
+            raise ValueError(f"Empty or duplicate module: {module['id']}")
+        seen.add(module["id"])
+        for key, label, *guide in module["items"]:
+            if key in items or not label or len(guide) != (0 if key in {"car", "lighting-2d"} else 1):
+                raise ValueError(f"Check the module and instructions for {key}")
+            items[key] = guide[0] if guide else ""
+    return modules, items
+
+
+def write_navigation(modules, guides, manifest):
+    missing = set(guides).symmetric_difference(item["id"] for item in manifest)
+    if missing:
+        raise ValueError(f"Unmatched case IDs: {sorted(missing)}")
+    navigation = []
+    for module in modules:
+        navigation.append({**module, "items": [item[:2] for item in module["items"]]})
+    data = json.dumps(navigation, ensure_ascii=False, indent=2)
+    (BASE / "modules.js").write_text("const topics = " + data + ";\n", encoding="utf-8")
+    for card in manifest:
+        if not card.get("repo") or not guides[card["id"]]:
+            continue
+        page = BASE / card["path"]
+        content, count = re.subn(r"(<article><h1>[^<]+</h1><p>)[^<]*(</p>)",
+                                 lambda m: m[1] + html.escape(guides[card["id"]]) + m[2],
+                                 page.read_text(encoding="utf-8"))
+        if count != 1:
+            raise ValueError(f"Missing instruction area: {page}")
+        # The parent handles navigation when a comparison is embedded.
+        marker = '<script>if(window!==window.top)document.getElementById("home").style.visibility="hidden";</script>'
+        if marker not in content:
+            content = content.replace("</header>", "</header>" + marker, 1)
+        page.write_text(content, encoding="utf-8")
+
+
 def build(owner):
+    modules, guides = read_modules()
     template = (HERE / "lab.html").read_text(encoding="utf-8")
     theme = (BASE / "theme.css").read_text(encoding="utf-8").split("#qin {")[0]
     results = json.loads((owner / "examples/performance-cases/Verification.json").read_text())["cases"]
@@ -26,13 +67,13 @@ def build(owner):
         # The grouped installer excludes Cache directories on every platform.
         folder = BASE / "rules" / ("webgl-cache" if slug == "cache" else slug)
         folder.mkdir(parents=True, exist_ok=True)
-        values = dict(TITLE=html.escape(title), GROUP=group, MARK=html.escape(mark), THEME=theme,
+        values = dict(TITLE=html.escape(title), METHOD=html.escape(guides[slug]), GROUP=group, MARK=html.escape(mark), THEME=theme,
                       MODEL=json.dumps(model, ensure_ascii=False, indent=1).replace("</", "<\\/"),
                       CALCULATE=calculation)
         text = re.sub(r"__([A-Z]+)__", lambda m: values[m[1]], template)
         (folder / "index.html").write_text(text, encoding="utf-8")
         cards.append(dict(id=slug, title=title, group=group, mark=mark, path=(folder / "index.html").relative_to(BASE).as_posix(),
-                          source=source.splitlines()[0], preview=items[0][1:3], unit=unit))
+                          source=source.splitlines()[0]))
 
     def runtime(slug, method, title, pick, items, measure, labels, unit, formula, limit,
                 calc="", slider=None, kind="events", mode="演算"):
@@ -195,14 +236,14 @@ note='总量减少 4%。预算'+(left<0?'仍缺 '+(-left):'还剩 '+left)+' B。
            "假定每个一秒窗口至少一半帧耗时相同。仅模拟过载信号，不包含设备温度和内存告警。",
            "b=x;verdict=x>a?'触发过载':'未触发';note='连续三个窗口，阈值 '+a+' ms。';",
            ["慢帧耗时",5,65,1,25," ms"],"规则演算")
-    return cards
+    return cards, modules, guides
 
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("optimization",type=Path)
     args=parser.parse_args()
-    cards=build(args.optimization.resolve(strict=True))
+    cards, modules, guides = build(args.optimization.resolve(strict=True))
     projects = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))
     for row in projects:
         for prop in ("cover", "path"):
@@ -212,6 +253,7 @@ if __name__ == "__main__":
     assert len(set(x["id"] for x in manifest)) == len(manifest)
     for index, row in enumerate(manifest, 1):
         row["number"] = f"{index:02d}"
+    write_navigation(modules, guides, manifest)
     (BASE / "catalog.js").write_text("const catalog = " + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
     raw = (args.optimization / "site/catalog/data.js").read_text(encoding="utf-8")
     registry = json.loads(raw.removeprefix("const library = ").strip().removesuffix(";"))

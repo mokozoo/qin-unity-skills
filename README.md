@@ -1,6 +1,6 @@
 # qin-unity-skills
 
-**[Offline case library](unity-performance-skill/assets/CaseLibrary/index.html)** · [View or extend a case](unity-performance-skill/references/local-cases.md). Download the pack and open the local file. Use the numbered picker, Previous, Next or Resume.
+**[Offline optimization gallery](unity-performance-skill/assets/CaseLibrary/index.html)** · [View or extend a case](unity-performance-skill/references/local-cases.md). Open the downloaded file and choose one cover. Each module opens its first method with the controls ready.
 
 For an existing Canvas, use [Unity uGUI](unity-ugui-skill/SKILL.md) (`$unity-ugui-skill`). Test the mounted controls and make only small, requested changes in place. Preserve the hierarchy, Prefabs, bindings and input ownership. In mixed projects select the workflow per control.
 
