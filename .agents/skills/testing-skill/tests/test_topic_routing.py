@@ -249,9 +249,11 @@ class InstalledRoutingTests(unittest.TestCase):
         case, = (p for p in entry.split("\n\n") if "](" + address + ")" in p)
         for evidence in ("--live", "playerStatus", "current", "built-in browser", "Resources", "Addressables",
                          "custom gallery", "one page with two tabs", "Default to Assets (素材预览)",
-                         "Suggestions (优化建议)", "visual UI clusters", "#clusters", "#plan", "#images", "#ui",
+                         "Suggestions (优化建议)", "visual UI clusters", "#clusters", "#plan", "#images",
+                         "preview selector to packages and all source images", "folder", "right arrow", "local plus remote",
                          "#library", "Shader", "VFX", "no permission to edit assets"):
             self.assertIn(evidence, case)
+        self.assertNotIn("#ui", entry)
         self.assertNotIn("optimization checklist first", entry)
         for name in (owner, "$qin-unity-skills:" + owner):
             for link in ("SKILL.md", "#choose-an-operation", address, "references/asset-audit.md" + address):
