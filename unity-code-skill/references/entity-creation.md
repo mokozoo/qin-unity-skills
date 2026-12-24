@@ -1,15 +1,15 @@
 # Create many objects with GameObjects or ECS
 
-Use this reference when a game spawns bullets, enemies, units or pickups in volume, moves a slow spawner to Entities, or decides whether baking is needed. Keep a project's existing object model unless the measured count needs a change.
+Use this reference when a game spawns bullets, enemies, units or pickups in volume, moves a slow spawner to Entities, or decides whether baking is needed.
 
 ## Choose how to create objects
 
-Decide first whether the objects need ECS. Then choose how to create the entities.
+First [choose the object model](many-object-physics.md#choose-the-object-model). For many similar objects with an open choice, ask “GameObject or ECS?” once before coding. Use [matched measurements](many-object-physics.md#measured-costs) to recommend one. Colliders alone do not decide. Follow [Jobs and Burst](many-object-physics.md#jobs-and-burst) with either owner.
+
+With GameObjects, reuse frequent spawns through a [bounded pool](runtime-resources-and-gc.md#schedule-data-and-bound-reuse). With ECS, select the creation path below.
 
 | Situation | Use |
 | --- | --- |
-| Up to a few thousand moving objects, or objects that need colliders, Animator, UI or Inspector references | GameObjects. Reuse frequent spawns through a [bounded pool](runtime-resources-and-gc.md#schedule-data-and-bound-reuse). |
-| Tens of thousands of similar moving objects | Entities with a Burst job and batched drawing. Keep the player, UI and scene logic as GameObjects. |
 | Entities created at runtime from a few components | [`CreateEntity(archetype, count)`](#create-a-batch-in-code). It needs no baking or subscene. This is the default. |
 | Entities with many components, or values tuned in the Inspector | Bake one prefab, then call `Instantiate(prefab, count)` once per wave. |
 | A large fixed level placed by hand | Bake a subscene and load it with `SceneSystem.LoadSceneAsync`. Its entities add to the download. |
@@ -90,7 +90,7 @@ Collect requests from the same frame into one wave per prefab. Different prefabs
 
 ## Draw the entities
 
-An entity has no `SpriteRenderer`. Choose drawing before committing to ECS.
+An entity has no `SpriteRenderer`. Plan drawing with the object model. [Separate drawing from movement](many-object-physics.md#measured-costs) when comparing methods.
 
 - **Web and 2D sprites:** copy `LocalToWorld` from a query and draw with `Graphics.RenderMeshInstanced`, up to 1,023 instances per call. Entities Graphics does not support Web.
 - **Meshes on supported platforms:** use Entities Graphics. Check its requirements page for the exact version and graphics API.

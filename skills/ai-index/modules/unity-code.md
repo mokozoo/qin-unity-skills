@@ -1,5 +1,7 @@
 # Unity Code
 
+For many objects or physics, [choose the object model](../../../unity-code-skill/references/many-object-physics.md#choose-the-object-model) before [creation and baking](../../../unity-code-skill/references/entity-creation.md#choose-how-to-create-objects). Compare measured step times by count. Trace RockThrow through the fixed step or RockPair through both write modes. Apply [Jobs and Burst](../../../unity-code-skill/references/many-object-physics.md#jobs-and-burst) with either owner.
+
 ## Application events
 
 The [SO application event guide](../../../unity-code-skill/references/so-data-controller.md#configure-application-events) and [SODataLifecycle](../../../unity-code-skill/assets/script/SODataController/SODataLifecycle.cs) own configurable pause, resume, focus and quit handling for bound domains. Copy the base, the two local file modes and the optional component together. Keep one persistent owner per assigned SO. A returned focus is a signal to check data readiness. Never infer a login, a completed write, an award or a purchase from focus.
@@ -17,8 +19,6 @@ The [section reader](../../../unity-code-skill/references/global-skill-routing.m
 The [Unity installation rule](../../../unity-code-skill/references/unity-cli.md#install-only-required-unity-packages) selects the Editor and required Build Support.
 
 The [server data routing rule](../../../unity-code-skill/references/so-data-controller.md#choose-the-owner-for-server-data) selects the owner for new endpoints, incoming values and data domains.
-
-The [object creation guide](../../../unity-code-skill/references/entity-creation.md#choose-how-to-create-objects) compares GameObjects, code-created entities, baked prefabs and subscenes.
 
 The [package size reference](../../../unity-code-skill/references/package-size.md#look-up-a-package-size) compares empty 2D URP players with each package. Update only from matched builds on a named Unity version.
 

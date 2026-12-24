@@ -231,6 +231,76 @@
           "symbol": "Record 3D lighting",
           "anchor": "| Choose or audit 3D lighting, baking, real-time GI, shadows, APV, reflection probes, SSR, Global Volume or Forward vs Deferred, record UnityCar or measure 3D lighting FPS (光照实测、一键录制) | [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md) traces the active camera and separates diffuse bounce, specular reflections and camera overrides. Use its recording procedure to compare the current settings with candidates. |",
           "summary": "Route car measurements to the lighting owner."
+        },
+        {
+          "id": "physics-task",
+          "file": "unity-code-skill/references/global-skill-routing.md",
+          "symbol": "Choose by task",
+          "anchor": "| Many objects, 3D physics, 2D physics, 大量物体, 3D物理, 2D物理, 石头弹开 or “a world full of rocks, I throw one in and the others are knocked away” | [Choose the object model](many-object-physics.md#choose-the-object-model) in Unity Code, then follow Unity Physics or PhysicsCore2D. |",
+          "summary": "Route English and Chinese rock impacts and many-object requests."
+        },
+        {
+          "id": "physics-operation",
+          "file": "unity-code-skill/SKILL.md",
+          "symbol": "Choose an operation",
+          "anchor": "| Many objects, a crowd or swarm, 3D physics, 2D physics, 大量物体, 3D物理, 2D物理 or 石头弹开 | [Choose the object model](references/many-object-physics.md#choose-the-object-model) before coding. Check that a thrown rock moves its neighbor and leaves distant rocks still. |",
+          "summary": "Open the ownership decision from the Code menu."
+        },
+        {
+          "id": "decide-ownership",
+          "file": "unity-code-skill/references/many-object-physics.md",
+          "symbol": "Choose the object model",
+          "anchor": "## Choose the object model",
+          "summary": "Ask once for unresolved populations. Keep solver evidence separate from ownership."
+        },
+        {
+          "id": "batch-jobs",
+          "file": "unity-code-skill/references/many-object-physics.md",
+          "symbol": "Jobs and Burst",
+          "anchor": "## Jobs and Burst",
+          "summary": "Schedule the data work and explain main-thread exceptions."
+        },
+        {
+          "id": "throw-3d",
+          "file": "unity-code-skill/references/many-object-physics.md",
+          "symbol": "ThrowSystem.OnUpdate",
+          "anchor": "public partial struct ThrowSystem : ISystem",
+          "summary": "Keep the baked pose when setting position and velocity before physics."
+        },
+        {
+          "id": "throw-2d",
+          "file": "unity-code-skill/references/many-object-physics.md",
+          "symbol": "RockPair.Start",
+          "anchor": "public sealed class RockPair : MonoBehaviour",
+          "summary": "Bind two child transforms to batched PhysicsCore2D bodies and release the private world."
+        },
+        {
+          "id": "object-costs",
+          "file": "unity-code-skill/references/many-object-physics.md",
+          "symbol": "Measured costs",
+          "anchor": "## Measured costs",
+          "summary": "Compare step, logic and drawing by count. Record physical devices separately."
+        },
+        {
+          "id": "entity-creation",
+          "file": "unity-code-skill/references/entity-creation.md",
+          "symbol": "Choose how to create objects",
+          "anchor": "## Choose how to create objects",
+          "summary": "Choose an archetype, prefab or baked level after deciding ownership."
+        },
+        {
+          "id": "job-storage",
+          "file": "unity-code-skill/references/runtime-resources-and-gc.md",
+          "symbol": "Schedule data and bound reuse",
+          "anchor": "## Schedule data and bound reuse",
+          "summary": "Complete scheduled work before changing native buffers."
+        },
+        {
+          "id": "job-lifecycle",
+          "file": "unity-code-skill/references/unity-lifecycle-and-serialization.md",
+          "symbol": "Async and main-thread safety",
+          "anchor": "## Async and main-thread safety",
+          "summary": "Separate the Burst-compatible work from main-thread callbacks."
         }
       ],
       "features": [
@@ -263,6 +333,49 @@
           ],
           "result": "The installed reader reaches lighting comparisons.",
           "verify": "Run the 3D lighting topic test in both installations."
+        },
+        {
+          "id": "choose-physics",
+          "action": "Plan rocks, coins or another large population.",
+          "steps": [
+            "physics-task",
+            "physics-operation",
+            "decide-ownership",
+            "object-costs",
+            "entity-creation",
+            "batch-jobs",
+            "throw-3d",
+            "throw-2d"
+          ],
+          "result": "The chosen owner uses Unity Physics for ECS in 3D and PhysicsCore2D for either model in new 2D work.",
+          "verify": "Exercise the ownership prompts and both Player throws.",
+          "pitfalls": [
+            {
+              "symptom": "A collider forces GameObjects.",
+              "cause": "The old creation table decided ownership by count or component.",
+              "guard": "Route to one measured question before creating a batch.",
+              "check": "Ask once for many rocks or coins, never for five crates or a chosen owner."
+            }
+          ]
+        },
+        {
+          "id": "schedule-population",
+          "action": "Schedule repeated object logic.",
+          "steps": [
+            "job-lifecycle",
+            "batch-jobs",
+            "job-storage"
+          ],
+          "result": "The main thread keeps only unsupported operations.",
+          "verify": "Compare completed movement jobs with identical drawing.",
+          "pitfalls": [
+            {
+              "symptom": "An ECS migration gets credit for faster rendering.",
+              "cause": "The renderer changed too.",
+              "guard": "Compare the same instanced draw path.",
+              "check": "Include a plain array job with the same instances."
+            }
+          ]
         }
       ]
     },
@@ -801,6 +914,27 @@
           "symbol": "OptimizationLinkTests.test_lighting_results_forward_live_project_and_recording",
           "anchor": "def test_lighting_results_forward_live_project_and_recording(self):",
           "summary": "Ensure arguments and the receiver checkout survive the handoff."
+        },
+        {
+          "id": "physics-cases",
+          "file": ".agents/skills/testing-skill/references/test-cases.md",
+          "symbol": "Catalog and routing",
+          "anchor": "| Route English and Chinese rock impacts through Code, creation and Performance. | 2 | Run [routing](../tests/test_topic_routing.py) and [catalog](../tests/test_skill_catalog.py). Play both [examples](../../../../unity-code-skill/references/many-object-physics.md#choose-the-object-model) in a disposable Player. Check scale, displacement, a moving classic control and teardown. Verify phones separately. |",
+          "summary": "Run both published C# blocks and the matched control."
+        },
+        {
+          "id": "physics-prompts",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "test_many_objects_and_physics_reach_one_ownership_decision",
+          "anchor": "def test_many_objects_and_physics_reach_one_ownership_decision(self):",
+          "summary": "Follow every phrase through the packaged menu."
+        },
+        {
+          "id": "physics-examples",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "test_physics_examples_and_evidence_are_available_in_both_installs",
+          "anchor": "def test_physics_examples_and_evidence_are_available_in_both_installs(self):",
+          "summary": "Check both solvers, the Jobs rule and the measurement boundaries."
         }
       ],
       "features": [
@@ -831,6 +965,25 @@
           ],
           "result": "The grouped and native guides reach the independent verifier.",
           "verify": "Run the route and handoff tests plus the real car comparison."
+        },
+        {
+          "id": "verify-physics",
+          "action": "Check bilingual discovery and the two examples.",
+          "steps": [
+            "physics-cases",
+            "physics-prompts",
+            "physics-examples"
+          ],
+          "result": "Each phrase selects one decision and both installed names resolve the examples.",
+          "verify": "Run the catalog and routing suites and play the two throws.",
+          "pitfalls": [
+            {
+              "symptom": "A stationary control seems blocked.",
+              "cause": "A benchmark can use script stepping.",
+              "guard": "Advance the classic simulation too.",
+              "check": "Require motion toward the wall and a stop before crossing it."
+            }
+          ]
         }
       ]
     },
@@ -876,6 +1029,13 @@
           "symbol": "dispatch",
           "anchor": "dispatch(globals())",
           "summary": "Forward the current project and report to Qin Optimization."
+        },
+        {
+          "id": "physics-row",
+          "file": "unity-performance-skill/SKILL.md",
+          "symbol": "Simulation",
+          "anchor": "| Many similar objects or 3D and 2D physics | [Choose the object model](../unity-code-skill/references/many-object-physics.md#choose-the-object-model) before comparing costs. Match the count, solver, drawing and target. |",
+          "summary": "Start with the shared object model decision before profiling."
         }
       ],
       "features": [
@@ -915,6 +1075,27 @@
               "cause": "The old report can still play offline.",
               "guard": "Read live hashes through the companion.",
               "check": "Change a recorded material in a fixture and require stale."
+            }
+          ]
+        },
+        {
+          "id": "compare-physics",
+          "action": "Open the installed physics operation.",
+          "steps": [
+            "physics-row",
+            "unity-code/read-installed-topic",
+            "unity-code/compose-optimization-menu",
+            "unity-code/decide-ownership",
+            "unity-code/object-costs"
+          ],
+          "result": "Performance readers see the same physics guidance as Code.",
+          "verify": "Open the full menu and its operation heading.",
+          "pitfalls": [
+            {
+              "symptom": "The physics route disappears from the installed menu.",
+              "cause": "The reader loads a companion guide.",
+              "guard": "Insert the host row through insert_entry_case.",
+              "check": "Resolve the exact row through both installed names."
             }
           ]
         }
@@ -1058,6 +1239,27 @@
           "symbol": "Compare Draw Calls",
           "anchor": "[Compare Draw Calls](unity-performance-skill/SKILL.md#compare-draw-calls) in a disposable URP scene. The [native grid](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) shows why the original view, a second angle and mesh memory all matter.",
           "summary": "Route the example to the installed command and the native public case."
+        },
+        {
+          "id": "physics-example",
+          "file": "README.md",
+          "symbol": "Choose GameObjects or ECS",
+          "anchor": "[Choose GameObjects or ECS](unity-code-skill/references/many-object-physics.md#choose-the-object-model) for a field of rocks. Follow a throw through Unity Physics in 3D or PhysicsCore2D in 2D and compare simulation, movement and drawing separately.",
+          "summary": "Find the thrown-rock example."
+        },
+        {
+          "id": "pack-version",
+          "file": "plugins/qin-unity-skills/plugin.json",
+          "symbol": "plugin.json",
+          "anchor": "\"name\": \"qin-unity-skills\",",
+          "summary": "Check the pack identity and release version."
+        },
+        {
+          "id": "mirror-check",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "test_published_files_match_their_sources",
+          "anchor": "def test_published_files_match_their_sources(self):",
+          "summary": "Compare every packaged entry, script and reference to its source."
         }
       ],
       "features": [
@@ -1092,6 +1294,26 @@
               "cause": "The native plugin is generated separately.",
               "guard": "Regenerate its mirror and compare both readers.",
               "check": "Check every packaged lighting source and the three new sections."
+            }
+          ]
+        },
+        {
+          "id": "publish-physics",
+          "action": "Publish the physics and Jobs reference.",
+          "steps": [
+            "physics-example",
+            "pack-version",
+            "verify-package-discovery",
+            "mirror-check"
+          ],
+          "result": "Both installation layouts ship the guide and updated menus.",
+          "verify": "Prepare the mirror and run the installed reader.",
+          "pitfalls": [
+            {
+              "symptom": "A published example is stale.",
+              "cause": "The generated mirror was omitted.",
+              "guard": "Prepare from the staged sources.",
+              "check": "Compare every packaged byte including the C# blocks."
             }
           ]
         }

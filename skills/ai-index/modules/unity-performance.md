@@ -1,6 +1,6 @@
 # Unity performance
 
-Draw Call and SetPass requests start at [Compare draw calls](../../../unity-performance-skill/SKILL.md#compare-draw-calls). The installed [checker](../../../unity-performance-skill/scripts/draw_calls.py) forwards the private run path to Qin Optimization. Use the two-angle native case and verify the live topic and Pillow/NumPy fallback with the routing and optimization link suites. A changed shadow after turning rules out an exact match even if the first image is identical.
+[Physics costs](../../../unity-code-skill/references/many-object-physics.md#measured-costs) reach the simulation row through the installed reader. Draw Call and SetPass requests start at [Compare draw calls](../../../unity-performance-skill/SKILL.md#compare-draw-calls). The installed [checker](../../../unity-performance-skill/scripts/draw_calls.py) forwards the private run path to Qin Optimization. Use the two-angle native case and verify the live topic and Pillow/NumPy fallback with the routing and optimization link suites. A changed shadow after turning rules out an exact match even if the first image is identical.
 
 [Unity Performance](../../../unity-performance-skill/SKILL.md) uses the [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [reader](../../../unity-code-skill/scripts/read_topic.py). Maintain implementation in [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json).
 

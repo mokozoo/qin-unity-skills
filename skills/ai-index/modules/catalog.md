@@ -1,6 +1,6 @@
 # Public Skill catalog
 
-Keep [README example directory](../../../README.md#examples) anchors stable. See [Charge Pulse project structure](../../../examples/charge-pulse/CASEBOOK.md#project-structure) for ownership and [casebook findings](../../../examples/charge-pulse/CASEBOOK.md#findings-from-this-review) for failure evidence. [Draw Call comparisons](unity-performance.md) use the public Qin Optimization grid.
+Check [physics](unity-code.md) in Code and Performance. Keep [example anchors](../../../README.md#examples) stable. See Charge Pulse [owners](../../../examples/charge-pulse/CASEBOOK.md#project-structure) and [failures](../../../examples/charge-pulse/CASEBOOK.md#findings-from-this-review). [Draw Calls](unity-performance.md) use the public Qin Optimization grid.
 
 Testing owns the four [Codex C# writing regression](../../../.agents/skills/testing-skill/references/codex-writing-regression.md) prompts and native Charge Pulse assertions.
 

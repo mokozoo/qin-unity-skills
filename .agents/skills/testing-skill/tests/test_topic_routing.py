@@ -86,6 +86,51 @@ class InstalledRoutingTests(unittest.TestCase):
             if path.is_file() and not path.name.startswith("."):
                 self.assertEqual(path.read_bytes(), (PACK / source.name / path.relative_to(source)).read_bytes())
 
+    def test_many_objects_and_physics_reach_one_ownership_decision(self):
+        guide = "many-object-physics.md"
+        choice = guide + "#choose-the-object-model"
+        task = run_reader()
+        self.assertEqual(task.returncode, 0, task.stderr)
+        for request in ("a world full of rocks, I throw one in and the others are knocked away",
+                        "many objects", "3D physics", "2D physics", "大量物体", "3D物理", "2D物理", "石头弹开"):
+            with self.subTest(request=request):
+                rows = [row for row in task.stdout.splitlines() if row.startswith("|") and
+                        request.casefold() in row.partition(" | ")[0].casefold()]
+                self.assertEqual(len(rows), 1, rows)
+                self.assertIn(f"]({choice})", rows[0])
+
+        decision = read_topic("code", "references/" + choice)
+        for cue in ("ask once before writing code", "GameObject or ECS?", "five crates", "established model",
+                    "few hundred", "PhysicsCore2D", "either owner", "not measured", "#jobs-and-burst"):
+            self.assertIn(cue, decision)
+        creation = read_topic("code", "references/entity-creation.md#choose-how-to-create-objects")
+        self.assertIn(choice, creation)
+        self.assertNotIn("Up to a few thousand", creation)
+        self.assertIn("references/" + choice, read_topic("code", "#choose-an-operation"))
+        link = "../unity-code-skill/references/" + choice
+        for menu in (read_topic("performance", ""), read_topic("performance", "#choose-an-operation"),
+                     read_topic("qin-unity-skills:unity-performance-skill", "#choose-an-operation")):
+            self.assertEqual(menu.count(f"]({link})"), 1)
+        self.assertEqual(read_topic("performance", link), decision)
+
+    def test_physics_examples_and_evidence_are_available_in_both_installs(self):
+        for anchor, cues in (
+            ("3d-unity-physics", ("com.unity.physics", "Baker<RockThrow>", "LocalTransform", "PhysicsVelocity",
+                                  "ICollisionEventsJob", "ITriggerEventsJob", "PhysicsWorldSingleton")),
+            ("2d-physicscore2d", ("Unity.U2D.Physics", "PhysicsBody.CreateBatch", "transformObject",
+                                  "transformWriteMode", "GetBatchTransform", "contactHitEvents", "OnDestroy")),
+            ("jobs-and-burst", ("GameObjects", "ECS", "main thread", "IJobParallelForTransform", "IJobEntity")),
+            ("measured-costs", ("Editor", "Mac", "Player", "Physical iPhone", "Physical Android", "p95")),
+        ):
+            with self.subTest(anchor=anchor):
+                link = "references/many-object-physics.md#" + anchor
+                section = read_topic("code", link)
+                self.assertEqual(section, read_topic("qin-unity-skills:unity-code-skill", link))
+                for cue in cues:
+                    self.assertIn(cue, section)
+                if anchor.startswith(("2d-", "3d-")):
+                    self.assertEqual(section.count("~~~csharp"), 1)
+
     def test_mass_spawning_reaches_one_creation_decision(self):
         address = "references/entity-creation.md#choose-how-to-create-objects"
         decision = read_topic("code", address)

@@ -54,6 +54,10 @@ python3 -B "<pack>/unity-performance-skill/scripts/draw_calls.py" "<run>/review/
 
 ## Choose an operation
 
+| Simulation | Start here |
+| --- | --- |
+| Many similar objects or 3D and 2D physics | [Choose the object model](../unity-code-skill/references/many-object-physics.md#choose-the-object-model) before comparing costs. Match the count, solver, drawing and target. |
+
 For Draw Call, DrawCall, SetPass, static batching, 合批 and shadow costs, [compare draw calls](#compare-draw-calls).
 
 For platform packaging, WebGL network or CPU classes, [select a platform](#select-a-platform) first.

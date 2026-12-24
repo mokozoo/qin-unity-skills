@@ -91,6 +91,9 @@ def read_topic(domain, address):
         if menu:
             source = insert_entry_case(path, source, "choose-an-operation",
                                        f"../unity-code-skill/{HUB}#scope-and-review-a-change")
+            if relative[0] == "unity-performance-skill":
+                source = insert_entry_case(path, source, "choose-an-operation",
+                                           "../unity-code-skill/references/many-object-physics.md#choose-the-object-model")
         if relative[0] == "unity-game-assets-list-skill" and (menu or anchor == "open-asset-review-mode"):
             source = insert_entry_case(PACK / relative[0] / "SKILL.md", source,
                                        anchor or "choose-an-operation", "#open-asset-review-mode")

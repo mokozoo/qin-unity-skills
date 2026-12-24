@@ -26,6 +26,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Unity optimization, 优化网站, 看优化案例 or 优化前后对比 | [Qin Optimization](../../unity-performance-skill/SKILL.md#choose-an-operation). For its example site run `python -B "<pack>/unity-code-skill/scripts/optimization_link.py" site`. For a game’s own asset website use [local review](../../unity-game-assets-list-skill/SKILL.md#open-asset-review-mode). |
 | Explain how a Unity Skill, concept, code path or Editor workflow works and how to use it | [Unity Tech Explain](../../unity-tech-explain-skill/SKILL.md#write-the-answer) |
 | Implement, fix or review C#, gameplay ownership, Jobs, GC, SDKs or serialization | [Code](../SKILL.md) |
+| Many objects, 3D physics, 2D physics, 大量物体, 3D物理, 2D物理, 石头弹开 or “a world full of rocks, I throw one in and the others are knocked away” | [Choose the object model](many-object-physics.md#choose-the-object-model) in Unity Code, then follow Unity Physics or PhysicsCore2D. |
 | Spawn or move thousands of objects, 大量生成物体, 弹幕, 同屏数量, use ECS, DOTS or Entities, or decide on baking | [Choose how to create objects](entity-creation.md#choose-how-to-create-objects) covers GameObjects, code archetypes, baked prefabs and baked subscenes with measured costs. |
 | Split UI artwork ("UI拆分", "拆图"), review an art style ("画风", "风格库"), Style ID or Panel ID | [Unity Assets](../../unity-assets-skill/SKILL.md#admit-artwork-and-textures) opens the matching Qin Artstation view from its own checkout. |
 | Plan Unity project folders, name a new folder or review a layout on request | [Choose project folders](../../unity-assets-skill/references/project-folders.md#choose-project-folders) with Unity Assets. |
@@ -75,7 +76,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Create a mobile game with frame pacing by default, restore a mobile receiver, or choose FPS tiers from thermal, memory, power or frame timing | [Mobile frame pacing](../../unity-performance-skill/SKILL.md#integrate-mobile-frame-pacing) |
 | Measure Draw Call, DrawCall or SetPass, check 合批, shadow passes and post-processing | [Unity Performance](../../unity-performance-skill/SKILL.md#compare-draw-calls) |
 | Compare game builds or a gameplay API change under the same load | [Performance comparisons](../../unity-performance-skill/SKILL.md#choose-an-operation) |
-| Choose a simulation or physics model, remove recurring work, reuse effects, or manage asset lifetimes | [Performance](../../unity-performance-skill/SKILL.md) |
+| Profile a simulation, remove recurring work, reuse effects, or manage asset lifetimes | [Performance](../../unity-performance-skill/SKILL.md) |
 | Diagnose CPU, GC, GPU time, texture size or an unexplained frame spike | [Optimization by cost](#optimize-by-cost) |
 | Build a Player for testing, or verify a package already produced | [Build](../../unity-testing-skill/SKILL.md#test-packaging) or [inspect an existing package](../../unity-testing-skill/SKILL.md#existing-test-package) |
 | Configure a 2D or 3D system, Player Settings or release distribution | [Project settings and release](#project-settings-and-release) |

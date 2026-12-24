@@ -1,5 +1,7 @@
 # Unity Testing
 
+For a thrown rock, use the [routing cases](../../../.agents/skills/testing-skill/references/test-cases.md#catalog-and-routing). Require a moving classic control that stops at its own wall, the other solver’s displaced target, retained 3D scale and zero test bodies after teardown.
+
 For Draw Call comparisons verify the [installed topic](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) and [managed reader fallback](../../../.agents/skills/testing-skill/tests/test_optimization_link.py). The [native grid](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) verifies actual rendering. Keep private scene captures out of both repositories.
 
 [Receiver lighting](../../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) covers pipeline selection, matched frames and [negative cases](../../../.agents/skills/testing-skill/tests/test_lighting_acceptance.py).

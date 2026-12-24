@@ -60,4 +60,4 @@ The Manager creates one runtime SO. Assigning `settings.Volume = 0.75f` changes 
 
 ## Parallel work
 
-Take immutable snapshots on the main thread, parallelize pure data work, and apply the results on the main thread. Keep Unity objects, scenes, transforms, physics, Editor APIs, and frame timing on their proper thread and phase. Use the project's existing Tasks or Job System and preserve its ownership boundaries.
+Take immutable snapshots on the main thread, parallelize pure data work, and apply the results on the main thread. Keep Unity objects, scenes, transforms, physics, Editor APIs, and frame timing on their proper thread and phase. Use [Jobs and Burst](many-object-physics.md#jobs-and-burst) for repeated object work. Preserve the project's ownership boundaries.

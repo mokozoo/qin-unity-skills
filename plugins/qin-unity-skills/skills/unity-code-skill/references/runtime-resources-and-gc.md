@@ -14,6 +14,8 @@ For a concrete allocation or retirement pattern, select its heading in [allocati
 
 ## Schedule data and bound reuse
 
+For repeated work across objects, apply [Jobs and Burst](many-object-physics.md#jobs-and-burst).
+
 - Snapshot required Unity inputs on the main thread. Use one Job/data owner for work that shares its slot, schedule and write-back boundary. Complete outstanding work before reading, rebuilding or disposing native storage.
 - Size pools and scratch capacity to actual concurrent use. Define admission and exhaustion. On return, clear per-use timers, targets, listeners, callbacks and visible state. Keep shared dependencies leased until the last borrower retires.
 
