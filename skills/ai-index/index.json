@@ -95,9 +95,9 @@
         {
           "id": "compose-optimization-menu",
           "file": "unity-code-skill/scripts/read_topic.py",
-          "symbol": "optimization_menu",
-          "anchor": "def optimization_menu(entry, guide):",
-          "summary": "Include the domain review case in the live operation menu without modifying the independent checkout."
+          "symbol": "insert_entry_case",
+          "anchor": "def insert_entry_case(entry, guide, anchor, link):",
+          "summary": "Insert the installed review and private library instructions at their matching companion guide headings."
         },
         {
           "id": "first-use-pack-update",
@@ -283,7 +283,7 @@
           "id": "configure-repeat-sprite-import",
           "file": "unity-assets-skill/assets/Editor/WorldRepeatSprite.cs",
           "symbol": "WorldRepeatSprite.ConfigureForDisplay",
-          "anchor": "public static bool ConfigureForDisplay(",
+          "anchor": "public static bool ConfigureForDisplay(string assetPath, string platform,",
           "summary": "Derive a cap from the full canvas and its largest projected extent, then configure a rendering-only Single Sprite in an isolated import trial."
         }
       ]
@@ -297,6 +297,10 @@
         ".agents/skills/testing-skill/tests/test_topic_routing.py"
       ],
       "dependencies": [
+        {
+          "module": "unity-code",
+          "reason": "The topic reader inserts the installed asset library route into the companion guide."
+        },
         {
           "module": "unity-assets",
           "reason": "The receiving game owns source imagery and importer decisions."
@@ -324,6 +328,7 @@
           "action": "Ask Qin Unity to show a game asset library and inspect the measured sizes.",
           "steps": [
             "open-library",
+            "unity-code/compose-optimization-menu",
             "verify-visual-library"
           ],
           "result": "The grouped and packaged entries open the native review. Assets has two scopes and shows the source folder → platform package totals. Suggestions retains the visual comparisons.",
@@ -498,7 +503,7 @@
           "id": "verify-spell-reproduction",
           "file": "unity-effects-skill/scripts/verify_spells.py",
           "symbol": "verify",
-          "anchor": "def verify(root,target,first,params):",
+          "anchor": "def verify(root, target, first, params, profile=False, baseline=None):",
           "summary": "Check independent graph authoring, native sequences, isolated and omitted layers, cancellation and held-out video landmarks."
         },
         {
