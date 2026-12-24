@@ -32,6 +32,7 @@ Use local Addressables for deferred assets. Keep unsupported dependencies in ina
 | Intent | Procedure |
 | --- | --- |
 | Orbiting musical notes, runes or flowing light around an icon | [Use the icon halo](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Keep persistent glyphs on the path. Simulate detached particles only when requested. |
+| Fire confetti from both sides or make banknotes flutter and fall across a reward panel | [Set the launch spread](../unity-effects-skill/references/reward-celebrations.md#launch-confetti-from-both-sides) and [separate the paper turn from its flight](../unity-effects-skill/references/reward-celebrations.md#turn-and-drop-banknotes). |
 | Prepare WebGL and non-WebGL VFX or defer assets with Addressables | [Prepare both renderers](#prepare-both-renderers) and verify the first use, missing content and reset. |
 | Assess VFX Graph for a baked frame sequence, procedural shading or preserved art | [Unity Procedural Art](../unity-procedural-art-skill/SKILL.md#choose-an-operation) for the layer decision and matched playback. Verify target support first. A Particle System replay cannot establish VFX Graph parity. |
 | Dress a tree, grass bank or flowering path for a moving camera | [Living trees and grounded vegetation](references/natural-motion.md#living-trees-and-grounded-vegetation) covers reference selection, hinged groups, wind, occlusion and landing errors. |

@@ -185,6 +185,25 @@ class InstalledRoutingTests(unittest.TestCase):
         packages = [line for line in added.splitlines() if line.startswith("| ")][2:]
         self.assertEqual(len(packages), 41)
 
+    def test_reward_celebration_reaches_both_particle_jobs_and_replay(self):
+        path = "references/reward-celebrations.md"
+        entry = path + "#compose-a-one-shot-ui-reward"
+        self.assertIn("(" + entry + ")", read_topic("effects", "#choose-an-operation"))
+        overview = read_topic("effects", entry)
+        particles = read_topic("vfx", "#choose-an-operation")
+        for anchor, cue in (("#launch-confetti-from-both-sides", "716 releases"),
+                            ("#turn-and-drop-banknotes", "impulse = H + q")):
+            with self.subTest(anchor=anchor):
+                link = "../unity-effects-skill/" + path + anchor
+                self.assertIn("(" + link + ")", particles)
+                self.assertIn("(" + anchor + ")", overview)
+                section = read_topic("effects", path + anchor)
+                self.assertIn(cue, section)
+                self.assertEqual(read_topic("vfx", link), section)
+        replay = "#check-the-result-in-motion"
+        self.assertIn("(" + replay + ")", overview)
+        self.assertIn("repeat purchase", read_topic("effects", path + replay))
+
     def test_flowing_icon_halo_reaches_both_hosts_from_each_effect_menu(self):
         address = "references/frame-effects.md#orbit-symbols-around-an-icon"
         self.assertIn("../../unity-ui-skill/" + address, run_reader().stdout)

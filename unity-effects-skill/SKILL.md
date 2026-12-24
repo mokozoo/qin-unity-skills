@@ -32,6 +32,7 @@ Keep the full requested subject list and its order. The single-subject requireme
 | Operation | Read for this task |
 | --- | --- |
 | Decide which kind of effect to build, including a mixed request | [Classify by visible motion](references/effect-space.md#classify-an-effect-by-motion) and name the stationary reference. |
+| Animate a first-purchase result or reward banner with confetti and falling banknotes | [Compose a one-shot UI reward](references/reward-celebrations.md#compose-a-one-shot-ui-reward) and check that the amount stays readable. |
 | A flowing icon halo with orbiting notes or runes | [Orbit symbols around an icon](../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon). Keep the icon and its input fixed. |
 | Choose what moves across a complete illustration or game screen | [Enhance gameplay feedback](#enhance-gameplay-feedback) with the one-image route. |
 | Improve an unclear gameplay moment or weak visual feedback across systems | [Enhance gameplay feedback](#enhance-gameplay-feedback) with Qin Game Enhancement. |

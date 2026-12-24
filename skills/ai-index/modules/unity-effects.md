@@ -1,5 +1,7 @@
 # Unity Effects
 
+[Reward celebrations](../../../unity-effects-skill/references/reward-celebrations.md#compose-a-one-shot-ui-reward) cover side bursts, turning banknotes and localized receipts. Check the Effects and VFX menus in the [routing tests](../../../.agents/skills/testing-skill/tests/test_topic_routing.py).
+
 [Match render packages and shader or particle tools](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) to the target backend before previewing an effect.
 
 [Receiver lighting](../../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) checks pipelines, frames and [negative cases](../../../.agents/skills/testing-skill/tests/test_lighting_acceptance.py).
