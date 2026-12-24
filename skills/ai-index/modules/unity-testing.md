@@ -1,5 +1,7 @@
 # Unity Testing
 
+For the [private asset library](game-assets-list.md#private-game-inventory), run [test_topic_routing](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) against both Skill names. Both tabs must use the final package without an inventory selector. Verify that loose files stay in the separate project audit.
+
 For a thrown rock, use the [routing cases](../../../.agents/skills/testing-skill/references/test-cases.md#catalog-and-routing). Require a moving classic control that stops at its own wall, the other solver’s displaced target, retained 3D scale and zero test bodies after teardown.
 
 For Draw Call comparisons verify the [installed topic](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) and [managed reader fallback](../../../.agents/skills/testing-skill/tests/test_optimization_link.py). The [native grid](https://github.com/qinbatista/qin-optimization-skill/tree/main/examples/draw-calls) verifies actual rendering. Keep private scene captures out of both repositories.

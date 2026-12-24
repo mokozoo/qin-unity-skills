@@ -1,5 +1,7 @@
 # Public Skill catalog
 
+The [private asset library](game-assets-list.md#private-game-inventory) opens the final local and remote delivery grids. Check the [packaged entry](../../../plugins/qin-unity-skills/skills/unity-game-assets-list-skill/SKILL.md#open-asset-review-mode) after preparing the marketplace.
+
 Check [physics](unity-code.md) in Code and Performance. Keep [example anchors](../../../README.md#examples) stable. See Charge Pulse [owners](../../../examples/charge-pulse/CASEBOOK.md#project-structure) and [failures](../../../examples/charge-pulse/CASEBOOK.md#findings-from-this-review). [Draw Calls](unity-performance.md) use the public Qin Optimization grid.
 
 Testing owns the four [Codex C# writing regression](../../../.agents/skills/testing-skill/references/codex-writing-regression.md) prompts and native Charge Pulse assertions.

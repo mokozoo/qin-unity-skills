@@ -499,7 +499,7 @@
           "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
           "symbol": "InstalledRoutingTests.test_project_asset_library_opens_the_verified_private_review_by_default",
           "anchor": "def test_project_asset_library_opens_the_verified_private_review_by_default(self):",
-          "summary": "Check both installed routes open an image-first asset preview, limit its selector to packages and images, and describe source → platform sizes."
+          "summary": "Check that both installed entries open package-only grids and route removal questions to a separate audit."
         },
         {
           "id": "open-library",
@@ -513,7 +513,7 @@
           "file": "unity-game-assets-list-skill/SKILL.md",
           "symbol": "Open asset review mode",
           "anchor": "## Open asset review mode",
-          "summary": "Verify cost, Play Mode evidence and reverse references in the native review before making a recommendation."
+          "summary": "Check cost and Play Mode evidence for the final package. Require a separate reverse scan for project cleanup."
         }
       ],
       "features": [
@@ -525,21 +525,27 @@
             "unity-code/compose-optimization-menu",
             "verify-visual-library"
           ],
-          "result": "The grouped and packaged entries open the native review. Assets has two scopes and shows the source folder → platform package totals. Suggestions retains the visual comparisons.",
+          "result": "Assets searches the final local and remote grids directly. Suggestions analyzes the same package. Distinct input bytes lead into the final platform total.",
           "verify": "Run test_topic_routing and compare the two installed entries with the companion preview. Check the exact measurements on a fresh and a reopened review.",
           "pitfalls": [
             {
               "symptom": "The assistant sends a reviewer to a retired UI reference view or reverses the size labels.",
               "cause": "The launcher previously listed saved bindings as a third inventory and left measurement order unspecified.",
-              "guard": "Offer only package and all-image scopes. Describe the source folder before the platform package, keeping placement evidence inside comparisons.",
-              "check": "Read the installed operation under both Skill names and assert the choices, arrow order and absence of the retired deep link."
+              "guard": "Keep bindings in details. Show both delivery columns directly and preserve the folder, source size, arrow, package and build total.",
+              "check": "Check package search and totals without an inventory selector in fresh and reopened reviews."
+            },
+            {
+              "symptom": "Loose project images reappear in Suggestions or through a legacy image link.",
+              "cause": "The visual scan covered every project image while the preview offered a second source inventory.",
+              "guard": "Use final delivery records before grouping. Rebuild legacy comparisons. Keep source removal audits separate.",
+              "check": "Open both tabs with a loose duplicate and verify that it appears in neither, including search and restored links."
             }
           ]
         },
         {
           "id": "prioritize-asset-review",
-          "action": "Open Suggestions and check which assets justify work after the project scan.",
-          "result": "Priority separates substantial matches from small effects. Compare source and platform costs, verify display and check possible removals without changing the game.",
+          "action": "Check high-value suggestions for the selected final package.",
+          "result": "Rank packaged images by material cost, matched area and display coverage. Keep loose-file removal checks in the separate source audit.",
           "verify": "Reopen two games. Compare pixel matches and local plus remote bytes. Check both orientations, sampled runtime bounds and a new loader that invalidates removal leads.",
           "pitfalls": [
             {
