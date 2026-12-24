@@ -74,13 +74,14 @@ details{margin:9px 0}summary{padding:9px 0;cursor:pointer;font-weight:620}
   .icon:not(:disabled):hover,button:not(:disabled):not([aria-pressed=true]):hover,.picker:hover,#methods a:not([aria-current]):hover{background-color:var(--hover)}
 }
 @media(max-width:1080px){
-  #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .cover.hero{grid-column:span 3}
-  .cover{height:clamp(172px,20vw,215px)}
   .controls{gap:6px 10px}#methods a{padding-inline:9px}
 }
-@media(min-width:741px) and (max-width:1080px){
-  .cover:nth-child(3),.cover:nth-child(4),.cover:nth-child(5),.cover:nth-child(6){grid-column:span 3}
+@media(min-width:741px) and (max-width:1080px) and (min-height:825px),
+       (min-width:741px) and (max-width:900px) and (max-height:824px){
+  #cards{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .cover.hero{grid-column:span 6;height:clamp(201px,25vh,256px)}
+  .cover{grid-column:span 4;height:clamp(148px,19.7vh,204px)}
+  .cover:nth-last-child(-n+4){grid-column:span 3}
 }
 @media(max-width:950px){
   .controls{grid-template-columns:1fr auto;padding:7px 3%}
