@@ -12,15 +12,15 @@ Route eligibility decisions to [Game publishing strategy](game-publishing-strate
 
 The [pack updater](../../../unity-code-skill/scripts/skill_pack_update.py) checks on first Skill use each local day. Grouped installation counts for that day. The native plugin keeps its own record. Legacy startup and resume commands exit without claiming the date. Keep the Unity CLI launcher's successful check record separate. See [distribution](catalog.md#distribution) for both installation paths.
 
-The [section reader](../../../unity-code-skill/references/global-skill-routing.md#read-one-section) accepts short domains and both grouped and plugin Skill names. The [installed routing cases](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) compare their menus and check invalid paths and foreign plugin names.
+The [section reader](../../../unity-code-skill/references/global-skill-routing.md#read-one-section) resolves short, grouped and plugin names. [Routing tests](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) check menu parity and reject invalid paths and plugins.
 
-The [Unity installation rule](../../../unity-code-skill/references/unity-cli.md#install-only-required-unity-packages) owns package selection for Editor setup and missing Build Support during a build. The pack menu, Code menu and test packaging workflow link to that rule.
+The [Unity installation rule](../../../unity-code-skill/references/unity-cli.md#install-only-required-unity-packages) selects the Editor and required Build Support.
 
-The [server data routing rule](../../../unity-code-skill/references/so-data-controller.md#choose-the-owner-for-server-data) covers endpoint changes, incoming values and new data domains. The Code and Tech Explain entries use the same decision for implementation and explanation.
+The [server data routing rule](../../../unity-code-skill/references/so-data-controller.md#choose-the-owner-for-server-data) selects the owner for new endpoints, incoming values and data domains.
 
-The [object creation guide](../../../unity-code-skill/references/entity-creation.md#choose-how-to-create-objects) owns the choice between GameObjects, code-created entities, baked prefabs and baked subscenes, with its measured costs. The Code and pack menus link to the same decision table.
+The [object creation guide](../../../unity-code-skill/references/entity-creation.md#choose-how-to-create-objects) compares GameObjects, code-created entities, baked prefabs and subscenes.
 
-The [package size reference](../../../unity-code-skill/references/package-size.md#look-up-a-package-size) owns the measured size of an empty 2D URP player and of each added package. The Code menu, the pack menu and Unity Performance link to the same tables. Replace its numbers only with a matched rebuild on a named Unity version.
+The [package size reference](../../../unity-code-skill/references/package-size.md#look-up-a-package-size) compares empty 2D URP players with each package. Update only from matched builds on a named Unity version.
 
 Use the [data contracts](../../../unity-code-skill/references/scriptableobject-data-contracts.md#design-and-review-a-data-owner) for authored fields, save compatibility and independent domains. The [spell catalog](../../../unity-code-skill/assets/SOSpellCatalog.cs) owns keyed records and the [wallet](../../../unity-code-skill/assets/script/SODataController/Examples/SOPlayerWallet.cs) reads earlier local wallet saves.
 
@@ -40,7 +40,7 @@ The [pack task menu](../../../unity-code-skill/references/global-skill-routing.m
 
 Route new game paths to [Unity Assets](unity-assets.md). The [SODataController setup](../../../unity-code-skill/assets/script/SODataController/Usage.md) distinguishes the portable source at `assets/script/SODataController/` from the game's shared runtime location. Fresh [foundation fixtures](../../../.agents/skills/testing-skill/references/native-replays.md#run-the-foundation-fixture) exercise the default `Assets/Scripts/` destination.
 
-The [Unity workspace helper](../../../unity-code-skill/scripts/unity_task_workspace.py) checks earlier receipts on each new workspace start, tags the fresh Cache run and sets the CLI working directory and child caches. The [global startup instruction](../../../unity-code-skill/references/global-skill-routing.md#require-routing-across-projects) also triggers the check for tasks that need no Unity CLI. [Cleanup and recovery](../../../unity-code-skill/references/unity-cli.md#close-a-unity-task-and-recover-interrupted-runs) uses the original task's ownership, native consumers and Workflow registration.
+The [Unity workspace helper](../../../unity-code-skill/scripts/unity_task_workspace.py) checks receipts, tags the run and scopes CLI caches. The [startup instruction](../../../unity-code-skill/references/global-skill-routing.md#require-routing-across-projects) also triggers the check for tasks that need no Unity CLI. [Cleanup and recovery](../../../unity-code-skill/references/unity-cli.md#close-a-unity-task-and-recover-interrupted-runs) uses the original task's ownership, native consumers and Workflow registration.
 
 The [C# checker](../../../unity-code-skill/scripts/csharp_rule_guard.py) reports lexical findings. It distinguishes wildcard arrows from discard assignments and same-name overloads or other receivers from likely self-recursion. Its [Git scope](../../../unity-code-skill/scripts/qin_rule_guard_common.py) and [hidden-process](../../../unity-code-skill/scripts/hidden_process.py) helpers mirror the shared [Code Skill scripts](https://github.com/qinbatista/qin-codex-skills/tree/master/code-skill/scripts) for standalone installation. Use the [test map](../../../.agents/skills/testing-skill/SKILL.md) for the checker and installed-package routes.
 

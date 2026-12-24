@@ -581,6 +581,36 @@
       ]
     },
     {
+      "id": "unity-lighting",
+      "summary": "3D lighting, GI baking, reflections, camera Volumes and rendering path selection in Unity 6.7",
+      "document": "skills/ai-index/modules/unity-lighting.md",
+      "sources": [
+        "unity-lighting-skill"
+      ],
+      "dependencies": [
+        {
+          "module": "unity-code",
+          "reason": "The installed topic reader and tagged Unity launcher select and run the audit."
+        }
+      ],
+      "code_targets": [
+        {
+          "id": "inspect-lighting",
+          "file": "unity-lighting-skill/assets/Editor/QinLightingAudit.cs",
+          "symbol": "QinLightingAudit.Inspect",
+          "anchor": "public static void Inspect()",
+          "summary": "Read the selected URP asset, loaded lighting data, receivers and per-camera configuration without saving or baking."
+        },
+        {
+          "id": "inspect-camera",
+          "file": "unity-lighting-skill/assets/Editor/QinLightingAudit.cs",
+          "symbol": "QinLightingAudit.InspectCamera",
+          "anchor": "private static void InspectCamera(Camera camera, UniversalRenderPipelineAsset pipeline)",
+          "summary": "Resolve the camera renderer and sample a separate Volume stack when URP is initialized."
+        }
+      ]
+    },
+    {
       "id": "unity-testing",
       "summary": "Scoped native Unity test, build, device and provider evidence",
       "document": "skills/ai-index/modules/unity-testing.md",
@@ -710,6 +740,13 @@
           "symbol": "PublicSkillCatalogTests.test_package_links_resolve_and_references_are_linked",
           "anchor": "def test_package_links_resolve_and_references_are_linked(self):",
           "summary": "Verify project precedence and the standalone CLI route in every public entry, then resolve package references."
+        },
+        {
+          "id": "verify-lighting-route",
+          "file": ".agents/skills/testing-skill/tests/test_topic_routing.py",
+          "symbol": "InstalledRoutingTests.test_3d_lighting_routes",
+          "anchor": "def test_3d_lighting_routes(self):",
+          "summary": "Follow the packaged 3D lighting decisions and preserve separate 2D shader routing."
         },
         {
           "id": "verify-domain-review",

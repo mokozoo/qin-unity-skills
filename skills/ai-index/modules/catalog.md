@@ -10,7 +10,7 @@ The [Job State Batches sample](../../../examples/job-state-batches/README.md) ow
 
 [Platform delivery](../../../unity-performance-skill/SKILL.md#select-a-platform) routes [WebGL receipts](../../../unity-performance-skill/scripts/webgl_checks.py) and [content](../../../unity-performance-skill/scripts/web_content.py) to Qin Optimization. Check quality, replay and deferred traffic.
 
-The [graphics routes](unity-effects.md) share one case selection and replay workflow. The [Shader menu](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX menu](../../../unity-vfx-skill/SKILL.md#choose-an-operation) own their respective techniques. Keep legacy Effects anchors working through the installed reader.
+[Test](../../../.agents/skills/testing-skill/tests/test_topic_routing.py) [3D lighting](unity-lighting.md) separately from the 2D Common Shader. The [graphics routes](unity-effects.md) share one case selection and replay workflow. The [Shader menu](../../../unity-shader-skill/SKILL.md#choose-an-operation) and [VFX menu](../../../unity-vfx-skill/SKILL.md#choose-an-operation) own their respective techniques. Keep legacy Effects anchors working through the installed reader.
 
 ## UI guide website
 
@@ -32,7 +32,7 @@ The [portrait game UI matrix](../../../unity-ui-skill/references/screen-profiles
 
 Each domain links to the same [contribution workflow](../../../unity-code-skill/references/contributing.md#submit-a-skill-change). Use the better approach in the current task. Record the gap, rationale, and verification when sharing a revision. The verified repository owner delivers directly, and contributors submit a PR.
 
-1. Identify what the user wants to change or prove, who owns it and what counts as acceptance. Put a new operation under an existing domain when the owner fits. For example, texture format tuning belongs in Assets and profiling unknown frame spikes belongs in Testing. A distinct, implemented domain such as scene lighting can gain its own entry once it has an owner and verified procedures.
+1. Identify what the user wants to change or prove, who owns it and what counts as acceptance. Put a new operation under an existing domain when the owner fits. For example, texture format tuning belongs in Assets and profiling unknown frame spikes belongs in Testing. Give a distinct domain its own entry once it has an owner and verified procedures.
 2. Keep each procedure in one reference with stable, descriptive Markdown headings. Put shared prerequisites before the first subheading and link the required verification from the operation. Add a row to the owning Skill's `Choose an operation` menu. Add or revise a top-level route only when domain selection changes. The [reader](../../../unity-code-skill/scripts/read_topic.py) uses those same headings. Preserve published paths and anchors used by receiving projects.
 3. For a new domain also update the release list, discovery description, README, comparison and project index. Run the [catalog and routing cases](../../../.agents/skills/testing-skill/SKILL.md) against the published layout. Try a focused lookup, a change with its required checks and any applicable cross-domain or project-owned handoff.
 

@@ -40,6 +40,34 @@ class InstalledRoutingTests(unittest.TestCase):
                 for path, content in expected.items():
                     self.assertEqual(bundle.read(path), content, path)
 
+    def test_3d_lighting_routes(self):
+        task = run_reader().stdout
+        lighting, = [row for row in task.splitlines() if "unity-lighting-skill/SKILL.md" in row]
+        self.assertIn("3D lighting", lighting)
+        self.assertIn("Global Volume", lighting)
+        sprites, = [row for row in task.splitlines() if "Create a 2D Unity game" in row]
+        self.assertIn("unity-shader-skill/", sprites)
+        self.assertNotIn("unity-lighting-skill/", sprites)
+        menu = read_topic("lighting", "#choose-an-operation")
+        for address, controls in {
+            "rendering.md#choose-a-rendering-path": ("Forward+", "Deferred+", "MSAA"),
+            "illumination.md#choose-light-modes": ("Baked Indirect", "Distance Shadowmask", "Subtractive"),
+            "reflections.md#find-the-control": ("Box Size", "Blend Distance", "Max Ray Length", "Linear"),
+            "reflections.md#configure-the-camera-volumes": ("Volume Mask", "Priority", "Weight", "GTAO", "Falloff Distance"),
+            "reflections.md#set-up-urp-screen-space-reflections": ("orthographic", "After Opaque", "WebGL"),
+        }.items():
+            link = "references/" + address
+            with self.subTest(link=link):
+                self.assertIn(f"]({link})", menu)
+                section = read_topic("lighting", link)
+                self.assertEqual(section, read_topic("qin-unity-skills:unity-lighting-skill", link))
+                for control in controls:
+                    self.assertIn(control, section)
+        source = PROJECT / "unity-lighting-skill"
+        for path in source.rglob("*"):
+            if path.is_file() and not path.name.startswith("."):
+                self.assertEqual(path.read_bytes(), (PACK / source.name / path.relative_to(source)).read_bytes())
+
     def test_mass_spawning_reaches_one_creation_decision(self):
         address = "references/entity-creation.md#choose-how-to-create-objects"
         decision = read_topic("code", address)

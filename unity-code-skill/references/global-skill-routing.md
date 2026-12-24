@@ -1,6 +1,6 @@
 # Unity Skill routing
 
-Apply project rules first. Route scene review and texture optimization straight to [Game Assets List](../../unity-game-assets-list-skill/SKILL.md). Route project folder decisions and requested checks to [Unity Assets](../../unity-assets-skill/SKILL.md). These operations run independently in the selected Unity project. For other linked workflows read the registered YoFaAssets task entry, matching workflow and mandatory sources.
+Apply project rules first. Route scene asset review and texture optimization straight to [Game Assets List](../../unity-game-assets-list-skill/SKILL.md). Route project folder decisions and requested checks to [Unity Assets](../../unity-assets-skill/SKILL.md). These operations run independently in the selected Unity project. For other linked workflows read the registered YoFaAssets task entry, matching workflow and mandatory sources.
 
 A game with a downloaded asset collection may have only project and artwork Skills. Use this menu directly for Unity work. Follow an external topic only when the project registers that workflow. Use the project's asset connector for authorized originals and game-specific acceptance checks.
 
@@ -14,6 +14,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 
 | Requested result | Start here |
 | --- | --- |
+| Choose or audit 3D lighting, baking, real-time GI, shadows, APV, reflection probes, SSR, Global Volume or Forward vs Deferred | [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md) traces the active camera and separates diffuse bounce, specular reflections and camera overrides. |
 | Check missing light, normal response or local coverage in an existing Player | [Unity Effects](../../unity-effects-skill/SKILL.md#choose-an-operation) selects the active draw and checks each receiver. |
 | Open the local Common 2D Shader demo or explain point lights, masked lightning and HDR glow | [Unity Shader’s 2D Lighting Lab](../../unity-shader-skill/SKILL.md#choose-an-operation) ships with the Skill. Compare Off, Auto and Map offline. Route game installation, map generation and player controls to the same Skill. |
 | Create a 2D Unity game, introduce world sprites or tiles, or add 2D lighting | [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) installs the game-owned Common Shader. Start with Base Map only. Apply the same contract to custom world variants. For lighting, tune the global light, local sources and Bloom and show the final Unity view. |
@@ -61,7 +62,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Add fire, frost, lightning, glints, cooldown or warning borders to a UI control | Keep the control with [uGUI](../../unity-ugui-skill/SKILL.md#choose-an-operation) or [Toolkit](../../unity-ui-skill/SKILL.md#choose-an-operation). Use [Unity VFX](../../unity-vfx-skill/SKILL.md#choose-an-operation) for particles and [Unity Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for coverage. |
 | Create or verify 2D water flow, a water spell, a waterfall or fluid collisions | [Effects operations for simulated water](../../unity-effects-skill/SKILL.md#choose-an-operation) |
 | Preview a star field, aurora or explicitly requested animated material study | [Effects operations for material studies](../../unity-effects-skill/SKILL.md#choose-an-operation) |
-| Author Shader Graph, HLSL, a Sprite Lit or mesh material, change lighting, masks or emission | [Unity Shader](../../unity-shader-skill/SKILL.md) |
+| Author Shader Graph, HLSL, a Sprite Lit or mesh material, change material lighting response, masks or emission | [Unity Shader](../../unity-shader-skill/SKILL.md) |
 | Layer grass and flowers over a walkable slope or attach leaf and blossom clusters to a tree | [Unity VFX](../../unity-vfx-skill/SKILL.md) · Living trees and grounded vegetation |
 | Grow or shed tree foliage and keep fallen cherry blossoms on terrain | [Unity VFX](../../unity-vfx-skill/SKILL.md) · Cherry tree with persistent petals |
 | Author VFX Graph particles, trails, contact events, nonlinear natural motion, feather drift, gravity-free streamlines or lightning, reproduce an effect from video, or convert a Particle System | [Unity VFX](../../unity-vfx-skill/SKILL.md) |
@@ -76,7 +77,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Choose a simulation or physics model, remove recurring work, reuse effects, or manage asset lifetimes | [Performance](../../unity-performance-skill/SKILL.md) |
 | Diagnose CPU, GC, GPU time, texture size or an unexplained frame spike | [Optimization by cost](#optimize-by-cost) |
 | Build a Player for testing, or verify a package already produced | [Build](../../unity-testing-skill/SKILL.md#test-packaging) or [inspect an existing package](../../unity-testing-skill/SKILL.md#existing-test-package) |
-| Configure scene lighting, a 2D or 3D system, Player Settings or release distribution | [Project settings and release](#project-settings-and-release) |
+| Configure a 2D or 3D system, Player Settings or release distribution | [Project settings and release](#project-settings-and-release) |
 
 A lookup ends at the rule. For mixed work, handoffs or disputed findings, [scope and review the change](#scope-and-review-a-change). Audit touched images through Assets and apply its replacement procedure when superseding a Unity asset. Launch CLI, tests and capture tools from a [tagged project Cache workspace](unity-cli.md#unity-cli-and-recording-output-locations). [Remove task-owned files and review earlier runs](unity-cli.md#close-a-unity-task-and-recover-interrupted-runs) when finishing or recovering work. Use the [section reader](#read-one-section) for a focused lookup.
 
@@ -107,11 +108,12 @@ Use [Unity Performance](../../unity-performance-skill/SKILL.md#choose-an-operati
 | Managed allocations, Job scheduling, recurring CPU work or unreleased leases | Use [Code](../SKILL.md#choose-an-operation) for the allocating operation, Job boundary or resource lifetime. Calibrate an allocation claim. |
 | Repeated SO instances, whole-file saves, queued cloud writes or match updates | [Audit storage cost by mode](so-data-controller.md#audit-storage-cost-by-mode). Count changed and unchanged assignments separately at the file, provider or remote consumer. |
 | Texture download size, GPU format, atlas residency or Crunch | Use [Assets](../../unity-assets-skill/SKILL.md#choose-an-operation) for the target format and actual consumer. Measure delivery bytes and residency separately. |
+| Many overlapping 3D lights, expensive shadows or reflection captures | [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md#choose-an-operation) separates the lighting path, shadow atlases, capture cadence and camera overrides. |
 | Shader cost, transparent overdraw, particles or concurrent effect load | Check the draw in [Shader](../../unity-shader-skill/SKILL.md#choose-an-operation), the population in [VFX](../../unity-vfx-skill/SKILL.md#choose-an-operation) and the composite in [Effects](../../unity-effects-skill/SKILL.md#choose-an-operation). |
 
 ## Project settings and release
 
-Select the owner of the setting in the receiving project. For Light2D follow the game’s pipeline workflow and [Common Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for world materials and light response. Keep 3D light baking and scene lights in the receiving 3D workflow. For model import, physics or 2D/3D system configuration, resolve the project's importer, system or settings owner. For Player Settings, signing, store submission and release distribution, use the declared configuration or publishing workflow. A test build has its own [packaging route](../../unity-testing-skill/SKILL.md#test-packaging).
+Select the owner of the setting in the receiving project. For Light2D follow the game’s pipeline workflow and [Common Shader](../../unity-shader-skill/SKILL.md#choose-an-operation) for world materials and light response. For 3D light baking and scene lights follow the receiving project's workflow and [Unity 3D Lighting](../../unity-lighting-skill/SKILL.md#choose-an-operation). For model import, physics or 2D/3D system configuration, resolve the project's importer, system or settings owner. For Player Settings, signing, store submission and release distribution, use the declared configuration or publishing workflow. A test build has its own [packaging route](../../unity-testing-skill/SKILL.md#test-packaging).
 
 Use the installed Unity or package version's official guidance for uncovered engine behavior. A material shading change, Sprite import or rig task can start at its existing Shader, Assets or Animation operation.
 

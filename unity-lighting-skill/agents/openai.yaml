@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 3D Lighting"
+  short_description: "Choose lighting, reflections and rendering paths in Unity"
+  default_prompt: "Use $unity-lighting-skill to review this Unity 6.7 corridor, choose baked and moving lights, and show which Volume or probe controls the floor reflection when the lamp leaves the screen."
