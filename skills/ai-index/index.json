@@ -301,6 +301,34 @@
           "symbol": "Async and main-thread safety",
           "anchor": "## Async and main-thread safety",
           "summary": "Separate the Burst-compatible work from main-thread callbacks."
+        },
+        {
+          "id": "runtime-select",
+          "file": "unity-code-skill/scripts/skill_runtime.py",
+          "symbol": "resolve",
+          "anchor": "def resolve(minimum, before, modules, *, python=None, install=False):",
+          "summary": "Select compatible stable Python within declared limits before using a Unity helper."
+        },
+        {
+          "id": "runtime-probe",
+          "file": "unity-code-skill/scripts/skill_runtime.py",
+          "symbol": "probe",
+          "anchor": "def probe(executable, modules):",
+          "summary": "Check the actual executable, host and imports in an isolated child."
+        },
+        {
+          "id": "runtime-repair",
+          "file": "unity-code-skill/scripts/skill_runtime.py",
+          "symbol": "install_latest",
+          "anchor": "def install_latest(uv, minimum, before, installed):",
+          "summary": "Install a compatible user runtime through uv only on request, preserving aliases."
+        },
+        {
+          "id": "unity-launcher",
+          "file": "unity-code-skill/scripts/unity_cli_daily.py",
+          "symbol": "main",
+          "anchor": "def main(arguments):",
+          "summary": "Resolve Unity CLI even when the GUI host omits the usual user bin directory."
         }
       ],
       "features": [
@@ -374,6 +402,28 @@
               "cause": "The renderer changed too.",
               "guard": "Compare the same instanced draw path.",
               "check": "Include a plain array job with the same instances."
+            }
+          ]
+        },
+        {
+          "id": "select-runtime",
+          "action": "Prepare the Python runtime and launch Unity CLI from the active Skill pack.",
+          "steps": [
+            "runtime-select",
+            "runtime-probe",
+            "runtime-repair",
+            "unity-task-workspace",
+            "unity-launcher",
+            "unity-cli-daily-check"
+          ],
+          "result": "Use the verified executable and trusted imports. A declared runner retains ownership of its update policy.",
+          "verify": "Start with a limited PATH, check a missing dependency and run the actual version command in a tagged task.",
+          "pitfalls": [
+            {
+              "symptom": "An isolated launcher cannot import hidden_process.",
+              "cause": "Python isolation excludes the script directory from implicit imports.",
+              "guard": "Resolve the sibling helper from the loaded script directory.",
+              "check": "Launch both workspace and CLI from a different directory with Python -IB."
             }
           ]
         }
@@ -935,6 +985,20 @@
           "symbol": "test_physics_examples_and_evidence_are_available_in_both_installs",
           "anchor": "def test_physics_examples_and_evidence_are_available_in_both_installs(self):",
           "summary": "Check both solvers, the Jobs rule and the measurement boundaries."
+        },
+        {
+          "id": "runtime-replay",
+          "file": ".agents/skills/testing-skill/tests/test_skill_runtime.py",
+          "symbol": "SkillRuntimeTests.test_isolated_selector_checks_the_exact_environment",
+          "anchor": "def test_isolated_selector_checks_the_exact_environment(self):",
+          "summary": "Probe a pinned environment, a missing import and the real workspace launcher in isolated mode."
+        },
+        {
+          "id": "cli-replay",
+          "file": ".agents/skills/testing-skill/tests/test_skill_runtime.py",
+          "symbol": "SkillRuntimeTests.test_cli_reuses_user_install_when_path_is_incomplete",
+          "anchor": "def test_cli_reuses_user_install_when_path_is_incomplete(self):",
+          "summary": "Check missing PATH recovery, no-update behavior and the forwarded exit code."
         }
       ],
       "features": [
@@ -982,6 +1046,24 @@
               "cause": "A benchmark can use script stepping.",
               "guard": "Advance the classic simulation too.",
               "check": "Require motion toward the wall and a stop before crossing it."
+            }
+          ]
+        },
+        {
+          "id": "verify-runtime",
+          "action": "Verify interpreter selection and CLI recovery in the released pack.",
+          "steps": [
+            "runtime-replay",
+            "cli-replay"
+          ],
+          "result": "The tested Python and Unity executables run without depending on an external Skill pack.",
+          "verify": "Use a clean user home, pinned Python and a PATH missing Unity. Check disabled update behavior.",
+          "pitfalls": [
+            {
+              "symptom": "A tool works in Terminal but is missing from the GUI runner.",
+              "cause": "The child does not inherit the interactive shell search path.",
+              "guard": "Prefer the configured executable and check the supported user install.",
+              "check": "Run with a restricted PATH and verify the child exit status."
             }
           ]
         }
@@ -1260,6 +1342,13 @@
           "symbol": "test_published_files_match_their_sources",
           "anchor": "def test_published_files_match_their_sources(self):",
           "summary": "Compare every packaged entry, script and reference to its source."
+        },
+        {
+          "id": "runtime-entry",
+          "file": ".agents/skills/testing-skill/tests/test_skill_runtime.py",
+          "symbol": "SkillRuntimeTests.test_every_entry_reaches_the_packaged_preflight",
+          "anchor": "def test_every_entry_reaches_the_packaged_preflight(self):",
+          "summary": "Check the runtime route and startup syntax in every shipped entry."
         }
       ],
       "features": [
@@ -1314,6 +1403,24 @@
               "cause": "The generated mirror was omitted.",
               "guard": "Prepare from the staged sources.",
               "check": "Compare every packaged byte including the C# blocks."
+            }
+          ]
+        },
+        {
+          "id": "find-runtime",
+          "action": "Find dependency recovery from any installed Unity Skill.",
+          "steps": [
+            "runtime-entry",
+            "verify-package-local-links"
+          ],
+          "result": "All distributed Skill entries reach the same preflight in Unity Code.",
+          "verify": "Compare grouped and plugin entries, resolve the guide and run its installed selector.",
+          "pitfalls": [
+            {
+              "symptom": "A documented command fails on a machine without Qin Codex.",
+              "cause": "The Unity installation lacks a sibling runtime dependency.",
+              "guard": "Keep the selector and process launcher together in Unity Code.",
+              "check": "Probe the standalone package with an empty user home."
             }
           ]
         }

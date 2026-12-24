@@ -9,6 +9,8 @@ description: Test, fix or lightly optimize existing Unity uGUI Canvas screens an
 
 For a grouped or native plugin install, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
 
+Before running tools, [check the runtime and dependencies](../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies). Use the newest compatible stable release for required installations and verify the operation after repair.
+
 Keep uGUI in place. Do not convert it to UI Toolkit or change the user's hierarchy, Prefab structure or bindings. Testing and review are read-only. Limit requested fixes and optimizations to small, reversible changes on the existing owner.
 
 Use [Unity Tech Explain](../unity-tech-explain-skill/SKILL.md) for explanations. [Review runtime costs](../unity-performance-skill/SKILL.md#review-every-unity-task) before finishing and [share reusable improvements](../unity-code-skill/references/contributing.md#submit-a-skill-change).

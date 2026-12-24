@@ -14,6 +14,24 @@ For a project-specific tree, show the verified Assets roots and trace the closes
 
 For a new game, a general layout question or an uncovered decision in an existing game, use the [project folder defaults](../../unity-assets-skill/references/project-folders.md#choose-project-folders). Preserve shared engine and package boundaries. Leave folder compliance checks to the game or an explicit review request.
 
+## Check tools and dependencies
+
+Check once per execution environment before using a version-sensitive tool. Follow the receiving project's runner, package manager and installation policy. Keep a working installation. For a required install, prefer the newest stable release compatible with the project's pins, host OS, CPU, target, scripting backend and native ABI. Check both the development host and the target device. Leave unrelated software alone.
+
+Use this pack's [Python selector](../scripts/skill_runtime.py) even when Qin Codex is absent. It accepts a Python 3.9 launcher. Use the resolved absolute executable with `-B` for both the workspace and the selected helper, including child commands. The selector checks stable Python 3.10+, TLS and SQLite. It probes installed interpreters without a network request. Exit 2 identifies an unmet requirement. Recheck when the environment, version bounds or required imports change.
+
+```text
+macOS/Linux: python3 -IB "<scripts>/skill_runtime.py" --print-path
+Windows PowerShell: py -3 -IB "<scripts>/skill_runtime.py" --print-path
+Bounded runtime: <launcher> -IB "<scripts>/skill_runtime.py" --minimum 3.12 --before 3.15
+Pinned environment: <launcher> -IB "<scripts>/skill_runtime.py" --python "<absolute-venv-python>" --require PIL.Image
+```
+
+1. Resolve `<scripts>` to the loaded Unity Code Skill's `scripts` directory. Verify the returned executable before use. If no Python launcher exists, use an authorized user installer or `uv python install --no-bin 3` followed by `uv python find --managed-python 3`. When installation or upgrade is authorized, retry the selector with `--install` and the required bounds. Check its `update` field and the actual operation. A working fallback may remain after a failed upgrade. Keep system Python and project environments intact.
+2. For a missing package, confirm the distribution and constraints from trusted project metadata. Restore the declared environment with its lockfile. For an isolated helper, use a virtual environment in the task run, install the reviewed distribution with that interpreter's `-m pip` or `uv pip install --python`, then probe the real import with `--python` and `--require`. Check native libraries, host architecture and the wheel or binary selected. Never guess a package from an import error.
+3. Check `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json` and the package lock against the actual Editor, Build Support and required SDKs. Resolve missing components through [the selected installer](#install-only-required-unity-packages). Keep pinned Editors, render pipelines and SDKs in place. Check Android JDK, SDK and NDK together, or Xcode and the target SDK on macOS, when required. Verify the smallest affected import, build or device operation.
+4. For an unavailable executable check the actual launcher's PATH and the supported user installation first. Repair authorized missing tools from trusted sources and rerun the failed operation. Respect read-only, offline and no-update work. Use `QIN_SKILLS_OFFLINE=1` for local-only checks and `QIN_UNITY_CLI_NO_UPDATE=1` to suppress only the standalone CLI update. Skip installs and commands requiring network access under those constraints.
+
 ## Install only required Unity packages
 
 Check the project's required Editor version and the host architecture. Inventory the installed Editor, Build Support modules and relevant toolchain components. Reuse compatible installs. Install missing components from official Unity release packages for that Editor version and host. Use the project's declared installer or select individual packages through the [Unity CLI](https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands) or [Unity Download Archive](https://unity.com/releases/editor/archive).
@@ -37,13 +55,13 @@ When an Editor or build module is missing, apply the [per-package installation r
 When the project permits Unity CLI execution and neither it nor a registered shared owner supplies a CLI workflow, run the version command at the start of each Unity Skill invocation, including source-only work. First [allocate and tag the task workspace](#unity-cli-and-recording-output-locations). Resolve `<workspace>` to [unity_task_workspace.py](../scripts/unity_task_workspace.py) and `<launcher>` to [unity_cli_daily.py](../scripts/unity_cli_daily.py). A project or user instruction that excludes Unity execution also excludes the version probe. For an explicit CLI pin or no-update instruction, use the selected CLI in the workspace with `--non-interactive` and `UNITY_NO_UPDATE_CHECK=1` where execution is permitted.
 
 ```text
-macOS/Linux: python3 -B "<workspace>" exec --project "<project>" --run "<run>" -- python3 -B "<launcher>" version --non-interactive --no-pager --format json
-Windows PowerShell: py -3 -B "<workspace>" exec --project "<project>" --run "<run>" -- py -3 -B "<launcher>" version --non-interactive --no-pager --format json
+macOS/Linux: "$PYTHON" -B "<workspace>" exec --project "<project>" --run "<run>" -- "$PYTHON" -B "<launcher>" version --non-interactive --no-pager --format json
+Windows PowerShell: & $Python -B "<workspace>" exec --project "<project>" --run "<run>" -- $Python -B "<launcher>" version --non-interactive --no-pager --format json
 ```
 
 The first invocation on each local calendar day checks the installed `unity` executable for updates. The launcher applies available updates without prompting and verifies the result. A current version or a verified update records success. Later invocations skip the network check for that executable for the rest of the day across Skills, projects and chats. This launcher shares the existing success record with the YoFaAssets launcher. Capture and report check or update failures. Failed checks remain eligible for retry.
 
-Use the same launcher for the remaining standalone Unity commands. Its successful receipt satisfies the day's update check.
+Use the same launcher for remaining standalone commands. Set `PYTHON` to the [selected executable](#check-tools-and-dependencies) for these examples. The launcher uses PATH and then the user's `.unity/bin` directory. Skipping an update leaves the daily receipt unchanged.
 
 ## Background-only Unity operations
 

@@ -1,5 +1,7 @@
 # Unity Assets
 
+Before image ingestion, [verify the decoder and native extensions](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies). Preserve the companion installation owner.
+
 [Qin Artstation](../../../unity-assets-skill/references/artstation.md#open-a-style-collection-or-split-a-ui) handles reference styles and full UI splits. The [launcher](../../../unity-assets-skill/scripts/artstation_link.py) clones and verifies the independent Git repository at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-artstation-skill/` and opens the matching local library. All distributions use that same [checkout for tests and contributions](../../../unity-assets-skill/references/artstation.md#debug-and-submit-changes).
 
 [Texture review](../../../unity-game-assets-list-skill/SKILL.md#review-and-optimize-textures) links source matches to the actual display and verification of game-owned replacements.

@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hidden_process import hidden_process_options
 from unity_task_workspace import native_temp_environment
 
@@ -55,9 +56,9 @@ def check_update(executable, environment, state_path):
 
 
 def main(arguments):
-    executable = shutil.which("unity")
+    executable = shutil.which("unity") or shutil.which("unity", path=str(Path.home() / ".unity" / "bin"))
     if not executable:
-        print("Unity CLI was not found on PATH", file=sys.stderr)
+        print("Unity CLI is missing from PATH and the user installation. Check the selected runner and install the required CLI.", file=sys.stderr)
         return 127
 
     environment = dict(os.environ, UNITY_NO_UPDATE_CHECK="1", UNITY_NON_INTERACTIVE="1", UNITY_NO_CONSENT_PROMPT="1", UNITY_NO_PAGER="1")
@@ -65,13 +66,18 @@ def main(arguments):
     environment.setdefault("COMPlus_EnableDiagnostics", "0")
     state_path = Path.home() / ".unity" / "yofa-cli-update" / "checks.sqlite3"
     try:
-        check_update(executable, environment, state_path)
+        if os.environ.get("QIN_SKILLS_OFFLINE") != "1" and os.environ.get("QIN_UNITY_CLI_NO_UPDATE") != "1":
+            check_update(executable, environment, state_path)
     except (OSError, RuntimeError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
         print(f"Unity CLI update check failed. {error}", file=sys.stderr)
 
     if (arguments and arguments[0] in {"run", "test", "build"}) or arguments[:2] in (["projects", "create"], ["p", "create"]):
         environment.update(native_temp_environment(environment))
-    return subprocess.run([executable, *arguments], env=environment, **hidden_process_options()).returncode
+    try:
+        return subprocess.run([executable, *arguments], env=environment, **hidden_process_options()).returncode
+    except OSError as error:
+        print(f"Cannot launch {executable}. Check the host architecture and executable permissions. {error}", file=sys.stderr)
+        return 126
 
 
 if __name__ == "__main__":

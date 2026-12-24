@@ -12,6 +12,7 @@ import subprocess
 import sys
 import uuid
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hidden_process import hidden_process_options
 
 

@@ -9,6 +9,8 @@ description: Explain a Unity feature, code path, Editor control or Skill through
 
 For a grouped or native plugin install, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
 
+Before running tools, [check the runtime and dependencies](../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies). Use the newest compatible stable release for required installations and verify the operation after repair.
+
 Use this Skill for the explanation part of a Unity request. Honor the user's language, requested format and depth.
 
 Trace one change from a familiar control or call through any later save, callback or reload. In a [mixed request](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), distinguish what the source predicts from what a replay showed. For an explanation alone, stay read-only and label examples from a template or fixture.

@@ -1,5 +1,7 @@
 # Unity Procedural Art
 
+[Probe the renderer and its native image libraries](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) in the selected environment before generating assets.
+
 For [the unity-procedural-art-skill implementation](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-procedural-art-skill/GUIDE.md), run and maintain [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) in `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`. This pack owns the installed entry, [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [topic reader](../../../unity-code-skill/scripts/read_topic.py). Check [the companion index](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json) for source symbols, guides and tests.
 
 [Unity Procedural Art](../../../unity-procedural-art-skill/SKILL.md) owns the choice between procedural, baked and hybrid visual layers. Trace existing materials, particle hosts and non-image visuals with [the effect trace](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-procedural-art-skill/scripts/trace_effect.py). Combine this with [Game Assets List](game-assets-list.md) for whole-game reviews. Keep placement, dynamic use and delivery evidence separate.

@@ -27,6 +27,7 @@ The four optimization domains run from `~/.agents/skills/qin-unity-skills/Cache/
 
 | Purpose | Level | Runner and owner |
 | --- | --- | --- |
+| Select compatible Python, handle missing imports and find the Unity launcher with a restricted PATH | 2 | Run the [runtime tests](../tests/test_skill_runtime.py) against the prepared package. Exercise the real isolated launcher and verify no-update and offline runs leave daily checks untouched. |
 | Unity CLI working directory, fixture tags, external resource checks and next-day cleanup | 2 | Run [the packaged workspace cases](../tests/test_unity_task_workspace.py). A new workspace reports same-day and older receipts while excluding itself. The Workflow integration holds a prior-day run open, releases its consumer and checks the exact run's removal alongside a surviving sibling and authored asset. For native proof, copy the [workspace case](../tests/fixtures/workspace/UnityTaskWorkspaceCases.cs) into an Editor test assembly under `<run>/receiver/Assets/<asset_tag>/Editor` and a PNG into the tag folder as `Probe.png`. Run EditMode with filter `UnityTaskWorkspaceCases`, read the NUnit result, then close the run and verify absence. |
 | C# checker finds actual discards and forwarding, distinguishes valid syntax, and filters changed lines | 1 | `unittest`, [test_csharp_rule_guard.py](../../../../unity-code-skill/tests/test_csharp_rule_guard.py), Unity Code |
 

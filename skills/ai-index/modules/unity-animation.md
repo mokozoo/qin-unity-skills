@@ -1,5 +1,7 @@
 # Unity Animation
 
+[Verify the model converter and Editor importer](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) before changing clips or bindings.
+
 For frame animation optimization, keep the timing, event and rig contracts here. [Unity Procedural Art](unity-procedural-art.md) owns the choice of VFX Graph, shader math, Blender key views or retained artwork.
 
 For a walk, run, speed change or jitter report, start with [ground travel and step cadence](../../../unity-animation-skill/references/reference-motion-review.md#ground-travel-and-step-cadence). It owns the full-speed and half-speed comparison, support-relative footprints and whole-body jitter check in the saved gameplay entry.

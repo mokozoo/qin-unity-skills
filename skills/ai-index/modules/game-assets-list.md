@@ -1,5 +1,7 @@
 # Game Assets List
 
+For an offline preview, [check the Python and image dependencies](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) without changing bundle inputs.
+
 [Game Assets List](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-game-assets-list-skill/GUIDE.md) belongs to [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill). Qin Unity owns the [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [reader](../../../unity-code-skill/scripts/read_topic.py). See [companion routes](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json) for implementation and tests.
 
 ## Image review

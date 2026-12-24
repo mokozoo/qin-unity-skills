@@ -1,5 +1,7 @@
 # Unity Tech Explain
 
+Explain a tool failure from the [actual launcher, dependency probe and version constraints](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies). Keep explanation-only requests read-only.
+
 [Unity Tech Explain](../../../unity-tech-explain-skill/SKILL.md#write-the-answer) owns the unnumbered answer format across the seven technical domains. Use the receiving game’s own SO, its accessors and its gameplay methods. Show the filename, declaring type and decisive mode or setting around the operation, followed by its ordinary public call. Use the project's C# style, including one line for a simple getter and setter. The [wallet walkthrough](../../../unity-tech-explain-skill/references/scriptableobject-storage.md) uses the shared SOCurrencyData template to follow a signed-in pickup through its public property setter, remote acknowledgement and cold reopen. For a named game, trace its actual grant and balance reader.
 
 The [property walkthrough](../../../unity-tech-explain-skill/references/direct-field-assignment.md) follows the actual pickup setter, payload, acknowledgement and fresh read. Check [field rollback and later assignments](../../../unity-code-skill/references/so-data-controller.md#reconcile-writes-by-their-outcome) before describing failure. Run the [Editor menu](../../../unity-code-skill/assets/script/SODataController/Examples/Pickups/Editor/SOPickupWalkthrough.cs) for a demonstration request. Distinguish its delayed in-memory response from the persistent SDK channel.

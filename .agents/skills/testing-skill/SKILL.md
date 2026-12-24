@@ -26,6 +26,8 @@ Use [the integration suite](tests/test_optimization_link.py) for first-use downl
 
 ## Run focused checks
 
+For runtime selection and dependency recovery, run [the packaged startup tests](tests/test_skill_runtime.py) from a tagged run. Check the launcher with a restricted PATH, an unavailable import and disabled updates. Compare the shipped selector with Qin Codex's Management source, allowing only the path to the shared hidden-process helper to differ.
+
 Use a Python environment with PyYAML for the [Codex metadata](https://learn.chatgpt.com/docs/build-skills) checks. For a package change, prepare the [plugin mirror](../../../skills/ai-index/rules/repository.md) and run the catalog and routing suites from the tagged workspace. Substitute the absolute checkout path for `<repo>`. On Windows replace `python3` with `py -3`.
 
 ~~~text

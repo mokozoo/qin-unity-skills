@@ -9,6 +9,8 @@ description: Choose and audit Unity 3D scene lighting, light baking, indirect il
 
 For a grouped or native plugin install, first run `python3 -IB "../unity-code-skill/scripts/skill_pack_update.py" use` from this Skill folder unless offline, read-only or updates are disabled. On `updated`, reopen this file. Continue locally on failure. Set `QIN_SKILLS_OFFLINE=1` for local-only companion commands.
 
+Before running tools, [check the runtime and dependencies](../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies). Use the newest compatible stable release for required installations and verify the operation after repair.
+
 Start with the camera that renders the object. Establish the Editor and package versions, active quality level, selected pipeline, renderer, target device, frame budget and what must move or change. For a source review, separate serialized choices from observed behavior. Keep missing settings and unmeasured costs explicit.
 
 For a [corridor review](../unity-code-skill/references/global-skill-routing.md#scope-and-review-a-change), move a character through a doorway and turn the reflected lamp out of view. Check the character's diffuse light, the static wall's shadow, the floor's off-screen fallback and the camera's blended overrides separately. A brighter floor alone cannot verify any of the other three.

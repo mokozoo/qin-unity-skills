@@ -1,5 +1,7 @@
 # Unity Effects
 
+[Match render packages and shader or particle tools](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) to the target backend before previewing an effect.
+
 [Receiver lighting](../../../unity-effects-skill/references/lighting-acceptance.md#check-each-receiver-in-the-player) checks pipelines, frames and [negative cases](../../../.agents/skills/testing-skill/tests/test_lighting_acceptance.py).
 
 [Classify motion](../../../unity-effects-skill/references/effect-space.md#classify-an-effect-by-motion). [UI halos](../../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) cover rings and glyph orbits.

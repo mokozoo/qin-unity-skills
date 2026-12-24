@@ -1,5 +1,7 @@
 # Unity UI
 
+[Check Toolkit or Canvas dependencies and the target SDK](../../../unity-code-skill/references/unity-cli.md#check-tools-and-dependencies) against the actual host before a layout test.
+
 [Icon halo](../../../unity-ui-skill/references/frame-effects.md#orbit-symbols-around-an-icon) · [Native loop](../../../examples/element-frames/README.md#orbiting-notes-and-runes) · `icon-halo-phases`, `icon-halo-pass`, `icon-halo-check`.
 
 Maintain [UI art optimization](https://github.com/qinbatista/qin-optimization-skill/blob/main/unity-ui-art-optimization-skill/GUIDE.md) in [Qin Optimization](https://github.com/qinbatista/qin-optimization-skill) at `~/.agents/skills/qin-unity-skills/Cache/remote-qin-optimization-skill/`. This pack owns the entry, [launcher](../../../unity-code-skill/scripts/optimization_link.py) and [topic reader](../../../unity-code-skill/scripts/read_topic.py). Use [the companion index](https://github.com/qinbatista/qin-optimization-skill/blob/main/skills/ai-index/index.json) for implementation and tests.

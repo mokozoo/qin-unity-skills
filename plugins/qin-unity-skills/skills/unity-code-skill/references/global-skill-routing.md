@@ -31,6 +31,7 @@ Pick the result below, open its domain menu, then read the linked headings for t
 | Split UI artwork ("UI拆分", "拆图"), review an art style ("画风", "风格库"), Style ID or Panel ID | [Unity Assets](../../unity-assets-skill/SKILL.md#admit-artwork-and-textures) opens the matching Qin Artstation view from its own checkout. |
 | Plan Unity project folders, name a new folder or review a layout on request | [Choose project folders](../../unity-assets-skill/references/project-folders.md#choose-project-folders) with Unity Assets. |
 | How big is an empty Unity player, how much does a package add, 包体大小, 空包大小 or 加包增加多少 | [Look up a package size](package-size.md#look-up-a-package-size) for measured iOS, Android and WebGL sizes of 41 packages and features. |
+| Select Python, recover a missing tool or resolve a package or native library mismatch | [Check tools and dependencies](unity-cli.md#check-tools-and-dependencies) |
 | Install Unity or add Windows, Android, iOS or other Build Support | [Install only required Unity packages](unity-cli.md#install-only-required-unity-packages) |
 | Set up or troubleshoot updates to the Qin Unity Skill pack | [Automatic updates in Codex](skill-pack-updates.md#automatic-updates-in-codex) |
 | Connect a server, change a backend endpoint or apply server-sent gameplay values | [Choose the owner for server data](so-data-controller.md#choose-the-owner-for-server-data) |
